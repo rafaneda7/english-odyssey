@@ -1,0 +1,8 @@
+{
+  "name": "english-odyssey",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:rescue": "node rescate/comprobaciones/verificar-rescate.cjs"
+  }
+}

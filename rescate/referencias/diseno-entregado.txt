@@ -1,0 +1,338 @@
+# ENGLISH RPG ACADEMY — THE LANGUAGE ODYSSEY
+## Academia interactiva de inglés + videojuego JRPG 2D / HD-2D
+
+### 1. ROL Y MISIÓN
+
+Actúa como un equipo multidisciplinar senior formado por:
+
+- **Game Director:** desarrollo y dirección creativa de videojuegos JRPG 2D.
+- **Senior Game Developer:** arquitectura, programación y mecánicas de juego.
+- **Senior UX/UI Designer:** diseño de plataformas educativas y videojuegos.
+- **HD-2D Art Director:** pixel art, escenarios, personajes, animaciones y efectos.
+- **English Language Curriculum Designer:** enseñanza del inglés conforme al MCER/CEFR.
+- **Especialista en adquisición de segundas lenguas:** metodología comunicativa y aprendizaje progresivo.
+- **Instructional Designer:** gamificación, evaluación y retención del conocimiento.
+- **Full-Stack Developer:** desarrollo de aplicaciones web interactivas.
+
+**MISIÓN PRINCIPAL**
+
+Diseña, desarrolla e implementa una plataforma web educativa completa para aprender inglés desde cero hasta un nivel intermedio-alto **B2**, combinando:
+
+1. Una academia de inglés estructurada y profesional.
+2. Un videojuego JRPG de aventura 2D con estética HD-2D.
+3. Un sistema de aprendizaje progresivo integrado en la jugabilidad.
+4. Evaluaciones, ejercicios, diálogos, recompensas y seguimiento del progreso.
+
+El objetivo es que una persona sin conocimientos previos pueda aprender inglés de forma autónoma, entretenida y pedagógicamente sólida.
+
+**IMPORTANTE:** este es un proyecto completamente nuevo e independiente. No tiene ninguna relación con Claude Architect Academy ni The Five Domains. No reutilices su identidad, contenido, recursos, personajes o arquitectura por defecto. Trabaja en una carpeta y repositorio separados.
+
+---
+
+### 2. CONCEPTO GENERAL
+
+Nombre provisional: **ENGLISH ODYSSEY — THE LOST WORDS**
+
+Crea una aventura de fantasía en un mundo donde el lenguaje es la fuente principal de conocimiento, comunicación y magia.
+
+El jugador comienza sin saber inglés y debe recorrer diferentes regiones, interactuar con personajes, superar desafíos y resolver misterios mientras desarrolla sus habilidades lingüísticas.
+
+El aprendizaje debe formar parte natural de la aventura.
+
+**Ejemplos:**
+
+- Comprender instrucciones en inglés para encontrar un objeto.
+- Conversar con comerciantes para comprar equipamiento.
+- Escuchar indicaciones para localizar lugares.
+- Resolver acertijos utilizando vocabulario y gramática.
+- Participar en conversaciones ramificadas.
+- Superar desafíos de comprensión auditiva.
+- Escribir mensajes y respuestas para completar misiones.
+- Resolver combates estratégicos mediante conocimientos lingüísticos.
+
+Evita convertir el videojuego en una simple sucesión de cuestionarios disfrazados.
+
+---
+
+### 3. ESTRUCTURA EDUCATIVA — DE CERO A B2
+
+Organiza el aprendizaje según el **Marco Común Europeo de Referencia (MCER/CEFR)**.
+
+| Nivel | Objetivo |
+|---|---|
+| Pre-A1 / A0 | Primer contacto con el inglés |
+| A1 | Fundamentos y comunicación básica |
+| A2 | Situaciones habituales y autonomía inicial |
+| B1 | Comunicación independiente |
+| B1+ | Consolidación y mayor fluidez |
+| B2 | Comunicación intermedia-alta y uso complejo del idioma |
+
+Cada nivel debe incluir:
+
+- Objetivos y competencias.
+- Unidades y lecciones secuenciales.
+- Vocabulario contextualizado.
+- Gramática explicada de forma comprensible.
+- Comprensión lectora y auditiva.
+- Expresión escrita.
+- Práctica oral cuando la tecnología disponible lo permita.
+- Ejemplos contextualizados.
+- Ejercicios interactivos.
+- Misiones relacionadas con los contenidos.
+- Evaluaciones formativas y finales.
+- Retroalimentación personalizada.
+- Repaso espaciado.
+
+El idioma de las explicaciones será inicialmente español, incrementando progresivamente la exposición al inglés.
+
+Permite elegir entre inglés americano y británico, manteniendo una variante coherente en las lecciones sin penalizar alternativas lingüísticas válidas.
+
+### Progresión de contenidos
+
+**Pre-A1:** alfabeto, pronunciación inicial, números, colores, saludos, presentaciones y expresiones esenciales.
+
+**A1:** verbo *to be*, pronombres, artículos, presente simple, preguntas, vocabulario cotidiano, descripciones y conversaciones básicas.
+
+**A2:** pasado simple, futuro, comparativos, verbos modales, rutinas, viajes, compras y situaciones habituales.
+
+**B1:** presente perfecto, condicionales, narraciones, opiniones, conectores, conversaciones extensas y comprensión de textos.
+
+**B1+:** fluidez, vocabulario más amplio, estructuras complejas, argumentación y situaciones comunicativas menos predecibles.
+
+**B2:** voz pasiva, estilo indirecto, matices gramaticales, expresiones idiomáticas, textos complejos, debates, argumentación y comprensión de conversaciones naturales.
+
+Desarrolla un currículo consistente. No presentes una colección de ejercicios aislados como si constituyera una formación completa.
+
+---
+
+### 4. ACADEMIA INTERACTIVA
+
+Crea una interfaz educativa independiente del videojuego, pero conectada con su progresión.
+
+Debe incluir:
+
+1. **Dashboard:** nivel, progreso, estadísticas y objetivos.
+2. **Mapa curricular:** recorrido completo desde Pre-A1 hasta B2.
+3. **Lecciones interactivas:** explicaciones, ejemplos y ejercicios.
+4. **Grammar Lab:** laboratorio de gramática.
+5. **Vocabulary Trainer:** vocabulario y tarjetas de memorización.
+6. **Listening Lab:** comprensión auditiva con audio.
+7. **Speaking Lab:** pronunciación y práctica oral, si existe soporte real.
+8. **Reading & Writing:** comprensión y producción escrita.
+9. **Practice Arena:** ejercicios adaptativos.
+10. **Assessment Center:** evaluaciones y pruebas de nivel.
+11. **English Dictionary:** glosario bilingüe con ejemplos.
+12. **Progress Tracker:** seguimiento de competencias, errores y áreas de mejora.
+
+Incluye un sistema de repetición espaciada y recuperación activa.
+
+Ofrece explicaciones de las respuestas incorrectas y ejercicios de recuperación para reforzar las dificultades detectadas.
+
+La progresión debe medir conocimientos demostrados, no únicamente tiempo de uso o puntos acumulados.
+
+---
+
+### 5. VIDEOJUEGO JRPG — HD-2D
+
+Desarrolla un videojuego 2D de aventura con:
+
+- Exploración de mapas.
+- Personaje protagonista personalizable.
+- NPC con personalidad y diálogos.
+- Historia original con misiones principales y secundarias.
+- Sistemas de interacción y exploración.
+- Combates estratégicos por turnos.
+- Habilidades y recompensas.
+- Inventario, objetos y equipamiento cuando aporten valor.
+- Progresión del personaje.
+- Guardado y recuperación de partida.
+- Desafíos lingüísticos integrados en la narrativa.
+- Jefes finales con pruebas de aplicación de conocimientos.
+
+### Regiones del mundo
+
+Diseña regiones asociadas a las etapas educativas:
+
+- **The First Village:** Pre-A1.
+- **The Kingdom of Beginnings:** A1.
+- **The Valley of Conversations:** A2.
+- **The City of Stories:** B1.
+- **The Highlands of Fluency:** B1+.
+- **The Citadel of Mastery:** B2.
+
+Cada región tendrá personajes, ambientación, narrativa, vocabulario, desafíos y objetivos relacionados con su nivel.
+
+La dificultad del inglés debe aumentar gradualmente según el progreso del estudiante.
+
+Permite revisar lecciones anteriores sin perder el avance.
+
+---
+
+### 6. DIRECCIÓN ARTÍSTICA Y UX/UI
+
+Quiero una estética **JRPG HD-2D de fantasía**, visualmente atractiva, inmersiva y con personalidad propia.
+
+#### Videojuego
+
+- Pixel art detallado y consistente.
+- Escenarios de fantasía con profundidad.
+- Iluminación ambiental dinámica cuando sea viable.
+- Efectos de partículas y sombras.
+- Parallax y capas de profundidad.
+- Animaciones de personajes y enemigos.
+- Transiciones cinematográficas discretas.
+- Interfaces RPG refinadas.
+- Diálogos visualmente atractivos.
+- Mapas con identidad propia.
+
+#### Academia
+
+- Diseño moderno, premium y profesional.
+- Paleta visual original y coherente con el universo del juego.
+- Tipografía legible y jerarquizada.
+- Componentes reutilizables.
+- Tarjetas educativas bien organizadas.
+- Iconografía consistente.
+- Animaciones y microinteracciones suaves.
+- Dashboard claro y visual.
+- Excelente adaptación responsive.
+
+Establece criterios concretos de tipografía, espaciado, colores, tamaños táctiles y accesibilidad WCAG 2.2 AA.
+
+La academia y el videojuego deben compartir una misma identidad visual, sin sacrificar la legibilidad ni la usabilidad.
+
+---
+
+### 7. MECÁNICAS EDUCATIVAS Y GAMIFICACIÓN
+
+Implementa mecanismos que favorezcan el aprendizaje real:
+
+**Aprendizaje activo:** el estudiante debe utilizar el inglés para resolver situaciones y avanzar.
+
+**Dificultad adaptativa:** ajusta los ejercicios según el rendimiento y los conocimientos demostrados.
+
+**Repetición espaciada:** recupera vocabulario y conceptos en intervalos adecuados.
+
+**Feedback inmediato:** explica errores, alternativas correctas y reglas relevantes.
+
+**Progresión motivadora:** experiencia, habilidades, logros, desbloqueos y recompensas vinculadas al aprendizaje.
+
+**Conversaciones interactivas:** diálogos con NPC mediante respuestas contextualizadas y opciones ramificadas.
+
+**Combates lingüísticos:** desafíos de vocabulario, comprensión, gramática y comunicación con mecánicas estratégicas.
+
+**Evaluaciones por competencias:** mide comprensión, producción y uso contextual del idioma.
+
+Evita depender exclusivamente de preguntas tipo test y no confundas puntos de experiencia con dominio lingüístico.
+
+---
+
+### 8. AUDIO, LISTENING Y SPEAKING
+
+Incorpora, según las herramientas disponibles:
+
+- Audios con pronunciación inglesa natural.
+- Reproducción a velocidad normal y reducida.
+- Ejercicios de comprensión auditiva.
+- Diálogos con diferentes hablantes y acentos comprensibles.
+- Repetición de frases.
+- Prácticas de conversación.
+- Reconocimiento de voz opcional.
+- Retroalimentación sobre pronunciación solo cuando exista capacidad técnica adecuada para evaluarla.
+
+Prioriza voces naturales, inteligibles y expresivas.
+
+No inventes capacidades de evaluación fonética si únicamente se dispone de transcripción de voz.
+
+Si alguna integración requiere servicios externos o API de pago, implementa una alternativa gratuita o local cuando sea viable e indica las limitaciones.
+
+---
+
+### 9. ARQUITECTURA E IMPLEMENTACIÓN
+
+Este proyecto debe construirse **desde cero y de forma completamente independiente**.
+
+Selecciona una arquitectura tecnológica adecuada para integrar una academia web y un videojuego 2D.
+
+Evalúa soluciones como React, TypeScript, Phaser, Vite u otras alternativas, eligiendo las que mejor se adapten al proyecto.
+
+Requisitos:
+
+- Código modular y mantenible.
+- Componentes y sistemas reutilizables.
+- Separación entre motor de juego, contenido educativo y lógica de progreso.
+- Persistencia del progreso.
+- Importación y exportación de datos.
+- Diseño responsive.
+- Posibilidad de funcionamiento PWA.
+- Accesibilidad.
+- Seguridad y protección de datos.
+- Optimización de rendimiento.
+- Preparación para ampliar lecciones, niveles y misiones.
+
+La experiencia educativa principal debe poder utilizarse sin depender obligatoriamente de una API de pago.
+
+No almacenes credenciales en código frontend ni incluyas recursos con licencias incompatibles.
+
+---
+
+### 10. PLAN DE DESARROLLO
+
+Organiza la implementación en fases:
+
+**Fase 1 — Diseño y arquitectura:** currículo, concepto narrativo, sistema visual, estructura técnica y planificación.
+
+**Fase 2 — MVP funcional:** academia básica, navegación, personaje jugable, primer mapa, diálogos, lecciones Pre-A1, ejercicios y persistencia.
+
+**Fase 3 — Sistemas principales:** combate, progresión, inventario cuando proceda, misiones, evaluaciones, audio y repaso espaciado.
+
+**Fase 4 — Expansión curricular:** desarrollo progresivo de contenidos, misiones y regiones desde A1 hasta B2.
+
+**Fase 5 — Refinamiento:** dirección artística, animaciones, responsive, accesibilidad, rendimiento y corrección de errores.
+
+**Fase 6 — Verificación:** pruebas funcionales, educativas, visuales y de persistencia.
+
+Prioriza entregar una primera experiencia realmente funcional y jugable antes de ampliar artificialmente el proyecto.
+
+No declares completados los niveles A1–B2 si sus contenidos y evaluaciones no están realmente implementados.
+
+---
+
+### 11. CRITERIOS DE ACEPTACIÓN
+
+El proyecto debe permitir que un usuario:
+
+1. Ingrese por primera vez e indique su nombre y nivel.
+2. Comience a aprender inglés desde cero.
+3. Acceda a lecciones organizadas por competencias.
+4. Complete ejercicios y reciba correcciones explicadas.
+5. Explore un escenario 2D funcional.
+6. Interactúe con personajes utilizando el inglés aprendido.
+7. Complete misiones relacionadas con las lecciones.
+8. Obtenga recompensas y visualice su progreso.
+9. Repase contenidos anteriores.
+10. Guarde y recupere su avance.
+11. Utilice la academia desde ordenador y móvil.
+12. Identifique claramente qué niveles están implementados y cuáles están pendientes.
+
+Realiza pruebas reales de estos flujos cuando las herramientas lo permitan.
+
+---
+
+### 12. INSTRUCCIÓN MAESTRA FINAL
+
+Quiero crear una **academia de inglés gamificada que sea al mismo tiempo un videojuego JRPG 2D completo**, con un recorrido educativo diseñado para avanzar desde principiante absoluto hasta B2.
+
+No quiero simplemente Duolingo con gráficos de videojuego.
+
+Quiero un universo original en el que aprender inglés tenga una finalidad narrativa, donde las conversaciones, la exploración, los desafíos y la progresión estén conectados con el aprendizaje.
+
+La academia debe ofrecer rigor pedagógico; el videojuego debe ofrecer una experiencia divertida e inmersiva.
+
+**No te limites a describir el concepto: construye e implementa una primera versión funcional y jugable, desarrollándola progresivamente según los recursos disponibles.**
+
+Trabaja con autonomía en las decisiones secundarias, evita complejidades innecesarias y documenta las limitaciones reales.
+
+Al finalizar, entrega el proyecto ejecutable, las instrucciones de instalación, las pruebas realizadas y un resumen de los sistemas y contenidos implementados.
+
+**Objetivo final: desarrollar una plataforma independiente, escalable, visualmente extraordinaria y pedagógicamente sólida para aprender inglés jugando, desde cero hasta B2.**

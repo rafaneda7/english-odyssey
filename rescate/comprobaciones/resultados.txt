@@ -1,0 +1,17 @@
+Pruebas en JavaScript con controles, almacenamiento, sonido y reloj simulados. Se ejecutó la lógica transcrita de la sesión. Las pruebas de interfaz en un navegador y en un móvil real quedan pendientes.
+
+1. OK — Tres lecciones y doce tareas con respuesta, pista y explicación
+2. OK — Una práctica con tres aciertos de cuatro conserva el 75 %
+3. OK — La palabra recordada deja las tarjetas pendientes
+4. OK — Una segunda carga conserva viajero, misión, posición, lección y repaso
+5. OK — La importación rechaza una versión incompatible
+6. OK — La ruta desde el mercado abre el encuentro del pozo
+7. OK — El error del pozo muestra una explicación y conserva la misión
+8. OK — La respuesta norte/pozo concede el mapa y guarda la misión 3
+9. OK — La ruta desde el pozo abre el duelo de tres turnos
+10. OK — La pista del mapa se usa una vez
+11. OK — Dos errores agotan la energía y permiten reintentar
+12. OK — Segundo turno del campanario
+13. OK — Tercer turno del campanario
+14. OK — El duelo concede la campana y persiste el capítulo terminado
+15. OK — Una segunda visita no duplica la recompensa

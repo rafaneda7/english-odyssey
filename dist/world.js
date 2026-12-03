@@ -1,4 +1,5 @@
-import {state,save} from './store.js';
+import {state,save,newDuel} from './store.js';
+import {epilogueLines} from './village-epilogue.mjs';
 import {main,icon,esc,crumb,openModal,normalize,toast,go} from './common.js';
 import {audioButton,speak,silence} from './sound.js';
 export const quests=[
@@ -26,6 +27,7 @@ export function world(){
  const sprite=document.querySelector('#sprite'),field=document.querySelector('#field'),interact=document.querySelector('#interact');
  const placeNear=()=>Object.keys(places).find(k=>metric(pos.x,pos.y,...points[k])<.05);
  const persist=()=>{state.pos={...pos};state.facing=facing;save();};
+ window.addEventListener('pagehide',persist,{signal:controller.signal});
  const draw=()=>{sprite.style.left=(pos.x*100)+'%';sprite.style.top=(pos.y*100)+'%';sprite.style.backgroundPosition=(frame*100/3)+'% '+(facing*100/3)+'%';const k=placeNear();if(k!==near||interact.disabled===!!k){near=k;interact.disabled=!k;interact.textContent=k?'Interactuar · '+places[k].name:'Interactuar';}};
  function reach(key){stopMotion();goPlace(key);}
  function stopMotion(){waypoints=[];dest=null;keys.clear();frame=0;draw();persist();}
@@ -43,17 +45,92 @@ export function world(){
  function goPlace(key){const p=places[key],q=state.quest;
  const talk=(body)=>openModal('<div class="npc-tag">'+icon(p.symbol)+esc(p.role)+'</div><h2>'+esc(p.name)+'</h2>'+body);
  const finish=()=>{if(state.quest!==q)return;state.quest++;persist();const d=talk('<div class="feedback good"><strong>'+icon('check')+' Misión completada</strong><p>'+esc(quests[q].reward)+' · +25 XP</p></div><p>'+(['Lina te señala el puesto de Milo. Lleva dos manzanas a la guardiana.','Milo dibuja un pozo junto a la campana. Escucha sus indicaciones antes de salir.','El mapa revela una última palabra en la torre. Ya puedes enfrentarte al eco.','La campana suena y todo el pueblo recuerda su saludo. Has completado el capítulo I.'][q])+'</p>'+(q===1?audioButton('Go north to the well.'):'')+'<button class="btn primary" id="world-next">'+(q===3?'Volver a la plaza':'Continuar')+'</button>');d.querySelector('#world-next').onclick=()=>d.close();d.addEventListener('close',()=>{if(location.hash==='#aventura')world();},{once:true});};
- if(quests[q]?.place!==key){const msg=q===4?'Thank you, friend!':key==='lina'?'Good morning!':key==='market'?'Two red apples, please.':key==='well'?'Go north to the well.':'Good morning, First Village!';talk('<blockquote lang="en">'+esc(msg)+'</blockquote>'+audioButton(msg)+'<p>'+(q===4?'La campana ha recuperado su voz.':('Tu misión actual es «'+esc(quests[q].title)+'».'))+'</p>');return;}
+ if(quests[q]?.place!==key){const msg=q===4?(epilogueLines[key]||'Thank you, friend!'):key==='lina'?'Good morning!':key==='market'?'Two red apples, please.':key==='well'?'Go north to the well.':'Good morning, First Village!';talk('<blockquote lang="en">'+esc(msg)+'</blockquote>'+audioButton(msg)+'<p>'+(q===4?'La campana ha recuperado su voz.':('Tu misión actual es «'+esc(quests[q].title)+'».'))+'</p>');return;}
  const options=(d,answers,valid,reason,onRight)=>{const slot=d.querySelector('.choices');slot.innerHTML=answers.map((a,i)=>'<button class="opt" data-opt="'+i+'">'+esc(a)+'</button>').join('')+'<p class="inline-feedback" role="status"></p>';slot.onclick=e=>{const b=e.target.closest('[data-opt]');if(!b)return;if(+b.dataset.opt===valid)onRight();else{b.disabled=true;slot.querySelector('p').textContent=reason[+b.dataset.opt]||'Inténtalo de nuevo.';}};};
  if(q===0){const d=talk('<blockquote lang="en">Hello! My name is Lina. What is your name?</blockquote>'+audioButton('Hello! My name is Lina.')+audioButton('What is your name?')+'<form id="intro"><label for="sayname">Preséntate en inglés usando tu nombre de viajero.</label><input id="sayname" autocomplete="off" required maxlength="85"><small>Tu nombre de viajero es '+esc(state.name)+'. Puedes empezar con «My name is…».</small><button class="btn dark">Responder</button><p class="inline-feedback" role="status"></p></form>');d.querySelector('#intro').onsubmit=e=>{e.preventDefault();const n=normalize(state.name),v=normalize(d.querySelector('input').value);const prefixes=['my name is ','my names ','i am ','im ','hello my name is ','hi my name is '];if(prefixes.some(p=>v===p+n)||v===n)finish();else d.querySelector('.inline-feedback').textContent='Prueba con «My name is '+state.name+'».';};}
  if(q===1){const d=talk('<p>La guardiana te ha pedido dos manzanas rojas. Elige qué decirle a Milo.</p><blockquote lang="en">Good morning, traveller! What would you like?</blockquote><div class="choices"></div>');options(d,['Two green apples, please.','Two red apples, please.','Three red apples, please.'],1,['Green significa verde. La guardiana te pidió manzanas rojas.','','Three significa tres. Necesitas dos.'],()=>{speak('Two red apples, please.');finish();});}
  if(q===2){const d=talk('<p>La guardiana te recuerda el camino. Escucha para escoger la indicación correcta y recibir el mapa.</p>'+audioButton('Go north to the well.')+audioButton('Go north to the well.',true)+'<details class="hint"><summary>Ver transcripción</summary>Go north to the well.</details><div class="choices"></div>');options(d,['Ve al sur, al mercado.','Ve al norte, al pozo.','Ve al oeste, a la escuela.'],1,['South sería sur. Escucha la primera dirección de nuevo.','','West sería oeste. Well significa pozo.'],finish);}
- if(q===3)boss(talk,options,finish);
+ if(q===3)boss(talk,finish);
  }
 }
-function boss(talk,options,finish){const rounds=[
+const rounds=[
  {line:'What is your name?',scene:'El eco ha olvidado cómo presentarse. ¿Qué respuesta completa el diálogo?',a:['Two apples.','My name is Lina.','Go north.'],good:1,why:'El eco pregunta por un nombre. Busca una presentación.'},
  {line:'Two red apples, please.',scene:'El eco del mercado hace un pedido. Elige qué entregar.',a:['Dos manzanas rojas','Tres manzanas verdes','Dos mapas'],good:0,why:'Two indica dos, red indica el color y apples el objeto.'},
  {line:'Here is your map.',scene:'La guardiana te devuelve el mapa. ¿Qué dices al recibirlo?',a:['My name is Lina.','Go north.','Thank you!'],good:2,why:'Thank you expresa agradecimiento por lo que acabas de recibir.'}
- ];let turn=0,focus=2,used=false;const draw=()=>{const r=rounds[turn];const d=talk('<div class="battle-status"><b>Duelo de ecos</b><span>Turno '+(turn+1)+' / 3 · Energía '+focus+'/2</span></div><p>'+r.scene+'</p><blockquote lang="en">'+esc(r.line)+'</blockquote>'+audioButton(r.line)+'<div class="choices"></div><button class="text-btn" id="echo-hint" '+(used?'disabled':'')+'>Usar la resonancia del mapa (una pista por duelo)</button><p id="echo-text" role="status"></p>');d.querySelector('#echo-hint').onclick=e=>{used=true;e.target.disabled=true;d.querySelector('#echo-text').textContent=r.why;};const choices=d.querySelector('.choices');choices.innerHTML=r.a.map((s,i)=>'<button class="opt" data-n="'+i+'">'+esc(s)+'</button>').join('');choices.onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;if(+b.dataset.n===r.good){turn++;if(turn===3)finish();else draw();return;}focus--;if(focus>0){b.disabled=true;d.querySelector('.battle-status span').textContent='Turno '+(turn+1)+' / 3 · Energía '+focus+'/2';d.querySelector('#echo-text').textContent=r.why;}else{const end=talk('<h3>El eco se ha apagado</h3><p>'+esc(r.why)+' Recupera la energía y vuelve a intentarlo.</p><button class="btn primary" id="retry-duel">Reintentar duelo</button>');end.querySelector('#retry-duel').onclick=()=>boss(talk,options,finish);}};};draw();
+ ];
+
+function boss(talk, finish) {
+  if (!state.duel) {
+    state.duel = newDuel();
+    save();
+  }
+  const duel = state.duel;
+  const active = () => state.quest === 3 && state.duel === duel;
+
+  function draw() {
+    const turn = duel.turn;
+    const round = rounds[turn];
+    if (duel.energy === 0) {
+      const dialog = talk('<h3>El eco se ha apagado</h3><p>' + esc(round.why) +
+        ' Recupera la energía y vuelve a intentarlo.</p>' +
+        '<button class="btn primary" id="retry-duel">Reintentar duelo</button>');
+      dialog.querySelector('#retry-duel').onclick = () => {
+        if (!active()) return;
+        state.duel = newDuel();
+        save();
+        boss(talk, finish);
+      };
+      return;
+    }
+    const feedback = duel.wrong.length || duel.hintTurn === turn ? round.why : '';
+    const dialog = talk('<div class="battle-status"><b>Duelo de ecos</b><span></span></div><p>' +
+      esc(round.scene) + '</p><blockquote lang="en">' + esc(round.line) + '</blockquote>' +
+      audioButton(round.line) + '<div class="choices">' + round.a.map((answer, i) =>
+        '<button class="opt" data-n="' + i + '"' +
+        (i !== round.good && duel.wrong.includes(i) ? ' disabled' : '') + '>' + esc(answer) + '</button>'
+      ).join('') + '</div><button class="text-btn" id="echo-hint"' + (duel.hintUsed ? ' disabled' : '') +
+      '>Usar la resonancia del mapa (una pista por duelo)</button><p id="echo-text" role="status">' +
+      esc(feedback) + '</p>');
+    const status = dialog.querySelector('.battle-status span');
+    const syncEnergy = () => { status.textContent = 'Turno ' + (turn + 1) + ' / 3 · Energía ' + duel.energy + '/2'; };
+    const hint = dialog.querySelector('#echo-hint');
+    const feedbackNode = dialog.querySelector('#echo-text');
+    const canAnswer = () => active() && duel.turn === turn && duel.energy > 0;
+    syncEnergy();
+    hint.onclick = () => {
+      if (!canAnswer() || duel.hintUsed) return;
+      duel.hintUsed = true;
+      duel.hintTurn = turn;
+      save();
+      hint.disabled = true;
+      feedbackNode.textContent = round.why;
+    };
+    dialog.querySelector('.choices').onclick = event => {
+      const button = event.target.closest('[data-n]');
+      if (!button || button.disabled || !canAnswer()) return;
+      const i = Number(button.dataset.n);
+      if (i === round.good) {
+        if (turn === rounds.length - 1) {
+          state.duel = null;
+          finish();
+        } else {
+          duel.turn++;
+          duel.wrong = [];
+          save();
+          draw();
+        }
+      } else if (!duel.wrong.includes(i)) {
+        duel.wrong.push(i);
+        duel.energy--;
+        save();
+        if (duel.energy === 0) draw();
+        else {
+          button.disabled = true;
+          syncEnergy();
+          feedbackNode.textContent = round.why;
+        }
+      }
+    };
+  }
+  draw();
 }

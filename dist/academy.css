@@ -1,0 +1,11 @@
+.reading-studio section { margin-block: 1.6rem; }
+.reading-passage, .writing-model { white-space: pre-line; font-family: var(--serif); line-height: 1.65; }
+.reading-studio fieldset { border: 0; min-width: 0; padding: 0; }
+.reading-studio legend { margin-bottom: .65rem; }
+.reading-studio textarea { display:block; width:100%; min-height:7em; margin:.6rem 0; border:1px solid var(--line); border-radius:.5rem; padding:.7rem; font:inherit; background:#fffef9; }
+.studio-subtitle { margin-block:.8rem; }
+.reading-studio input[type=checkbox] { width:1.15rem; height:1.15rem; flex-shrink:0; }
+.reading-studio [type=checkbox] + span { margin-inline-start:.5rem; }
+.reading-studio #writing-checks label { display:flex; align-items:center; min-height:44px; margin:.35rem 0; }
+.skill-summary { margin-block:1.2rem; }
+#record-result audio { width:100%; max-width:32rem; }

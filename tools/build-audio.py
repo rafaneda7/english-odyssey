@@ -13,7 +13,7 @@ import subprocess
 import tempfile
 import unicodedata
 
-from audio_media import init_voices, measure, render_clip
+from audio_media import engine_info, init_voices, measure, render_clip
 
 TOOLS = Path(__file__).resolve().parent
 VOICES = {'us': 'slt', 'gb': 'awb'}
@@ -34,7 +34,9 @@ def write_json(path, value):
     with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=path.parent, delete=False) as out:
         json.dump(value, out, ensure_ascii=False, indent=2)
         out.write('\n')
-    Path(out.name).replace(path)
+    tmp = Path(out.name)
+    tmp.chmod(0o644)
+    tmp.replace(path)
 
 
 def player_key(text):
@@ -87,7 +89,8 @@ def plan(items, cache):
             for key in keys:
                 index[locale][key] = name
             files[ident] = {'locale': locale, 'voice': voice, 'spokenText': phrase, 'indexKeys': keys,
-                            'references': [{'path': item['ref'], 'text': item['text']} for item, _ in group]}
+                            'references': [{'path': item['ref'], 'text': item['text'], 'displayed': display}
+                                           for item, display in group]}
     return index, files
 
 
@@ -110,14 +113,11 @@ def duplicate_groups(measurements, field):
     return sorted(sorted(names) for names in groups.values() if len(names) > 1)
 
 
-def package_version(name):
-    return subprocess.check_output(['dpkg-query', '-W', '-f=${Version}', name], text=True).strip()
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', type=Path, default=TOOLS.parent, help='Root with dist/curriculum.js and rescate/')
     parser.add_argument('--output-root', type=Path, help='Where to write dist/audio and docs (defaults to --repo)')
+    parser.add_argument('--resume', action='store_true', help='Reuse existing synthesized clips from an interrupted run and audit every output')
     parser.add_argument('--jobs', type=int, default=4)
     args = parser.parse_args()
     if args.jobs < 1:
@@ -134,17 +134,22 @@ def main():
     items = json.loads(subprocess.check_output(['node', str(TOOLS / 'collect-audio.mjs'), str(curriculum), str(village)]))
     index, files = plan(items, cache)
     jobs = []
+    reused = 0
     for ident, info in files.items():
         name = ident + '.mp3'
         if name in hashes:
-            shutil.copyfile(cache / name, audio / name)
+            if not (audio / name).is_file() or digest((audio / name).read_bytes()) != hashes[name]['sha256']:
+                shutil.copyfile(cache / name, audio / name)
             info['origin'] = 'recovered-cache'
             info['sourcePath'] = 'rescate/originales/audio-work/encoded/' + name
             info['sourceSha256'] = hashes[name]['sha256']
         else:
-            jobs.append((info['voice'], info['spokenText'], audio / name))
             info['origin'] = 'local-synthesis'
-    print(f'{len(files)} MP3 planned, {len(files) - len(jobs)} copied from verified cache, {len(jobs)} to synthesize.', flush=True)
+            if args.resume and (audio / name).is_file():
+                reused += 1
+            else:
+                jobs.append((info['voice'], info['spokenText'], audio / name))
+    print(f'{len(files)} MP3 planned, {len(files) - len(jobs) - reused} from verified evidence, {reused} resumed, {len(jobs)} to synthesize.', flush=True)
     with ProcessPoolExecutor(max_workers=args.jobs, initializer=init_voices) as pool:
         for i, _ in enumerate(pool.map(render_clip, jobs, chunksize=2), 1):
             if i % 50 == 0:
@@ -169,8 +174,14 @@ def main():
                           'rescate/fragmentos/aldea-frases-documentadas.json': digest(village.read_bytes()),
                           'rescate/originales/audio-work/build.py': digest((cache.parent / 'build.py').read_bytes()),
                           'rescate/SHA256-EVIDENCIAS.json': digest((repo / 'rescate/SHA256-EVIDENCIAS.json').read_bytes())},
-              'engine': {'flite': package_version('libflite1'), 'ffmpeg': package_version('ffmpeg'),
-                         'libmp3lame': package_version('libmp3lame0')},
+              'engine': engine_info(),
+              'notes': [
+                  'The release uses English SLT for the US profile and English AWB for the GB profile. The library attribute cmu_us in the historical AWB model name is retained.',
+                  'Recovered takes match the original normal-speed cache by original sequence ID, MP3 length and SHA-256. Other takes use the same local Flite voice IDs and normalization recipe.',
+                  'Each phrase and voice publishes one mono MP3. Slow and normal controls select playback rates on that same file. Spelling aliases can share a file within one profile.',
+                  'FFmpeg decoded every complete file without resampling. Durations exclude MP3 encoder padding. RMS and peak are measured on signed 16-bit PCM, and duplicate checks use both MP3 and PCM SHA-256.',
+                  'The control test executes the shipped sound and store modules with a media test double. Its results describe clip selection and rate. They do not measure perceived accent or pronunciation.'
+              ],
               'playbackRate': {'normal': 1, 'slow': 0.75}, 'indexSha256': digest((audio / 'index.json').read_bytes()),
               'summary': {'sourceEntries': len(items), 'sources': dict(Counter(x['source'] for x in items)),
                           'uniqueDisplayedKeys': len({player_key(x['text']) for x in items}),
@@ -181,6 +192,11 @@ def main():
                           'totalDecodedDurationSeconds': round(sum(x['samples'] for x in audits.values()) / 16000, 5),
                           'ranges': metrics, 'duplicateGroups': duplicates},
               'files': {ident + '.mp3': f for ident, f in sorted(files.items())}}
+    for path in (TOOLS.parent / 'dist/village-epilogue.mjs', TOOLS.parent / 'docs/licenses/FLITE-COPYRIGHT.txt'):
+        report['sources'][str(path.relative_to(TOOLS.parent))] = digest(path.read_bytes())
+    report['controlChecks'] = json.loads(subprocess.check_output(
+        ['node', str(TOOLS / 'check-audio-controls.mjs'), str(repo), str(out), '-'],
+        input=json.dumps(report).encode()))
     write_json(docs / 'audio-provenance.json', report)
     print(json.dumps(report['summary'], ensure_ascii=False), flush=True)
 

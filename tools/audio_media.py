@@ -7,12 +7,29 @@ from pathlib import Path
 import subprocess
 import tempfile
 import wave
+from sysconfig import get_config_var
 
 import numpy as np
 
 FLITE = None
 VOICES = {}
 FFMPEG = ['ffmpeg', '-nostdin', '-hide_banner', '-loglevel', 'error', '-xerror', '-cpucount', '1', '-threads', '1', '-filter_threads', '1']
+
+
+def engine_info():
+    """Record the installed engine without depending on a package manager database."""
+    libraries = {}
+    multiarch = get_config_var('MULTIARCH') or ''
+    for name in ('flite', 'flite_cmu_us_slt', 'flite_cmu_us_awb'):
+        soname = f'lib{name}.so.1'
+        roots = (Path('/lib') / multiarch, Path('/usr/lib') / multiarch, Path('/usr/local/lib'), Path('/usr/lib'))
+        path = next((directory / soname for directory in roots if (directory / soname).is_file()), None)
+        libraries[soname] = {'binary': path.resolve().name, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()} if path else {'binary': soname}
+    lame = c.CDLL('libmp3lame.so.0')
+    lame.get_lame_version.restype = c.c_char_p
+    version = subprocess.check_output(['ffmpeg', '-version'], text=True).splitlines()[0]
+    return {'flite': libraries, 'ffmpeg': version.split()[2], 'libmp3lame': lame.get_lame_version().decode(),
+            'numpy': np.__version__, 'voices': {'us': 'cmu_us_slt', 'gb': 'cmu_us_awb'}}
 
 
 def init_voices():
@@ -39,7 +56,7 @@ def init_voices():
 def render_clip(job):
     """Use the recovered trim and gain settings for a normal-speed, mono MP3."""
     voice, text, path = job
-    with tempfile.TemporaryDirectory() as work:
+    with tempfile.TemporaryDirectory(dir=path.parent) as work:
         wave_path = Path(work) / 'speech.wav'
         speech = FLITE.flite_text_to_wave(text.encode(), VOICES[voice][1])
         if not speech:
@@ -51,7 +68,8 @@ def render_clip(job):
             FLITE.delete_wave(speech)
         with wave.open(str(wave_path), 'rb') as wav:
             rate = wav.getframerate()
-            assert wav.getsampwidth() == 2 and wav.getnchannels() == 1
+            if wav.getsampwidth() != 2 or wav.getnchannels() != 1:
+                raise ValueError(f'Unexpected Flite output for {voice}: {wav.getparams()}')
             signal = np.frombuffer(wav.readframes(wav.getnframes()), '<i2').astype(float)
         peaks = np.flatnonzero(abs(signal) > 25)
         if not len(peaks):
@@ -62,9 +80,11 @@ def render_clip(job):
         with wave.open(str(wave_path), 'wb') as wav:
             wav.setparams((1, 2, rate, 0, 'NONE', 'not compressed'))
             wav.writeframes((signal * gain).astype('<i2').tobytes())
+        encoded = Path(work) / 'speech.mp3'
         subprocess.run([*FFMPEG, '-y', '-i', str(wave_path), '-map_metadata', '-1', '-ac', '1', '-ar', '16000',
-                        '-c:a', 'libmp3lame', '-b:a', '40k', '-id3v2_version', '0', str(path)],
+                        '-c:a', 'libmp3lame', '-b:a', '40k', '-id3v2_version', '0', str(encoded)],
                        check=True, timeout=30)
+        encoded.replace(path)
 
 
 def measure(path):

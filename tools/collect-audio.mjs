@@ -2,8 +2,9 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { epilogueLines } from '../dist/village-epilogue.mjs';
 
-const [curriculumPath, villagePath, ...extraPaths] = process.argv.slice(2);
+const [curriculumPath, villagePath] = process.argv.slice(2);
 const { lessons, assessments } = await import(pathToFileURL(resolve(curriculumPath)));
 const items = [];
 function add(source, ref, text, variants = {}) {
@@ -29,11 +30,5 @@ for (const [level, tasks] of Object.entries(assessments)) {
 }
 const village = JSON.parse(readFileSync(villagePath, 'utf8'));
 village.forEach((line, i) => add('village', `village/${i}`, line));
-for (const [n, path] of extraPaths.entries()) {
-  const lines = JSON.parse(readFileSync(path, 'utf8'));
-  lines.forEach((line, i) => {
-    if (typeof line === 'string') add(`extra${n + 1}`, `extra${n + 1}/${i}`, line);
-    else add(`extra${n + 1}`, line.ref, line.text, { us: line.us, gb: line.gb });
-  });
-}
+for (const [place, line] of Object.entries(epilogueLines)) add('epilogue', `epilogue/${place}`, line);
 console.log(JSON.stringify(items));

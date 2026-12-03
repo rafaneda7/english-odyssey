@@ -24,11 +24,11 @@
       "procedencia": "derivado de un máster original recuperado",
       "transformacion": "Recorte [887, 0, 1774, 887]. Extracción del papel, centrado y reducción proporcional.",
       "dimensiones_px": [
-        256,
-        256
+        320,
+        320
       ],
       "alfa": true,
-      "sha256": "a73178f17477a1b5eb9abf440afa791d6f646a4eaa71a12794b3b50b1e78a709"
+      "sha256": "1b4f5248bc6b2b342be4467bdb0c6caa7fa094c6d43c1ad59d176e12ff811c6d"
     },
     "dist/art/book.webp": {
       "fuente": "rescate/originales/generated_images/exec-e34a6495-924b-4f91-a571-d9d7f3160578.png",
@@ -36,11 +36,11 @@
       "procedencia": "derivado de un máster original recuperado",
       "transformacion": "Recorte [0, 0, 660, 610]. Extracción del papel, centrado y reducción proporcional.",
       "dimensiones_px": [
-        256,
-        256
+        320,
+        320
       ],
       "alfa": true,
-      "sha256": "173c0cf40d406887354429d8eeb5e4aea23021c610d0064e0594f720689a835b"
+      "sha256": "3a84022b0f9d892225a6c958dbd9185489577fc70eb64bfb794262a6751c10c2"
     },
     "dist/art/favicon.png": {
       "fuente": "rescate/originales/generated_images/exec-2d9ab112-9d96-4636-840b-7f6c607810c3.png",
@@ -48,11 +48,11 @@
       "procedencia": "derivado de un máster original recuperado",
       "transformacion": "Recorte [887, 0, 1774, 887]. Extracción del papel, centrado y reducción proporcional. Interpretación de la campana como icono de pestaña.",
       "dimensiones_px": [
-        64,
-        64
+        80,
+        80
       ],
       "alfa": true,
-      "sha256": "6decd18db6c776ae947e5f21e321946c6bbef7850e2f3ff01f413fde15fd2ad8"
+      "sha256": "104b81429ba188ebbb22b1e4f08ca0cb12772164d8835b1594aec41a7e1ea1e4"
     },
     "dist/art/guardiana.png": {
       "fuente": "rescate/recreacion/generated_images/exec-04f79a18-2ef1-46a0-be7f-d05d94d4021d.png",
@@ -73,11 +73,11 @@
       "procedencia": "derivado de un máster original recuperado",
       "transformacion": "Recorte [0, 610, 590, 1254]. Extracción del papel, centrado y reducción proporcional.",
       "dimensiones_px": [
-        256,
-        256
+        320,
+        320
       ],
       "alfa": true,
-      "sha256": "3c3bde0b57eeb9ce432947cd9149aad3e2bf2312433be77aa697e9d314d5793a"
+      "sha256": "1bdee6ccf9a25fc6fbb10b014e7624e97dc8febef521ff2a039f217eb292ab42"
     },
     "dist/art/hero-sprites.png": {
       "fuente": "rescate/recreacion/generated_images/exec-52f87341-8d1c-4410-b6da-82e79a9e0ddd.png",
@@ -153,11 +153,11 @@
       "procedencia": "derivado de un máster original recuperado",
       "transformacion": "Recorte [0, 0, 887, 887]. Extracción del papel, centrado y reducción proporcional.",
       "dimensiones_px": [
-        256,
-        256
+        384,
+        384
       ],
       "alfa": true,
-      "sha256": "32e6aaa7ef694d5f523a3c39ed1ae3d43d485b83e1ec55afe71470ed7b72e8a4"
+      "sha256": "ea5cb01955ccdb63eefa6119024f9ba59a431964b4452bdbf11afaf16a1b1819"
     },
     "dist/art/potion.webp": {
       "fuente": "rescate/originales/generated_images/exec-e34a6495-924b-4f91-a571-d9d7f3160578.png",
@@ -165,11 +165,11 @@
       "procedencia": "derivado de un máster original recuperado",
       "transformacion": "Recorte [660, 0, 1254, 610]. Extracción del papel, centrado y reducción proporcional.",
       "dimensiones_px": [
-        256,
-        256
+        320,
+        320
       ],
       "alfa": true,
-      "sha256": "720c76e8bdbbe6a5e288c61ce28c0c071e17e86dd1aabbf64cf83c52585b4f26"
+      "sha256": "ef25333668e7e6e528eeb3ef04d881a1f64fee10aa6bb60edd27822585b8365c"
     },
     "dist/art/scroll.webp": {
       "fuente": "rescate/originales/generated_images/exec-e34a6495-924b-4f91-a571-d9d7f3160578.png",
@@ -177,11 +177,11 @@
       "procedencia": "derivado de un máster original recuperado",
       "transformacion": "Recorte [590, 610, 1254, 1254]. Extracción del papel, centrado y reducción proporcional.",
       "dimensiones_px": [
-        256,
-        256
+        320,
+        320
       ],
       "alfa": true,
-      "sha256": "beac8bd32254ae6d76098607c250ab889824b66ca46b94178c983095a0158484"
+      "sha256": "f86ad9258210fdd6dd77d53ebf730347cebcba9d43ac2b75b196f3a603790e55"
     },
     "dist/art/village.webp": {
       "fuente": "rescate/originales/generated_images/exec-5a1b2354-0f86-4eb4-babb-714ae3e5c2c9.png",

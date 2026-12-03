@@ -144,9 +144,9 @@ def build(originals, recreations, output_root):
     for name, (source, box, paper, holes) in CUTOUTS.items():
         art = paper_cutout(masters[source], box, paper, holes)
         detail = f'Recorte {list(box)}. Extracción del papel, centrado y reducción proporcional.'
-        write(f'{name}.webp', icon_square(art, 256), source, detail, lossless=True, method=6, exact=True)
+        write(f'{name}.webp', icon_square(art, 384 if name == 'portrait' else 320), source, detail, lossless=True, method=6, exact=True)
         if name == 'bell':
-            write('favicon.png', icon_square(art, 64), source, f'{detail} Interpretación de la campana como icono de pestaña.', optimize=False, compress_level=9)
+            write('favicon.png', icon_square(art, 80), source, f'{detail} Interpretación de la campana como icono de pestaña.', optimize=False, compress_level=9)
     write('hero-sprites.png', build_sheet(masters['protagonista']), 'protagonista',
           'Dieciséis recortes en celdas de 32 × 40. Filas: sur, oeste, este, norte. Columnas: reposo, paso izquierdo, paso derecho, celebración.', compress_level=9)
     for name in ('lina', 'milo', 'guardiana'):

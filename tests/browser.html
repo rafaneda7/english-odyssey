@@ -1,0 +1,12 @@
+<!doctype html>
+<!-- English Odyssey disposable QA fixture -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pruebas de English Odyssey</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:16px 18px calc(33vh + 30px);font:16px/1.45 system-ui,sans-serif;color:#202b27;background:#f8faf8}main{max-width:1000px;margin:auto}h1{font-size:1.55rem;margin:0}p{margin:.5rem 0}button{padding:.65rem 1rem;font:inherit;font-weight:650}li{margin:4px 0}li[data-result="FALLO"]{color:#8f1b18}li[data-result="OK"]{color:#11603c}.stage{position:fixed;bottom:0;left:0;right:0;height:33vh;overflow:auto;background:white;border-top:2px solid #718376}iframe{display:block;border:0;width:1050px;height:760px}#summary{font-weight:bold;white-space:pre-wrap}
+</style></head>
+<body><main><h1>Pruebas de English Odyssey</h1>
+<p>El juego usa una partida de prueba. Los clics, formularios y cambios de tamaño se ejecutan en el navegador. El audio se comprueba por eventos y tiempo de reproducción. El tacto físico y la escucha humana requieren una revisión aparte.</p>
+<button id="run" disabled>Ejecutar pruebas</button><p id="summary" role="status">Cargando el juego de prueba…</p><ol id="results"></ol></main>
+<div class="stage"><iframe id="game" title="Juego en pruebas" allow="autoplay; microphone 'none'"></iframe></div>
+<script type="module" src="./qa-browser.mjs"></script></body></html>

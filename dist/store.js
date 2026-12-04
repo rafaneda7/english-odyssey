@@ -91,12 +91,28 @@ export function restore(raw) {
   if (raw.learning != null) {
     if (!isRecord(raw.learning)) throw Error('Formato de partida incompatible en «learning».');
     s.learning = copy(raw.learning);
+    for (const area of ['writing']) {
+      const byLevel = s.learning[area];
+      if (byLevel == null) continue;
+      if (!isRecord(byLevel)) throw Error('Formato de partida incompatible en ' + area + '.');
+      for (const id of levelIds) {
+        if (has(byLevel, id) && !isRecord(byLevel[id])) throw Error('Registro incompatible de ' + area + ' en ' + id + '.');
+      }
+    }
     if (s.learning.challenges == null) s.learning.challenges = records();
     else if (!isRecord(s.learning.challenges)) throw Error('Formato de partida incompatible en «learning.challenges».');
   }
   if (raw.expeditions != null) {
     if (!isRecord(raw.expeditions)) throw Error('Formato de partida incompatible en «expeditions».');
     s.expeditions = copy(raw.expeditions);
+    for (const id of levelIds) {
+      if (id === 'Pre-A1' || !has(s.expeditions, id)) continue;
+      const item = s.expeditions[id];
+      if (!isRecord(item)) throw Error('La expedición de ' + id + ' tiene un formato incompatible.');
+      const seen = Array.isArray(item.seen) ? item.seen : [];
+      item.seen = [...new Set(seen.filter(key => key === 'first' || key === 'second'))];
+      item.complete = item.complete === true;
+    }
   }
   s.quest = count(raw.quest, 4);
   s.pos = {x:coord(raw.pos?.x, .49), y:coord(raw.pos?.y, .86)};

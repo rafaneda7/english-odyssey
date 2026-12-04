@@ -17,58 +17,9 @@
       "basis": "Manifiesto del ZIP, vinculado al sitio existente."
     },
     {
-      "path": "ARCHITECTURE.md",
-      "bytes": 1983,
-      "sha256": "e2d5a4cf02e16cd680f0a062b8ba61d652d23f70df1e363e511fa4678f05ca4c",
-      "provenance": "NEW",
-      "basis": "Añadido en esta etapa de desarrollo."
-    },
-    {
-      "path": "CHANGELOG.md",
-      "bytes": 1527,
-      "sha256": "88c631a82f3651f4b2c63849641a22ce18f529dad3efdb3bf7224e492973a2bd",
-      "provenance": "NEW",
-      "basis": "Añadido en esta etapa de desarrollo."
-    },
-    {
-      "path": "CURRICULUM_STATUS.md",
-      "bytes": 1662,
-      "sha256": "9d0e611053b7753f68ff743bd7980fb20d723eacb909b3c1c2d37dadac780aa7",
-      "provenance": "NEW",
-      "basis": "Añadido en esta etapa de desarrollo."
-    },
-    {
-      "path": "NEXT_STEPS.md",
-      "bytes": 1896,
-      "sha256": "063991588631037f319feaca94e09c20769c83162121e88a745d26df2a708db0",
-      "provenance": "NEW",
-      "basis": "Añadido en esta etapa de desarrollo."
-    },
-    {
-      "path": "PROJECT_STATUS.md",
-      "bytes": 1805,
-      "sha256": "c6addebde42c93542be247ff3c02c44b618360bf1e7d662e4d6ad5494db1d80b",
-      "provenance": "NEW",
-      "basis": "Añadido en esta etapa de desarrollo."
-    },
-    {
       "path": "README.md",
-      "bytes": 2013,
-      "sha256": "f9e0ad3b01f56a490822bdeed82b4073c2f9e76d3ef3f436da627fd73240da5e",
-      "provenance": "NEW",
-      "basis": "Añadido en esta etapa de desarrollo."
-    },
-    {
-      "path": "RECOVERY_REPORT.md",
-      "bytes": 3133,
-      "sha256": "43a73e3db4bab68845a511cb6d6f4f28f6deae9a57e28479cfbe59057ced55c7",
-      "provenance": "NEW",
-      "basis": "Añadido en esta etapa de desarrollo."
-    },
-    {
-      "path": "TEST_REPORT.md",
-      "bytes": 4619,
-      "sha256": "7a7e5dccc40eb531335559b378f47dd9c86eaca5a164152820f2ddcac5ad8277",
+      "bytes": 825,
+      "sha256": "834db509e1a606a77a54c35ee217be0533daf481e6444a1538897bc3e6b37e5d",
       "provenance": "NEW",
       "basis": "Añadido en esta etapa de desarrollo."
     },
@@ -2355,9 +2306,65 @@
       "basis": "Edición incremental sobre rescate/fuente/dist/world.js."
     },
     {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 1983,
+      "sha256": "e2d5a4cf02e16cd680f0a062b8ba61d652d23f70df1e363e511fa4678f05ca4c",
+      "provenance": "NEW",
+      "basis": "Añadido en esta etapa de desarrollo."
+    },
+    {
       "path": "docs/AUDIO_STATUS.md",
       "bytes": 3318,
       "sha256": "6ddb3bbc6a4456e35ef057b94871666b0e845edaa624c11317bbf978b74d6d85",
+      "provenance": "NEW",
+      "basis": "Añadido en esta etapa de desarrollo."
+    },
+    {
+      "path": "docs/CHANGELOG.md",
+      "bytes": 1705,
+      "sha256": "fcbb361ddfba229f227c5ce78eeabde7b1b9accaeb037e7b73b7b8bc477b1205",
+      "provenance": "NEW",
+      "basis": "Añadido en esta etapa de desarrollo."
+    },
+    {
+      "path": "docs/CURRICULUM_STATUS.md",
+      "bytes": 1662,
+      "sha256": "9d0e611053b7753f68ff743bd7980fb20d723eacb909b3c1c2d37dadac780aa7",
+      "provenance": "NEW",
+      "basis": "Añadido en esta etapa de desarrollo."
+    },
+    {
+      "path": "docs/NEXT_STEPS.md",
+      "bytes": 1607,
+      "sha256": "8c88516a6098b57f12a34705d33d500ea6b879b415929508d25816a2fee1e12f",
+      "provenance": "NEW",
+      "basis": "Añadido en esta etapa de desarrollo."
+    },
+    {
+      "path": "docs/PROJECT_STATUS.md",
+      "bytes": 1540,
+      "sha256": "9545f7467528a873177ce6afd11f0ed6577131f03aa24b5fbb9a40f97ea5d6e1",
+      "provenance": "NEW",
+      "basis": "Añadido en esta etapa de desarrollo."
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 1733,
+      "sha256": "0b824207630af22c4af2a8eac9885de1097a505e51341e73742acb867471526e",
+      "provenance": "NEW",
+      "basis": "Añadido en esta etapa de desarrollo."
+    },
+    {
+      "path": "docs/RECOVERY_REPORT.md",
+      "bytes": 3133,
+      "sha256": "43a73e3db4bab68845a511cb6d6f4f28f6deae9a57e28479cfbe59057ced55c7",
+      "provenance": "NEW",
+      "basis": "Añadido en esta etapa de desarrollo."
+    },
+    {
+      "path": "docs/TEST_REPORT.md",
+      "bytes": 4619,
+      "sha256": "7a7e5dccc40eb531335559b378f47dd9c86eaca5a164152820f2ddcac5ad8277",
       "provenance": "NEW",
       "basis": "Añadido en esta etapa de desarrollo."
     },
@@ -5688,8 +5695,8 @@
     },
     {
       "path": "tools/manifest.py",
-      "bytes": 4067,
-      "sha256": "48c0d8a31afc6f2a731def9a767ef16b709fa5dc245cccc41f8405b40877b043",
+      "bytes": 4072,
+      "sha256": "783b8af44d98c92e1dbd56265e286e6a2a4c2389f7acea2abcca0139dd7bc500",
       "provenance": "NEW",
       "basis": "Añadido en esta etapa de desarrollo."
     },

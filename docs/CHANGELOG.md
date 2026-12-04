@@ -2,6 +2,7 @@
 
 | Versión | Cambios |
 | --- | --- |
+| Preparación para GitHub (posterior a v1.0.0) | Se agruparon los informes en `docs/`, se simplificó el README y se preparó un ZIP con las tres ramas Git listas para subir. |
 | Rescate | Se preservaron el ZIP parcial, sus 20 entradas, las fuentes gráficas, la caché sonora, el diseño y las referencias. |
 | v0.1.0 | Se restablecieron las importaciones, el arranque y el acceso a las tres primeras lecciones. |
 | v0.2.0 | Se completaron catorce lecciones, cincuenta y seis actividades y seis evaluaciones de cuatro preguntas. Se conservaron los contenidos transcritos y las huellas documentadas. |

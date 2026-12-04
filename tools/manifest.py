@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess
 
 BASE = Path(__file__).resolve().parents[1]
-NAME = "RECOVERY_MANIFEST.json"
+NAME = "docs/RECOVERY_MANIFEST.json"
 
 def digest(path):
     with path.open("rb") as stream:

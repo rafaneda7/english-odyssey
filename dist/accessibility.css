@@ -1,0 +1,18 @@
+:focus-visible { outline: 3px solid #986019; outline-offset: 3px; }
+.header-inner nav a:focus-visible, .brand:focus-visible { outline-color: #efc67d; }
+.profile { min-width: 44px; }
+.close, .hamb { min-width: 44px; min-height: 44px; }
+.level-tabs a, .location-list button, .audio-btn, .opt { min-height: 44px; }
+#modal input, #modal select, #written { min-width: 0; max-width: 100%; }
+#modal small { display: block; }
+.world-layout > *, .two-col > *, .home-grid > * { min-width: 0; }
+.panel, .exercise, .region-card { overflow-wrap: break-word; }
+@media (max-width: 690px) {
+  input, select, textarea { font-size: 1rem; }
+  .header-inner nav a { min-height: 44px; }
+  .game-controls { flex-wrap: wrap; }
+  .map-pin { min-height: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; }
+}

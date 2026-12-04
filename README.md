@@ -1,0 +1,17 @@
+# English Odyssey — The Lost Words
+
+Aprende inglés explorando un mundo de fantasía. En la primera aldea conocerás a Lina, harás un pedido en el mercado y seguirás las indicaciones del pozo para recuperar la voz de la campana.
+
+**[Jugar en el navegador](https://english-odyssey-the-lost-words.niftyholly8.chatgpt.site/)** · [Documentación](docs/README.md) · [Historial de cambios](docs/CHANGELOG.md)
+
+La academia y la aventura comparten el progreso. La edición v1.0.0 incluye 14 lecciones, 56 actividades y 6 evaluaciones. Los niveles A1–B2 ofrecen unidades de muestra.
+
+## Ejecutar en local
+
+Desde la raíz del proyecto, con Python 3:
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+Abre [localhost:8000](http://localhost:8000/). Para ejecutar las pruebas de regresión, usa `npm test`.

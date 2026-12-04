@@ -1,0 +1,199 @@
+{
+  "reproducir": "python3 tools/build-art.py",
+  "versiones": {
+    "Pillow": "13.0.0",
+    "libwebp": "1.6.0"
+  },
+  "nota": "Los 14 archivos de producción son derivados nuevos. Los cinco másteres del 27-11-2026 se corresponden con la lista de recursos originales. Los cuatro másteres de personajes se recrearon el 28-11-2026.",
+  "archivos": {
+    "dist/art/atlas.webp": {
+      "fuente": "rescate/originales/generated_images/exec-41b16f92-c327-4211-9646-5d7bef54e27c.png",
+      "sha256_fuente": "86bad20548c240ddfee1c277d5d7c2e55843ef25d0efa82ea7d9eedc6b232b7c",
+      "procedencia": "derivado de un máster original recuperado",
+      "transformacion": "Imagen completa. WebP con calidad 90 y método 6.",
+      "dimensiones_px": [
+        1536,
+        1024
+      ],
+      "alfa": false,
+      "sha256": "a9c9f0ccba9cf568ad54abdf959e8007791ec116b5ea1f7cac66a3f1fbf4331d"
+    },
+    "dist/art/bell.webp": {
+      "fuente": "rescate/originales/generated_images/exec-2d9ab112-9d96-4636-840b-7f6c607810c3.png",
+      "sha256_fuente": "d5eddf7f350cb2b56deb438e755d9675708307b44e926594cfa95f714ce123d3",
+      "procedencia": "derivado de un máster original recuperado",
+      "transformacion": "Recorte [887, 0, 1774, 887]. Extracción del papel, centrado y reducción proporcional.",
+      "dimensiones_px": [
+        320,
+        320
+      ],
+      "alfa": true,
+      "sha256": "1b4f5248bc6b2b342be4467bdb0c6caa7fa094c6d43c1ad59d176e12ff811c6d"
+    },
+    "dist/art/book.webp": {
+      "fuente": "rescate/originales/generated_images/exec-e34a6495-924b-4f91-a571-d9d7f3160578.png",
+      "sha256_fuente": "c054f75b04b7e8767e6355bd7ca17b51044f1b7b2e7b66e92809aabc8dfade89",
+      "procedencia": "derivado de un máster original recuperado",
+      "transformacion": "Recorte [0, 0, 660, 610]. Extracción del papel, centrado y reducción proporcional.",
+      "dimensiones_px": [
+        320,
+        320
+      ],
+      "alfa": true,
+      "sha256": "3a84022b0f9d892225a6c958dbd9185489577fc70eb64bfb794262a6751c10c2"
+    },
+    "dist/art/favicon.png": {
+      "fuente": "rescate/originales/generated_images/exec-2d9ab112-9d96-4636-840b-7f6c607810c3.png",
+      "sha256_fuente": "d5eddf7f350cb2b56deb438e755d9675708307b44e926594cfa95f714ce123d3",
+      "procedencia": "derivado de un máster original recuperado",
+      "transformacion": "Recorte [887, 0, 1774, 887]. Extracción del papel, centrado y reducción proporcional. Interpretación de la campana como icono de pestaña.",
+      "dimensiones_px": [
+        80,
+        80
+      ],
+      "alfa": true,
+      "sha256": "104b81429ba188ebbb22b1e4f08ca0cb12772164d8835b1594aec41a7e1ea1e4"
+    },
+    "dist/art/guardiana.png": {
+      "fuente": "rescate/recreacion/generated_images/exec-04f79a18-2ef1-46a0-be7f-d05d94d4021d.png",
+      "sha256_fuente": "4fddf45f7b54cee7c31770cc4d2be39d988ec300c6c898bbc6e894c3161b3dc1",
+      "procedencia": "derivado de un máster de personaje recreado el 28-11-2026",
+      "transformacion": "Encuadre por opacidad, proporción original, una fila de margen bajo los pies y alfa binaria.",
+      "dimensiones_px": [
+        32,
+        40
+      ],
+      "alfa": true,
+      "sha256": "c1e85594a537e591b024cddea783c675a7719616ef0f79c58e504664e53852be",
+      "pixeles_opacos": 689
+    },
+    "dist/art/headphones.webp": {
+      "fuente": "rescate/originales/generated_images/exec-e34a6495-924b-4f91-a571-d9d7f3160578.png",
+      "sha256_fuente": "c054f75b04b7e8767e6355bd7ca17b51044f1b7b2e7b66e92809aabc8dfade89",
+      "procedencia": "derivado de un máster original recuperado",
+      "transformacion": "Recorte [0, 610, 590, 1254]. Extracción del papel, centrado y reducción proporcional.",
+      "dimensiones_px": [
+        320,
+        320
+      ],
+      "alfa": true,
+      "sha256": "1bdee6ccf9a25fc6fbb10b014e7624e97dc8febef521ff2a039f217eb292ab42"
+    },
+    "dist/art/hero-sprites.png": {
+      "fuente": "rescate/recreacion/generated_images/exec-52f87341-8d1c-4410-b6da-82e79a9e0ddd.png",
+      "sha256_fuente": "22efdb1bf1f0a99a02bd5a45442fadfca22d1c334c6a6c432a9c281d15be9327",
+      "procedencia": "derivado de un máster de personaje recreado el 28-11-2026",
+      "transformacion": "Dieciséis recortes en celdas de 32 × 40. Filas: sur, oeste, este, norte. Columnas: reposo, paso izquierdo, paso derecho, celebración.",
+      "dimensiones_px": [
+        128,
+        160
+      ],
+      "alfa": true,
+      "sha256": "2179af3fa27c239f19e93a636a472c7090b014ba979fe943999049ab0de7530b",
+      "pixeles_opacos_por_celda": [
+        559,
+        553,
+        544,
+        604,
+        452,
+        508,
+        478,
+        579,
+        466,
+        497,
+        474,
+        546,
+        550,
+        506,
+        506,
+        586
+      ]
+    },
+    "dist/art/hero.webp": {
+      "fuente": "rescate/originales/generated_images/exec-fc597b60-adf2-4554-a383-3dcd356cd4fb.png",
+      "sha256_fuente": "459f23da07a2a362268bc462e6ef9ae5db9c8920bf009e1f02e12c17da47d3ec",
+      "procedencia": "derivado de un máster original recuperado",
+      "transformacion": "Imagen completa. WebP con calidad 90 y método 6.",
+      "dimensiones_px": [
+        2172,
+        724
+      ],
+      "alfa": false,
+      "sha256": "4875968cc6c346dfdd36622465abf8f6c3740384dc0d5cb277a6f6f9f6bb1d01"
+    },
+    "dist/art/lina.png": {
+      "fuente": "rescate/recreacion/generated_images/exec-ebbb3baf-b333-44d7-82ed-021008aa3562.png",
+      "sha256_fuente": "a236f93b9bd841b87a5f2e2eafb1cc383b6bee7cb4514209a6d164764c5a4ac9",
+      "procedencia": "derivado de un máster de personaje recreado el 28-11-2026",
+      "transformacion": "Encuadre por opacidad, proporción original, una fila de margen bajo los pies y alfa binaria.",
+      "dimensiones_px": [
+        32,
+        40
+      ],
+      "alfa": true,
+      "sha256": "553fa3d8af0ee28f259d66cf73005c15bfa77e920add3d72c7058bd1ae50ed59",
+      "pixeles_opacos": 507
+    },
+    "dist/art/milo.png": {
+      "fuente": "rescate/recreacion/generated_images/exec-365fbc6e-ff20-40b4-8ff5-7de99df11253.png",
+      "sha256_fuente": "f0a1f8fc7168c703968a41fb9daaa35c615eb6abcf301ab28800aa67af657884",
+      "procedencia": "derivado de un máster de personaje recreado el 28-11-2026",
+      "transformacion": "Encuadre por opacidad, proporción original, una fila de margen bajo los pies y alfa binaria.",
+      "dimensiones_px": [
+        32,
+        40
+      ],
+      "alfa": true,
+      "sha256": "01b49058a78b8b6e437abd4bd05188f235b40b3a44ba9d5cf8fefa9acd136433",
+      "pixeles_opacos": 575
+    },
+    "dist/art/portrait.webp": {
+      "fuente": "rescate/originales/generated_images/exec-2d9ab112-9d96-4636-840b-7f6c607810c3.png",
+      "sha256_fuente": "d5eddf7f350cb2b56deb438e755d9675708307b44e926594cfa95f714ce123d3",
+      "procedencia": "derivado de un máster original recuperado",
+      "transformacion": "Recorte [0, 0, 887, 887]. Extracción del papel, centrado y reducción proporcional.",
+      "dimensiones_px": [
+        384,
+        384
+      ],
+      "alfa": true,
+      "sha256": "ea5cb01955ccdb63eefa6119024f9ba59a431964b4452bdbf11afaf16a1b1819"
+    },
+    "dist/art/potion.webp": {
+      "fuente": "rescate/originales/generated_images/exec-e34a6495-924b-4f91-a571-d9d7f3160578.png",
+      "sha256_fuente": "c054f75b04b7e8767e6355bd7ca17b51044f1b7b2e7b66e92809aabc8dfade89",
+      "procedencia": "derivado de un máster original recuperado",
+      "transformacion": "Recorte [660, 0, 1254, 610]. Extracción del papel, centrado y reducción proporcional.",
+      "dimensiones_px": [
+        320,
+        320
+      ],
+      "alfa": true,
+      "sha256": "ef25333668e7e6e528eeb3ef04d881a1f64fee10aa6bb60edd27822585b8365c"
+    },
+    "dist/art/scroll.webp": {
+      "fuente": "rescate/originales/generated_images/exec-e34a6495-924b-4f91-a571-d9d7f3160578.png",
+      "sha256_fuente": "c054f75b04b7e8767e6355bd7ca17b51044f1b7b2e7b66e92809aabc8dfade89",
+      "procedencia": "derivado de un máster original recuperado",
+      "transformacion": "Recorte [590, 610, 1254, 1254]. Extracción del papel, centrado y reducción proporcional.",
+      "dimensiones_px": [
+        320,
+        320
+      ],
+      "alfa": true,
+      "sha256": "f86ad9258210fdd6dd77d53ebf730347cebcba9d43ac2b75b196f3a603790e55"
+    },
+    "dist/art/village.webp": {
+      "fuente": "rescate/originales/generated_images/exec-5a1b2354-0f86-4eb4-babb-714ae3e5c2c9.png",
+      "sha256_fuente": "e461cd5d3defa642cdf1c791e5e701b4cb76881312cb3a06adeb5429293e6535",
+      "procedencia": "derivado de un máster original recuperado",
+      "transformacion": "Imagen completa. WebP con calidad 90 y método 6.",
+      "dimensiones_px": [
+        1536,
+        1024
+      ],
+      "alfa": false,
+      "sha256": "b663489235b047400a12970323dba2a88908fba98695c2c70aa10f0a2a1ba1b5"
+    }
+  }
+}

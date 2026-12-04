@@ -1,0 +1,102 @@
+[
+  {
+    "archivo": "LEEME.md",
+    "bytes": 1526,
+    "sha256": "036d5fc8077c576c053d68553f774d02c9d20b1b7266c93bef74b6a7c921dd44"
+  },
+  {
+    "archivo": "comprobaciones/resultados.txt",
+    "bytes": 1141,
+    "sha256": "0e5869c8d75fc6a7fcce886c06f9adb642012a69f81210ee043faa3b2284436e"
+  },
+  {
+    "archivo": "comprobaciones/verificar-rescate.cjs",
+    "bytes": 5882,
+    "sha256": "1765f854a28a04884aa9df22eae2259a8145462efc3979066a78e4364aeebcfe"
+  },
+  {
+    "archivo": "documentacion/continuidad.md",
+    "bytes": 5214,
+    "sha256": "fbd60b050e289ebd94ba508148d3b05d1332f012de39264d323834f169856916"
+  },
+  {
+    "archivo": "documentacion/diseno-original.txt",
+    "bytes": 14390,
+    "sha256": "172272593dfd906284879e8adc3632afc4eff6a9153ae0618b2fd55e5ed3c394"
+  },
+  {
+    "archivo": "documentacion/localizar-candidatos.py",
+    "bytes": 1641,
+    "sha256": "2c5e905d74efbe7b88f8cef225fcdeb062962d4fd11bc1bc253af11a3b339ec8"
+  },
+  {
+    "archivo": "documentacion/recursos-visuales.md",
+    "bytes": 1942,
+    "sha256": "3329473ebb59aa5f586dae53d6fc026a2292e932a8f8f3e718ce3dbec3604a0b"
+  },
+  {
+    "archivo": "fragmentos/aldea-frases-documentadas.json",
+    "bytes": 529,
+    "sha256": "d67decdac39d92a56917c581d5dcab6d02ac8598f575228ab482f602d7155e77"
+  },
+  {
+    "archivo": "fragmentos/curriculum-pre-a1.mjs",
+    "bytes": 5813,
+    "sha256": "2e3f9f2510257633ee7cd1f380e2644fbd2cb6bbd80aa30328cde68e1ae92943"
+  },
+  {
+    "archivo": "fragmentos/pistas-del-curriculo.md",
+    "bytes": 1002,
+    "sha256": "e819154f4ba73e3cb38f0e3648af3c988d71fb9cd3bb49d985314ac0b9e0e1c1"
+  },
+  {
+    "archivo": "fuente/.openai/hosting.json",
+    "bytes": 106,
+    "sha256": "718ca6939350ccecf7025d64d25592058e54865c13f9033b9edeadcff2226114"
+  },
+  {
+    "archivo": "fuente/dist/academy.js",
+    "bytes": 11124,
+    "sha256": "a3f4ada108a6d4fdcb97c94f11fe603e6a7d26802d272a870384c3e5279862e3"
+  },
+  {
+    "archivo": "fuente/dist/common.js",
+    "bytes": 3437,
+    "sha256": "e07166896377d32c90edf1887f13e3ff9643ec18199b9fcbdd6952252e4a1a3e"
+  },
+  {
+    "archivo": "fuente/dist/index.html",
+    "bytes": 769,
+    "sha256": "ffc8b2ceec10c3e3a456fd75b2476bdc1602b1c02e97a021a05cf8dfd67f6990"
+  },
+  {
+    "archivo": "fuente/dist/labs.js",
+    "bytes": 4489,
+    "sha256": "a7fa9bf843759af379346a68f2809f78656f0e2620e44de57b2067b2f1c3671a"
+  },
+  {
+    "archivo": "fuente/dist/main.js",
+    "bytes": 13008,
+    "sha256": "eabf38d5e601a3d70d7e6f6c4e288fb964558ae8d8a3f3badfea8afeb5f96af4"
+  },
+  {
+    "archivo": "fuente/dist/sound.js",
+    "bytes": 1669,
+    "sha256": "0a9453ce2b7372b771ae6460fd15a27332118cb2f0b660876c683f4f99cf570c"
+  },
+  {
+    "archivo": "fuente/dist/store.js",
+    "bytes": 2993,
+    "sha256": "e170f334547d9057e013983030fbb811d35d2e9d05c731f61ed65334bbbc360c"
+  },
+  {
+    "archivo": "fuente/dist/style.css",
+    "bytes": 21443,
+    "sha256": "37fa57a6ec39bd53c8b9c8695d61c21e7f87570f5581278b8d03aee99ca83cbb"
+  },
+  {
+    "archivo": "fuente/dist/world.js",
+    "bytes": 13401,
+    "sha256": "4f59341b9287f7135707d6084ce1f3545ab636982d00db733224f5aa9e551df6"
+  }
+]

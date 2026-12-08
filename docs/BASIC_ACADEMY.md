@@ -131,3 +131,7 @@ Six formative checkpoints (one per instructional band) with 60 separate original
 ## Pronunciation and sound contrasts
 
 12 modules, 120 activities (96 perception items and 24 oral self-rubric tasks). Covers frequent vowel/consonant contrasts, regular plural/third-person and past endings, clusters, and lexical precision. Contextual stimuli differentiate repeated target words in different modules. Accent labels are teaching references, not claims that one accent is uniquely correct. Browser TTS or available audio is used; voice availability and acoustic accuracy are not certified. No automatic phoneme or accent scores.
+
+## Twelve tense workshops
+
+144 new tasks across all twelve tense/aspect teaching categories: 96 controlled written forms and transformations, 48 context-specific decisions. Includes auxiliary selection, subject and object questions, spelling, irregular participles, temporal clauses, reference points, result/duration and modality. No exact answer is treated as the only possible wording outside the constrained instruction. Links from the existing Masterclass and themed library; previous IDs retained. Levels are instructional estimates, not mandatory CEFR grammar prescriptions.

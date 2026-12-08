@@ -37,3 +37,17 @@ for(const u of extended){
 console.log('PASS 12 extended units, 144 tasks, 48 reading and 36 listening comprehension questions');
 
 const contrast=bankUnits.filter(u=>u.id.startsWith('contrast-'));assert.equal(contrast.length,11);assert.equal(contrast.flatMap(u=>u.tasks).length,88);assert.ok(contrast.every(u=>u.tasks.every(t=>t.skill==='grammar'&&t.grading==='exact_option')));console.log('PASS 11 grammar contrast modules, 88 authored tasks');
+
+import {recoveryPlan,recoveryCandidates,evidenceSummary} from '../dist/academy/bank-adaptive.mjs';
+const day=86400000,now=20*day, fixture=[{id:'one',level:'A1',tasks:[{id:'failed',skill:'grammar'},{id:'correct',skill:'grammar'},{id:'recent',skill:'grammar'},{id:'unseen',skill:'grammar'}]},{id:'two',level:'A1',tasks:[{id:'other',skill:'grammar'},{id:'open',skill:'speaking',grading:'human_or_self_rubric'}]},{id:'three',level:'B2',tasks:[{id:'advanced',skill:'reading'}]}];
+const history={failed:{attempts:1,correct:0,last:false,at:now},correct:{attempts:1,correct:1,last:true,at:now-5*day},recent:{attempts:1,correct:1,last:true,at:now-1},open:{attempts:1,correct:1,last:true,at:now-1}};
+const plan=recoveryPlan(fixture,history,'A1','grammar','mixed',12,now);
+assert.deepEqual(plan.map(x=>x.task.id),['failed','correct','other','unseen']);
+assert.deepEqual(recoveryPlan(fixture,history,'A1','grammar','retry',12,now).map(x=>x.task.id),['failed']);
+assert.equal(recoveryPlan(fixture,history,'A1','grammar','review',12,now).length,1);
+assert.equal(recoveryCandidates(fixture,history,'B2','all',now).length,1);
+assert.equal(recoveryPlan(fixture,history,'B2','grammar','mixed',12,now).length,0);
+assert.deepEqual(evidenceSummary(fixture,history,'A1').speaking,{total:1,attempted:1,controlledTotal:0,controlledCorrect:0,selfTotal:1,selfMet:1});
+assert.ok(recoveryPlan(bankUnits,{},'all','all','new',12,now).length===12);
+assert.equal(new Set(recoveryPlan(bankUnits,{},'all','all','new',12,now).map(x=>x.task.id)).size,12);
+console.log('PASS adaptive recovery, deterministic priorities, filters, evidence separation and stable IDs');

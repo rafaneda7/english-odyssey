@@ -37,7 +37,7 @@ export const contrastPacks=[
         "Ya sabemos qué lámpara."
       ],
       [
-        "___ dogs need water. (los perros en general)",
+        "___ need water. (los perros en general)",
         "Dogs",
         "The dogs in my garden",
         "A dogs",
@@ -65,7 +65,7 @@ export const contrastPacks=[
         "Referente único en el contexto."
       ],
       [
-        "I usually have ___ breakfast at seven. (rutina)",
+        "I usually have ___ at seven. (rutina)",
         "breakfast",
         "a breakfast it",
         "the a breakfast",
@@ -336,7 +336,7 @@ export const contrastPacks=[
         "Explicativa: which, no that."
       ],
       [
-        "The book ___ you lent me is excellent. Which omission is possible?",
+        "The book that you lent me is excellent. Which omission is possible?",
         "The book you lent me is excellent.",
         "The book lent me is excellent.",
         "The book you me is excellent.",

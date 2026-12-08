@@ -53,6 +53,13 @@ try{
  await page.locator('#batch-form button[type=submit]').click();
  await page.locator('#batch-feedback .good').waitFor();
  assert.equal((await stored()).learning.curriculumBank.tasks['extended-news-framing-l1'].last,true);
+ await route('banco/adaptativo','#adaptive-start');
+ await page.locator('#adaptive-level').selectOption('Pre-A1');
+ await page.locator('#adaptive-skill').selectOption('reading');
+ await page.locator('#adaptive-mode').selectOption('new');
+ assert.match(await page.locator('#adaptive-count').innerText(),/Sesión: 12 actividades/);
+ await page.locator('#adaptive-start').click();
+ await page.locator('#batch-form').waitFor();
  await route('banco/deep-present-simple/grammar','#batch-form');
  await page.locator('#batch-form label').filter({has:page.locator('input[value="belongs"]')}).click();
  await page.locator('#batch-form button[type=submit]').click();

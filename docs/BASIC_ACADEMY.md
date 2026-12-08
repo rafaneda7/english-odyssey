@@ -107,3 +107,7 @@ Restores all six earlier communicative units from fb37a4d without changing their
 ## Grammar contrast modules
 
 11 additional modules and 88 original controlled questions. A1 reference and pronouns; A2 quantities/comparatives; B1 relatives/passive; B1+ reported questions and conditionals; B2 deduction, inversion, cohesion/register. These are additional contextual contrasts, not a replacement for Grammar Academy or certification of level. Stable IDs and existing rich runner preserved.
+
+## Adaptive recovery
+
+The Practice Library now recommends up to twelve existing activities per session. Filters by band, skill and retry/review/unseen. Failed tasks are prioritised, correct items become eligible for review after 3–14 days based on recorded correct attempts; recent correct results are excluded. This is a transparent heuristic, not a validated mastery model. Evidence separates controlled results from self-rated production. The existing stable task record namespace is reused; no activity count increases from adaptive repetitions. Corrected two malformed cloze stems and a relative-clause instruction while retaining IDs. Added unit and Chromium flow checks.

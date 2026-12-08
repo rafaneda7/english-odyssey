@@ -98,6 +98,31 @@ try{
  await page.getByText('Reading: 0/2 · controladas · requiere refuerzo',{exact:true}).waitFor();
  assert.equal((await stored()).learning.curriculumBank.sessions['checkpoint-Pre-A1:all'].lastPassed,true);
  console.log('PASS checkpoint diagnostic exposes missing reception evidence despite global threshold');
+ const savedCheckpoint=(await stored()).learning.curriculumBank.sessions['checkpoint-Pre-A1:all'];
+ assert.deepEqual(savedCheckpoint.skillResults.reading,{total:2,met:0,manual:false});
+ await route('banco/checkpoint-Pre-A1','.thematic-academy');
+ await page.getByText('Reading: 0/2 · controladas · requiere refuerzo',{exact:true}).waitFor();
+ await page.reload();
+ await page.getByText('Reading: 0/2 · controladas · requiere refuerzo',{exact:true}).waitFor();
+ await route('banco/itinerario','.thematic-academy');
+ await page.getByText('Reading: 0/2 · controladas · requiere refuerzo',{exact:true}).waitFor();
+ assert.equal((await stored()).learning.curriculumBank.sessions['checkpoint-Pre-A1:all'].lastPassed,true);
+ assert.ok(!JSON.stringify(await stored()).includes('First name: Sara. Surname: Bell.'));
+ await route('banco/production-daily-messages/writing','#manual-text');
+ // Fourth task is the new A1 simulated exchange; complete earlier three with a declared attempt.
+ for(let i=0;i<3;i++){
+  await page.locator('#manual-text').fill('Example attempt.');
+  await page.locator('#attempted').check();
+  await page.locator('#batch-form button[type=submit]').click();
+  await page.locator('#rubric-form button').click();
+  await page.locator('#batch-next').click();
+ }
+ await page.getByText('Alex: Hi! Would you like to come to dinner on Friday?',{exact:true}).waitFor();
+ assert.equal(await page.locator('#rubric-model').count(),0);
+ await route('banco/dialogue-evidence-briefing/speaking','#speaking-recorder');
+ await page.getByText(/First event: 80 registrations/).waitFor();
+ console.log('PASS persisted checkpoint diagnosis after reload, private text, simulated chat and standalone briefing');
+
  await route('banco/pronunciation-short-long-i/speaking','#speaking-recorder');
  await page.locator('#speaking-recorder summary').click();
  await page.locator('#record-start').click();

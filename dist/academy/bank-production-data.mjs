@@ -240,13 +240,14 @@ export const productionPacks=[
       ],
       [
         "writing",
-        "Responde a una invitación a cenar: rechaza el viernes y ofrece el domingo.",
+        "Lee el mensaje de tu amigo en el chat simulado. Responde en inglés: agradece la invitación, explica que no puedes el viernes y ofrece el domingo.",
         "Thanks for the invitation! I can't come on Friday, but I'm free on Sunday.",
         [
-          "Agradece.",
+          "Agradece la invitación.",
           "Rechaza viernes.",
-          "Alternativa."
-        ]
+          "Propone domingo."
+        ],
+        "Alex: Hi! Would you like to come to dinner on Friday?"
       ],
       [
         "speaking",
@@ -404,13 +405,14 @@ export const productionPacks=[
     [
       [
         "writing",
-        "Escribe al alojamiento: llegarás a las 23:00, tienes reserva y necesitas instrucciones de acceso.",
+        "Tu tren está retrasado y llegarás a las 23:00. Responde en inglés al mensaje de tu alojamiento en la conversación simulada: confirma tu reserva, explica la causa y pregunta cómo entrar.",
         "Hello, I have a reservation for tonight. My train is delayed, so I'll arrive at around 11 p.m. Could you tell me how to get my room key after reception closes?",
         [
           "Reserva y nueva hora.",
           "Causa.",
           "Petición de acceso."
-        ]
+        ],
+        "Accommodation: Hello! Reception closes at 9 p.m. What time do you expect to arrive tonight?"
       ],
       [
         "writing",
@@ -608,13 +610,14 @@ export const productionPacks=[
       ],
       [
         "writing",
-        "Escribe un correo solicitando confirmación de una entrega sin culpar al proveedor.",
+        "Responde en el hilo de trabajo simulado. Las piezas debían llegar hoy y aún no están. Solicita confirmación del envío y hora estimada; explica para qué necesitas la información, sin culpar al proveedor.",
         "Hello, the replacement parts were expected today, but we have not received them yet. Could you confirm whether they have been dispatched and provide an estimated delivery time? We need this information to update our work schedule and inform the team.",
         [
           "Estado verificable.",
           "Pregunta concreta.",
           "Razón profesional."
-        ]
+        ],
+        "Supplier: We are checking today's deliveries. Please let us know if your order has not arrived."
       ],
       [
         "writing",
@@ -812,13 +815,14 @@ export const productionPacks=[
       ],
       [
         "writing",
-        "Redacta una respuesta a una solicitud de alcance adicional, indicando qué se puede incluir y qué requiere revisión.",
+        "Responde al cliente en el hilo simulado. Distingue la página que cabe en el plazo de la integración que exige pruebas y soporte adicionales. Propón cómo acordar el alcance, coste y plazo.",
         "We can include the additional summary page within the current schedule. The proposed integration with a second system is different, as it would require extra testing and technical support. I suggest treating that work as a separate phase. Once we receive the detailed requirements, we can estimate its cost and agree a delivery date.",
         [
           "Distingue solicitudes.",
           "Explica dependencia.",
           "Propone proceso."
-        ]
+        ],
+        "Client: Can we add a summary page and integrate a second system before the current deadline? Team: The page is feasible; the integration needs additional testing and technical support."
       ],
       [
         "writing",
@@ -1103,13 +1107,14 @@ export const productionPacks=[
       ],
       [
         "writing",
-        "Redacta 100–140 palabras de seguimiento de una reunión, confirmando acuerdos, asuntos pendientes y plazo.",
+        "Escribe 100–140 palabras para responder al hilo de seguimiento simulado. Confirma los acuerdos, identifica el asunto pendiente y su efecto en el calendario, y solicita confirmación antes del miércoles por la tarde.",
         "Further to our meeting on Tuesday, I would like to confirm the arrangements we discussed. The design team will prepare the revised layout by Thursday, and the technical team will review the specifications before the final version is published. We also agreed to postpone the optional reporting features until the next phase. The remaining issue is the delivery date for the replacement equipment, which has not yet been confirmed by the supplier. Once we receive that information, we will update the schedule and circulate it to everyone involved. Please let me know by Wednesday afternoon if any of the responsibilities above differ from your understanding. Otherwise, we will proceed on the basis of these arrangements.",
         [
           "Acuerdos concretos.",
           "Pendiente e impacto.",
           "Plazo de confirmación."
-        ]
+        ],
+        "Tuesday meeting thread:\nDesign: Revised layout by Thursday.\nTechnical team: Review specifications before publication.\nProject lead: Optional reporting features deferred to the next phase. Supplier has not confirmed replacement equipment delivery. Please confirm our understanding by Wednesday afternoon."
       ],
       [
         "writing",

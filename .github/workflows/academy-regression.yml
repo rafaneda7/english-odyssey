@@ -29,5 +29,6 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node tools/qa-preview.mjs install dist
       - run: node tests/academy-browser.mjs
+      - run: node tests/phase04-browser.mjs
       - if: always()
         run: node tools/qa-preview.mjs clean dist

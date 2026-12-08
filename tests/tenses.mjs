@@ -6,3 +6,14 @@ assert.equal(conjugate('present-continuous','I','know'),null);
 let count=0;for(const t of tenseIds)for(const s of subjects)for(const v of verbs)for(const k of ['affirmative','negative','question']){const r=conjugate(t,s,v[0],k);if(r!==null){assert.ok(r.endsWith(k==='question'?'?':'.'));assert.ok(!r.includes('undefined')&&!r.includes('  '));count++;}}
 assert.equal(courses.length,12);assert.deepEqual(courses.map(c=>c.id),tenseIds);const tasks=courses.flatMap(practiceFor);assert.equal(new Set(tasks.map(t=>t.id)).size,tasks.length);assert.equal(tasks.length,63);for(const t of tasks){assert.ok(t.why&&t.options.includes(t.answers[0]));assert.equal(new Set(t.options).size,3);}
 console.log('PASS '+count+' conjugation combinations, 15 reference cases, '+tasks.length+' tasks');
+
+import {readTenseResult,nextTenseResult} from '../dist/academy/tense-progress.mjs';
+assert.equal(readTenseResult(undefined),null);
+const firstResult=nextTenseResult(null,3,4);
+assert.deepEqual(firstResult,{best:75,last:75,runs:1});
+assert.deepEqual(nextTenseResult(firstResult,2,4),{best:75,last:50,runs:2});
+assert.deepEqual(nextTenseResult(firstResult,4,4),{best:100,last:100,runs:2});
+assert.equal(readTenseResult({best:100,last:101,runs:1}),null);
+assert.throws(()=>nextTenseResult(null,5,4),RangeError);
+assert.throws(()=>nextTenseResult(null,0,0),RangeError);
+console.log('PASS tense practice result aggregation');

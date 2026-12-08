@@ -46,3 +46,30 @@ input:not([type="radio"]):not([type="checkbox"]), select, textarea { min-width:0
 .cefr-sequence { padding-inline-start:1.55rem; }
 .cefr-sequence li { margin-block:.15rem; }
 .cefr-sequence a { display:inline-flex; align-items:center; min-height:44px; max-width:100%; padding-block:.25rem; text-decoration:underline; text-underline-offset:.18em; overflow-wrap:anywhere; }
+
+/* Solid surfaces beneath text: illustrated backgrounds remain visible outside copy. */
+body { background:var(--paper); }
+.hero-copy { background:#17342e; padding:clamp(12px,2vw,24px); border-radius:8px; min-width:0; }
+.hero-caption, .glass, .field-name, .map-pin:not(.active) { background:#203a35; text-shadow:none; }
+.atlas-banner span { background:#17342e; border-radius:6px; padding:.5rem; }
+.atlas-banner > svg { background:#17342e; border-radius:6px; }
+input:not([type="radio"]):not([type="checkbox"]), select, textarea { border-color:#73796e; }
+.btn.outline, .audio-btn, .answers label, .opt { border-color:#73796e; }
+:focus-visible { outline:3px solid #986019; box-shadow:0 0 0 2px #fffaf0; }
+.hero :focus-visible, .atlas-banner:focus-visible, .map-pin:focus-visible { outline-color:#ffe1a0; box-shadow:0 0 0 2px #17342e; }
+.crumb a, .footer-inner a, .line-info a { text-decoration:underline; text-underline-offset:.15em; }
+.crumb a, .footer-inner a, .line-info a, .hint summary { display:inline-flex; align-items:center; min-height:24px; }
+.panel, .exercise, .region-card { overflow-wrap:anywhere; }
+@media(max-width:690px) {
+ .hero-copy { margin:16px; max-width:calc(100% - 32px); }
+ .hero h1 { font-size:clamp(2rem,9vw,3rem); overflow-wrap:anywhere; }
+ .hero .actions, .footer-inner, .crumb { flex-wrap:wrap; }
+ .header-inner { min-width:0; }
+ .brand { white-space:normal; min-width:0; }
+ .map-pin { min-width:28px; }
+}
+@media (forced-colors:active) {
+ :focus-visible { outline:3px solid Highlight !important; box-shadow:none; }
+ .meter i { background:Highlight; }
+ .btn, .audio-btn, .map-pin, .exp-pin { border:1px solid ButtonText; }
+}

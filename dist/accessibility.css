@@ -39,3 +39,6 @@ input:not([type="radio"]):not([type="checkbox"]), select, textarea { min-width:0
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-iteration-count:1 !important; scroll-behavior:auto !important; transition:none !important; }
 }
+
+#save-alert { background:#fff3d4; color:#49300d; border-bottom:2px solid #986019; padding:.75rem max(14px,calc((100vw - 1200px)/2)); overflow-wrap:anywhere; }
+#save-alert a { display:inline-block; text-decoration:underline; font-weight:700; padding-block:.4rem; }

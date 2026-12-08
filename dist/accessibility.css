@@ -73,3 +73,12 @@ input:not([type="radio"]):not([type="checkbox"]), select, textarea { border-colo
  .meter i { background:Highlight; }
  .btn, .audio-btn, .map-pin, .exp-pin { border:1px solid ButtonText; }
 }
+
+/* Explicit high-contrast color pairs for the audit's indeterminate text. */
+.row-number { color:#315849; background:#e4ebdc; }
+#verb-results .example > div:first-child { color:#202c3e; background:#fffcf5; }
+textarea { color:#202c3e; background:#fffef9; }
+textarea::placeholder, input::placeholder { color:#555e66; opacity:1; }
+.atlas-banner > span b, .atlas-banner > span small { color:#fffbe8; background:#17342e; }
+.chapter > span { color:#f3d081; background:#17342e; }
+.tense-table-wrap:focus-visible { outline:3px solid #986019; outline-offset:2px; }

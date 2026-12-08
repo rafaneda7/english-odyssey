@@ -93,3 +93,45 @@ const witness=originalLessons.find(l=>l.id==='highlands-accounts').tasks[0];
 assert.ok(witness.prompt.includes('I heard the bell, then I saw a rider'));
 assert.equal(witness.answers[0],'Ambas oyeron una campana');
 console.log('PASS editorial regressions: explicit model word limits, four revised tense tasks and unambiguous witness evidence');
+
+/* Audit 02: sources on standalone production routes and accepted alternatives. */
+const byTaskId=id=>{const task=bankTasks.find(t=>t.id===id);assert.ok(task,id);return task;};
+const sourceModules=[
+ ['skills-evidence-opinion','18%'],['skills-digital-check','200 households'],
+ ['skills-evidence-argument','prior achievement'],['skills-public-debate','car-free'],
+ ['skills-formal-resolution','twelve desk lamps'],
+ ['extended-repair-brief','Update / additional information:'],
+ ['extended-school-exchange','library'],['extended-energy-choice','£2,000'],
+ ['extended-volunteer-conflict','reserve list'],['extended-data-privacy','device identifiers'],
+ ['extended-news-framing','40 percent'],
+ ['culture-sports-centre','court two'],['culture-train-options','platform six'],
+ ['culture-photo-exhibition','Update / additional information:'],
+ ['culture-community-garden','Please come at ten'],
+ ['culture-oral-history','1974'],['culture-nature-trail','woodland trail'],
+ ['culture-heritage-display','shopkeeper'],['culture-repair-cafe','52 were repaired'],
+ ['culture-music-review','percussion'],['culture-unreliable-narrator','If you still wish to go'],
+ ['culture-urban-shade','footfall'],['culture-science-communication','Covering A']
+];
+for(const [id,fragment] of sourceModules){
+ const unit=bankUnits.find(u=>u.id===id);assert.ok(unit,id);
+ for(const skill of ['writing','speaking']){
+  const t=bankSelection(unit,skill)[0];assert.ok(t?.passage?.includes(fragment),id+' '+skill);
+  assert.equal(t.grading,'human_or_self_rubric');
+ }
+ for(const t of bankSelection(unit,'listening'))assert.equal(t.passage,undefined,t.id+' should not reveal a transcript');
+}
+assert.equal(byTaskId('skills-register-p1').passage,undefined);
+for(const [id,answers,rejected] of [
+ ['application-phrasal-syntax-w3',['in','out'],'up'],
+ ['application-participle-clauses-w1',['Realising','Realizing'],'Realised'],
+ ['workshop-future-simple-w7',['I will not tell Lina.'],'I will tell Lina.']
+]){
+ const t=byTaskId(id);
+ for(const a of answers)assert.ok(gradeControlled(t,a),id+' '+a);
+ assert.equal(gradeControlled(t,rejected),false,id);
+}
+const sh=byTaskId('pronunciation-s-sh-l4'),ch=byTaskId('pronunciation-ch-sh-l4');
+assert.notEqual(sh.audio,ch.audio);
+assert.equal(ch.answers[0],'sheep');
+assert.ok(ch.audio.includes('sheep'));
+console.log('PASS audit 02: 46 source-based production tasks, listening source isolation, reviewed answer variants and distinct pronunciation stimulus');

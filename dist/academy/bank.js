@@ -3,6 +3,7 @@ import {state} from '../store.js';
 import {audioButton} from '../sound.js';
 import {runCurriculumPractice,runCurriculumReview,runCurriculumAssessment} from './expansion.js';
 import {bankLexicon} from './bank-lexicon.mjs';
+import {cefrPath,evidenceLabels,stageEvidence,recommendStage} from './cefr-path.mjs';
 import {recoveryCandidates,recoveryPlan,evidenceSummary} from './bank-adaptive.mjs';
 import {bankUnits,bankTasks,levelsBank,skillsBank,byTopic,bankSession,bankSelection,bankStats} from './bank-model.mjs';
 const a=(route,label)=>'<a class="btn outline" href="#'+esc(route)+'">'+esc(label)+'</a>';
@@ -13,13 +14,14 @@ const status=(id,skill='all')=>{const r=result(id,skill);return r?'Última sesi�
 const links=items=>'<div class="lab-grid">'+items.map(u=>'<a class="panel lab-tile" href="#banco/'+esc(u.id)+'"><b>'+esc(u.title)+'</b><small>'+esc(u.level)+' · '+u.tasks.length+' actividades</small><small>'+esc(u.goal)+'</small></a>').join('')+'</div>';
 const wrap=(title,body)=>{main().innerHTML='<div class="page-wrap thematic-academy">'+crumb(title,'Academia','academia')+'<div class="page-heading"><div class="eyebrow">English Curriculum · Practice Library</div><h1>'+esc(title)+'</h1></div>'+body+'</div>';};
 export function bankHome(id='',skill=''){
+ if(id==='itinerario'){pathHome();return;}
  if(id==='adaptativo'){adaptiveHome();return;}
  if(id==='repaso'){runCurriculumReview(bankLexicon);return;}
  const u=bankUnits.find(u=>u.id===id);
  if(!u){
   const topic=id.startsWith('topic-')?id.slice(6):null,band=id.startsWith('level-')?id.slice(6):null;
   const items=topic?byTopic(topic):band?bankUnits.filter(u=>u.level===band):bankUnits;
-  wrap('Biblioteca de práctica',p('Aprende por objetivos','<p>'+bankUnits.length+' módulos y '+bankTasks.length+' actividades de esta ampliación. Las etiquetas MCER son orientativas; B1+ es consolidación. Puedes elegir cualquier contenido sin desbloqueos.</p><div class="actions">'+levelsBank.map(l=>a('banco/level-'+l,l)).join('')+a('banco','Todos')+a('banco/adaptativo','Práctica adaptativa')+a('banco/topic-assessment','Comprobaciones')+a('banco/topic-pronunciation','Pronunciación')+a('banco/topic-dialogue','Conversaciones guiadas')+a('banco/capstone-citadel','Reto final de la Ciudadela')+a('banco/topic-production','Producción escrita y oral')+a('diccionario','Diccionario')+a('banco/repaso','Repasar vocabulario nuevo')+'</div><div class="actions">'+skillsBank.map(([key,label])=>a('banco/topic-'+key,label)).join('')+'</div>')+p('Módulos',items.length?links(items):'<p>No hay módulos en esta selección.</p>'));return;
+  wrap('Biblioteca de práctica',p('Aprende por objetivos','<p>'+bankUnits.length+' módulos y '+bankTasks.length+' actividades de esta ampliación. Las etiquetas MCER son orientativas; B1+ es consolidación. Puedes elegir cualquier contenido sin desbloqueos.</p><div class="actions">'+levelsBank.map(l=>a('banco/level-'+l,l)).join('')+a('banco','Todos')+a('banco/itinerario','Itinerario MCER recomendado')+a('banco/adaptativo','Práctica adaptativa')+a('banco/topic-assessment','Comprobaciones')+a('banco/topic-pronunciation','Pronunciación')+a('banco/topic-dialogue','Conversaciones guiadas')+a('banco/capstone-citadel','Reto final de la Ciudadela')+a('banco/topic-production','Producción escrita y oral')+a('diccionario','Diccionario')+a('banco/repaso','Repasar vocabulario nuevo')+'</div><div class="actions">'+skillsBank.map(([key,label])=>a('banco/topic-'+key,label)).join('')+'</div>')+p('Módulos',items.length?links(items):'<p>No hay módulos en esta selección.</p>'));return;
  }
  if(u.assessment){
   const previous=result(id);
@@ -32,12 +34,14 @@ export function bankHome(id='',skill=''){
  }
  wrap(u.title,p('Objetivo · '+u.level,'<p>'+esc(u.goal)+'</p><p>'+esc(status(id))+'</p>'+u.theory.map(t=>'<p>'+esc(t)+'</p>').join(''))+p('Modelos bilingües',u.examples.map(([en,es])=>'<div class="example"><div><strong lang="en">'+esc(en)+'</strong><small>'+esc(es)+'</small></div>'+audioButton(en)+'</div>').join(''))+(id.startsWith('lex-')?p('Vocabulario y repaso',a('diccionario','Añadir expresiones desde el diccionario')+a('banco/repaso','Repasar las fichas guardadas')):'')+p('Practica','<p>Actividades controladas y producción con rúbricas. La escucha nueva usa síntesis del navegador; no se guarda el texto de producción libre. Las rúbricas no certifican dominio.</p>'+a('banco/'+id+'/all','Sesión completa · '+u.tasks.length)+skillsBank.filter(([k])=>bankSelection(u,k).length).map(([k,label])=>'<p>'+a('banco/'+id+'/'+k,label+' · '+bankSelection(u,k).length)+' '+esc(status(id,k))+'</p>').join('')+a('banco','Todos los módulos')));
 }
-export function bankProgress(){const x=bankStats(records());return p('Biblioteca de práctica','<p>'+x.attempted+' / '+x.total+' actividades distintas intentadas. Último intento correcto: '+x.controlledCorrect+' controladas; '+x.selfMet+' producciones autoevaluadas con criterios completos.</p>'+a('banco','Continuar practicando')+a('banco/adaptativo','Práctica adaptativa'));}
+export function bankProgress(){const x=bankStats(records());return p('Biblioteca de práctica','<p>'+x.attempted+' / '+x.total+' actividades distintas intentadas. Último intento correcto: '+x.controlledCorrect+' controladas; '+x.selfMet+' producciones autoevaluadas con criterios completos.</p>'+a('banco','Continuar practicando')+a('banco/itinerario','Itinerario MCER')+a('banco/adaptativo','Práctica adaptativa'));}
 
 function adaptiveHome(){
  wrap('Práctica adaptativa',p('Recuperación activa','<p>Selecciona un tramo y una competencia. Las recomendaciones priorizan errores anteriores, después aciertos antiguos y contenido sin intentar. El resultado se guarda en los mismos registros que la práctica original; repetir no crea nuevas actividades. No es una prueba de dominio MCER.</p><label for="adaptive-level">Tramo orientativo</label><select id="adaptive-level"><option value="all">Todos</option>'+levelsBank.map(l=>'<option>'+esc(l)+'</option>').join('')+'</select><label for="adaptive-skill">Competencia</label><select id="adaptive-skill"><option value="all">Todas</option>'+skillsBank.map(([k,label])=>'<option value="'+esc(k)+'">'+esc(label)+'</option>').join('')+'</select><label for="adaptive-mode">Selección</label><select id="adaptive-mode"><option value="mixed">Mixta: errores, repaso y nuevas</option><option value="retry">Errores anteriores</option><option value="review">Aciertos pendientes de repaso</option><option value="new">Sin intentar</option></select><p id="adaptive-count" role="status"></p><button class="btn primary" id="adaptive-start">Empezar hasta 12 actividades</button>')+p('Evidencias por competencia','<p>Los aciertos controlados y las producciones autoevaluadas se muestran por separado. Los totales son cobertura de práctica, no nivel certificado.</p><div id="adaptive-evidence"></div>')+a('banco','Todos los módulos'));
  const level=document.querySelector('#adaptive-level'),skill=document.querySelector('#adaptive-skill'),mode=document.querySelector('#adaptive-mode'),start=document.querySelector('#adaptive-start');
  let plan=[];
+ if(levelsBank.includes(state.level))level.value=state.level;
+ else level.value='Pre-A1';
  function draw(){
   const candidates=recoveryCandidates(bankUnits,records(),level.value,skill.value),counts=Object.fromEntries(['retry','review','new'].map(k=>[k,candidates.filter(x=>x.status===k).length]));
   plan=recoveryPlan(bankUnits,records(),level.value,skill.value,mode.value,12);
@@ -49,4 +53,21 @@ function adaptiveHome(){
  level.onchange=skill.onchange=mode.onchange=draw;
  start.onclick=()=>{if(!plan.length)return;runCurriculumPractice(plan.map(c=>c.task),'Recuperación activa','adaptive:'+level.value+':'+skill.value+':'+mode.value,'banco/adaptativo');};
  draw();
+}
+
+function pathHome(){
+ const labels={new:'Sin intentar',retry:'Por reforzar',correct:'Último intento correcto',self:'Criterios autoevaluados'};
+ const cards=cefrPath.map((stage,i)=>{
+  const evidence=stageEvidence(stage,bankUnits,records()),next=recommendStage(stage,bankUnits,records());
+  const unit=bankUnits.find(u=>u.id===next.id),checkpoint=result('checkpoint-'+stage.level);
+  const title=stage.level+(stage.level==='B1+'?' · consolidación':'');
+  const predecessor=i?'<p>Prerrequisito recomendado: practicar '+esc(cefrPath[i-1].level)+' y revisar su comprobación. No es un bloqueo.</p>':'<p>Sin prerrequisitos. Empieza por los datos personales y las palabras de uso inmediato.</p>';
+  return p(title,'<p>'+esc(stage.goal)+'</p>'+predecessor+
+   '<h3>Secuencia recomendada</h3><ol>'+stage.modules.map(id=>{const u=bankUnits.find(x=>x.id===id);return '<li><a href="#banco/'+esc(id)+'">'+esc(u.title)+'</a></li>';}).join('')+'</ol>'+
+   '<p><strong>Siguiente paso recomendado:</strong> '+esc(unit.title)+'</p>'+a('banco/'+next.id,'Continuar en '+stage.level)+
+   '<h3>Evidencias representativas</h3><ul>'+evidence.map(e=>'<li><strong>'+esc(evidenceLabels[e.skill])+'</strong>: '+esc(e.description)+' <small>('+esc(labels[e.status])+')</small> '+a('banco/'+e.unitId+'/'+e.taskSkill,'Practicar')+'</li>').join('')+'</ul>'+
+   '<h3>Transferencia al mundo del juego</h3>'+a(stage.transfer[0],stage.transfer[1])+
+   '<p>Comprobación: '+esc(checkpoint?(checkpoint.lastPassed?'última sesión con criterios alcanzados':'última sesión con criterios pendientes'):'sin sesión terminada')+'.</p>'+a('banco/checkpoint-'+stage.level,'Comprobación '+stage.level));
+ }).join('');
+ wrap('Itinerario MCER recomendado',p('Cómo utilizarlo','<p>Ruta orientativa desde Pre-A1 hasta B2. B1+ consolida B1. Practica los módulos en orden, revisa las dificultades y realiza la comprobación; puedes acceder libremente a cualquier tramo. Las evidencias son ejemplos, no una evaluación exhaustiva ni una certificación. Interacción simulada y producción autoevaluada requieren validación humana.</p>')+cards+a('banco','Biblioteca completa'));
 }

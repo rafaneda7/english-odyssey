@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {lessons,assessments} from '../dist/curriculum.js';
+import {createHash} from 'node:crypto';
+import {lessons,assessments,levels} from '../dist/curriculum.js';
 import {courses,practiceFor} from '../dist/academy/tense-courses.mjs';
 import {grammarCourses,grammarTasks} from '../dist/academy/grammar-courses.mjs';
 import {labTasks} from '../dist/academy/tense-lab-model.mjs';
@@ -30,6 +31,18 @@ const all=groups.flatMap(([source,tasks])=>tasks.map(t=>({...t,source})));
 for(const [source,tasks,min] of groups){assert.ok(tasks.length>=min,source+' fell below the retained baseline');}
 assert.ok(all.every(t=>typeof t.id==='string'&&t.id.length&&typeof t.prompt==='string'&&t.prompt.trim()));
 assert.equal(new Set(all.map(t=>t.id)).size,all.length,'Global task IDs must be unique');
+ // Frozen from the independently audited rc.1 ZIP, not the current working tree.
+const frozen=JSON.parse(readFileSync(new URL('../docs/CURRICULUM_ID_FREEZE.json',import.meta.url),'utf8'));
+const digest=value=>createHash('sha256').update(JSON.stringify(value),'utf8').digest('hex');
+const ids=all.map(t=>t.id).sort();
+assert.equal(ids.length,frozen.count,'Frozen curriculum count');
+assert.equal(digest(ids),frozen.idsSha256,'Frozen curriculum IDs changed; explicit approval required');
+const legacyKeys={completed:lessons.map(l=>l.id).sort(),attempts:lessons.map(l=>l.id).sort(),exam:levels.map(l=>l.id).sort(),review:lessons.flatMap(l=>l.words.map((_,i)=>l.id+'@'+i)).sort(),challenges:lessons.flatMap(l=>l.tasks.map((_,i)=>l.id+'@'+i)).sort(),skills:['choice','listen','write','read'].sort()};
+assert.equal(digest(legacyKeys),frozen.legacyKeysSha256,'Historical save keys changed');
+// Positional review/challenge keys must not silently refer to different legacy content.
+assert.equal(digest(lessons.map(l=>[l.id,l.words,l.tasks]).sort((a,b)=>a[0]<b[0]?-1:1)),frozen.legacyBindingsSha256,'Historical positional bindings changed');
+if(process.argv.includes('--ids'))console.log('FROZEN TASK IDS '+JSON.stringify(ids));
+console.log('PASS frozen curriculum IDs and historical save references: '+frozen.idsSha256);
 const normalize=v=>typeof v==='string'?v.normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim():JSON.stringify(v??'');
 const signature=t=>JSON.stringify([normalize(t.prompt),normalize(t.passage),normalize(t.audio),normalize(t.supportEs),normalize(t.answers??t.model)]);
 const seen=new Map(),duplicates=[];
@@ -38,8 +51,8 @@ const rows=groups.map(([source,tasks])=>({source,total:tasks.length,controlled:t
 const distinct=seen.size,goal=2400;
 const report={records:all.length,distinctExactContent:distinct,exactDuplicatePairs:duplicates,goal,remaining:Math.max(0,goal-distinct),controlled:rows.reduce((n,r)=>n+r.controlled,0),manual:rows.reduce((n,r)=>n+r.manual,0),sources:rows,libraryUnits:bankUnits.length,excluded:{legacyAssessmentQuestions:Object.values(assessments).flat().length,irregularVerbCards:irregularVerbs.length,newLexicalCards:bankLexicon.length,originalVocabularyCards:lessons.flatMap(l=>l.words).length,batchVocabularyCards:json('vocabulary.json').length}};
 console.log(JSON.stringify(report,null,2));
-assert.ok(all.length>=2400,'Comparable curriculum inventory fell below the 2,400-task target');
-assert.ok(distinct>=2400,'Distinct exact-content signatures fell below target');
+assert.equal(all.length,2400,'Frozen inventory must contain exactly 2,400 tasks');
+assert.equal(distinct,2400,'Frozen inventory must contain exactly 2,400 distinct signatures');
 assert.equal(duplicates.length,0,'Exact duplicate task signatures');
 console.log('PASS curriculum inventory: '+all.length+' task records, '+distinct+' exact-content signatures; '+duplicates.length+' exact duplicate pairs');
 

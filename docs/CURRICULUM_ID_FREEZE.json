@@ -1,0 +1,8 @@
+{
+  "sourceCommit": "b1cb47c285950d104997a942bfb638959f73d495",
+  "algorithm": "SHA-256 of UTF-8 JSON.stringify; sorted IDs using default JS sort",
+  "count": 2400,
+  "idsSha256": "981e55e41ce8d9cdfcb86dab20b281ddf6c1cf41d10faa53d6309fae550efb48",
+  "legacyKeysSha256": "05e1fd3a82dfb08cab7f57356e4cc967298cb9e317929fc123788046ec466e3a",
+  "legacyBindingsSha256": "9ba9f30657904bbd0dd821b2559b43f00b6680f096995ef61b58aae5d64f1520"
+}

@@ -5,7 +5,8 @@ import {state,save} from '../store.js';
 import {lessons as legacyLessons} from '../curriculum.js';
 import {audioButton} from '../sound.js';
 import {mountSpeakingRecorder,clearSpeakingRecorder} from './speaking-recorder.js';
-import {passAssessment,nextTaskRecord,nextReview,shuffledChoices} from './expansion-model.mjs';
+import {passAssessment,nextReview,shuffledChoices} from './expansion-model.mjs';
+import {writeScopedRecord,mergeTaskRecord} from '../learning/learning-records.mjs';
 import {assessActivity} from '../learning/assessment-engine.mjs';
 const ROOT='./curriculum/expansion/batch-01/';
 const ns='curriculumBatch01';
@@ -13,10 +14,7 @@ const object=v=>v&&typeof v==='object'&&!Array.isArray(v);
 const asObject=v=>object(v)?v:{};
 const read=(scope=ns)=>asObject(state.learning?.[scope]);
 function write(area,id,value,scope=ns){
- state.learning??={};const old=state.learning[scope];
- if(old!=null&&!object(old))throw Error('Registro curricular incompatible; restaura una copia anterior.');
- if(old?.[area]!=null&&!object(old[area]))throw Error('Registro curricular incompatible en '+area);
- state.learning[scope]={...old,[area]:{...asObject(old?.[area]),[id]:value}};
+ writeScopedRecord(state,scope,area,id,value);
  if(!save())throw Error('No se pudo persistir el resultado; exporta tu partida.');
 }
 const rec=(area,id,scope=ns)=>read(scope)[area]?.[id];
@@ -112,7 +110,7 @@ function run(tasks,title,sessionId,back,policy=null,quest=null,scope=ns){
   const record=(ok,manualMode)=>{
    if(manualMode){totals.manualTotal++;if(ok)totals.manualMet++;}else{totals.autoTotal++;if(ok)totals.autoCorrect++;}
    if(checkpoint){const s=skillResults[t.skill]??={total:0,met:0,manual:manualMode};s.total++;if(ok)s.met++;}
-   let warning='';try{setRecord('tasks',t.id,nextTaskRecord(getRecord('tasks',t.id),ok,manualMode));}catch(e){warning='<p role="alert">'+esc(e.message)+'</p>';}
+   let warning='';try{setRecord('tasks',t.id,mergeTaskRecord(getRecord('tasks',t.id),ok,manualMode));}catch(e){warning='<p role="alert">'+esc(e.message)+'</p>';}
    return warning;
   };
   const showNext=html=>{feedback.innerHTML=html+'<button class="btn primary" id="batch-next">'+(index===tasks.length-1?'Ver resultado':'Continuar')+'</button>';const b=document.querySelector('#batch-next'),summary=feedback.querySelector('.feedback strong');if(summary){summary.tabIndex=-1;summary.focus();}else b.focus();b.onclick=()=>{if(b.disabled)return;b.disabled=true;advance();};};

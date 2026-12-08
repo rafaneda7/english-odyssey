@@ -17,7 +17,7 @@ export function tenseLabs(mode='',tense=''){
  wrap(current[1],panel('Sesión de práctica','<p>'+esc(current[2])+'</p><label for="tense-lab-filter">Filtrar por tiempo verbal</label><select id="tense-lab-filter"><option value="">Todos los tiempos disponibles</option>'+allowed.map(c=>'<option value="'+esc(c.id)+'"'+(chosen===c.id?' selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select><p>'+tasks.length+' actividades · '+esc(status(mode,chosen))+'</p><p>En escritura, utiliza formas completas sin contracciones. La corrección utiliza el motor de respuestas controladas, no un corrector general de inglés.</p><button class="btn primary" id="tense-lab-start">Empezar práctica</button>'+a('tense-labs','Todos los laboratorios')));
  document.querySelector('#tense-lab-filter').onchange=e=>{location.hash='tense-labs/'+mode+(e.target.value?'/'+e.target.value:'');};
  const route='tense-labs/'+mode+(chosen?'/'+chosen:'');
- document.querySelector('#tense-lab-start').onclick=()=>exercise(tasks,{label:current[1],back:route,practice:true,onFinish:(right,total)=>{
+ document.querySelector('#tense-lab-start').onclick=()=>exercise(tasks,{activitySource:'tenseLabs',label:current[1],back:route,practice:true,onFinish:(right,total)=>{
  const pct=Math.round(right*100/total),old=state.learning?.tenseLabs;
  if(old!=null&&(typeof old!=='object'||Array.isArray(old))){toast('Registro de laboratorios incompatible. No se sobrescribió.');return pct;}
  state.learning??={};const key=labKey(mode,chosen);state.learning.tenseLabs={...old,[key]:nextTenseResult(old?.[key],right,total)};save();return pct;},next:()=>route});

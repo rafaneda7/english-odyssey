@@ -2,6 +2,7 @@ import {unifiedDictionary} from './academy/vocabulary.js';
 import {levels,lessons,assessments} from './curriculum.js';
 import {esc,icon,main,go,toast,bar,crumb} from './common.js';
 import {assessActivity} from './learning/assessment-engine.mjs';
+import {legacyActivityId,recordActivityEvidence} from './learning/learning-records.mjs';
 import {state,save,dueCards,markCard,finishLesson,addReview} from './store.js';
 import {audioButton,silence} from './sound.js';
 const names=['Primeros pasos','Fundamentos','Vida cotidiana','Historias y opiniones','Conversaciones avanzadas','Argumentación y matices'];
@@ -65,7 +66,7 @@ export function difficulty(task) {
   return state.learning?.challenges?.[key] ?? state.challenges?.[key] ?? 0;
 }
 
-export function recordAnswer(task, correct, kind = task.kind) {
+export function recordAnswer(task, correct, kind = task.kind, activitySource) {
   state.skills ??= {};
   const skill = state.skills[kind] ??= {right: 0, total: 0};
   skill.total += 1;
@@ -78,7 +79,12 @@ export function recordAnswer(task, correct, kind = task.kind) {
     if (count > 0) challenges[key] = Math.min(100, count);
     else delete challenges[key];
   }
-  save();
+  let warning='';
+  try {
+    if(key){const i=key.lastIndexOf('@');recordActivityEvidence(state,legacyActivityId(key.slice(0,i),Number(key.slice(i+1))),'legacy',correct);}
+    else if(activitySource&&task.id)recordActivityEvidence(state,task.id,activitySource,correct);
+  } catch(error) {warning=error.message;}
+  if(save()&&warning)toast(warning);
 }
 
 export function skillSummary() {
@@ -162,7 +168,7 @@ export function exercise(tasks, opt) {
       const ok = assessActivity(task,answer,'legacy-normalized').met;
       if (ok) correct++;
       else mistakes.push(task);
-      recordAnswer(task, ok);
+      recordAnswer(task, ok, task.kind, opt.activitySource);
       form.querySelectorAll('input,button').forEach(control => control.disabled = true);
       const feedback = document.querySelector('#feedback');
       feedback.innerHTML = '<div class="feedback ' + (ok ? 'good' : 'retry') + '"><strong>' +
@@ -204,7 +210,7 @@ export function exercise(tasks, opt) {
     document.querySelector('#again').onclick = () => exercise(tasks, opt);
     if (mistakes.length) document.querySelector('#retry-missed').onclick = () => exercise(mistakes, {
       label: 'Repaso · ' + opt.label.replace(/^Repaso · /, ''), back: opt.back, backLabel: opt.backLabel,
-      practice: true, onFinish: (right, total) => Math.round(right * 100 / total), next: () => opt.back
+      practice: true, activitySource: opt.activitySource, onFinish: (right, total) => Math.round(right * 100 / total), next: () => opt.back
     });
   }
   draw();

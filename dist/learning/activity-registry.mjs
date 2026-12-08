@@ -10,13 +10,13 @@ import {bankUnits,levelsBank} from '../academy/bank-model.mjs';
 import {cefrPath} from '../academy/cefr-path.mjs';
 import {evidenceRegister} from '../academy/cefr-coverage.mjs';
 import {loadBatchJson} from '../academy/batch-data.mjs';
+import {legacyActivityId,legacyActivityKey} from './learning-records.mjs';
+export {legacyActivityId,legacyActivityKey};
 
 export const sourceCounts=Object.freeze({legacy:56,batch01:114,grammar:137,tenses:117,tenseLabs:87,everyday:48,bank:1823,sideQuests:18});
 const levelOf=value=>levelsBank.includes(value)?value:null;
 const skillOf=t=>t.skill??(t.kind==='listen'?'listening':t.kind==='read'?'reading':null);
 const freezeList=value=>Array.isArray(value)?Object.freeze([...value]):null;
-export const legacyActivityId=(lessonId,index)=>'inventory-legacy-'+lessonId+'-'+index;
-export const legacyActivityKey=(lessonId,index)=>lessonId+'@'+index;
 export async function buildActivityRegistry(readJson=loadBatchJson){
  const index=new Map(),legacyKeys=new Map(),counts=Object.fromEntries(Object.keys(sourceCounts).map(k=>[k,0]));
  const refs=new Map(evidenceRegister(cefrPath,bankUnits).map(e=>[e.id,e]));

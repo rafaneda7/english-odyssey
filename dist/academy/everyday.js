@@ -5,7 +5,7 @@ import {audioButton} from '../sound.js';
 import {scenes} from './everyday-data.mjs';
 import {skills,controlledTasks,productionTask,evaluateProduction} from './everyday-model.mjs';
 import {readTenseResult,nextTenseResult} from './tense-progress.mjs';
-import {nextTaskRecord} from './expansion-model.mjs';
+import {writeScopedRecord,mergeTaskRecord} from '../learning/learning-records.mjs';
 const a=(route,label)=>'<a class="btn outline" href="#'+esc(route)+'">'+esc(label)+'</a>';
 const p=(title,body)=>'<section class="panel"><h2>'+esc(title)+'</h2>'+body+'</section>';
 const obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
@@ -13,9 +13,8 @@ const records=()=>obj(state.learning?.everyday)?state.learning.everyday:{};
 const session=(scene,skill)=>readTenseResult(records().sessions?.[scene.id+':'+skill]);
 const summary=(scene,skill)=>{const r=session(scene,skill);return r?'Última '+r.last+' % · Mejor '+r.best+' %':'Sin práctica terminada';};
 function persist(area,key,value){
- const old=state.learning?.everyday;
- if((old!=null&&!obj(old))||(old?.[area]!=null&&!obj(old[area]))){toast('Registro incompatible: no se sobrescribió.');return false;}
- state.learning??={};state.learning.everyday={...old,[area]:{...old?.[area],[key]:value}};return save();
+ try{writeScopedRecord(state,'everyday',area,key,value);}catch{toast('Registro incompatible: no se sobrescribió.');return false;}
+ return save();
 }
 function wrap(title,body){main().innerHTML='<div class="page-wrap thematic-academy">'+crumb(title,'Everyday English','everyday')+'<div class="page-heading"><div class="eyebrow">Everyday English</div><h1>'+esc(title)+'</h1></div>'+body+'</div>';}
 const bilingual=rows=>rows.map(([en,es])=>'<div class="example"><div><strong lang="en">'+esc(en)+'</strong><small>'+esc(es)+'</small></div>'+audioButton(en)+'</div>').join('');
@@ -30,7 +29,7 @@ export function everyday(id='',mode=''){
  if(current){
   const tasks=controlledTasks(scene,mode),task=productionTask(scene,mode);
   wrap(scene.title+' · '+current[1],p('Objetivo','<p>'+esc(scene.goal)+'</p>'+(tasks.length?'<p>'+tasks.length+' preguntas controladas · '+esc(summary(scene,mode))+'</p><button class="btn primary" id="everyday-start">Empezar práctica</button>':'')+(task?a('everyday/'+scene.id+'/'+(mode==='writing'?'write-production':'speak-production'),'Producción abierta con rúbrica'):'')+a('everyday/'+scene.id,'Modelo y expresiones')+(mode==='speaking'?a('taller/oral/A1','Taller oral existente con grabación opcional'):'')+(mode==='listening'?'<p>Escucha a velocidad normal o lenta. Si no hay voz disponible, no interpretes una prueba fallida como falta de comprensión.</p>':'')));
-  if(tasks.length)document.querySelector('#everyday-start').onclick=()=>exercise(tasks,{label:scene.title+' · '+current[1],back:'everyday/'+scene.id+'/'+mode,practice:true,onFinish:(n,total)=>{const r=nextTenseResult(session(scene,mode),n,total);persist('sessions',scene.id+':'+mode,r);return r.last;},next:()=> 'everyday/'+scene.id+'/'+mode});
+  if(tasks.length)document.querySelector('#everyday-start').onclick=()=>exercise(tasks,{activitySource:'everyday',label:scene.title+' · '+current[1],back:'everyday/'+scene.id+'/'+mode,practice:true,onFinish:(n,total)=>{const r=nextTenseResult(session(scene,mode),n,total);persist('sessions',scene.id+':'+mode,r);return r.last;},next:()=> 'everyday/'+scene.id+'/'+mode});
   return;
  }
  wrap(scene.title,p('Situación','<p>'+esc(scene.context)+'</p><p>'+esc(scene.goal)+'</p>')+p('Diálogo modelo',bilingual(scene.dialogue))+p('Expresiones útiles',bilingual(scene.phrases))+p('Practica las cuatro competencias',skills.map(([k,label])=>a('everyday/'+scene.id+'/'+k,label)).join('')+a('everyday','Todas las escenas')));
@@ -42,7 +41,7 @@ function production(scene,skill){
  attempt.onsubmit=e=>{e.preventDefault();if(done||attempt.dataset.revealed)return;if(skill==='writing'&&!document.querySelector('#everyday-text').value.trim()){toast('Escribe tu intento antes de ver el modelo.');return;}
  attempt.dataset.revealed='yes';attempt.querySelectorAll('textarea,input,button').forEach(el=>el.disabled=true);
  slot.innerHTML='<h3>Modelo de referencia</h3><p lang="en">'+esc(task.model)+'</p>'+audioButton(task.model)+'<form id="everyday-score"><p>Marca solo los criterios que realmente cumple tu intento. Puedes pedir a otra persona que lo revise.</p>'+task.rubric.map((c,i)=>'<label><input type="checkbox" name="criterion" value="'+i+'"> '+esc(c.criterion)+'</label>').join('')+'<button class="btn primary" type="submit">Guardar autoevaluación</button></form>';
- const form=document.querySelector('#everyday-score');form.onsubmit=ev=>{ev.preventDefault();if(done)return;done=true;const r=evaluateProduction(task,new FormData(form).getAll('criterion').map(Number));const ok=persist('rubrics',task.id,{...nextTaskRecord(old,r.met,true),points:r.points,max:r.max});slot.innerHTML='<div class="feedback '+(r.met?'good':'retry')+'" role="status"><strong>Autoevaluación: '+r.points+' / '+r.max+'</strong><p>'+(r.met?'Has declarado cumplir todos los criterios.':'Revisa el modelo y vuelve a practicar los criterios pendientes.')+'</p><p>'+(ok?'Resultado guardado.':'Resultado no guardado.')+'</p></div>'+a(back,'Volver')+a('everyday/'+scene.id+(skill==='writing'?'/write-production':'/speak-production'),'Repetir');};
+ const form=document.querySelector('#everyday-score');form.onsubmit=ev=>{ev.preventDefault();if(done)return;done=true;const r=evaluateProduction(task,new FormData(form).getAll('criterion').map(Number));const ok=persist('rubrics',task.id,{...mergeTaskRecord(old,r.met,true),points:r.points,max:r.max});slot.innerHTML='<div class="feedback '+(r.met?'good':'retry')+'" role="status"><strong>Autoevaluación: '+r.points+' / '+r.max+'</strong><p>'+(r.met?'Has declarado cumplir todos los criterios.':'Revisa el modelo y vuelve a practicar los criterios pendientes.')+'</p><p>'+(ok?'Resultado guardado.':'Resultado no guardado.')+'</p></div>'+a(back,'Volver')+a('everyday/'+scene.id+(skill==='writing'?'/write-production':'/speak-production'),'Repetir');};
  };
 }
 export function everydayProgress(){

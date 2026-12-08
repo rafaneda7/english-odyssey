@@ -16,7 +16,7 @@ export const supplementaryEvidence=[
  ['A2','production-travel-problems-p1','Online conversation and discussion','Responder al alojamiento sobre una llegada tardía.','guided'],
  ['A2','production-travel-problems-p8','Compensating','Reformular una ruta que no se ha entendido.','guided'],
  ['A2','dialogue-hotel-issue-s1','Obtaining goods and services','Comunicar una incidencia de alojamiento.','guided'],
- ['B1','dialogue-shift-briefing-s1','Asking for clarification','Pedir aclaración sobre el orden de tareas.','guided'],
+ ['B1','production-team-handover-p6','Asking for clarification','Pedir aclaración sobre responsable y fecha.','guided'],
  ['B1','skills-job-experience-p2','Interviewing and being interviewed','Responder con situación, acción y resultado.','guided'],
  ['B1','production-team-handover-p2','Online conversation and discussion','Pedir información en un hilo de trabajo simulado.','guided'],
  ['B1','culture-nature-trail-w1','Relaying specific information in writing','Comunicar cambios y precauciones de una ruta.','self'],

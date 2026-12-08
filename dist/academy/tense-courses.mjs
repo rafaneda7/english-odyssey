@@ -1435,11 +1435,11 @@ export const courses=[
         "Know de estado favorece el perfecto simple."
       ],
       [
-        "Had they been working all day? — No, ___.",
-        "they hadn't",
-        "they weren't",
-        "they didn't",
-        "Se responde con had not."
+        "Al llegar al taller viste que tenía las manos manchadas de pintura. Elige la explicación que destaca la actividad previa en desarrollo sin afirmar que terminó.",
+        "He had been painting the shelves.",
+        "He had painted all the shelves.",
+        "He was about to paint the shelves.",
+        "Had been painting describe un proceso anterior que explica el estado observado, sin afirmar que todas las estanterías estuvieran terminadas."
       ]
     ]
   },
@@ -1551,11 +1551,11 @@ export const courses=[
         "Know es un estado en este contexto."
       ],
       [
-        "Will they have been studying for a year by June? — Yes, ___.",
-        "they will",
-        "they have",
-        "they are",
-        "Respuesta corta con will."
+        "La inspección comienza a las nueve. ¿Qué pregunta solicita la duración acumulada de la inspección hasta el mediodía?",
+        "How long will they have been inspecting the building by noon?",
+        "When will they start inspecting the building?",
+        "How many rooms will they have inspected by noon?",
+        "How long + will + sujeto + have been + -ing pregunta por la duración acumulada hasta una referencia futura; how many pregunta por resultados cuantificados."
       ]
     ]
   }

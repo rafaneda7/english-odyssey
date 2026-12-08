@@ -51,14 +51,14 @@ export const questSpecs=[
       ],
       [
         "listen",
-        "Escucha el nombre deletreado por Lina y elige la ficha correcta.",
-        "Mira",
+        "Escucha el alias que deletrea Lina. En la ficha pone M-I-L-A. ¿Qué letra debe ocupar la tercera posición?",
+        "R",
         [
-          "Mira",
-          "Mila",
-          "Nira"
+          "R",
+          "L",
+          "N"
         ],
-        "R distingue Mira de Mila.",
+        "M-I-R-A tiene R en la tercera posición. Así localizas el error antes de escribir la corrección completa.",
         "M. I. R. A."
       ],
       [

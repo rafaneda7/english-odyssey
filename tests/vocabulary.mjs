@@ -17,10 +17,10 @@ assert.equal(searchVocabulary([test],'te').length,1);
 console.log('PASS unified vocabulary: '+groups.length+' distinct pairs, 107 source records and stable review identities');
 
 import {bankLexicon} from '../dist/academy/bank-lexicon.mjs';
-assert.equal(bankLexicon.length,264);assert.equal(new Set(bankLexicon.map(w=>w.id)).size,264);assert.equal(new Set(bankLexicon.map(pairKey)).size,264);
-const combined=mergeVocabulary(lessons,batch,bankLexicon);assert.equal(combined.flatMap(g=>g.entries).length,371);
-assert.equal(combined.length,371);assert.equal(searchVocabulary(combined,'armario ropero','bank').length,1);
+assert.equal(bankLexicon.length,384);assert.equal(new Set(bankLexicon.map(w=>w.id)).size,384);assert.equal(new Set(bankLexicon.map(pairKey)).size,384);
+const combined=mergeVocabulary(lessons,batch,bankLexicon);assert.equal(combined.flatMap(g=>g.entries).length,491);
+assert.equal(combined.length,491);assert.equal(searchVocabulary(combined,'armario ropero','bank').length,1);
 const newGroup=searchVocabulary(combined,'armario ropero','bank')[0];const newTarget=reviewTarget(newGroup).target;assert.equal(newTarget.source,'bank');
 assert.equal(reviewTarget(newGroup,{}, {},{[newTarget.id]:{box:2,due:123}}).active.length,1);
 assert.ok(bankLexicon.every(w=>w.example&&w.exampleEs&&w.why&&!w.example.includes('___')));
-console.log('PASS 371 distinct bilingual entries, 264 library cards and independent review store');
+console.log('PASS 491 distinct bilingual entries, 384 library cards and independent review store');

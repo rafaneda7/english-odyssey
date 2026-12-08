@@ -1,3 +1,4 @@
+import {finalLexicalPacks} from './bank-lexicon-final-data.mjs';
 import {extraLexicalPacks} from './bank-lexicon-extra-data.mjs';
 // Original contextual clozes and bilingual cards; stable keys by pack and row.
 const originalLexicalPacks=[
@@ -1203,4 +1204,4 @@ const originalLexicalPacks=[
   ]
 ];
 
-export const lexicalPacks=[...originalLexicalPacks,...extraLexicalPacks];
+export const lexicalPacks=[...originalLexicalPacks,...extraLexicalPacks,...finalLexicalPacks];

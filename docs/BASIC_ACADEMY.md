@@ -143,3 +143,7 @@ All guided speaking tasks in the rich runner now offer an opt-in MediaRecorder c
 ## Culture and daily-life comprehension
 
 18 modules and 216 additional authored tasks: 72 reading, 72 listening, 36 language-in-context, 36 open productions. Fictional notices, timetables, animal shelter, events, travel and community activities, oral history, music, heritage, literary interpretation, urban design and scientific communication. Independent listening passages, explicit textual evidence and reference productions. Reuses the existing runner, unchanged old IDs and saves. No synthetic question multiplication.
+
+## Expanded thematic lexicon
+
+15 additional packs, 120 original context-based activities and cards: animals, personal belongings, position words, urban services, clothing, ingredients, sports, household repairs, landmarks, creative arts, nature, emotional nuance, collaboration idioms, literary analysis and media literacy. Previous cards and review IDs remain unchanged. The dictionary incorporates the additional records through its existing merge function. Cards are not separately counted toward the activity target.

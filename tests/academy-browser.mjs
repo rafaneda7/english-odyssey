@@ -29,6 +29,7 @@ try{
  async function route(hash,selector){
   console.log('ROUTE',hash);await page.goto(base+'index.html#'+hash);try{await page.locator(selector).first().waitFor({state:'visible',timeout:12000});}catch(e){console.error('ROUTE DIAGNOSTIC',JSON.stringify({url:page.url(),errors,body:(await page.locator('body').innerText()).slice(0,2000)}));throw e;}
  }
+ await route('pilares','#pillar-results');
  await route('tense-labs/identifier/present-simple','#tense-lab-start');
  const old=await stored();
  await page.locator('#tense-lab-start').click();

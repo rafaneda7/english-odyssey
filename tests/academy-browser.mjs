@@ -77,7 +77,9 @@ try{
  assert.equal((await stored()).learning.curriculumBank.tasks['checkpoint-Pre-A1-r1'].last,true);
  // Deliberately miss both reading items, then meet the other criteria.
  // Historical global threshold remains, but the diagnostic must flag reading.
- await route('banco/checkpoint-Pre-A1/all','#batch-form');
+ await route('banco/checkpoint-Pre-A1','#batch-form, .thematic-academy');
+ await page.getByText('Iniciar comprobación',{exact:true}).click();
+ await page.locator('#batch-form button[type=submit]:enabled').waitFor();
  for(const answer of ['9','Box A','Twelve','On the chair','am','boxes','door','an']){
   await page.locator('#batch-form input[type=radio]').filter({}).first().waitFor();
   await page.locator('#batch-form input[type=radio]').evaluateAll((els,answer)=>{const el=els.find(x=>x.value===answer);if(!el)throw Error('Missing option '+answer);el.click();},answer);

@@ -1,0 +1,179 @@
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFile,stat} from 'node:fs/promises';
+import {resolve,extname,sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
+import {runInNewContext} from 'node:vm';
+import {chromium} from 'playwright';
+const root=fileURLToPath(new URL('../dist/',import.meta.url));
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webp':'image/webp','.png':'image/png','.mp3':'audio/mpeg','.svg':'image/svg+xml'};
+const manifest={self:{}};
+runInNewContext(await readFile(resolve(root,'offline-assets.js'),'utf8'),manifest);
+const {EO_OFFLINE_VERSION:version,EO_OFFLINE_ASSETS:assets,EO_OFFLINE_HASHES:hashes}=manifest.self;
+let revision=1,failedPath='',corruptPath='';
+const marker='<!-- QA version two -->';
+const html=await readFile(resolve(root,'index.html'),'utf8');
+const updatedHtml=html+marker;
+const hash=x=>createHash('sha256').update(x).digest('hex');
+const revisedHashes=Array.from(hashes??[]);revisedHashes[assets.indexOf('index.html')]=hash(updatedHtml);
+const syntheticVersion=version+'-qa-v2';
+const server=createServer(async(req,res)=>{
+ try{
+  const path=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname));
+  if(path!==resolve(root)&&!path.startsWith(resolve(root)+sep)){res.writeHead(403);res.end();return;}
+  const file=(await stat(path)).isDirectory()?resolve(path,'index.html'):path;
+  const relative=file.slice(root.length);
+  if(relative===failedPath){res.writeHead(503);res.end('QA interrupted download');return;}
+  let bytes=await readFile(file);
+  if(revision===2&&relative==='offline-assets.js')bytes=Buffer.from('self.EO_OFFLINE_VERSION='+JSON.stringify(syntheticVersion)+';self.EO_OFFLINE_ASSETS='+JSON.stringify(assets)+';self.EO_OFFLINE_HASHES='+JSON.stringify(revisedHashes)+';');
+  if(revision===2&&relative==='index.html')bytes=Buffer.from(updatedHtml);
+  if(relative===corruptPath)bytes=Buffer.concat([bytes,Buffer.from('QA unexpected asset bytes')]);
+  res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream','Content-Length':bytes.length,'Cache-Control':'no-store'});res.end(bytes);
+ }catch{res.writeHead(404);res.end();}
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const base='http://127.0.0.1:'+server.address().port+'/';
+const axePath=fileURLToPath(new URL('../node_modules/axe-core/axe.min.js',import.meta.url));
+const routes=[
+ ['inicio','.hero'],['academia','.thematic-academy'],['academia/path','.thematic-academy'],['academia/Pre-A1','.lesson-list'],
+ ['fundamentos','.thematic-academy'],['gramatica','.thematic-academy'],['tiempos','.thematic-academy'],['tiempo/past-simple','#tense-practice'],
+ ['practica','.thematic-academy'],['evaluaciones','.thematic-academy'],['pilares','#pillar-results'],['conjugador','#conjugation-form'],
+ ['tense-labs','.thematic-academy'],['irregulares','#verb-results'],['everyday','.thematic-academy'],['expansion','.thematic-academy'],
+ ['expansion/vocabulario','#batch-search'],['banco','.lab-grid'],['banco/itinerario','.thematic-academy'],['banco/adaptativo','#adaptive-start'],
+ ['banco/skills-register/reading','#batch-form'],['banco/skills-name-badge/writing','#manual-text'],
+ ['banco/dialogue-gate-check/listening','#batch-form'],['banco/pronunciation-short-long-i/speaking','#speaking-recorder'],
+ ['banco/checkpoint-Pre-A1','.thematic-academy'],['leccion/first-hello','.lesson-panel'],['prueba/Pre-A1','#answer'],
+ ['escucha','#answer'],['taller/gramatica/Pre-A1','#answer'],['taller/escritura/Pre-A1','#reading-form'],
+ ['taller/arena/Pre-A1','#answer'],['taller/oral/Pre-A1','#record'],['repaso','.page-wrap'],
+ ['diccionario','#search'],['atlas','.region-cards'],['expedicion/A1','.expedition'],['aventura','#field'],['progreso','#offline-prepare']
+];
+const key='englishOdyssey.save.v1';
+const seed={version:1,name:'Phase 04 QA',locale:'gb',level:'Pre-A1',quest:4,completed:{'first-hello':100},review:{'first-hello@0':{box:1,due:0}},learning:{foreign:{keep:42}}};
+let browser;
+try{
+ browser=await chromium.launch({headless:true});
+ const ctx=await browser.newContext({viewport:{width:320,height:640},reducedMotion:'reduce'});
+ await ctx.addInitScript(({key,seed})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(seed));},{key,seed});
+ const page=await ctx.newPage(),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ let serial=0;
+ async function visit(route,selector){
+  await page.goto(base+'index.html?audit='+serial+++'#'+route);
+  await page.locator(selector).first().waitFor({timeout:15000});
+  await page.waitForFunction(()=>!document.querySelector('main')?.textContent.includes('Cargando contenido…')&&!document.querySelector('main')?.textContent.includes('Abriendo el currículo…'));
+  assert.ok(!(await page.locator('main').innerText()).includes('Recurso no disponible'),route);
+ }
+ async function scan(route){
+  if(!await page.evaluate(()=>!!window.axe))await page.addScriptTag({path:axePath});
+  const result=await page.evaluate(async()=>{
+   const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});
+   return {violations:r.violations.map(v=>({id:v.id,count:v.nodes.length,examples:v.nodes.slice(0,5).map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:r.incomplete.map(v=>({id:v.id,count:v.nodes.length,targets:v.nodes.map(n=>n.target)})),passes:r.passes.length};
+  });
+  console.log('PHASE04 AXE '+JSON.stringify({route,...result}));return {route,...result};
+ }
+ const audits=[];
+ for(const [route,selector] of routes){
+  await visit(route,selector);
+  const fit=await page.evaluate(()=>({w:innerWidth,scroll:document.documentElement.scrollWidth}));
+  assert.ok(fit.scroll<=fit.w+1,route+' at 320px '+JSON.stringify(fit));
+  audits.push(await scan(route));
+ }
+ await visit('inicio','.hero');
+ await page.locator('#profile').focus();await page.keyboard.press('Enter');
+ assert.equal(await page.locator('#modal').getAttribute('aria-labelledby'),'dialog-title');
+ for(let i=0;i<8;i++){await page.keyboard.press('Tab');assert.ok(await page.evaluate(()=>document.querySelector('#modal').contains(document.activeElement)));}
+ await page.keyboard.press('Escape');
+ assert.equal(await page.evaluate(()=>document.activeElement.id),'profile');
+ await page.keyboard.press('Enter');audits.push(await scan('profile-dialog'));
+ await page.locator('#nick').fill('Phase 04 QA');await page.locator('#profile-form button[type=submit]').click();
+ assert.equal(await page.evaluate(()=>document.activeElement.id),'profile');
+ await visit('aventura','#field');await page.locator('.location-list [data-place="lina"]').click();await page.locator('#modal[open]').waitFor();
+ audits.push(await scan('game-dialog'));
+ await page.keyboard.press('Escape');
+ console.log('PASS dialog keyboard trap, Escape, profile focus after save and game dialog');
+ const dimensions=[[640,400,'200%-equivalent reflow'],[320,256,'400%-equivalent reflow'],[844,390,'landscape'],[320,640,'small mobile']];
+ for(const [width,height,label] of dimensions){
+  await page.setViewportSize({width,height});
+  for(const [route,selector] of [['inicio','.hero'],['academia/path','.thematic-academy'],['banco/itinerario','.thematic-academy'],['banco/skills-register/reading','#batch-form'],['progreso','#offline-prepare'],['aventura','#field']]){
+   await visit(route,selector);const fit=await page.evaluate(()=>({w:innerWidth,scroll:document.documentElement.scrollWidth}));assert.ok(fit.scroll<=fit.w+1,route+' '+label+' '+JSON.stringify(fit));
+  }
+  await visit('inicio','.hero');await page.locator('#profile').click();const rect=await page.locator('#modal').boundingBox();assert.ok(rect.y>=-1&&rect.y+rect.height<=height+1,label+' dialog');
+  await page.keyboard.press('Escape');
+  console.log('PASS reflow '+label+' '+width+'x'+height+' (viewport equivalence, not physical browser zoom)');
+ }
+ await page.emulateMedia({forcedColors:'active'});await visit('inicio','.hero');await page.locator('#profile').focus();assert.ok(await page.locator('#profile').evaluate(e=>getComputedStyle(e).outlineStyle!=='none'));
+ await page.emulateMedia({forcedColors:'none'});
+ assert.deepEqual(errors,[]);
+ await ctx.close();
+ console.log('PHASE04 AXE SUMMARY '+JSON.stringify({routes:audits.length,violations:audits.reduce((n,a)=>n+a.violations.reduce((m,v)=>m+v.count,0),0),incomplete:audits.reduce((n,a)=>n+a.incomplete.reduce((m,v)=>m+v.count,0),0),findings:audits.filter(a=>a.violations.length).map(a=>({route:a.route,violations:a.violations.map(v=>({id:v.id,count:v.count}))}))}));
+ // Cold load under explicit CDP network throttling, no service worker.
+ const slow=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}),slowPage=await slow.newPage();
+ const cdp=await slow.newCDPSession(slowPage);
+ await cdp.send('Network.enable');await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});
+ await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:200000,uploadThroughput:93750,connectionType:'cellular3g'});
+ await slowPage.goto(base+'index.html#inicio',{timeout:120000});
+ await slowPage.locator('.hero').waitFor();
+ const sample=await slowPage.evaluate(()=>({dcl:Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd),load:Math.round(performance.getEntriesByType('navigation')[0].loadEventEnd),resources:performance.getEntriesByType('resource').length,decodedBytes:performance.getEntriesByType('resource').reduce((n,e)=>n+e.decodedBodySize,0),audioRequests:performance.getEntriesByType('resource').filter(e=>e.name.endsWith('.mp3')).length,bankRequests:performance.getEntriesByType('resource').filter(e=>e.name.endsWith('/academy/bank-model.mjs')).length}));
+ assert.equal(sample.audioRequests,0);assert.equal(sample.bankRequests,0);
+ console.log('PHASE04 SLOW NETWORK '+JSON.stringify({latencyMs:150,downloadBps:200000,uploadBps:93750,...sample}));
+ await slow.close();
+ // True service-worker lifecycle with two synthetic deployment versions.
+ const offline=await browser.newContext();
+ await offline.addInitScript(({key,seed})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(seed));},{key,seed});
+ const oldPage=await offline.newPage();
+ await oldPage.goto(base+'index.html#progreso');await oldPage.locator('#offline-prepare').waitFor();
+ await oldPage.locator('#offline-prepare').click();
+ await oldPage.getByText('Paquete offline preparado:',{exact:false}).waitFor({timeout:90000});
+ await oldPage.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ const keys=p=>p.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('english-odyssey-offline:')));
+ const oldKeys=await keys(oldPage);assert.equal(oldKeys.length,1);assert.ok(oldKeys[0].endsWith(version));
+ const saveBefore=await oldPage.evaluate(key=>localStorage.getItem(key),key);
+ revision=2;failedPath='art/book.webp';
+ async function tryUpdate(p){
+  return p.evaluate(async()=>{
+   const reg=await navigator.serviceWorker.getRegistration();
+   await reg.update();
+   const w=reg.installing||reg.waiting;
+   if(!w)return 'no-worker';
+   return new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>reject(Error('Update timeout')),60000);
+    const check=()=>{if(['installed','redundant','activated'].includes(w.state)){clearTimeout(timer);w.removeEventListener('statechange',check);resolve(w.state);}};
+    w.addEventListener('statechange',check);check();
+   });
+  });
+ }
+ assert.equal(await tryUpdate(oldPage),'redundant');
+ await oldPage.waitForFunction(async v=>(await caches.keys()).filter(k=>k.startsWith('english-odyssey-offline:')).every(k=>k.endsWith(v)),version);
+ assert.deepEqual(await keys(oldPage),oldKeys);
+ failedPath='';corruptPath='art/book.webp';
+ assert.equal(await tryUpdate(oldPage),'redundant');
+ await oldPage.waitForFunction(async v=>(await caches.keys()).filter(k=>k.startsWith('english-odyssey-offline:')).every(k=>k.endsWith(v)),version);
+ corruptPath='';
+ const status=await tryUpdate(oldPage);assert.equal(status,'installed');
+ await oldPage.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration()).waiting);
+ const during=await keys(oldPage);assert.equal(during.length,2);
+ const second=await offline.newPage();await second.goto(base+'index.html#inicio');
+ assert.equal(await second.evaluate(async()=> (await(await fetch('./index.html')).text()).includes('QA version two')),false,'Old client must keep old release');
+ // Missing old resource cannot be silently replaced by newer bytes.
+ await oldPage.evaluate(async k=>{await (await caches.open(k)).delete(new URL('index.html',location.href));},oldKeys[0]);
+ assert.equal(await oldPage.evaluate(async()=> (await fetch('./index.html')).status),503);
+ // Restore old shell for its remaining clients in the test only, then close both.
+ revision=1;
+ assert.equal(await oldPage.evaluate(async()=> (await fetch('./index.html')).status),200);
+ revision=2;
+ assert.equal(await oldPage.evaluate(key=>localStorage.getItem(key),key),saveBefore);
+ await second.close();await oldPage.close();
+ const newPage=await offline.newPage();await newPage.goto(base+'index.html#progreso');
+ await newPage.waitForFunction(async v=>(await caches.keys()).some(k=>k.endsWith(v))&&!(await navigator.serviceWorker.getRegistration()).waiting,syntheticVersion);
+ await newPage.locator('#offline-prepare').waitFor();
+ await newPage.waitForFunction(async v=>(await caches.keys()).filter(k=>k.startsWith('english-odyssey-offline:')).every(k=>k.endsWith(v)),syntheticVersion);
+ assert.equal(await newPage.evaluate(async()=> (await(await fetch('./index.html')).text()).includes('QA version two')),true);
+ assert.equal(await newPage.evaluate(key=>localStorage.getItem(key),key),saveBefore);
+ await offline.setOffline(true);await newPage.reload();await newPage.locator('#offline-prepare').waitFor();
+ await offline.setOffline(false);
+ console.log('PASS interrupted update and corrupted resource rejection, old clients isolated, second release activates after closing tabs, save preserved, offline reload');
+ await offline.close();
+ const findings=audits.flatMap(a=>a.violations.map(v=>({route:a.route,id:v.id,count:v.count})));
+ assert.deepEqual(findings,[],'Extended WCAG automated scan');
+}finally{await browser?.close();await new Promise(r=>server.close(r));}

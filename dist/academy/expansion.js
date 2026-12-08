@@ -115,7 +115,7 @@ function run(tasks,title,sessionId,back,policy=null,quest=null,scope=ns){
    let warning='';try{setRecord('tasks',t.id,nextTaskRecord(getRecord('tasks',t.id),ok,manualMode));}catch(e){warning='<p role="alert">'+esc(e.message)+'</p>';}
    return warning;
   };
-  const showNext=html=>{feedback.innerHTML=html+'<button class="btn primary" id="batch-next">'+(index===tasks.length-1?'Ver resultado':'Continuar')+'</button>';const b=document.querySelector('#batch-next');b.focus();b.onclick=()=>{if(b.disabled)return;b.disabled=true;advance();};};
+  const showNext=html=>{feedback.innerHTML=html+'<button class="btn primary" id="batch-next">'+(index===tasks.length-1?'Ver resultado':'Continuar')+'</button>';const b=document.querySelector('#batch-next'),summary=feedback.querySelector('.feedback strong');if(summary){summary.tabIndex=-1;summary.focus();}else b.focus();b.onclick=()=>{if(b.disabled)return;b.disabled=true;advance();};};
   form.onsubmit=e=>{
    e.preventDefault();if(answered)return;
    let response;

@@ -203,6 +203,7 @@ try{
  const status=await tryUpdate(oldPage);assert.equal(status,'installed');
  await oldPage.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration()).waiting);
  const during=await keys(oldPage);assert.equal(during.length,2);
+ await oldPage.locator('#offline-prepare').click();await oldPage.getByText('Actualización preparada.',{exact:false}).waitFor();
  const second=await offline.newPage();await second.goto(base+'index.html#inicio');
  assert.equal(await second.evaluate(async()=> (await(await fetch('./index.html')).text()).includes('QA version two')),false,'Old client must keep old release');
  // Missing old resource cannot be silently replaced by newer bytes.
@@ -213,7 +214,11 @@ try{
  assert.equal(await oldPage.evaluate(async()=> (await fetch('./index.html')).status),200);
  revision=2;
  assert.equal(await oldPage.evaluate(key=>localStorage.getItem(key),key),saveBefore);
+ // Observe activation from an out-of-scope page so it cannot keep the old worker alive.
+ const observer=await offline.newPage();await observer.goto(new URL(base).origin+'/');
  await second.close();await oldPage.close();
+ await observer.waitForFunction(async ({base,version})=>{const reg=await navigator.serviceWorker.getRegistration(base);const k=(await caches.keys()).filter(x=>x.startsWith('english-odyssey-offline:'));return reg?.active?.state==='activated'&&!reg.waiting&&k.length===1&&k[0].endsWith(version);},{base,version:syntheticVersion});
+ await observer.close();
  const newPage=await offline.newPage();await newPage.goto(base+'index.html#progreso');
  await newPage.waitForFunction(async v=>(await caches.keys()).some(k=>k.endsWith(v))&&!(await navigator.serviceWorker.getRegistration()).waiting,syntheticVersion);
  await newPage.locator('#offline-prepare').waitFor();

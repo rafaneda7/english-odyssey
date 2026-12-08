@@ -21,12 +21,13 @@ try{
  browser=await chromium.launch({headless:true,args:['--autoplay-policy=no-user-gesture-required']});
  const context=await browser.newContext({viewport:{width:1280,height:800}});
  const page=await context.newPage();const errors=[];
- page.on('pageerror',e=>errors.push(e.message));
- page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(base))errors.push(r.status()+' '+r.url());});
+ page.on('pageerror',e=>{errors.push(e.message);console.error('PAGE ERROR:',e.stack||e.message);});
+ page.on('console',m=>{if(m.type()==='error')console.error('BROWSER CONSOLE:',m.text());});
+ page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(base)){errors.push(r.status()+' '+r.url());console.error('HTTP ERROR:',r.status(),r.url());}});
  await context.addInitScript(()=>{if(!localStorage.getItem('englishOdyssey.save.v1'))localStorage.setItem('englishOdyssey.save.v1',JSON.stringify({version:1,name:'Academy QA',locale:'gb',level:'A2',quest:0,pos:{x:.49,y:.86},completed:{'first-hello':100},review:{'first-hello@0':{due:0,box:1}},exam:{},learning:{foreign:{keep:1}}}));});
  const stored=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('englishOdyssey.save.v1')));
  async function route(hash,selector){
-  await page.goto(base+'#'+hash);await page.locator(selector).first().waitFor({state:'visible',timeout:12000});
+  console.log('ROUTE',hash);await page.goto(base+'index.html#'+hash);try{await page.locator(selector).first().waitFor({state:'visible',timeout:12000});}catch(e){console.error('ROUTE DIAGNOSTIC',JSON.stringify({url:page.url(),errors,body:(await page.locator('body').innerText()).slice(0,2000)}));throw e;}
  }
  await route('tense-labs/identifier/present-simple','#tense-lab-start');
  const old=await stored();

@@ -46,11 +46,17 @@ console.log('PASS curriculum inventory: '+all.length+' task records, '+distinct+
  * --audit prints all candidates (default: summary and first 20).
  */
 const fold=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[‘’]/g,"'").replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-const stem=t=>fold(String(t.prompt??'').replace(/^[^—]{1,100}\s+—\s+/,''));
+const unitTitles=new Map(bankUnits.flatMap(u=>u.tasks.map(t=>[t.id,u.title])));
+const stem=t=>{
+ const prompt=String(t.prompt??''),title=t.unitTitle??unitTitles.get(t.id);
+ // Strip only a known presentation label. Do not erase the first turn in a dialogue.
+ const prefix=title?title+' — ':'';
+ return fold(prefix&&prompt.startsWith(prefix)?prompt.slice(prefix.length):prompt);
+};
 const set=s=>new Set(s.split(' ').filter(Boolean));
 const overlap=(a,b)=>{let n=0;for(const w of a)if(b.has(w))n++;return [n,n/(a.size+b.size-n||1)];};
 const answerKey=t=>JSON.stringify((Array.isArray(t.answers)?t.answers:[t.model]).filter(x=>x!=null).map(x=>typeof x==='string'?fold(x):JSON.stringify(x)).sort());
-const modality=t=>t.grading==='human_or_self_rubric'?'production':t.audio||t.audioFiles?'listening':t.passage?'reading':t.grading||t.kind||'other';
+const modality=t=>t.grading==='human_or_self_rubric'?'production':t.audio||t.audioFiles?'listening':t.passage?'reading':Array.isArray(t.options)&&t.options.length?'choice':t.grading==='normalized_exact'||t.kind==='write'?'write':t.grading||t.kind||'other';
 function auditCandidates(tasks){
  const prepared=tasks.map(t=>{const prompt=stem(t);return {t,prompt,tokens:set(prompt),answer:answerKey(t),audio:fold(t.audio),passage:fold(t.passage),support:fold(t.supportEs),mode:modality(t)};});
  const candidates=[],collisions=[],wordRanges=[];
@@ -85,14 +91,16 @@ function auditCandidates(tasks){
  return {records:tasks.length,pairsConsidered:tasks.length*(tasks.length-1)/2,candidateCount:candidates.length,optionNormalizationCollisions:collisions,modelWordRangeIssues:wordRanges,candidates};
 }
 const fixture=[
- {id:'a',source:'test',kind:'choice',prompt:'Unit A — What colour is the bag?',answers:['Red']},
- {id:'b',source:'test',kind:'choice',prompt:'Unit B — What colour is the bag?',answers:['red']},
+ {id:'a',source:'test',kind:'choice',unitTitle:'Unit A',prompt:'Unit A — What colour is the bag?',answers:['Red']},
+ {id:'b',source:'test',kind:'choice',unitTitle:'Unit B',prompt:'Unit B — What colour is the bag?',answers:['red']},
  {id:'c',source:'test',kind:'choice',prompt:'What colour is the bag?',answers:['red'],passage:'Different context'},
  {id:'d',source:'test',kind:'listen',prompt:'Which word?',answers:['red'],audio:'Red'},
  {id:'e',source:'test',kind:'listen',prompt:'Identify the colour.',answers:['red'],audio:'Red'}
 ];
 const testAudit=auditCandidates(fixture);
 assert.equal(testAudit.pairsConsidered,10);
+assert.equal(stem({prompt:'Will she come? — Yes, ___.'}),'will she come yes');
+assert.notEqual(stem({prompt:'Will she come? — Yes, ___.'}),stem({prompt:'Will she be ready? — Yes, ___.'}));
 assert.deepEqual(testAudit.candidates.map(x=>[x.a,x.b]),[['a','b'],['d','e']]);
 const editorial=auditCandidates(all);
 console.log('CURRICULUM EDITORIAL AUDIT '+JSON.stringify({...editorial,candidates:process.argv.includes('--audit')?editorial.candidates:editorial.candidates.slice(0,20)}));

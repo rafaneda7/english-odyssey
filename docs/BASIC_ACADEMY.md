@@ -95,3 +95,7 @@ Restores all six earlier communicative units from fb37a4d without changing their
 ## Vocabulary Academy — contextual lexicon
 
 15 thematic modules with 120 original bilingual cloze tasks and 120 separate cards. Cards are derived from the same authored sentences, not counted as additional activities. The dictionary now indexes 42 historical + 65 Batch 01 + 120 new source records. Exact bilingual pair deduplication remains in place. The same expansion spaced-review renderer is reused with learning.curriculumBank.words, preserving both previous stores. Browser review and save regression tests added. These tasks are controlled translation-supported clozes, not independent comprehension assessment; B1+ is consolidation. Audio is browser TTS, not new recordings.
+
+## Canonical curriculum inventory
+
+`npm run curriculum:inventory` derives totals from the actual runtime course sources and imported curriculum JSON. It checks global stable task IDs and retained source floors; it reports exact-content signatures separately from task records. The baseline at 5247f83 is 1,003 comparable task records (56 historic lessons + 114 Batch 01 + 117 tense courses + 137 grammar + 87 tense labs + 48 Everyday + 18 village quests + 426 Practice Library). No historical unit exam questions, vocabulary/irregular cards, alternate accepted answers, shuffled choices, review attempts or conjugator combinations are counted toward this comparable target. Exact-content detection is not a semantic similarity or human linguistic audit.

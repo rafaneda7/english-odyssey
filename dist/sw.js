@@ -8,35 +8,43 @@ const allowed=new Set(urls);
 const expected=new Map(urls.map((url,i)=>[url,self.EO_OFFLINE_HASHES[i]]));
 const entry=new URL('index.html',scope).href;
 let preparing;
+// Cache Storage is writable by other same-origin clients: presence is not proof of integrity.
+// Verify only the requested cached body on fetch, and scan the pack only on explicit status/prepare.
+async function valid(url,response){
+ if(!response||response.status!==200)return false;
+ try{
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');
+  return hash===expected.get(url);
+ }catch{return false;}
+}
 async function download(url){
  const response=await fetch(url,{cache:'reload',credentials:'same-origin'});
  if(!response.ok||response.status!==200||response.url!==url)throw Error('Asset unavailable: '+url);
- const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');
- if(hash!==expected.get(url))throw Error('Asset version mismatch: '+url);
+ if(!await valid(url,response))throw Error('Asset version mismatch: '+url);
  return response;
+}
+async function scan(cache,repair){
+ let count=0;
+ // Bound simultaneous reads, hashes and downloads; never trust a persisted validation flag.
+ for(let i=0;i<urls.length;i+=12){
+  const results=await Promise.allSettled(urls.slice(i,i+12).map(async url=>{
+   if(await valid(url,await cache.match(url)))return true;
+   if(!repair)return false;
+   await cache.put(url,await download(url));
+   return true;
+  }));
+  count+=results.filter(r=>r.status==='fulfilled'&&r.value).length;
+  const failure=results.find(r=>r.status==='rejected');if(failure)throw failure.reason;
+ }
+ return {ready:count===urls.length,count,total:urls.length,version:self.EO_OFFLINE_VERSION};
 }
 async function prepare(){
  if(preparing)return preparing;
- preparing=(async()=>{
-  const cache=await caches.open(cacheName);
-  const existing=new Set((await cache.keys()).map(r=>r.url));
-  const missing=urls.filter(url=>!existing.has(url));
-  // Limit parallel transfers and avoid storing partial range responses.
-  for(let i=0;i<missing.length;i+=12){
-   const results=await Promise.allSettled(missing.slice(i,i+12).map(async url=>{
-    await cache.put(url,await download(url));
-   }));
-   const failure=results.find(r=>r.status==='rejected');if(failure)throw failure.reason;
-  }
-  return urls.length;
- })().finally(()=>{preparing=null;});
+ preparing=(async()=>scan(await caches.open(cacheName),true))().finally(()=>{preparing=null;});
  return preparing;
 }
 async function status(){
- const cache=await caches.open(cacheName);
- const keys=new Set((await cache.keys()).map(r=>r.url));
- const count=urls.filter(u=>keys.has(u)).length;
- return {ready:count===urls.length,count,total:urls.length,version:self.EO_OFFLINE_VERSION};
+ return scan(await caches.open(cacheName),false);
 }
 self.addEventListener('install',event=>{
  // Do not skipWaiting: an older open app must keep its own complete release.
@@ -49,7 +57,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 self.addEventListener('message',event=>{
  if(!event.ports[0]||!['EO_STATUS','EO_PREPARE'].includes(event.data?.type))return;
  event.waitUntil((async()=>{
-  try{if(event.data.type==='EO_PREPARE')await prepare();event.ports[0].postMessage(await status());}
+  try{event.ports[0].postMessage(await (event.data.type==='EO_PREPARE'?prepare():status()));}
   catch(error){event.ports[0].postMessage({ready:false,error:'No se pudo completar el paquete sin conexión.'});}
  })());
 });
@@ -78,7 +86,7 @@ self.addEventListener('fetch',event=>{
  if(!allowed.has(key))return;
  event.respondWith((async()=>{
   const cache=await caches.open(cacheName),cached=await cache.match(key);
-  if(cached)return rangeResponse(r,cached);
+  if(await valid(key,cached))return rangeResponse(r,cached);
   // Repair only with exact bytes of this release; an older client must never load a newer module.
   try{const response=await download(key);await cache.put(key,response.clone());return rangeResponse(r,response);}
   catch{return new Response('Recurso de esta versión no disponible. Conecta el dispositivo y prepara el paquete actualizado.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});}

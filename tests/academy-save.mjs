@@ -4,7 +4,7 @@ const map=new Map([['englishOdyssey.save.v1',JSON.stringify(old)]]);
 Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,String(v))}});
 const store=await import('../dist/store.js');
 const xp=store.xp(),before=store.exportSave();
-Object.assign(store.state.learning,{tenseCourses:{'past-simple':{best:100,last:100,runs:1}},grammarTopics:{'to-be':{best:75,last:75,runs:1}},curriculumBatch01:{attempts:{example:{attempts:1,correct:1}}},irregularVerbs:{go:{box:1,due:123456}}});
+Object.assign(store.state.learning,{tenseCourses:{'past-simple':{best:100,last:100,runs:1}},grammarTopics:{'to-be':{best:75,last:75,runs:1}},curriculumBatch01:{attempts:{example:{attempts:1,correct:1}}},irregularVerbs:{go:{box:1,due:123456}},tenseLabs:{'machine:past-simple':{best:75,last:50,runs:2}}});
 assert.equal(store.save(),true);
 const after=store.exportSave();
 for(const k of Object.keys(before))if(k!=='learning')assert.deepEqual(after[k],before[k],k);

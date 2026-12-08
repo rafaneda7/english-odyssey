@@ -295,7 +295,7 @@ export const mistakes=[
   [
     "present-simple",
     "I doesn't understand this word.",
-    "I don't understand this word.",
+    "I do not understand this word.",
     "I usa do not, no does not."
   ],
   [
@@ -325,7 +325,7 @@ export const mistakes=[
   [
     "past-simple",
     "He didn't brought his book.",
-    "He didn't bring his book.",
+    "He did not bring his book.",
     "Didn't exige bring en base."
   ],
   [
@@ -367,7 +367,7 @@ export const mistakes=[
   [
     "future-simple",
     "When the shop will open, I'll go inside.",
-    "When the shop opens, I'll go inside.",
+    "When the shop opens, I will go inside.",
     "En una subordinada temporal futura, presente simple."
   ],
   [
@@ -671,7 +671,7 @@ export const pillarDepth={
   "present-simple": [
     [
       "Rutina frente a frecuencia",
-      "No todos los hábitos ocurren cada día. Compare I work on Mondays, I rarely work on Sundays y I never work at night. Never ya es negativo: I never work, no I don't never work en inglés estándar."
+      "No todos los hábitos ocurren cada día. Compara I work on Mondays, I rarely work on Sundays y I never work at night. Never ya es negativo: I never work, no I don't never work en inglés estándar."
     ],
     [
       "Pregunta por información",

@@ -18,3 +18,7 @@ assert.equal(tasksFor('machine','unknown').length,0);
 assert.notEqual(labKey('machine'),labKey('machine','past-simple'));
 assert.equal(Object.keys(pillarDepth).length,3);assert.ok(Object.values(pillarDepth).every(x=>x.length===4));
 console.log('PASS 87 tense lab tasks, stable IDs, four modes, seven transformation references and three deeper pillar sections');
+
+assert.equal(labTasks.mistakes[2].answers[0],'I do not understand this word.');
+assert.equal(labTasks.mistakes[7].answers[0],'He did not bring his book.');
+assert.equal(labTasks.mistakes[14].answers[0],'When the shop opens, I will go inside.');

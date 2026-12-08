@@ -67,7 +67,7 @@ function productionUnit([key,level,title,goal,theory,a,b,rows]){
 }
 function dialogueUnit([key,level,title,goal,theory,a,b,turns,oral]){
  const id='dialogue-'+key;
- return {id,level,title,goal,theory:[theory,'Escucha el turno de tu interlocutor antes de seleccionar una respuesta. Los últimos turnos son simulaciones guiadas con autoevaluación, no conversaciones libres con IA.'],examples:[a,b],topics:['dialogue','everyday','listening','speaking',...(level==='Pre-A1'?['foundations']:[])],tasks:[...turns.map(([audio,prompt,answer,b,c,why],i)=>choice(id+'-l'+(i+1),'listening','listen',[title+' · Turno '+(i+1)+' — '+prompt,answer,b,c,why],{audio})),...oral.map((q,i)=>production(id+'-s'+(i+1),'speaking',[title+' — '+q[0],q[1],q[2]]))]};
+ return {id,level,title,goal,theory:[theory,'Escucha el turno de tu interlocutor antes de seleccionar una respuesta. Los últimos turnos son simulaciones guiadas con autoevaluación, no conversaciones libres con IA.'],examples:[a,b],topics:['dialogue','everyday','listening','speaking',...(level==='Pre-A1'?['foundations']:[])],tasks:[...turns.map(([audio,prompt,answer,b,c,why],i)=>choice(id+'-l'+(i+1),'listening','listen',[title+' · Turno '+(i+1)+' — '+prompt,answer,b,c,why],{audio})),...oral.map((q,i)=>withSource(production(id+'-s'+(i+1),'speaking',[title+' — '+q[0],q[1],q[2]]),q[3]))]};
 }
 function pronunciationUnit([key,level,title,goal,theory,a,b,rows,oral]){
  const id='pronunciation-'+key;

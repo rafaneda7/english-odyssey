@@ -116,7 +116,7 @@ export const skillUnitsRaw=[
       ]
     ],
     [
-      "Preséntate en voz alta como un personaje y di un número de habitación.",
+      "Saluda y preséntate en voz alta como un personaje ficticio: di tu nombre, país de origen y número de habitación.",
       "Hello! I'm Leo. I'm from Italy. Room eight, please.",
       [
         "Usa un saludo.",
@@ -233,7 +233,7 @@ export const skillUnitsRaw=[
       "Usually suele ir antes del verbo léxico."
     ],
     [
-      "Describe dos habitaciones y una rutina habitual.",
+      "Describe dos habitaciones, indica dónde está una habitación u objeto y explica una rutina habitual en presente simple.",
       "There is a kitchen next to the living room. My bedroom has a desk. I usually study there at seven.",
       [
         "Describe dos espacios.",
@@ -242,7 +242,7 @@ export const skillUnitsRaw=[
       ]
     ],
     [
-      "Cuenta en voz alta qué haces al despertar y qué hay en tu habitación.",
+      "Cuenta en voz alta dos actividades de tu rutina matinal, incluye una hora y describe un objeto de tu habitación indicando dónde está.",
       "I get up at seven. I have breakfast at eight. There is a desk next to my bed.",
       [
         "Describe dos actividades.",
@@ -368,7 +368,7 @@ export const skillUnitsRaw=[
       ]
     ],
     [
-      "Explica oralmente a un agente por qué quieres cambiar un billete y pide una alternativa.",
+      "Explica oralmente a un agente por qué quieres cambiar un billete, pide una alternativa con cortesía y pregunta por una condición, como el precio o la validez del billete.",
       "My ferry was cancelled this morning. Could I use the afternoon ferry instead? Do I need to pay again?",
       [
         "Explica el problema en pasado.",
@@ -626,7 +626,7 @@ export const skillUnitsRaw=[
       ]
     ],
     [
-      "Simula una negociación: pide una solución, reconoce una alternativa y ofrece una condición.",
+      "Simula una negociación: pide una solución, justifica tu preferencia con un hecho, reconoce una alternativa y ofrece una condición.",
       "I'd prefer a refund because the replacement is still faulty. I understand that you can offer a repair. If you could collect it on Friday, I would accept that option.",
       [
         "Justifica una preferencia con un hecho.",
@@ -1161,7 +1161,7 @@ export const skillUnitsRaw=[
       ]
     ],
     [
-      "Cuenta tu horario habitual y pregunta a otra persona cuándo empieza a trabajar o estudiar.",
+      "Cuenta a qué hora empiezas y terminas habitualmente de trabajar o estudiar, usa una expresión de frecuencia y pregunta cuándo empieza la otra persona.",
       "I usually start work at nine. I finish at three. What time do you start work?",
       [
         "Describe inicio y final.",
@@ -1464,7 +1464,7 @@ export const skillUnitsRaw=[
       "Because introduce la causa."
     ],
     [
-      "Escribe un mensaje sobre una salida ficticia. Cuenta el plan inicial, un cambio y el resultado.",
+      "Escribe un mensaje sobre una salida ficticia. Indica cuándo ocurrió, cuenta el plan inicial, explica la causa del cambio y narra el resultado.",
       "We planned to go hiking on Sunday, but it rained. We visited a museum instead. We enjoyed the exhibition and went home at six.",
       [
         "Establece el momento pasado.",
@@ -1882,7 +1882,7 @@ export const skillUnitsRaw=[
       "Could + base; ask someone for something."
     ],
     [
-      "Escribe una propuesta para organizar una actividad comunitaria. Incluye dos tareas, un plazo y una alternativa.",
+      "Escribe una propuesta para organizar una actividad comunitaria. Incluye dos tareas con sus responsables, un plazo y una alternativa.",
       "We could organise a book exchange. Two volunteers should prepare the tables by noon. Another team can register visitors. If the hall is unavailable, we could use the library.",
       [
         "Incluye dos tareas con responsables o grupos.",
@@ -2199,7 +2199,7 @@ export const skillUnitsRaw=[
       "Would prefer + alternativa; rather than contrapone."
     ],
     [
-      "Escribe un mensaje proponiendo un compromiso sobre la presentación y explica una condición y un beneficio.",
+      "Escribe un mensaje proponiendo un compromiso sobre la presentación: reconoce la prioridad de la otra persona, explica una condición y relaciona el beneficio con el plazo.",
       "I see why a longer demo might be useful. I'd suggest a five-minute demo and an appendix, as long as the key technical points are covered. This would help us meet Friday's deadline.",
       [
         "Reconoce una prioridad ajena.",
@@ -2314,7 +2314,7 @@ export const skillUnitsRaw=[
       ]
     ],
     [
-      "Expón oralmente el estado del proyecto a un responsable en unos 45 segundos, incluyendo una reserva sobre el plazo.",
+      "Expón oralmente el estado del proyecto a un responsable en unos 45 segundos: resume los avances, indica una dependencia o riesgo que afecte al plazo y propone una acción de seguimiento.",
       "We've completed the design and two tests. The final test depends on Thursday's delivery. We expect to finish by Friday if it arrives on time. I'll confirm the delivery today.",
       [
         "Resume avances verificables.",

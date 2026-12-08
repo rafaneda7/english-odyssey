@@ -689,12 +689,12 @@ export const pronunciationPacks=[
         "Chip empieza por /tʃ/."
       ],
       [
-        "ship",
-        "ship",
-        "chip",
         "sheep",
-        "Ship empieza por /ʃ/.",
-        "The ship is in the harbour."
+        "sheep",
+        "cheap",
+        "sheet",
+        "Sheep empieza por /ʃ/, mientras que cheap empieza por /tʃ/.",
+        "The sheep are in the field."
       ],
       [
         "chop",

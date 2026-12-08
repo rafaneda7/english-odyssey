@@ -10,11 +10,13 @@ const assets=Array.from(sandbox.self.EO_OFFLINE_ASSETS),set=new Set(assets);
 assert.equal(set.size,assets.length);
 assert.ok(sandbox.self.EO_OFFLINE_VERSION);
 let bytes=0;
-const digest=createHash('sha256');
+const digest=createHash('sha256'),hashes=[];
 for(const path of assets){
  assert.ok(!path.startsWith('/')&&!path.includes('..'),path);
  const info=statSync(new URL(path,root));assert.ok(info.isFile()&&info.size>0,path);bytes+=info.size;
- digest.update(path+'\\0').update(readFileSync(new URL(path,root))).update('\\0');
+ const raw=readFileSync(new URL(path,root));
+ digest.update(path+'\\0').update(raw).update('\\0');
+ hashes.push(createHash('sha256').update(raw).digest('hex'));
  if(/\.(js|mjs)$/.test(path)){
   const source=read(path);
   for(const match of source.matchAll(/\bimport\(\s*['"]([^'"]+)['"]\s*\)/g)){
@@ -34,9 +36,11 @@ console.log('PASS offline asset manifest: '+assets.length+' existing resources, 
 digest.update('sw.js\\0').update(readFileSync(new URL('sw.js',root)));
 const fingerprint='sha256-'+digest.digest('hex').slice(0,24);
 console.log('OFFLINE RELEASE FINGERPRINT '+fingerprint);
+ if(sandbox.self.EO_OFFLINE_VERSION!==fingerprint||!sandbox.self.EO_OFFLINE_HASHES){for(let i=0;i<hashes.length;i+=40)console.log('OFFLINE HASH CHUNK '+i+' '+JSON.stringify(hashes.slice(i,i+40)));}
 if(process.argv.includes('--write')){
- const manifest='// Explicit offline asset list. Version derived from content by npm run offline:version.\nself.EO_OFFLINE_VERSION = '+JSON.stringify(fingerprint)+';\nself.EO_OFFLINE_ASSETS = '+JSON.stringify(assets,null,2)+';\n';
+ const manifest='// Explicit offline asset list. Version derived from content by npm run offline:version.\nself.EO_OFFLINE_VERSION = '+JSON.stringify(fingerprint)+';\nself.EO_OFFLINE_ASSETS = '+JSON.stringify(assets,null,2)+';\nself.EO_OFFLINE_HASHES = '+JSON.stringify(hashes,null,2)+';\n';
  writeFileSync(new URL('offline-assets.js',root),manifest);
 }else{
  assert.equal(sandbox.self.EO_OFFLINE_VERSION,fingerprint,'Offline cache version is stale: npm run offline:version');
+ assert.deepEqual(Array.from(sandbox.self.EO_OFFLINE_HASHES),hashes,'Offline asset hashes are stale');
 }

@@ -67,7 +67,7 @@ function pathHome(){
   const title=stage.level+(stage.level==='B1+'?' · consolidación':'');
   const predecessor=i?'<p>Prerrequisito recomendado: practicar '+esc(cefrPath[i-1].level)+' y revisar su comprobación. No es un bloqueo.</p>':'<p>Sin prerrequisitos. Empieza por los datos personales y las palabras de uso inmediato.</p>';
   return p(title,'<p>'+esc(stage.goal)+'</p>'+predecessor+
-   '<h3>Secuencia recomendada</h3><ol>'+stage.modules.map(id=>{const u=bankUnits.find(x=>x.id===id);return '<li><a href="#banco/'+esc(id)+'">'+esc(u.title)+'</a></li>';}).join('')+'</ol>'+
+   '<h3>Secuencia recomendada</h3><ol class="cefr-sequence">'+stage.modules.map(id=>{const u=bankUnits.find(x=>x.id===id);return '<li><a href="#banco/'+esc(id)+'">'+esc(u.title)+'</a></li>';}).join('')+'</ol>'+
    '<p><strong>Siguiente paso recomendado:</strong> '+esc(unit.title)+' · '+esc(reasons[next.reason])+'</p>'+a('banco/'+next.id+(next.skill?'/'+next.skill:''),next.reason==='checkpoint-met'?'Revisar comprobación':'Continuar en '+stage.level)+
    '<h3>Evidencias representativas</h3><ul>'+evidence.map(e=>'<li><strong>'+esc(evidenceLabels[e.skill])+'</strong>: '+esc(e.description)+' <small>('+esc(labels[e.status])+')</small> '+a('banco/'+e.unitId+'/'+e.taskSkill,'Practicar')+'</li>').join('')+'</ul>'+
    '<h3>Transferencia al mundo del juego</h3>'+a(stage.transfer[0],stage.transfer[1])+

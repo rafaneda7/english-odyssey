@@ -215,8 +215,8 @@ export const tenseWorkshopPacks=[
         "Will + be."
       ],
       [
-        "Transforma a negativa sin contracción: I will tell anyone.",
-        "I will not tell anyone.",
+        "Transforma a negativa sin contracción: I will tell Lina.",
+        "I will not tell Lina.",
         "Will not + base."
       ],
       [

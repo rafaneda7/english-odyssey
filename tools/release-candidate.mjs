@@ -17,11 +17,14 @@ const read=p=>readFileSync(p);
 const manifest={self:{}};
 runInNewContext(read(join(runtime,'offline-assets.js')).toString('utf8'),manifest);
 const {EO_OFFLINE_VERSION:version,EO_OFFLINE_ASSETS:paths,EO_OFFLINE_HASHES:hashes}=manifest.self;
-assert.equal(paths.length,485);
+assert.equal(paths.length,488,'Approved R2 runtime asset count');
 assert.equal(paths.length,hashes.length);
 const assets=Array.from(paths);
 const payload=[...assets,'offline-assets.js','sw.js'].sort();
 assert.equal(new Set(payload).size,payload.length);
+const editorialOnly=["curriculum/expansion/batch-01/CONTINUITY_MANIFEST.json","curriculum/expansion/batch-01/curriculum-map.json","curriculum/expansion/batch-01/schema/lesson.schema.json","curriculum/expansion/batch-01/schema/unit-assessment.schema.json"];
+const tracked=execFileSync('git',['ls-files','-z','--','dist'],{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean).map(p=>p.slice(5)).sort();
+assert.deepEqual([...payload,...editorialOnly].sort(),tracked,'Every tracked runtime resource must be packaged; only four existing editorial files excluded');
 const notices=['docs/licenses/FLITE-COPYRIGHT.txt','docs/art-provenance.json','docs/audio-provenance.json','docs/AUDIO_STATUS.md','docs/RELEASE_CANDIDATE.md'];
 const allowed=new Map();
 for(const p of payload)allowed.set('site/'+p,join(runtime,p));
@@ -38,7 +41,7 @@ const files=Array.from(allowed,([path,source])=>{
  assert.deepEqual(bytes,execFileSync('git',['show',sha+':'+relative(root,source).split(sep).join('/')],{cwd:root,maxBuffer:32*1024*1024}),path+' differs from committed source');
  return {path,bytes:bytes.length,sha256:hash(bytes)};
 }).sort((a,b)=>a.path.localeCompare(b.path,'en'));
-const metadata={candidate:'rc.2',status:'technical-candidate-not-authorized-for-publication',sourceCommit:sha,offlineVersion:version,saveSchema:1,activities:2400,offlineAssets:assets.length,siteFiles:payload.length,files};
+const metadata={candidate:'r2-dev',status:'technical-candidate-not-authorized-for-publication',sourceCommit:sha,offlineVersion:version,saveSchema:1,activities:2400,offlineAssets:assets.length,siteFiles:payload.length,files};
 const json=JSON.stringify(metadata,null,2)+'\n';
 function walk(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(entry=>{
  const p=join(dir,entry.name);assert.ok(!entry.isSymbolicLink(),p);

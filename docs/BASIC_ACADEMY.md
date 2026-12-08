@@ -151,3 +151,7 @@ All guided speaking tasks in the rich runner now offer an opt-in MediaRecorder c
 ## Grammar application and integrative capstone
 
 15 modules and 120 additional tasks (60 controlled written forms, 60 contextual choices) covering foundational demonstratives, questions, time/place, possession, requests, verb patterns, adverbs, causatives, past modality, multi-word verb syntax, wishes, participle clauses and argument linking. One additional B2 capstone uses two fictional Citadel sources, a 180–230 word proposal and a three-criterion self-assessment rubric. The capstone is a library task, not a new JRPG boss or certified level exam. Final curriculum inventory target enforced at 2,400 distinct exact-content records; prior IDs preserved.
+
+## Curriculum target reached
+
+The verified baseline c12f8f1 contains 2,400 distinct exact-content task records. See [Curriculum acceptance checkpoint](CURRICULUM_ACCEPTANCE.md) for the measured inventory and remaining release acceptance criteria. The numerical target alone does not establish full CEFR coverage or release readiness.

@@ -135,3 +135,27 @@ assert.notEqual(sh.audio,ch.audio);
 assert.equal(ch.answers[0],'sheep');
 assert.ok(ch.audio.includes('sheep'));
 console.log('PASS audit 02: 46 source-based production tasks, listening source isolation, reviewed answer variants and distinct pronunciation stimulus');
+
+/* Audit 02: stable IDs, distinct aspect questions and mission transfer. */
+import {practiceFor as auditPracticeFor} from '../dist/academy/tense-courses.mjs';
+import {questTasks as auditQuestTasks} from '../dist/academy/village-quest-model.mjs';
+const auditTenseTasks=courses.flatMap(auditPracticeFor);
+assert.equal(auditTenseTasks.length,117);
+for(const [id,expected] of [
+ ['past-perfect-continuous-practice-9','He had been painting the shelves.'],
+ ['future-perfect-continuous-practice-9','How long will they have been inspecting the building by noon?']
+]){
+ const t=auditTenseTasks.find(x=>x.id===id);assert.ok(t,id);
+ assert.equal(t.answers[0],expected);assert.ok(t.options.includes(expected));
+}
+const spellingTask=auditQuestTasks('eo-pre-a1-u01-l03')[1];
+assert.equal(spellingTask.id,'village-side-eo-pre-a1-u01-l03-2');
+assert.equal(spellingTask.audio,'M. I. R. A.');
+assert.ok(gradeControlled(spellingTask,'R'));
+assert.equal(gradeControlled(spellingTask,'L'),false);
+const reported=byTaskId('contrast-reported-questions-g1');
+assert.ok(gradeControlled(reported,'She asked whether the gates were open.'));
+assert.equal(gradeControlled(reported,'She asked whether were the gates open.'),false);
+assert.match(byTaskId('skills-register-p2').prompt,/país de origen/);
+assert.match(byTaskId('skills-home-routine-p2').prompt,/incluye una hora/);
+console.log('PASS audit 02 revised aspect, spelling transfer, reported speech and rubric instructions');

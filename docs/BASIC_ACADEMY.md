@@ -77,3 +77,6 @@ All nine continuous/perfect/perfect-continuous course pages now have four furthe
 ## Practice Library — tense deepening
 
 12 applied tense units, six distinct tasks each (72 items). Extended contrasts, bilingual examples, written controlled practice and separate speaking/writing self-rubric. The same rich activity runner is reused with a separate learning.curriculumBank namespace; original Batch 01 and quest records remain in their namespace. This increment is a pedagogical extension, not a certified level syllabus. The level tags are approximate.
+
+## Practice Library — communicative skills
+Six new units spanning approximate Pre-A1 to B2 bands (including B1+ consolidation). Each offers three reading, three listening, three lexical/grammatical questions, one ordering task, and separate writing and speaking rubrics. Total: 72 original activities. Fictional texts are authored for this project; listening uses available browser TTS, not reviewed human recordings. No mandatory level gate. All sessions reuse existing rich-practice and persistent IDs.

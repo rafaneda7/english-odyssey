@@ -10,7 +10,7 @@ import {grammarHome,grammarLesson,grammarProgress} from './academy/grammar.js';
 import {expansion,leaveExpansion,expansionProgress} from './academy/expansion.js';
 import {tenseHome,tenseLesson,pillars,conjugationLab,tenseProgress} from './academy/tenses.js';
 import {icon,main,esc,go,toast,bar,openModal,crumb} from './common.js';
-import {state,save,xp,importSave,dueCards,exportSave,backupCopies,saveIssue,restore} from './store.js';
+import {state,save,xp,importSave,dueCards,exportSave,backupCopies,saveIssue,restore,showSaveIssue} from './store.js';
 import {academy,lesson,exam,listening,review,dictionary,skillSummary} from './academy.js';
 import {lab,leaveLab} from './labs.js';
 import {world,quests,leaveWorld} from './world.js';
@@ -80,7 +80,7 @@ function render(scroll=true){
  const [route='inicio',id='',group='']=location.hash.slice(1).split('/');const view=route||'inicio';
  leaveWorld();leaveLab();leaveExpansion();silence();const d=document.querySelector('#modal');if(d.open)d.close();document.querySelector('#mast').classList.remove('expanded');chrome(view);
  const pages={inicio:dashboard,academia:()=>thematicAcademy(id),banco:()=>bankHome(id,group),everyday:()=>everyday(id,group),expansion:()=>expansion(id,group),fundamentos:()=>grammarHome(true),gramatica:()=>id?grammarLesson(id):grammarHome(),practica:()=>practiceHub(),evaluaciones:()=>practiceHub(true),tiempos:tenseHome,'tense-labs':()=>tenseLabs(id,group),tiempo:()=>tenseLesson(id),pilares:pillars,conjugador:conjugationLab,irregulares:()=>irregularHome(id,group),leccion:()=>lesson(id),prueba:()=>exam(id),escucha:listening,taller:()=>lab(id,group),repaso:review,diccionario:dictionary,atlas,expedicion:()=>expedition(id),progreso:progress,aventura:()=>{world();if(!state.name){profile(()=>render(false));const modal=document.querySelector('#modal');modal.addEventListener('close',()=>{if(!state.name&&location.hash==='#aventura')go('inicio');},{once:true});}}};
- (pages[view]||dashboard)();if(scroll){window.scrollTo({top:0,behavior:'instant'});main().focus({preventScroll:true});}document.title=(navs.find(n=>n[0]===view)?.[1]||({leccion:'Lección',prueba:'Evaluación',escucha:'Listening Lab',repaso:'Repaso',taller:'Taller de práctica',atlas:'Atlas',expedicion:'Encargo del atlas'})[view]||'Inicio')+' · English Odyssey';
+ (pages[view]||dashboard)();showSaveIssue();if(scroll){window.scrollTo({top:0,behavior:'instant'});main().focus({preventScroll:true});}document.title=(navs.find(n=>n[0]===view)?.[1]||({leccion:'Lección',prueba:'Evaluación',escucha:'Listening Lab',repaso:'Repaso',taller:'Taller de práctica',atlas:'Atlas',expedicion:'Encargo del atlas'})[view]||'Inicio')+' · English Odyssey';
 }
 document.querySelector('.skip').onclick=e=>{e.preventDefault();main().focus();main().scrollIntoView({block:'start',behavior:'instant'});};
 window.addEventListener('hashchange',()=>render());window.addEventListener('pagehide',()=>{leaveWorld();leaveLab();leaveExpansion();silence();});

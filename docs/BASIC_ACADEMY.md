@@ -127,3 +127,7 @@ Six formative checkpoints (one per instructional band) with 60 separate original
 ## Guided dialogues
 
 18 scenarios, three per band, 144 original tasks (108 independent listening/response decisions, 36 oral self-rubric tasks). From village gate, supplies and directions through service exchanges to negotiation, research discussion and formal dispute. The existing runner supplies the spoken interlocutor turn using browser TTS, hides its transcript until feedback, and saves stable task IDs. Learner selects a response or speaks aloud and self-assesses; these are scripted turn exercises, not a branching or live speech-recognition conversation. No new paid service. Added grading/inventory and browser response checks.
+
+## Pronunciation and sound contrasts
+
+12 modules, 120 activities (96 perception items and 24 oral self-rubric tasks). Covers frequent vowel/consonant contrasts, regular plural/third-person and past endings, clusters, and lexical precision. Contextual stimuli differentiate repeated target words in different modules. Accent labels are teaching references, not claims that one accent is uniquely correct. Browser TTS or available audio is used; voice availability and acoustic accuracy are not certified. No automatic phoneme or accent scores.

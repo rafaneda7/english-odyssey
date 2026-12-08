@@ -103,3 +103,7 @@ Restores all six earlier communicative units from fb37a4d without changing their
 ## Extended comprehension modules
 
 12 units (two per instructional band) with 144 authored activities: 48 reading, 36 listening, 36 grammar/vocabulary and 24 open production rubrics. Separate reading and listening passages. B2 readings exceed 180 words; listening texts exceed 90 words. Existing runner and stable save namespace reused. TTS remains browser-dependent; no new MP3. Tests verify grading, inventory and real browser response flow, not actual listening quality. Existing units and IDs unchanged.
+
+## Grammar contrast modules
+
+11 additional modules and 88 original controlled questions. A1 reference and pronouns; A2 quantities/comparatives; B1 relatives/passive; B1+ reported questions and conditionals; B2 deduction, inversion, cohesion/register. These are additional contextual contrasts, not a replacement for Grammar Academy or certification of level. Stable IDs and existing rich runner preserved.

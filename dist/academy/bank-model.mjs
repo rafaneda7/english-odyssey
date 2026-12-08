@@ -2,6 +2,7 @@ import {tenseUnitsRaw} from './bank-tense-data.mjs';
 import {skillUnitsRaw} from './bank-skills-data.mjs';
 import {lexicalPacks} from './bank-lexicon-data.mjs';
 import {extendedUnitsRaw} from './bank-extended-data.mjs';
+import {contrastPacks} from './bank-contrast-data.mjs';
 import {lexicalId,bankLexicon} from './bank-lexicon.mjs';
 export const levelsBank=['Pre-A1','A1','A2','B1','B1+','B2'];
 export const skillsBank=[['grammar','Gramática'],['vocabulary','Vocabulario'],['reading','Reading'],['listening','Listening'],['writing','Writing'],['speaking','Speaking']];
@@ -35,7 +36,11 @@ function extendedUnit(u){
  ...u.language.map(([skill,...q],i)=>choice(id+'-g'+(i+1),skill,'choice',q)),
  production(id+'-w1','writing',u.writing),production(id+'-s1','speaking',u.speaking)]};
 }
-export const bankUnits=[...tenseUnitsRaw.map(tenseUnit),...skillUnitsRaw.map(skillUnit),...lexicalPacks.map(lexicalUnit),...extendedUnitsRaw.map(extendedUnit)];
+function contrastUnit([key,level,title,goal,theory,a,b,rows]){
+ const id='contrast-'+key;
+ return {id,level,title,goal,theory:[theory,'Comprueba la función comunicativa de la estructura antes de elegir una forma. Explica por qué las alternativas no encajan en el contexto.'],examples:[a,b],topics:['grammar'],tasks:rows.map((q,i)=>choice(id+'-g'+(i+1),'grammar','choice',[title+' — '+q[0],...q.slice(1)]))};
+}
+export const bankUnits=[...tenseUnitsRaw.map(tenseUnit),...skillUnitsRaw.map(skillUnit),...lexicalPacks.map(lexicalUnit),...extendedUnitsRaw.map(extendedUnit),...contrastPacks.map(contrastUnit)];
 export const bankTasks=bankUnits.flatMap(u=>u.tasks);
 export const byTopic=topic=>bankUnits.filter(u=>u.topics.includes(topic));
 export const bankSession=(id,skill='all')=>id+':'+skill;

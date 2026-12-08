@@ -15,7 +15,7 @@ const firstBatch=["skills-register","skills-home-routine","skills-travel-change"
 const preserved=skillUnits.filter(u=>firstBatch.includes(u.id)),integrated=skillUnits.filter(u=>!firstBatch.includes(u.id));
 assert.equal(preserved.length,6);assert.deepEqual(preserved.map(u=>u.level),levelsBank);assert.equal(preserved.flatMap(u=>u.tasks).length,72);
 for(const u of preserved){assert.equal(u.tasks.length,12);assert.ok(['reading','listening','writing','speaking','vocabulary','grammar'].every(skill=>bankSelection(u,skill).length>0));}
-assert.equal(integrated.length,18);assert.equal(integrated.flatMap(u=>u.tasks).length,162);assert.equal(bankTasks.length,570);
+assert.equal(integrated.length,18);assert.equal(integrated.flatMap(u=>u.tasks).length,162);assert.equal(bankTasks.length,658);
 for(const level of levelsBank){const units=skillUnits.filter(u=>u.level===level);assert.equal(units.length,4);for(const skill of ['reading','listening','writing','speaking','grammar','vocabulary'])assert.ok(units.flatMap(u=>bankSelection(u,skill)).length>0,level+':'+skill);}
 for(const u of integrated){assert.equal(u.tasks.filter(t=>t.skill==='reading').length,2);assert.equal(u.tasks.filter(t=>t.skill==='listening').length,2);assert.equal(u.tasks.filter(t=>t.grading==='human_or_self_rubric').length,2);assert.ok(u.tasks.filter(t=>t.skill==='reading').every(t=>t.passage));}
 for(const [id,min,max] of [['skills-evidence-argument',90,130],['skills-public-debate',100,150],['skills-formal-resolution',110,160]]){const t=bankUnits.find(u=>u.id===id).tasks.find(t=>t.skill==='writing'&&t.grading==='human_or_self_rubric');const n=t.answers[0].trim().split(/\s+/).length;assert.ok(n>=min&&n<=max,id);}
@@ -35,3 +35,5 @@ for(const u of extended){
  if(u.level==='B2'){assert.ok(read[0].passage.split(/\s+/).length>=180);assert.ok(listen[0].audio.split(/\s+/).length>=90);}
 }
 console.log('PASS 12 extended units, 144 tasks, 48 reading and 36 listening comprehension questions');
+
+const contrast=bankUnits.filter(u=>u.id.startsWith('contrast-'));assert.equal(contrast.length,11);assert.equal(contrast.flatMap(u=>u.tasks).length,88);assert.ok(contrast.every(u=>u.tasks.every(t=>t.skill==='grammar'&&t.grading==='exact_option')));console.log('PASS 11 grammar contrast modules, 88 authored tasks');

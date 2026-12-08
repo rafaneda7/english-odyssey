@@ -55,3 +55,7 @@ The branch contains 116 files in dist/curriculum/expansion/batch-01: 6 modular l
 ## Incremento: Interactive Tense Labs
 
 Cuatro rutas funcionales nuevas, reutilizando el motor de prácticas y el conjugador. 87 ítems distintos (12 identificación, 27 selección contextual, 24 corrección escrita y 24 transformaciones guiadas). Las variantes de una respuesta no se cuentan como ítems. Se añaden cuatro secciones de profundización a cada uno de los tres tiempos simples. El filtro por tiempo conserva resultados separados en learning.tenseLabs; no modifica IDs históricos, XP ni versión de guardado. No se certifica producción comunicativa. Suite nueva de Node y comprobaciones de navegador pendientes de ejecución CI.
+
+## Incremento: Everyday English
+
+Seis escenas ficticias originales (cafetería, orientaciones, citas, trabajo, viaje en tren y devoluciones). 36 preguntas controladas: 12 reading, 12 listening y 12 escritura breve; 12 producciones abiertas (6 escritura y 6 oral) con rúbricas de tres criterios. Diálogos y expresiones bilingües, acceso por escena y por competencia. No se guarda el texto del alumno; no se califica semántica ni fonética automáticamente. Reutiliza el motor histórico y síntesis de voz para los audios nuevos. Resultados independientes en learning.everyday; no modifica misiones, XP, ni versión de partida. La política de devolución es ficticia, no normativa comercial. Las escenas son un primer bloque, no un currículo comunicativo completo.

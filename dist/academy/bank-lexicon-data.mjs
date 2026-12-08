@@ -1,5 +1,6 @@
+import {extraLexicalPacks} from './bank-lexicon-extra-data.mjs';
 // Original contextual clozes and bilingual cards; stable keys by pack and row.
-export const lexicalPacks=[
+const originalLexicalPacks=[
   [
     "body",
     "Pre-A1",
@@ -1201,3 +1202,5 @@ export const lexicalPacks=[
     ]
   ]
 ];
+
+export const lexicalPacks=[...originalLexicalPacks,...extraLexicalPacks];

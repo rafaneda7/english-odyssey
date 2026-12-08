@@ -15,15 +15,15 @@ const firstBatch=["skills-register","skills-home-routine","skills-travel-change"
 const preserved=skillUnits.filter(u=>firstBatch.includes(u.id)),integrated=skillUnits.filter(u=>!firstBatch.includes(u.id));
 assert.equal(preserved.length,6);assert.deepEqual(preserved.map(u=>u.level),levelsBank);assert.equal(preserved.flatMap(u=>u.tasks).length,72);
 for(const u of preserved){assert.equal(u.tasks.length,12);assert.ok(['reading','listening','writing','speaking','vocabulary','grammar'].every(skill=>bankSelection(u,skill).length>0));}
-assert.equal(integrated.length,18);assert.equal(integrated.flatMap(u=>u.tasks).length,162);assert.equal(bankTasks.length,718);
+assert.equal(integrated.length,18);assert.equal(integrated.flatMap(u=>u.tasks).length,162);assert.equal(bankTasks.length,862);
 for(const level of levelsBank){const units=skillUnits.filter(u=>u.level===level);assert.equal(units.length,4);for(const skill of ['reading','listening','writing','speaking','grammar','vocabulary'])assert.ok(units.flatMap(u=>bankSelection(u,skill)).length>0,level+':'+skill);}
 for(const u of integrated){assert.equal(u.tasks.filter(t=>t.skill==='reading').length,2);assert.equal(u.tasks.filter(t=>t.skill==='listening').length,2);assert.equal(u.tasks.filter(t=>t.grading==='human_or_self_rubric').length,2);assert.ok(u.tasks.filter(t=>t.skill==='reading').every(t=>t.passage));}
 for(const [id,min,max] of [['skills-evidence-argument',90,130],['skills-public-debate',100,150],['skills-formal-resolution',110,160]]){const t=bankUnits.find(u=>u.id===id).tasks.find(t=>t.skill==='writing'&&t.grading==='human_or_self_rubric');const n=t.answers[0].trim().split(/\s+/).length;assert.ok(n>=min&&n<=max,id);}
 console.log('PASS 24 integrated units, 234 communication tasks, 306 library tasks; all six earlier modules preserved');
 
-const lexical=bankUnits.filter(u=>u.id.startsWith('lex-'));assert.equal(lexical.length,15);assert.equal(lexical.flatMap(u=>u.tasks).length,120);
+const lexical=bankUnits.filter(u=>u.id.startsWith('lex-'));assert.equal(lexical.length,33);assert.equal(lexical.flatMap(u=>u.tasks).length,264);
 assert.ok(lexical.every(u=>u.tasks.length===8&&u.tasks.every(t=>t.skill==='vocabulary'&&t.supportEs&&t.grading==='exact_option')));
-console.log('PASS 15 contextual vocabulary modules and 120 additional unique cloze activities; 426 library tasks');
+console.log('PASS 33 contextual vocabulary modules and 264 unique cloze activities');
 
 const extended=bankUnits.filter(u=>u.id.startsWith('extended-'));
 assert.equal(extended.length,12);assert.equal(extended.flatMap(u=>u.tasks).length,144);

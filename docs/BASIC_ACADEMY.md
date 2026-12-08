@@ -115,3 +115,7 @@ The Practice Library now recommends up to twelve existing activities per session
 ## Transfer checkpoints
 
 Six formative checkpoints (one per instructional band) with 60 separate original tasks: 48 controlled items and 12 open-production rubrics. Independent reading/listening stimuli avoid transcript carryover between questions; no hints, immediate feedback. Reference criterion 6/8 controlled and both self-rated productions meeting their declared criteria. Results in the existing curriculumBank sessions namespace, no legacy save migration, no certified CEFR claim. Checkpoint items are excluded from adaptive practice recommendations, preserving their distinct role. The historical assessments remain available.
+
+## Expanded contextual vocabulary
+
+18 more thematic modules, eight authored expressions each (144 new contextual cloze tasks and cards). Basic classroom and descriptions, calendar and weather, kitchen, accommodation and shopping, digital routines, work and study, transport phrasals, service/environment/risk, argument/policy/formal writing/research. Previous 120 source rows retain IDs and order. The dictionary and review consume the combined lexicon automatically. Cards are not additional task counts. All meanings are context-specific; CEFR assignments remain instructional estimates.

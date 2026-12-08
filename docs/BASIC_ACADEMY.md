@@ -87,3 +87,7 @@ Six new units spanning approximate Pre-A1 to B2 bands (including B1+ consolidati
 
 ## Grammar Academy: foundation and advanced modules
 Nine new dedicated units (two foundation units plus relative clauses, passive, reported speech, verb patterns, phrasal verbs, conditionals and modal deduction). Four sections, four bilingual examples and six original activities per new unit. Total grammar inventory: 23 units, 137 controlled tasks; original topic/task IDs preserved. These are thematic resources, not formal CEFR placement or certification. Independent language review still pending.
+
+## Consolidation of concurrent curriculum increments
+
+Restores all six earlier communicative units from fb37a4d without changing their source rows, IDs or activity ordering. The library now has 36 modules (12 tense deepening, 24 communication) and 306 tasks (72 tense + 72 first six skill units + 162 next eighteen units). Four communication units per band. B2 writing reference texts expanded to meet their specified word ranges. The failed count assertion from the intermediate commit is addressed by preserving both inventories, not by deleting the earlier requirement. Canonical project activity count must include the 18 village quest tasks and 54 appended tense course tasks; do not sum course subtotals twice.

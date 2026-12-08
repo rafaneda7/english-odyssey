@@ -96,6 +96,7 @@ try{
  assert.equal((await stored()).learning.curriculumBank.tasks['deep-present-simple-g1'].last,true);
  await route('banco/skills-evidence-opinion/writing','#manual-text');
  await page.getByText(/Visitor numbers increased by 18%/).waitFor();
+ await page.getByRole('region',{name:'Texto de referencia'}).waitFor();
  assert.equal(await page.locator('#rubric-model').count(),0,'Model must remain hidden before attempt');
  await route('banco/culture-train-options/writing','#manual-text');
  await page.getByText(/It will now leave from platform six/).waitFor();
@@ -109,6 +110,7 @@ try{
  await page.locator('#attempted').check();
  await page.locator('#batch-form button[type=submit]').click();
  assert.equal(await page.evaluate(()=>document.activeElement?.id),'rubric-model','Reference model should receive focus before self-assessment');
+ await page.getByText('Alternativas: Otras respuestas pueden ser válidas si cumplen los criterios de la rúbrica.',{exact:true}).waitFor();
  await page.keyboard.press('Tab');
  assert.equal(await page.evaluate(()=>document.activeElement?.type),'checkbox','Keyboard users can reach the first rubric criterion');
  for(const checkbox of await page.locator('#rubric-form input').all())await checkbox.check();

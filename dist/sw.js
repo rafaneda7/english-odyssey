@@ -5,8 +5,16 @@ const prefix='english-odyssey-offline:'+scope+':';
 const cacheName=prefix+self.EO_OFFLINE_VERSION;
 const urls=self.EO_OFFLINE_ASSETS.map(path=>new URL(path,scope).href);
 const allowed=new Set(urls);
+const expected=new Map(urls.map((url,i)=>[url,self.EO_OFFLINE_HASHES[i]]));
 const entry=new URL('index.html',scope).href;
 let preparing;
+async function download(url){
+ const response=await fetch(url,{cache:'reload',credentials:'same-origin'});
+ if(!response.ok||response.status!==200||response.url!==url)throw Error('Asset unavailable: '+url);
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');
+ if(hash!==expected.get(url))throw Error('Asset version mismatch: '+url);
+ return response;
+}
 async function prepare(){
  if(preparing)return preparing;
  preparing=(async()=>{
@@ -16,9 +24,7 @@ async function prepare(){
   // Limit parallel transfers and avoid storing partial range responses.
   for(let i=0;i<missing.length;i+=12){
    const results=await Promise.allSettled(missing.slice(i,i+12).map(async url=>{
-    const response=await fetch(url,{cache:'reload',credentials:'same-origin'});
-    if(!response.ok||response.status!==200||response.url!==url)throw Error('Asset unavailable: '+url);
-    await cache.put(url,response);
+    await cache.put(url,await download(url));
    }));
    const failure=results.find(r=>r.status==='rejected');if(failure)throw failure.reason;
   }
@@ -71,8 +77,10 @@ self.addEventListener('fetch',event=>{
  const key=r.mode==='navigate'&&(u.href===scope||u.href===entry)?entry:u.href;
  if(!allowed.has(key))return;
  event.respondWith((async()=>{
-  const cached=await (await caches.open(cacheName)).match(key);
+  const cache=await caches.open(cacheName),cached=await cache.match(key);
   if(cached)return rangeResponse(r,cached);
-  return fetch(r);
+  // Repair only with exact bytes of this release; an older client must never load a newer module.
+  try{const response=await download(key);await cache.put(key,response.clone());return rangeResponse(r,response);}
+  catch{return new Response('Recurso de esta versión no disponible. Conecta el dispositivo y prepara el paquete actualizado.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});}
  })());
 });

@@ -165,7 +165,7 @@ export const checkpointRaw=[
       ]
     ],
     "writing": [
-      "Escribe un mensaje a un compañero con tu horario del lunes y una propuesta para quedar.",
+      "Escribe un mensaje a un compañero con tu horario del lunes y una propuesta para quedar. Indica una hora y un lugar de encuentro.",
       "I work from nine to three on Monday. Let's meet at four near the station.",
       [
         "Día y horario.",
@@ -257,7 +257,7 @@ export const checkpointRaw=[
       ]
     ],
     "writing": [
-      "Escribe un mensaje de 50–70 palabras explicando un problema de viaje, la alternativa y la nueva hora de llegada.",
+      "Escribe un mensaje de 50–70 palabras explicando un problema de viaje, la alternativa y la nueva hora de llegada. Propón también un ajuste cortés al encuentro.",
       "Hi Maya, my train was cancelled this morning because of a technical problem. I couldn't take the earlier bus, so I've booked the next train at eleven. I expect to arrive at about one o'clock. Could we meet at the station instead of the café? Sorry for the change of plan.",
       [
         "Explica problema y alternativa.",
@@ -266,7 +266,7 @@ export const checkpointRaw=[
       ]
     ],
     "speaking": [
-      "Explica a un empleado que tu reserva tiene una fecha incorrecta y solicita cambiarla.",
+      "Explica a un empleado que tu reserva tiene una fecha incorrecta y solicita cambiarla. Pregunta si hay un coste adicional.",
       "I booked a room for Friday, but I need Saturday instead. Could you change the date, please? Is there an extra charge?",
       [
         "Identifica reserva y problema.",
@@ -358,14 +358,17 @@ export const checkpointRaw=[
       ]
     ],
     "speaking": [
-      "Resume una propuesta para reducir colas, reconoce una dificultad y explica cómo comprobarías el resultado.",
+      "A partir de la propuesta del texto, explica a la dirección cómo reducir las colas, reconoce una dificultad y explica cómo comprobarías el resultado.",
       "Online booking could reduce waiting times, but some visitors may need help. I'd keep an in-person option during the trial and compare waiting times and the number of people who need assistance.",
       [
         "Describe propuesta y beneficio.",
         "Reconoce dificultad.",
         "Sugiere comprobación."
       ]
-    ]
+    ],
+    "productionSources": {
+      "speaking": "A local community centre is considering online reservations to shorten waiting times. Some visitors do not have internet access at home. The centre could keep a desk where staff take bookings during a six-week trial. It has not yet measured the effect of this proposal."
+    }
   },
   {
     "level": "B1+",
@@ -533,7 +536,7 @@ export const checkpointRaw=[
       ]
     ],
     "writing": [
-      "Escribe una evaluación de 130–170 palabras del programa de mentoría. Distingue asociación, limitaciones, posibles mejoras y conclusión.",
+      "A partir del informe de mentoría, escribe una evaluación de 130–170 palabras para el consejo. Distingue asociación, limitaciones, posibles mejoras y conclusión.",
       "The reported increase in course completion among mentoring participants is encouraging, but the study does not justify the claim that the programme caused the improvement. Participation was voluntary, and those who requested support may have differed from other learners in motivation, prior achievement or circumstances. These differences could explain part of the observed association. A larger sample alone would not necessarily resolve this problem. A stronger evaluation could compare learners with similar starting characteristics or, where practical and appropriate, use random assignment among eligible volunteers. The researchers should also report uncertainty, participation rates and the criteria used to define completion. I would support continuing a limited programme while collecting better evidence, rather than treating the initial result as a proven effect. A subsequent expansion decision should consider educational outcomes, accessibility, costs and the limitations of the evaluation.",
       [
         "Distingue asociación y causalidad.",
@@ -542,13 +545,17 @@ export const checkpointRaw=[
       ]
     ],
     "speaking": [
-      "Responde a quien propone ampliar inmediatamente el programa porque la tasa de finalización fue mayor. Defiende una decisión condicionada.",
+      "Responde a la propuesta del miembro del consejo del texto. Explica qué indica el dato, una limitación metodológica y una decisión condicionada.",
       "Higher completion is encouraging, but it does not establish that mentoring caused the difference. Learners chose to participate and may have had different initial motivations. I'd continue the pilot, compare similar groups and examine both outcomes and costs before recommending expansion. The programme may be valuable, but the evidence should match the strength of the claim.",
       [
         "Reconoce evidencia positiva.",
         "Explica una limitación metodológica.",
         "Propone decisión condicionada y responde a objeción."
       ]
-    ]
+    ],
+    "productionSources": {
+      "writing": "Mentoring review for the college board: learners volunteered for a support programme and completed their courses more often than learners who did not volunteer. Initial motivation, prior achievement and other differences were not measured. The study does not separate the programme's effect from those differences. The board must decide whether to extend the programme.",
+      "speaking": "At the board meeting, a member says: 'Completion was higher among learners who chose mentoring, so we should expand the programme immediately.' Learners selected themselves into the programme. There is no comparison of their initial motivation or previous achievement, and programme costs have not been evaluated."
+    }
   }
 ];

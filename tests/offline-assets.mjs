@@ -37,6 +37,6 @@ console.log('OFFLINE RELEASE FINGERPRINT '+fingerprint);
 if(process.argv.includes('--write')){
  const manifest='// Explicit offline asset list. Version derived from content by npm run offline:version.\nself.EO_OFFLINE_VERSION = '+JSON.stringify(fingerprint)+';\nself.EO_OFFLINE_ASSETS = '+JSON.stringify(assets,null,2)+';\n';
  writeFileSync(new URL('offline-assets.js',root),manifest);
-}else if(sandbox.self.EO_OFFLINE_VERSION.startsWith('sha256-')){
+}else{
  assert.equal(sandbox.self.EO_OFFLINE_VERSION,fingerprint,'Offline cache version is stale: npm run offline:version');
 }

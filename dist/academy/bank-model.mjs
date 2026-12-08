@@ -63,7 +63,7 @@ function checkpointUnit(c){
 }
 function productionUnit([key,level,title,goal,theory,a,b,rows]){
  const id='production-'+key;
- return {id,level,title,goal,theory:[theory,'Realiza primero tu intento. Usa el modelo como referencia, no como una respuesta única. Revisa los tres criterios y repite si detectas una dificultad.'],examples:[a,b],topics:['writing','speaking','production','everyday',...(level==='Pre-A1'?['foundations']:[])],tasks:rows.map(([skill,prompt,answer,criteria],i)=>production(id+'-p'+(i+1),skill,[title+' — '+prompt,answer,criteria]))};
+ return {id,level,title,goal,theory:[theory,'Realiza primero tu intento. Usa el modelo como referencia, no como una respuesta única. Revisa los tres criterios y repite si detectas una dificultad.'],examples:[a,b],topics:['writing','speaking','production','everyday',...(level==='Pre-A1'?['foundations']:[])],tasks:rows.map(([skill,prompt,answer,criteria,source],i)=>withSource(production(id+'-p'+(i+1),skill,[title+' — '+prompt,answer,criteria]),source))};
 }
 function dialogueUnit([key,level,title,goal,theory,a,b,turns,oral]){
  const id='dialogue-'+key;

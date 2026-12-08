@@ -261,9 +261,10 @@ try{
  const auditPage=await audit.newPage();
  await auditPage.goto(base+'index.html#inicio');
  await auditPage.locator('.hero').waitFor();
- const initial=await auditPage.evaluate(()=>({navigation:performance.getEntriesByType('navigation').map(e=>({domContentLoadedMs:Math.round(e.domContentLoadedEventEnd),loadMs:Math.round(e.loadEventEnd)}))[0],resources:performance.getEntriesByType('resource').length,decodedBytes:performance.getEntriesByType('resource').reduce((n,e)=>n+e.decodedBodySize,0),audioRequests:performance.getEntriesByType('resource').filter(e=>e.name.endsWith('.mp3')).length}));
+ const initial=await auditPage.evaluate(()=>({navigation:performance.getEntriesByType('navigation').map(e=>({domContentLoadedMs:Math.round(e.domContentLoadedEventEnd),loadMs:Math.round(e.loadEventEnd)}))[0],resources:performance.getEntriesByType('resource').length,decodedBytes:performance.getEntriesByType('resource').reduce((n,e)=>n+e.decodedBodySize,0),audioRequests:performance.getEntriesByType('resource').filter(e=>e.name.endsWith('.mp3')).length,bankRequests:performance.getEntriesByType('resource').filter(e=>e.name.includes('/academy/bank-model.mjs')||e.name.endsWith('/academy/bank.js')).length}));
  console.log('PERFORMANCE SAMPLE '+JSON.stringify(initial));
  assert.equal(initial.audioRequests,0,'No eager MP3 downloads on home');
+ assert.equal(initial.bankRequests,0,'Practice bank must be lazy loaded');
  const axePath=fileURLToPath(new URL('../node_modules/axe-core/axe.min.js',import.meta.url));
  const audits=[];
  for(const [hash,selector] of [['inicio','.hero'],['academia/path','.thematic-academy'],['banco/itinerario','.thematic-academy'],['banco/skills-register/reading','#batch-form'],['banco/skills-name-badge/writing','#manual-text'],['progreso','#offline-prepare']]){
@@ -273,6 +274,16 @@ try{
   audits.push({hash,...result});
  }
  console.log('ACCESSIBILITY AUDIT '+JSON.stringify(audits));
+ assert.deepEqual(audits.flatMap(a=>a.violations.map(v=>({route:a.hash,id:v.id,count:v.count}))),[],'No automated WCAG violations on these six sampled routes');
+ // Trigger a delayed library load and immediately navigate away: no stale view may replace the latest route.
+ const race=await browser.newContext();const racePage=await race.newPage();
+ await racePage.route('**/academy/bank.js',async route=>{await new Promise(r=>setTimeout(r,250));await route.continue();});
+ await racePage.goto(base+'index.html#inicio');await racePage.locator('.hero').waitFor();
+ await racePage.evaluate(()=>{location.hash='banco/itinerario';});
+ await racePage.getByText('Cargando contenido…',{exact:true}).waitFor();
+ await racePage.evaluate(()=>{location.hash='inicio';});await racePage.locator('.hero').waitFor();
+ await racePage.waitForTimeout(500);assert.equal(await racePage.locator('.hero').count(),1);
+ await race.close();
  await audit.close();
  await page.setViewportSize({width:320,height:640});
  await route('inicio','.hero');

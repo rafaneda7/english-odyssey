@@ -280,7 +280,16 @@ try{
  await page.locator('#offline-status').filter({hasText:'Paquete offline preparado:'}).waitFor({timeout:90000});
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  const beforeOffline=await stored();
+ const cacheCheck=await page.evaluate(async()=>{
+  const keys=(await caches.keys()).filter(k=>k.startsWith('english-odyssey-offline:'));
+  const r=await (await caches.open(keys[0])).match(new URL('index.html',location.href));
+  return {keys,entry:!!r,controller:navigator.serviceWorker.controller?.scriptURL};
+ });
+ console.log('OFFLINE PREPARATION '+JSON.stringify(cacheCheck));
+ assert.ok(cacheCheck.entry&&cacheCheck.controller);
  await context.setOffline(true);
+ const cachedShell=await page.evaluate(async()=>{try{const r=await fetch('./index.html');return {ok:r.ok,status:r.status};}catch(e){return {ok:false,error:String(e)};}});
+ assert.ok(cachedShell.ok,JSON.stringify(cachedShell));
  await page.reload();await page.locator('#offline-status').filter({hasText:'Paquete offline preparado:'}).waitFor();
  await route('banco/skills-register/reading','#batch-form');
  await page.locator('#batch-form input[type=radio][value="Nia\'s"]').evaluate(el=>el.click());

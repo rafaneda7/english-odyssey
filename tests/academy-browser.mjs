@@ -1,0 +1,87 @@
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFile,stat} from 'node:fs/promises';
+import {resolve,extname,sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {chromium} from 'playwright';
+const root=fileURLToPath(new URL('../dist/',import.meta.url));
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webp':'image/webp','.png':'image/png','.mp3':'audio/mpeg','.svg':'image/svg+xml','.woff2':'font/woff2'};
+const server=createServer(async(req,res)=>{
+ try{
+  const path=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname));
+  if(path!==resolve(root)&&!path.startsWith(resolve(root)+sep)){res.writeHead(403);res.end();return;}
+  const file=(await stat(path)).isDirectory()?resolve(path,'index.html'):path;
+  const bytes=await readFile(file);res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream','Content-Length':bytes.length});res.end(bytes);
+ }catch{res.writeHead(404);res.end();}
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const base='http://127.0.0.1:'+server.address().port+'/';
+let browser;
+try{
+ browser=await chromium.launch({headless:true,args:['--autoplay-policy=no-user-gesture-required']});
+ const context=await browser.newContext({viewport:{width:1280,height:800}});
+ const page=await context.newPage();const errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(base))errors.push(r.status()+' '+r.url());});
+ await context.addInitScript(()=>{if(!localStorage.getItem('englishOdyssey.save.v1'))localStorage.setItem('englishOdyssey.save.v1',JSON.stringify({version:1,name:'Academy QA',locale:'gb',level:'A2',quest:0,pos:{x:.49,y:.86},completed:{'first-hello':100},review:{'first-hello@0':{due:0,box:1}},exam:{},learning:{foreign:{keep:1}}}));});
+ const stored=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('englishOdyssey.save.v1')));
+ async function route(hash,selector){
+  await page.goto(base+'#'+hash);await page.locator(selector).first().waitFor({state:'visible',timeout:12000});
+ }
+ await route('tense-labs/identifier/present-simple','#tense-lab-start');
+ const old=await stored();
+ await page.locator('#tense-lab-start').click();
+ await page.locator('#answer input[value="Present Simple"]').check();
+ await page.locator('#answer button[type=submit]').click();
+ await page.locator('#feedback .good').waitFor();
+ await page.locator('#advance').click();await page.locator('.results').waitFor();
+ assert.equal((await stored()).learning.tenseLabs['identifier:present-simple'].last,100);
+ await page.reload();await page.locator('#tense-lab-start').waitFor();
+ assert.match(await page.locator('main').innerText(),/Última: 100 %/);
+ await route('everyday/cafe/reading','#everyday-start');
+ await page.locator('#everyday-start').click();
+ for(const answer of ['£4','At 11 a.m.']){
+  await page.locator('#answer input[type=radio]').filter({}).first().waitFor();
+  await page.locator('#answer input[type=radio]').evaluateAll((els,answer)=>{const el=els.find(x=>x.value===answer);if(!el)throw Error('Missing option '+answer);el.click();},answer);
+  await page.locator('#answer button[type=submit]').click();await page.locator('#feedback .good').waitFor();await page.locator('#advance').click();
+ }
+ await page.locator('.results').waitFor();
+ assert.equal((await stored()).learning.everyday.sessions['cafe:reading'].last,100);
+ await route('everyday/cafe/write-production','#everyday-text');
+ await page.locator('#everyday-text').fill('I would like tea and toast, no milk. How much is it?');
+ await page.locator('#everyday-attempt button').click();
+ await page.locator('#everyday-score').waitFor();
+ for(const box of await page.locator('#everyday-score input[type=checkbox]').all())await box.check();
+ await page.locator('#everyday-score button').click();
+ await page.locator('#everyday-rubric .good').waitFor();
+ const after=await stored();assert.equal(after.learning.everyday.rubrics['ev-cafe-writing-production'].points,3);
+ assert.equal(after.learning.everyday.rubrics['ev-cafe-writing-production'].mode,'self');
+ assert.equal(after.quest,old.quest);assert.deepEqual(after.completed,old.completed);assert.deepEqual(after.review,old.review);assert.deepEqual(after.learning.foreign,old.learning.foreign);
+ assert.ok(!JSON.stringify(after).includes('I would like tea and toast'));
+ await page.reload();await page.locator('#everyday-attempt').waitFor();assert.equal((await stored()).learning.everyday.rubrics['ev-cafe-writing-production'].points,3);
+ console.log('PASS actual Chromium: tense lab, reading, writing rubric, reload, legacy data and private text');
+ for(const [width,height] of [[320,640],[390,844],[768,1024],[1280,800]]){
+  await page.setViewportSize({width,height});
+  for(const [hash,selector] of [['academia/path','.thematic-academy'],['tiempo/past-simple','#tense-practice'],['tense-labs/machine/past-simple','#tense-lab-start'],['everyday/cafe','.thematic-academy'],['everyday/reading','.lab-grid'],['everyday/cafe/write-production','#everyday-text'],['expansion/vocabulario','#batch-search'],['irregulares','#verb-results'],['aventura','#field']]){
+   await route(hash,selector);
+   const fit=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
+   assert.ok(fit.scroll<=fit.width+1,hash+' at '+width+'px: '+JSON.stringify(fit));
+  }
+  console.log('PASS responsive routes at '+width+' × '+height);
+ }
+ assert.deepEqual(errors,[]);
+ console.log('PASS no page errors or failed same-origin resources in smoke routes');
+ await context.close();
+ // Existing disposable browser regression fixture; same app, isolated save keys.
+ const legacy=await browser.newPage({viewport:{width:1440,height:960}});
+ await legacy.goto(base+'qa-browser.html');
+ await legacy.locator('#run:not([disabled])').waitFor({timeout:30000});
+ await legacy.locator('#run').click();
+ await legacy.locator('#summary[data-done=true]').waitFor({timeout:240000});
+ const summary=await legacy.locator('#summary').innerText();
+ console.log(summary);
+ const failures=await legacy.locator('#results li[data-result=FALLO]').allTextContents();
+ if(failures.length)console.error(failures.join('\n'));
+ assert.equal(await legacy.locator('body').getAttribute('data-result'),'OK',summary+' '+failures.join('; '));
+ console.log('PASS existing isolated JRPG/browser regression fixture');
+}finally{await browser?.close();await new Promise(r=>server.close(r));}

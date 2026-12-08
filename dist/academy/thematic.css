@@ -5,3 +5,7 @@
 .sentence-pattern{display:flex;gap:.45rem;flex-wrap:wrap;margin:.8rem 0}.sentence-pattern span{padding:.45rem .7rem;border-radius:.45rem;font-weight:650;color:#152733}.sentence-pattern .subject{background:#c9e6f4}.sentence-pattern .verb{background:#d9e8bc}.sentence-pattern .object{background:#f4dfb6}.sentence-pattern .complement{background:#ecd6ed}
 
 .thematic-academy{grid-template-columns:minmax(0,1fr)}.thematic-academy .panel{min-width:0}.thematic-academy #everyday-attempt,.thematic-academy #everyday-score{display:grid;gap:.75rem}.thematic-academy #everyday-text{width:100%;max-width:100%;box-sizing:border-box}.thematic-academy #everyday-rubric{margin-top:1rem}
+
+/* Eight top-level destinations now need a wrapping navigation bar. */
+@media(min-width:691px){.header-inner{gap:clamp(.65rem,1.4vw,1.4rem)}.header-inner nav{flex:1;min-width:0;flex-wrap:wrap;align-content:center;align-items:center;gap:.3rem .85rem;padding-block:.5rem}.header-inner nav a{min-height:32px}.header-inner .profile{flex-shrink:0}}
+.thematic-academy .example{flex-wrap:wrap}.thematic-academy .example>div:first-child{min-width:0}.thematic-academy .btn{max-width:100%;white-space:normal;text-align:center}.thematic-academy select{max-width:100%}.thematic-academy .lab-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}

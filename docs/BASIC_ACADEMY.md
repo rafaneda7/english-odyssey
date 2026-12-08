@@ -59,3 +59,7 @@ Cuatro rutas funcionales nuevas, reutilizando el motor de prácticas y el conjug
 ## Incremento: Everyday English
 
 Seis escenas ficticias originales (cafetería, orientaciones, citas, trabajo, viaje en tren y devoluciones). 36 preguntas controladas: 12 reading, 12 listening y 12 escritura breve; 12 producciones abiertas (6 escritura y 6 oral) con rúbricas de tres criterios. Diálogos y expresiones bilingües, acceso por escena y por competencia. No se guarda el texto del alumno; no se califica semántica ni fonética automáticamente. Reutiliza el motor histórico y síntesis de voz para los audios nuevos. Resultados independientes en learning.everyday; no modifica misiones, XP, ni versión de partida. La política de devolución es ficticia, no normativa comercial. Las escenas son un primer bloque, no un currículo comunicativo completo.
+
+## Browser CI
+
+A separate GitHub Actions browser job installs a pinned Playwright version only for CI and runs Chromium against a local static server. It covers actual tense-lab/Everyday interactions, persisted scores, privacy of written attempts, old-save fields, multiple viewport widths and existing disposable JRPG regression fixture. Desktop/mobile widths simulate layout, not physical devices; TTS audio quality and pronunciation remain human-review tasks. No runtime dependency or deployment is introduced. Results must be read from Actions, not inferred from the presence of the workflow.

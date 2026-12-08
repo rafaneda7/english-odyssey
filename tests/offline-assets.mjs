@@ -14,6 +14,9 @@ for(const path of assets){
  const info=statSync(new URL(path,root));assert.ok(info.isFile()&&info.size>0,path);bytes+=info.size;
  if(/\.(js|mjs)$/.test(path)){
   const source=read(path);
+  for(const match of source.matchAll(/\bimport\(\s*['"]([^'"]+)['"]\s*\)/g)){
+   if(match[1].startsWith('.'))assert.ok(set.has(posix.normalize(posix.join(posix.dirname(path),match[1]))),path+' -> '+match[1]);
+  }
   for(const match of source.matchAll(/(?:^|\n)\s*(?:import|export)\s+(?:[^\n]*?\sfrom\s*)?['"]([^'"]+)['"]/g)){
    if(match[1].startsWith('.'))assert.ok(set.has(posix.normalize(posix.join(posix.dirname(path),match[1]))),path+' -> '+match[1]);
   }

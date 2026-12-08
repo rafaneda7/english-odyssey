@@ -6,23 +6,25 @@ import {grammarCourses,grammarTasks} from '../dist/academy/grammar-courses.mjs';
 import {labTasks} from '../dist/academy/tense-lab-model.mjs';
 import {sceneInventory} from '../dist/academy/everyday-model.mjs';
 import {questIds,questTasks} from '../dist/academy/village-quest-model.mjs';
-import {bankUnits,bankTasks} from '../dist/academy/bank-model.mjs';
+import {bankUnits,bankTasks,levelsBank} from '../dist/academy/bank-model.mjs';
+import {cefrPath} from '../dist/academy/cefr-path.mjs';
+import {evidenceRegister,coverageGaps} from '../dist/academy/cefr-coverage.mjs';
 import {bankLexicon} from '../dist/academy/bank-lexicon.mjs';
 import {irregularVerbs} from '../dist/academy/irregular-verbs.mjs';
 const root=new URL('../dist/curriculum/expansion/batch-01/',import.meta.url);
 const json=p=>JSON.parse(readFileSync(new URL(p,root),'utf8'));
 const c=json('catalog.json');
-const batch=[...c.lessons.flatMap(l=>{const x=json(l.path);return [...x.tasks,...x.assessment.tasks];}),...c.assessments.flatMap(a=>json(a.path).tasks)];
-const legacy=lessons.flatMap(l=>l.tasks.map((t,i)=>({...t,id:'inventory-legacy-'+l.id+'-'+i})));
+const batch=[...c.lessons.flatMap(l=>{const x=json(l.path);return [...x.tasks,...x.assessment.tasks].map(t=>({...t,level:x.level}));}),...c.assessments.flatMap(a=>{const x=json(a.path);return x.tasks.map(t=>({...t,level:x.level}));})];
+const legacy=lessons.flatMap(l=>l.tasks.map((t,i)=>({...t,level:l.level,id:'inventory-legacy-'+l.id+'-'+i})));
 const groups=[
  ['Original lessons',legacy,56],
  ['Batch 01 (practice and assessments)',batch,114],
- ['Verb Tenses Masterclass',courses.flatMap(practiceFor),117],
- ['Grammar Academy',grammarCourses.flatMap(grammarTasks),137],
- ['Interactive Tense Labs',Object.values(labTasks).flat(),87],
+ ['Verb Tenses Masterclass',courses.flatMap(u=>practiceFor(u).map(t=>({...t,skill:'grammar'}))),117],
+ ['Grammar Academy',grammarCourses.flatMap(u=>grammarTasks(u).map(t=>({...t,skill:'grammar',learningStage:u.stage}))),137],
+ ['Interactive Tense Labs',Object.values(labTasks).flat().map(t=>({...t,skill:'grammar'})),87],
  ['Everyday English',sceneInventory(),48],
- ['Village side quests',questIds.flatMap(questTasks),18],
- ['Practice Library',bankTasks,426]
+ ['Village side quests',questIds.flatMap(id=>questTasks(id).map(t=>({...t,level:c.lessons.find(l=>l.id===id)?json(c.lessons.find(l=>l.id===id).path).level:null}))),18],
+ ['Practice Library',bankUnits.flatMap(u=>u.tasks.map(t=>({...t,level:u.level}))),426]
 ];
 const all=groups.flatMap(([source,tasks])=>tasks.map(t=>({...t,source})));
 for(const [source,tasks,min] of groups){assert.ok(tasks.length>=min,source+' fell below the retained baseline');}
@@ -105,3 +107,26 @@ assert.deepEqual(testAudit.candidates.map(x=>[x.a,x.b]),[['a','b'],['d','e']]);
 const editorial=auditCandidates(all);
 console.log('CURRICULUM EDITORIAL AUDIT '+JSON.stringify({...editorial,candidates:process.argv.includes('--audit')?editorial.candidates:editorial.candidates.slice(0,20)}));
 console.log('PASS candidate screening: '+editorial.records+' records, '+editorial.pairsConsidered+' possible pairs, '+editorial.candidateCount+' candidates for human review (not confirmed duplicates)');
+
+/* Whole-inventory traceability: preserve uncertainty rather than invent levels/descriptors. */
+const refs=evidenceRegister(cefrPath,bankUnits),refsByTask=new Map(refs.map(e=>[e.id,e]));
+assert.equal(refsByTask.size,refs.length,'Evidence task IDs must be unique');
+const role=t=>{
+ if(t.skill==='grammar'||t.skill==='vocabulary')return 'language-support';
+ if(t.grading==='human_or_self_rubric')return 'self-rubric-production';
+ if(t.kind==='listen'||t.skill==='listening')return 'controlled-listening';
+ if(t.kind==='read'||t.skill==='reading')return 'controlled-reading';
+ if(t.kind==='write'||t.kind==='order'||t.kind==='match'||t.skill==='writing')return 'controlled-language-response';
+ return 'controlled-other';
+};
+const trace=all.map(t=>{
+ const ref=refsByTask.get(t.id);
+ return {id:t.id,source:t.source,level:levelsBank.includes(t.level)?t.level:null,learningStage:t.learningStage??null,skill:t.skill??(t.kind==='listen'?'listening':t.kind==='read'?'reading':null),role:role(t),alignment:ref?'reviewed-example':'descriptor-review-pending',scale:ref?.scale??null,evidenceMode:ref?.mode??null};
+});
+const traceSummary={records:trace.length,withDeclaredLevel:trace.filter(t=>t.level!==null).length,withoutDeclaredLevel:trace.filter(t=>t.level===null).length,reviewedExamples:trace.filter(t=>t.alignment==='reviewed-example').length,descriptorReviewPending:trace.filter(t=>t.alignment==='descriptor-review-pending').length,bySource:groups.map(([source])=>({source,total:trace.filter(t=>t.source===source).length,withDeclaredLevel:trace.filter(t=>t.source===source&&t.level!==null).length,reviewedExamples:trace.filter(t=>t.source===source&&t.alignment==='reviewed-example').length})),gaps:coverageGaps};
+assert.equal(trace.length,all.length);
+assert.equal(traceSummary.reviewedExamples,refs.length);
+assert.equal(traceSummary.reviewedExamples+traceSummary.descriptorReviewPending,all.length);
+console.log('CEFR TRACEABILITY '+JSON.stringify(traceSummary));
+if(process.argv.includes('--cefr'))console.log('CEFR TASK REGISTER '+JSON.stringify(trace));
+console.log('PASS CEFR traceability: '+trace.length+' task IDs, '+refs.length+' reviewed examples; remaining tasks explicitly marked for descriptor review');

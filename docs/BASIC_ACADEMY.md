@@ -119,3 +119,7 @@ Six formative checkpoints (one per instructional band) with 60 separate original
 ## Expanded contextual vocabulary
 
 18 more thematic modules, eight authored expressions each (144 new contextual cloze tasks and cards). Basic classroom and descriptions, calendar and weather, kitchen, accommodation and shopping, digital routines, work and study, transport phrasals, service/environment/risk, argument/policy/formal writing/research. Previous 120 source rows retain IDs and order. The dictionary and review consume the combined lexicon automatically. Cards are not additional task counts. All meanings are context-specific; CEFR assignments remain instructional estimates.
+
+## Production labs
+
+12 dedicated writing/speaking modules (two per instructional band), 96 original open-production activities: 48 writing and 48 speaking. Each has a reference response and three context-specific criteria. Beginner tasks emphasise functional messages; intermediate tasks include practical problems, handovers, negotiation and cautious reporting; B2 tasks include extended argumentation and formal correspondence. Uses the existing rubric runner and stable progress namespace. These are guided role-play and self-assessment tasks, not live conversations with an AI or automatically scored speech.

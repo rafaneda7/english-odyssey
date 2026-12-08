@@ -4,6 +4,7 @@ import {lexicalPacks} from './bank-lexicon-data.mjs';
 import {extendedUnitsRaw} from './bank-extended-data.mjs';
 import {contrastPacks} from './bank-contrast-data.mjs';
 import {checkpointRaw} from './bank-checkpoint-data.mjs';
+import {productionPacks} from './bank-production-data.mjs';
 import {lexicalId,bankLexicon} from './bank-lexicon.mjs';
 export const levelsBank=['Pre-A1','A1','A2','B1','B1+','B2'];
 export const skillsBank=[['grammar','Gramática'],['vocabulary','Vocabulario'],['reading','Reading'],['listening','Listening'],['writing','Writing'],['speaking','Speaking']];
@@ -49,7 +50,11 @@ function checkpointUnit(c){
  ...c.language.map(([skill,...q],i)=>choice(id+'-g'+(i+1),skill,'choice',['Comprobación '+c.level+' — '+q[0],...q.slice(1)])),
  production(id+'-w1','writing',c.writing),production(id+'-s1','speaking',c.speaking)]};
 }
-export const bankUnits=[...tenseUnitsRaw.map(tenseUnit),...skillUnitsRaw.map(skillUnit),...lexicalPacks.map(lexicalUnit),...extendedUnitsRaw.map(extendedUnit),...contrastPacks.map(contrastUnit),...checkpointRaw.map(checkpointUnit)];
+function productionUnit([key,level,title,goal,theory,a,b,rows]){
+ const id='production-'+key;
+ return {id,level,title,goal,theory:[theory,'Realiza primero tu intento. Usa el modelo como referencia, no como una respuesta única. Revisa los tres criterios y repite si detectas una dificultad.'],examples:[a,b],topics:['writing','speaking','production','everyday',...(level==='Pre-A1'?['foundations']:[])],tasks:rows.map(([skill,prompt,answer,criteria],i)=>production(id+'-p'+(i+1),skill,[title+' — '+prompt,answer,criteria]))};
+}
+export const bankUnits=[...tenseUnitsRaw.map(tenseUnit),...skillUnitsRaw.map(skillUnit),...lexicalPacks.map(lexicalUnit),...extendedUnitsRaw.map(extendedUnit),...contrastPacks.map(contrastUnit),...checkpointRaw.map(checkpointUnit),...productionPacks.map(productionUnit)];
 export const bankTasks=bankUnits.flatMap(u=>u.tasks);
 export const byTopic=topic=>bankUnits.filter(u=>u.topics.includes(topic));
 export const bankSession=(id,skill='all')=>id+':'+skill;

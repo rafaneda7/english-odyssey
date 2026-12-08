@@ -135,3 +135,7 @@ Six formative checkpoints (one per instructional band) with 60 separate original
 ## Twelve tense workshops
 
 144 new tasks across all twelve tense/aspect teaching categories: 96 controlled written forms and transformations, 48 context-specific decisions. Includes auxiliary selection, subject and object questions, spelling, irregular participles, temporal clauses, reference points, result/duration and modality. No exact answer is treated as the only possible wording outside the constrained instruction. Links from the existing Masterclass and themed library; previous IDs retained. Levels are instructional estimates, not mandatory CEFR grammar prescriptions.
+
+## Optional local speaking recorder
+
+All guided speaking tasks in the rich runner now offer an opt-in MediaRecorder control with start/stop, local preview, deletion and a 60-second limit. No upload or persistence; tracks are released, blob URL revoked and pending requests invalidated on navigation/next task. Requires a secure context, microphone permission and browser support; fallback is oral practice without recording. Chromium test uses a synthetic microphone, not human audio or acoustic scoring. No new activity count.

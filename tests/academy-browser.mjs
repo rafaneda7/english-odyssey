@@ -18,8 +18,9 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port+'/';
 let browser;
 try{
- browser=await chromium.launch({headless:true,args:['--autoplay-policy=no-user-gesture-required']});
+ browser=await chromium.launch({headless:true,args:['--autoplay-policy=no-user-gesture-required','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
  const context=await browser.newContext({viewport:{width:1280,height:800}});
+ await context.grantPermissions(['microphone'],{origin:base});
  const page=await context.newPage();const errors=[];
  page.on('pageerror',e=>{errors.push(e.message);console.error('PAGE ERROR:',e.stack||e.message);});
  page.on('console',m=>{if(m.type()==='error')console.error('BROWSER CONSOLE:',m.text());});
@@ -68,7 +69,22 @@ try{
  await page.locator('#batch-form button[type=submit]').click();
  await page.locator('#batch-feedback .good').waitFor();
  assert.equal((await stored()).learning.curriculumBank.tasks['checkpoint-Pre-A1-r1'].last,true);
+ await route('banco/pronunciation-short-long-i/speaking','#speaking-recorder');
+ await page.locator('#speaking-recorder summary').click();
+ await page.locator('#record-start').click();
+ await page.locator('#record-status').filter({hasText:'Grabando'}).waitFor();
+ await page.waitForTimeout(500);
+ await page.locator('#record-stop').click();
+ await page.locator('#record-playback').waitFor({state:'visible'});
+ assert.match(await page.locator('#record-playback').getAttribute('src'),/^blob:/);
+ await page.locator('#record-delete').click();
+ assert.equal(await page.locator('#record-playback').getAttribute('src'),null);
+ await page.locator('#record-start').click();
+ await page.locator('#record-status').filter({hasText:'Grabando'}).waitFor();
  await route('banco/dialogue-gate-check/listening','#batch-form');
+ assert.equal(await page.locator('#speaking-recorder').count(),0);
+ assert.ok(!JSON.stringify(await stored()).includes('blob:'));
+
  await page.locator('#batch-form label').filter({has:page.locator('input[value="Good morning!"]')}).click();
  await page.locator('#batch-form button[type=submit]').click();
  await page.locator('#batch-feedback .good').waitFor();

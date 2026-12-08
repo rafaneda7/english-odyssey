@@ -3,6 +3,7 @@ import {main,esc,crumb,bar,toast} from '../common.js';
 import {state,save} from '../store.js';
 import {lessons as legacyLessons} from '../curriculum.js';
 import {audioButton} from '../sound.js';
+import {mountSpeakingRecorder,clearSpeakingRecorder} from './speaking-recorder.js';
 import {gradeControlled,scoreRubric,passAssessment,nextTaskRecord,nextReview,shuffledChoices} from './expansion-model.mjs';
 const ROOT='./curriculum/expansion/batch-01/';
 const ns='curriculumBatch01';
@@ -28,7 +29,7 @@ async function json(path){
  return cache.get(path);
 }
 let nonce=0;
-function pauseMedia(){main()?.querySelectorAll('audio').forEach(el=>{el.pause();});}
+function pauseMedia(){clearSpeakingRecorder();main()?.querySelectorAll('audio').forEach(el=>{el.pause();});}
 export function leaveExpansion(){nonce++;pauseMedia();}
 function audio(path,label){if(!/^audio\/(?:alphabet\/)?[a-z0-9-]+\.mp3$/.test(path??''))return '<p>Audio no disponible.</p>';return '<label>'+esc(label)+'</label><audio aria-label="'+esc(label)+'" controls preload="none" src="'+esc(ROOT+path)+'"></audio>';}
 function bilingual(ex){return ex.map(x=>'<div class="example"><div><strong lang="en">'+esc(x.en)+'</strong><small>'+esc(x.es)+'</small></div>'+audioButton(x.en)+'</div>').join('');}
@@ -98,8 +99,9 @@ function run(tasks,title,sessionId,back,policy=null,quest=null,scope=ns){
   else if(t.grading==='token_sequence'){input='<p>Selecciona las fichas en el orden correcto.</p><div id="batch-tokens" class="actions">'+t.tokens.map((x,i)=>'<button type="button" class="btn outline" data-token="'+i+'">'+esc(x)+'</button>').join('')+'</div><p id="chosen" aria-live="polite"></p><button type="button" id="clear-tokens" class="text-btn">Reiniciar orden</button>';}
   else {input='<label for="batch-answer">Escribe en inglés</label><input id="batch-answer" required autocomplete="off" autocapitalize="off" spellcheck="false">';}
   const listening=t.kind==='listen'?'<div class="batch-audio">'+(t.audioFiles?audio(t.audioFiles.normal,'Velocidad normal')+audio(t.audioFiles.slow,'Velocidad lenta'):audioButton(t.audio)+audioButton(t.audio,true))+'</div>':'';
-  const passage=t.passage?'<div class="panel" lang="en">'+esc(t.passage)+'</div>':'';
-  show(title,'<article class="panel exercise"><div class="line-info"><span>'+esc(t.kind)+'</span><b>'+(index+1)+' / '+tasks.length+'</b></div>'+bar(index,tasks.length)+'<h2 id="batch-prompt" tabindex="-1">'+esc(t.prompt)+'</h2>' +passage+(t.supportEs?'<p>'+esc(t.supportEs)+'</p>':'')+listening+'<form id="batch-form">'+input+(!policy?'<details class="hint"><summary>Ver pista</summary>'+esc(t.hint)+'</details>':'')+'<button class="btn primary" type="submit">'+(manual?'Revisar con rúbrica':'Comprobar respuesta')+'</button></form><div id="batch-feedback" aria-live="polite"></div></article>');
+  const passage=t.passage?'<div class="panel" lang="en" style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(t.passage)+'</div>':'';
+  show(title,'<article class="panel exercise"><div class="line-info"><span>'+esc(t.kind)+'</span><b>'+(index+1)+' / '+tasks.length+'</b></div>'+bar(index,tasks.length)+'<h2 id="batch-prompt" tabindex="-1">'+esc(t.prompt)+'</h2>' +passage+(t.supportEs?'<p>'+esc(t.supportEs)+'</p>':'')+listening+'<form id="batch-form">'+input+(!policy?'<details class="hint"><summary>Ver pista</summary>'+esc(t.hint)+'</details>':'')+'<button class="btn primary" type="submit">'+(manual?'Revisar con rúbrica':'Comprobar respuesta')+'</button></form>'+(manual&&t.kind==='speaking'?'<div id="speaking-recorder"></div>':'')+'<div id="batch-feedback" aria-live="polite"></div></article>');
+  if(manual&&t.kind==='speaking')mountSpeakingRecorder(document.querySelector('#speaking-recorder'));
   document.querySelector('#batch-prompt').focus();const form=document.querySelector('#batch-form'),feedback=document.querySelector('#batch-feedback');
   if(t.grading==='token_sequence'){
    const redraw=()=>{document.querySelector('#chosen').textContent=chosen.map(i=>t.tokens[i]).join(' ');form.querySelectorAll('[data-token]').forEach(b=>b.disabled=chosen.includes(Number(b.dataset.token)));};
@@ -123,6 +125,7 @@ function run(tasks,title,sessionId,back,policy=null,quest=null,scope=ns){
     else response=document.querySelector('#batch-answer').value;
    }
    if(manual&&t.kind==='writing'&&!document.querySelector('#manual-text').value.trim()){toast('Escribe tu intento antes de revisar.');return;}
+   if(manual&&t.kind==='speaking')document.querySelector('#record-stop')?.click();
    answered=true;form.querySelectorAll('input,select,button,textarea').forEach(el=>el.disabled=true);
    if(manual){
     feedback.innerHTML='<div class="feedback"><h3>Modelo de referencia</h3><p>'+esc(t.answers[0])+'</p>'+(t.kind==='speaking'?(t.answers[0]==='E / I'?audio('audio/alphabet/e-normal.mp3','E')+audio('audio/alphabet/i-normal.mp3','I'):audioButton(t.answers[0])):'')+'<p>'+esc(t.why)+'</p><p>'+esc(t.feedback)+'</p><p>Alternativas: '+esc(t.acceptedAlternatives.join(' · '))+'</p></div><form id="rubric-form"><h3>Autoevaluación</h3><p>Marca solo los criterios que realmente cumple tu intento. Esta rúbrica no comprueba el contenido automáticamente.</p>'+t.rubric.map((c,i)=>'<label><input type="checkbox" name="criterion" value="'+i+'"> '+esc(c.criterion)+' ('+c.points+')</label>').join('')+'<button class="btn primary" type="submit">Guardar autoevaluación</button></form>';

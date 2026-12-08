@@ -1,0 +1,28 @@
+# Basic English Academy — increment 01
+
+Base: db678d3f50e00d6fa28a37c801a8f8e426570b6b. The existing curriculum, store, world, expeditions and audio are not replaced. Thematic mapping is a many-to-many view, not a save migration. The old explicit regional routes remain supported, and state.level remains internal for the old workshops. Existing lesson IDs and task/word array positions remain unchanged.
+
+## Mapping
+
+| Legacy ID | Stage | Topics |
+|---|---:|---|
+| first-hello | 1 | foundations, everyday, speaking |
+| colours-and-numbers | 1 | foundations, vocabulary |
+| find-the-well | 7 | everyday, grammar, listening |
+| market-please | 7 | everyday, vocabulary, speaking |
+| kingdom-neighbours | 2 | foundations, grammar, present-simple |
+| kingdom-timetable | 3 | present-simple, everyday, listening |
+| valley-footprints | 4 | past-simple, reading |
+| valley-crossing | 5 | future-simple, everyday |
+| city-witness | 6 | grammar, past-simple, speaking |
+| city-floodgate | 8 | grammar, writing |
+| highlands-accounts | 8 | grammar, reading |
+| highlands-agreement | 8 | grammar, speaking |
+| citadel-evidence | 8 | grammar, reading |
+| citadel-council | 8 | grammar, writing |
+
+## Batch 01 audit (local execution, 2026-12-08)
+132 files; 6 new lessons; 60 practice tasks + 30 lesson-check items + 24 unit assessment items; 65 vocabulary entries; 3 unit assessments; 6 quest proposals; 100 MP3. ZIP CRC, original Python validator, JSON schema, unique IDs, prerequisites, SHA-256 and positive durations passed. Human pronunciation and semantic review not established. The native projection contains only 42 practice tasks and is not full integration. Batch files not yet imported into the branch; preserve the rich original and use a dedicated activity adapter. Container cannot resolve github.com, so no full checkout/browser test was executed at this stage.
+
+## Status
+Implemented: topic navigation, recommended path, continuation, progress by topic, practice/assessment hubs with legacy routes. The map is a first classification, not a certification of skill. Pending: full batch integration, tense courses and labs, detailed mastery model, new quests, responsive/browser QA, expanded bank. No merge or deployment.

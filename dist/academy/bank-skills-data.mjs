@@ -745,7 +745,7 @@ export const skillUnitsRaw=[
     ],
     [
       "Escribe un argumento de 80–120 palabras sobre mantener el horario ampliado. Cita el dato del informe, una limitación, una alternativa y una recomendación.",
-      "I would support a second trial rather than a permanent extension at this stage. Visitor numbers rose by 18%, which suggests the change may have been useful. However, the local festival could also explain part of the increase, and there was no comparison with another branch. Staff workload should be considered as well. A further trial outside festival season, with a comparison branch and cost measurements, would provide a stronger basis for a decision.",
+      "I would support a second trial rather than a permanent extension at this stage. Visitor numbers rose by 18%, which suggests the change may have been useful. However, the local festival could also explain part of the increase, and there was no comparison with another branch. Staff workload should be considered as well. The council could also test a shorter extension on the busiest days. A further trial outside festival season, with a comparison branch and cost measurements, would provide a stronger basis for a decision.",
       [
         "Expone una postura con el dato de 18% sin afirmar causalidad.",
         "Identifica una limitación y una explicación alternativa.",

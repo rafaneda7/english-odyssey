@@ -15,10 +15,11 @@ export function thematicAcademy(id=''){
  if(item){content=panel('Lecciones relacionadas',rows(lessonsFor(lessons,id)));
  const labs={grammar:'gramatica',reading:'escritura',writing:'escritura',speaking:'oral',listening:'escucha'};
  if(labs[id])content+=panel('Talleres existentes',levels.map(v=>a('taller/'+labs[id]+'/'+v.id,v.region)).join(''));
+ if(['present-simple','past-simple','future-simple'].includes(id))content+=panel('Curso especializado',a('tiempo/'+id,'Abrir curso completo de introducción'));
  if(id==='vocabulary')content+=panel('Diccionario y repaso',a('diccionario','Diccionario')+a('repaso','Repasar tarjetas'));
  }else if(id==='path'){content=stages.map(([name,goal],i)=>{const list=orderedLessons(lessons).filter(l=>topicLinks[l.id]?.stage===i+1);return panel((i+1)+'. '+name,'<p>'+esc(goal)+'</p>'+rows(list));}).join('');}
  else {content=panel('Continue Learning',l?'<p>'+esc(l.title)+'</p>'+a('leccion/'+l.id,'Continuar'):'<p>No hay lecciones.</p>')+
- panel('Start from Zero',a('academia/path','Ver itinerario recomendado'))+
+ panel('Start from Zero',a('academia/path','Ver itinerario recomendado')+rows(orderedLessons(lessons).slice(0,3)))+panel('Verb Tenses Masterclass',a('pilares','The Three Pillars of Time')+a('tiempos','Todos los tiempos')+a('conjugador','Sentence Builder'))+
  '<div class="lab-grid">'+topics.map(([key,title,desc])=>{const p=topicProgress(lessons,state.completed,key);return '<a class="panel lab-tile" href="#academia/'+key+'"><b>'+esc(title)+'</b><small>'+esc(desc)+'</small><small>'+p.done+' / '+p.total+' lecciones</small></a>';}).join('')+'</div>'+
  panel('Práctica y evaluación',a('practica','Talleres y arena')+a('repaso','Repaso ('+dueCards().length+')')+a('evaluaciones','Evaluaciones históricas'))+
  panel('Exploración',a('aventura','Aventura')+a('atlas','Atlas')+a('progreso','Mi progreso'))+

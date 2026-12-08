@@ -26,3 +26,7 @@ Base: db678d3f50e00d6fa28a37c801a8f8e426570b6b. The existing curriculum, store, 
 
 ## Status
 Implemented: topic navigation, recommended path, continuation, progress by topic, practice/assessment hubs with legacy routes. The map is a first classification, not a certification of skill. Pending: full batch integration, tense courses and labs, detailed mastery model, new quests, responsive/browser QA, expanded bank. No merge or deployment.
+
+## Increment 02 — Tenses
+
+12 introductory courses with examples, explanations, practice and conjugation tables; 63 original multiple-choice practice questions (36 simple, 27 remaining), 15 curated verbs and 3 interactive routes (tense course, pillars comparison, guided conjugator). Actual executed checks in the authoring environment: 15 expected conjugations, stative guard, 3528 generated non-blocked combinations checked structurally, course count and option uniqueness. Node/browser regression suite has not been run. The bank is not the final 2,400 target; per-tense mastery and 100 irregular verbs, advanced labs, full rubrics and content import remain pending. No new paid service.

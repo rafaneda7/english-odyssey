@@ -64,6 +64,8 @@ async function rangeResponse(request,response){
 }
 self.addEventListener('fetch',event=>{
  const r=event.request,u=new URL(r.url);
+ // Hash routing is client-side: fragments must not exclude a cached document.
+ u.hash='';
  if(r.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(scope))return;
  const key=r.mode==='navigate'&&(u.href===scope||u.href===entry)?entry:u.href;
  if(!allowed.has(key))return;

@@ -18,9 +18,12 @@ const updatedHtml=html+marker;
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const revisedHashes=Array.from(hashes??[]);revisedHashes[assets.indexOf('index.html')]=hash(updatedHtml);
 const syntheticVersion=version+'-qa-v2';
+const prefix='/qa/english-odyssey/';
 const server=createServer(async(req,res)=>{
  try{
-  const path=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname));
+  const pathname=new URL(req.url,'http://127.0.0.1').pathname;
+  if(!pathname.startsWith(prefix)){res.writeHead(404);res.end();return;}
+  const path=resolve(root,decodeURIComponent(pathname.slice(prefix.length)));
   if(path!==resolve(root)&&!path.startsWith(resolve(root)+sep)){res.writeHead(403);res.end();return;}
   const file=(await stat(path)).isDirectory()?resolve(path,'index.html'):path;
   const relative=file.slice(root.length);
@@ -33,7 +36,7 @@ const server=createServer(async(req,res)=>{
  }catch{res.writeHead(404);res.end();}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
-const base='http://127.0.0.1:'+server.address().port+'/';
+const base='http://127.0.0.1:'+server.address().port+prefix;
 const axePath=fileURLToPath(new URL('../node_modules/axe-core/axe.min.js',import.meta.url));
 const routes=[
  ['inicio','.hero'],['academia','.thematic-academy'],['academia/path','.thematic-academy'],['academia/Pre-A1','.lesson-list'],
@@ -118,6 +121,33 @@ try{
  assert.equal(sample.audioRequests,0);assert.equal(sample.bankRequests,0);
  console.log('PHASE04 SLOW NETWORK '+JSON.stringify({latencyMs:150,downloadBps:200000,uploadBps:93750,...sample}));
  await slow.close();
+ // Initial installation interruption and complete cache loss, separate context.
+ const interrupted=await browser.newContext();const interruptedPage=await interrupted.newPage();
+ await interruptedPage.goto(base+'index.html#progreso');await interruptedPage.locator('#offline-prepare').waitFor();
+ failedPath='art/book.webp';await interruptedPage.locator('#offline-prepare').click();
+ await interruptedPage.locator('#offline-prepare:enabled').waitFor({timeout:90000});
+ assert.ok(!(await interruptedPage.locator('#offline-status').innerText()).includes('Paquete offline preparado:'));
+ await interruptedPage.waitForFunction(async()=>!(await caches.keys()).some(k=>k.startsWith('english-odyssey-offline:')));
+ failedPath='';await interruptedPage.locator('#offline-prepare').click();
+ await interruptedPage.getByText('Paquete offline preparado:',{exact:false}).waitFor({timeout:90000});
+ await interruptedPage.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ await interruptedPage.evaluate(async()=>{for(const k of await caches.keys())if(k.startsWith('english-odyssey-offline:'))await caches.delete(k);});
+ await interruptedPage.locator('#offline-prepare').click();
+ await interruptedPage.getByText('Paquete offline preparado:',{exact:false}).waitFor({timeout:90000});
+ await interrupted.setOffline(true);await interruptedPage.reload();await interruptedPage.locator('#offline-prepare').waitFor();
+ await interrupted.setOffline(false);await interrupted.close();
+ console.log('PASS initial download interruption, clean retry and full cache loss recovery on subpath');
+ // Actual storage write failure in a real browser, injected without modifying live user storage.
+ const denied=await browser.newContext();await denied.addInitScript(()=>{
+  const write=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='englishOdyssey.save.v1')throw new DOMException('QA quota','QuotaExceededError');return write.call(this,k,v);};
+ });
+ const deniedPage=await denied.newPage();await deniedPage.goto(base+'index.html#inicio');await deniedPage.locator('#profile').click();
+ await deniedPage.locator('#nick').fill('Unsaved QA');await deniedPage.locator('#profile-form button[type=submit]').click();
+ await deniedPage.locator('#save-alert').filter({hasText:'No se ha podido guardar'}).waitFor();
+ await deniedPage.locator('#save-alert a').click();await deniedPage.locator('#export').waitFor();
+ const download=deniedPage.waitForEvent('download');await deniedPage.locator('#export').click();const file=await download;
+ assert.equal(JSON.parse(await readFile(await file.path(),'utf8')).name,'Unsaved QA');await denied.close();
+ console.log('PASS injected browser quota failure and recoverable in-memory export');
  // True service-worker lifecycle with two synthetic deployment versions.
  const offline=await browser.newContext();
  await offline.addInitScript(({key,seed})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(seed));},{key,seed});

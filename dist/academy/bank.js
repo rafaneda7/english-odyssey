@@ -3,12 +3,15 @@ import {state} from '../store.js';
 import {audioButton} from '../sound.js';
 import {runCurriculumPractice,runCurriculumReview,runCurriculumAssessment} from './expansion.js';
 import {bankLexicon} from './bank-lexicon.mjs';
-import {cefrPath,evidenceLabels,stageEvidence,recommendStage} from './cefr-path.mjs';
+import {cefrPath,evidenceLabels,stageEvidence,recommendStage,checkpointDiagnostic} from './cefr-path.mjs';
 import {recoveryCandidates,recoveryPlan,evidenceSummary} from './bank-adaptive.mjs';
 import {bankUnits,bankTasks,levelsBank,skillsBank,byTopic,bankSession,bankSelection,bankStats} from './bank-model.mjs';
 const a=(route,label)=>'<a class="btn outline" href="#'+esc(route)+'">'+esc(label)+'</a>';
 const p=(title,body)=>'<section class="panel"><h2>'+esc(title)+'</h2>'+body+'</section>';
 const records=()=>state.learning?.curriculumBank?.tasks||{};
+const sessions=()=>state.learning?.curriculumBank?.sessions||{};
+const skillNames=Object.fromEntries(skillsBank);
+const diagnosticSummary=(session,unit)=>{const d=checkpointDiagnostic(session,unit);return d?'<ul>'+Object.entries(d).map(([skill,r])=>'<li>'+esc(skillNames[skill]||skill)+': '+r.met+'/'+r.total+(r.manual?' · autoevaluación':' · controladas')+(r.met===0?' · requiere refuerzo':'')+'</li>').join('')+'</ul>':session?'<p>La partida conserva el resultado global; no dispone del diagnóstico por destreza de esa sesión. Repite la comprobación para obtenerlo.</p>':'';};
 const result=(id,skill='all')=>state.learning?.curriculumBank?.sessions?.[bankSession(id,skill)];
 const status=(id,skill='all')=>{const r=result(id,skill);return r?'Última sesión: '+r.autoCorrect+'/'+r.autoTotal+' controladas; '+r.manualMet+'/'+r.manualTotal+' autoevaluadas.':'Sin sesión terminada';};
 const links=items=>'<div class="lab-grid">'+items.map(u=>'<a class="panel lab-tile" href="#banco/'+esc(u.id)+'"><b>'+esc(u.title)+'</b><small>'+esc(u.level)+' · '+u.tasks.length+' actividades</small><small>'+esc(u.goal)+'</small></a>').join('')+'</div>';
@@ -26,7 +29,7 @@ export function bankHome(id='',skill=''){
  if(u.assessment){
   const previous=result(id);
   if(skill==='all'){runCurriculumAssessment(u.tasks,u.title,bankSession(id),'banco/'+id,u.policy);return;}
-  wrap(u.title,p('Comprobación orientativa','<p>'+esc(u.goal)+'</p><p>'+u.tasks.length+' tareas: ocho respuestas controladas y dos producciones autoevaluadas. Referencia: al menos seis de ocho respuestas y los criterios declarados de ambas producciones. Sin pistas, con feedback después de cada pregunta. No es un examen oficial ni certificación.</p><p>'+esc(status(id))+'</p>'+(previous?'<p>Última comprobación: '+(previous.lastPassed?'criterios alcanzados':'criterios pendientes')+' · Alguna vez alcanzados: '+(previous.passed?'sí':'no')+'</p>':'')+a('banco/'+id+'/all','Iniciar comprobación')+a('banco/topic-assessment','Todas las comprobaciones')));return;
+  wrap(u.title,p('Comprobación orientativa','<p>'+esc(u.goal)+'</p><p>'+u.tasks.length+' tareas: ocho respuestas controladas y dos producciones autoevaluadas. Referencia: al menos seis de ocho respuestas y los criterios declarados de ambas producciones. Sin pistas, con feedback después de cada pregunta. No es un examen oficial ni certificación.</p><p>'+esc(status(id))+'</p>'+(previous?'<p>Última comprobación: '+(previous.lastPassed?'umbral global alcanzado':'umbral global pendiente')+' · Alguna vez alcanzado: '+(previous.passed?'sí':'no')+'</p>':'')+diagnosticSummary(previous,u)+a('banco/'+id+'/all','Iniciar comprobación')+a('banco/topic-assessment','Todas las comprobaciones')));return;
  }
  if(skill==='all'||skillsBank.some(([key])=>key===skill)){
   const ts=bankSelection(u,skill);
@@ -58,16 +61,17 @@ function adaptiveHome(){
 function pathHome(){
  const labels={new:'Sin intentar',retry:'Por reforzar',correct:'Último intento correcto',self:'Criterios autoevaluados'};
  const cards=cefrPath.map((stage,i)=>{
-  const evidence=stageEvidence(stage,bankUnits,records()),next=recommendStage(stage,bankUnits,records());
-  const unit=bankUnits.find(u=>u.id===next.id),checkpoint=result('checkpoint-'+stage.level);
+  const evidence=stageEvidence(stage,bankUnits,records()),next=recommendStage(stage,bankUnits,records(),sessions());
+  const unit=bankUnits.find(u=>u.id===next.id),checkpointUnit=bankUnits.find(u=>u.id==='checkpoint-'+stage.level),checkpoint=result(checkpointUnit.id);
+  const reasons={practice:'Practica las tareas pendientes',review:'Refuerza errores del último intento',checkpoint:'Realiza la comprobación orientativa','checkpoint-review':'Refuerza '+(skillNames[next.skill]||'la destreza')+' antes de repetir la comprobación','checkpoint-met':'Umbral alcanzado y evidencia en todas las destrezas de la última sesión; puedes explorar el tramo siguiente sin asumir dominio certificado'};
   const title=stage.level+(stage.level==='B1+'?' · consolidación':'');
   const predecessor=i?'<p>Prerrequisito recomendado: practicar '+esc(cefrPath[i-1].level)+' y revisar su comprobación. No es un bloqueo.</p>':'<p>Sin prerrequisitos. Empieza por los datos personales y las palabras de uso inmediato.</p>';
   return p(title,'<p>'+esc(stage.goal)+'</p>'+predecessor+
    '<h3>Secuencia recomendada</h3><ol>'+stage.modules.map(id=>{const u=bankUnits.find(x=>x.id===id);return '<li><a href="#banco/'+esc(id)+'">'+esc(u.title)+'</a></li>';}).join('')+'</ol>'+
-   '<p><strong>Siguiente paso recomendado:</strong> '+esc(unit.title)+'</p>'+a('banco/'+next.id,'Continuar en '+stage.level)+
+   '<p><strong>Siguiente paso recomendado:</strong> '+esc(unit.title)+' · '+esc(reasons[next.reason])+'</p>'+a('banco/'+next.id+(next.skill?'/'+next.skill:''),next.reason==='checkpoint-met'?'Revisar comprobación':'Continuar en '+stage.level)+
    '<h3>Evidencias representativas</h3><ul>'+evidence.map(e=>'<li><strong>'+esc(evidenceLabels[e.skill])+'</strong>: '+esc(e.description)+' <small>('+esc(labels[e.status])+')</small> '+a('banco/'+e.unitId+'/'+e.taskSkill,'Practicar')+'</li>').join('')+'</ul>'+
    '<h3>Transferencia al mundo del juego</h3>'+a(stage.transfer[0],stage.transfer[1])+
-   '<p>Comprobación: '+esc(checkpoint?(checkpoint.lastPassed?'última sesión con criterios alcanzados':'última sesión con criterios pendientes'):'sin sesión terminada')+'.</p>'+a('banco/checkpoint-'+stage.level,'Comprobación '+stage.level));
+   '<p>Comprobación: '+esc(checkpoint?(checkpoint.lastPassed?'última sesión con umbral global alcanzado':'última sesión con umbral global pendiente'):'sin sesión terminada')+'.</p>'+diagnosticSummary(checkpoint,checkpointUnit)+a('banco/checkpoint-'+stage.level,'Comprobación '+stage.level));
  }).join('');
  wrap('Itinerario MCER recomendado',p('Cómo utilizarlo','<p>Ruta orientativa desde Pre-A1 hasta B2. B1+ consolida B1. Practica los módulos en orden, revisa las dificultades y realiza la comprobación; puedes acceder libremente a cualquier tramo. Las evidencias son ejemplos, no una evaluación exhaustiva ni una certificación. Interacción simulada y producción autoevaluada requieren validación humana.</p>')+cards+a('banco','Biblioteca completa'));
 }

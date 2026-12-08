@@ -159,7 +159,7 @@ async function importFile(contents) {
   const w = win();
   const transfer = new w.DataTransfer();
   transfer.items.add(new w.File([contents], 'odyssey-prueba.json', {type:'application/json'}));
-  const field = get('#import-file');
+  const field = await waitFor(() => query('#import-file'), 'el importador tras cargar la biblioteca');
   field.files = transfer.files;
   field.dispatchEvent(new w.Event('change', {bubbles:true}));
 }

@@ -38,7 +38,7 @@ export function academy(id) {
     : '<h3>Encargo de la región</h3><p>Usa el inglés de esta unidad en su encargo del atlas. Recupera la campana de la aldea para comenzar los encargos.</p><a class="link" href="#expedicion/' + group.id + '">Ver encargo de ' + group.id + '</a>';
   wrap(crumb('Academia') + title('Cuaderno de viaje', 'Academia de inglés',
     'Elige una región para estudiar sus lecciones y poner a prueba lo aprendido.') +
-    '<div class="level-tabs" aria-label="Niveles">' + tabs + '</div><div class="two-col">' +
+    '<div class="level-tabs" role="group" aria-label="Niveles">' + tabs + '</div><div class="two-col">' +
     '<section class="panel lesson-panel"><div class="panel-label">' + icon('book') + esc(group.region) +
     '</div><h2>' + names[idx] + '</h2><p>' + esc(group.goal) + '</p><div class="line-info">' +
     '<strong>' + done + ' de ' + unit.length + ' lecciones</strong><span>' + group.id + '</span></div>' +

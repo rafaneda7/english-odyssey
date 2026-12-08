@@ -77,9 +77,14 @@ function tenseWorkshopUnit([key,level,title,goal,theory,a,b,rows]){
  const id='workshop-'+key;
  return {id,level,title,goal,theory:[theory,'En las transformaciones, respeta la indicación de escribir una forma concreta. En las elecciones, interpreta el contexto antes de seleccionar una respuesta.'],examples:[a,b],topics:['grammar',key,'tense-workshop'],tasks:rows.map((q,i)=>q.length===3?base(id+'-w'+(i+1),'grammar','write',title+' — '+q[0],[q[1]],q[2]):choice(id+'-c'+(i+1),'grammar','choice',[title+' — '+q[0],...q.slice(1)]))};
 }
+// Explicit, reviewed variants only: never normalize unrelated words globally.
+const applicationVariants={
+ 'application-phrasal-syntax-w3':['out'],
+ 'application-participle-clauses-w1':['Realizing']
+};
 function applicationUnit([key,level,title,goal,theory,a,b,rows]){
  const id='application-'+key;
- return {id,level,title,goal,theory:[theory,'Escribe la forma indicada o elige la opción que mejor expresa el propósito especificado. Comprueba el significado y no solo la terminación.'],examples:[a,b],topics:['grammar',...(level==='Pre-A1'?['foundations']:[])],tasks:rows.map((q,i)=>q.length===3?base(id+'-w'+(i+1),'grammar','write',title+' — '+q[0],[q[1]],q[2]):choice(id+'-c'+(i+1),'grammar','choice',[title+' — '+q[0],...q.slice(1)]))};
+ return {id,level,title,goal,theory:[theory,'Escribe la forma indicada o elige la opción que mejor expresa el propósito especificado. Comprueba el significado y no solo la terminación.'],examples:[a,b],topics:['grammar',...(level==='Pre-A1'?['foundations']:[])],tasks:rows.map((q,i)=>q.length===3?base(id+'-w'+(i+1),'grammar','write',title+' — '+q[0],[q[1],...(applicationVariants[id+'-w'+(i+1)]??[])],q[2]):choice(id+'-c'+(i+1),'grammar','choice',[title+' — '+q[0],...q.slice(1)]))};
 }
 function capstoneUnit(c){return {id:c.id,level:c.level,title:c.title,goal:c.goal,theory:c.theory,examples:c.examples,topics:['writing','reading','production','capstone'],tasks:[{...production(c.id+'-w1','writing',[c.prompt,c.answer,c.criteria]),passage:c.passage}]};}
 export const bankUnits=[...tenseUnitsRaw.map(tenseUnit),...skillUnitsRaw.map(skillUnit),...lexicalPacks.map(lexicalUnit),...extendedUnitsRaw.map(u=>extendedUnit(u)),...contrastPacks.map(contrastUnit),...checkpointRaw.map(checkpointUnit),...productionPacks.map(productionUnit),...dialoguePacks.map(dialogueUnit),...pronunciationPacks.map(pronunciationUnit),...tenseWorkshopPacks.map(tenseWorkshopUnit),...cultureUnits.map(u=>extendedUnit(u,'culture-')),...grammarApplicationPacks.map(applicationUnit),capstoneUnit(capstone)];

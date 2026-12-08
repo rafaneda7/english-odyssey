@@ -38,7 +38,7 @@ const files=Array.from(allowed,([path,source])=>{
  assert.deepEqual(bytes,execFileSync('git',['show',sha+':'+relative(root,source).split(sep).join('/')],{cwd:root,maxBuffer:32*1024*1024}),path+' differs from committed source');
  return {path,bytes:bytes.length,sha256:hash(bytes)};
 }).sort((a,b)=>a.path.localeCompare(b.path,'en'));
-const metadata={candidate:'rc.1',status:'technical-candidate-not-authorized-for-publication',sourceCommit:sha,offlineVersion:version,saveSchema:1,activities:2400,offlineAssets:assets.length,siteFiles:payload.length,files};
+const metadata={candidate:'rc.2',status:'technical-candidate-not-authorized-for-publication',sourceCommit:sha,offlineVersion:version,saveSchema:1,activities:2400,offlineAssets:assets.length,siteFiles:payload.length,files};
 const json=JSON.stringify(metadata,null,2)+'\n';
 function walk(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(entry=>{
  const p=join(dir,entry.name);assert.ok(!entry.isSymbolicLink(),p);

@@ -1,6 +1,6 @@
-# English Odyssey — Release candidate rc.1
+# English Odyssey — Release candidate rc.2
 
-**Status: technical candidate for owner review, not a published release.** This candidate identifier is a packaging label, not a Git tag or a change to the historic in-app v1.0.0 label. The exact source commit and resource hashes are recorded in the generated RELEASE_MANIFEST.json. The public site's deployment status is not inferred from this branch.
+**Status: R1 remediation candidate; independent re-acceptance and exact HEAD CI required, not a published release.** This candidate identifier is a packaging label, not a Git tag or a change to the historic in-app v1.0.0 label. The exact source commit and resource hashes are recorded in the generated RELEASE_MANIFEST.json. The public site's deployment status is not inferred from this branch.
 
 ## Scope and known boundaries
 
@@ -47,3 +47,15 @@ The staging tool refuses an existing output directory and checks committed bytes
 5. For a serious regression, halt rollout and restore the previous complete distribution (not selected files). Confirm its cache version and service worker update behavior; users may need to close all tabs while the previous complete release installs. Before changing storage or origin, export the latest save. Never clear localStorage to fix a cache issue. If data recovery is needed, import a compatible JSON via Mi progreso; inspect historical copies, preserve originals and do not silently reset progress. Re-test a disposable profile first.
 
 **Go/no-go:** eligible for technical review if exact candidate CI and artifact integrity pass; **no-go for unconditional public release** until the independent and deployment gates are satisfied or a limited pilot is explicitly authorized by the owner with limitations disclosed.
+
+
+## R1 remediation — rc.2 (2026-12-09)
+
+Baseline: `b1cb47c285950d104997a942bfb638959f73d495`, [rc.1 CI 48176465620](https://github.com/rafaneda7/english-odyssey/actions/runs/48176465620) and artifact 16226001091. R1 found a P1 in previously cached bytes and two P2 coverage gaps. rc.1 is not eligible for public release.
+
+- R1-DEF-001: `5fcf71c8b2473166cb4f9413deab1d70a55eee1b` verifies SHA-256 for cached bodies; explicit status/prepare scan in batches of 12, fetch validates only the requested body, downloads validated once, prepare avoids a second full scan. Corrupt or missing bytes are repaired only with the exact version; otherwise HTTP 503. Cache Storage has no trustworthy mutation notification; a persisted or in-memory validity flag alone would conceal later corruption. No save schema or curriculum runtime changes. Offline version `sha256-e53664a9632e534b1d3fc4d1`. [CI for correction](https://github.com/rafaneda7/english-odyssey/actions/runs/48185012098) completed successfully.
+- R1-QA-002: `044513510091bf2dd2a796c8bb07980deb73af29` freezes exactly 2,400 sorted IDs via SHA-256 of canonical JSON, baseline extracted from the verified rc.1 ZIP; `npm run curriculum:inventory -- --ids` emits the set. Historical lesson/level/review/challenge/skill keys and positional word/task bindings also frozen. No additions or removals. [CI](https://github.com/rafaneda7/english-odyssey/actions/runs/48185178005).
+- R1-QA-003: `bd670eed824a05cee1f1c263a379dbc0956cbf7e` adds real Chromium Cache Storage corruption, online/offline and old/new version checks, save comparison and a generous hot-cache timing bound while retaining previous scenarios. `305e7246ad1a61b33481ced1ab3b5a689751b87c` adds Node VM regression to npm test; focused local Node 22 test PASS with 485 assets and exactly 20 reads/hashes, no network fetch for 20 valid hot-cache requests (16 ms including audio range check, not a physical-device benchmark). [Browser CI](https://github.com/rafaneda7/english-odyssey/actions/runs/48185246596), [VM CI](https://github.com/rafaneda7/english-odyssey/actions/runs/48185463791). Check actual conclusions, not merely links.
+- R1-OPS-004: keep existing action versions until compatibility of replacements is established; Node runtime for application tests remains 22. No controls weakened.
+
+**Acceptance:** rc.2 is a technical candidate under remediation, not approved. Exact final HEAD, CI, manifest and ZIP SHA-256 must be checked together in Actions before independent R1 re-acceptance. Human linguistic/pedagogical, acoustic, accessibility/manual, physical device, deployment and rights gates remain open. No Work, merge, tag or public deployment. Do not start R2 until independent QA accepts R1.

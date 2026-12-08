@@ -1,8 +1,8 @@
 # Retomar desde otra sesión
 
-## Candidato actual — fase 05
+## Candidato actual — R1 remediation rc.2
 
-Para continuar el candidato, consulta [PR #1](https://github.com/rafaneda7/english-odyssey/pull/1), usa `feature/basic-english-academy` y sigue [RELEASE_CANDIDATE.md](RELEASE_CANDIDATE.md). No amplíes contenido ni publiques etiquetas, no fusiones el PR y no modifiques `main` sin autorización. Mantén las partidas v1 y los 2.400 IDs. La preparación de la distribución no equivale a aprobación de lanzamiento.
+Para continuar el candidato, consulta [PR #1](https://github.com/rafaneda7/english-odyssey/pull/1), usa `feature/basic-english-academy` y sigue [RELEASE_CANDIDATE.md](RELEASE_CANDIDATE.md). Completa la aceptación independiente R1 del HEAD y el artefacto rc.2 antes de avanzar a R2. No amplíes contenido ni publiques etiquetas, no fusiones el PR y no modifiques `main` sin autorización. Mantén las partidas v1 y los 2.400 IDs. La preparación de la distribución no equivale a aprobación de lanzamiento.
 
 ## Instrucciones históricas de recuperación y primera subida
 
@@ -17,3 +17,7 @@ Las instrucciones siguientes documentan la preparación inicial del repositorio,
 7. Si se habilita un repositorio privado vacío en GitHub, conecta su URL como un nuevo remoto del clon. Publica `main`, `develop`, `rescue/original-transcription` y las etiquetas. Verifica los tres SHA remotos con `git ls-remote`.
 8. Tras nuevas pruebas, actualiza informes, añade los archivos al índice Git, regenera `docs/RECOVERY_MANIFEST.json` con `python tools/manifest.py --write`, crea commit y etiqueta. `python tools/backup.py ETIQUETA /ruta/al/nuevo-respaldo.zip` genera y relee íntegramente un respaldo portátil.
 
+
+## R1 — próxima aceptación independiente
+
+Consulta [RELEASE_CANDIDATE.md](RELEASE_CANDIDATE.md) y [PR #1](https://github.com/rafaneda7/english-odyssey/pull/1). Comprueba la CI de HEAD, descarga el artefacto exacto, repite la corrupción de caché, verifica el hash congelado de IDs y las partidas. No declarar superadas las pruebas humanas, acústicas o físicas pendientes.

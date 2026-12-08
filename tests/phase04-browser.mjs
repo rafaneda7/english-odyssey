@@ -74,19 +74,41 @@ try{
    const solidPairs=[];
    function rgb(s){const m=/^rgb\(\s*(\d+),\s*(\d+),\s*(\d+)\s*\)$/.exec(s);return m?m.slice(1).map(Number):null;}
    function luminance(c){return c.map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;}).reduce((n,x,i)=>n+x*[.2126,.7152,.0722][i],0);}
-   // Independently measure explicit opaque color pairs. This is not a screenshot or human contrast test.
-   for(const selector of ['.row-number','#verb-results .example > div:first-child','textarea','.atlas-banner > span b','.atlas-banner > span small','.chapter > span']){
-    const pairs=[...document.querySelectorAll(selector)].filter(el=>el.getClientRects().length).map(el=>{
-     const s=getComputedStyle(el),fg=rgb(s.color),bg=rgb(s.backgroundColor);
-     if(!fg||!bg||s.backgroundImage!=='none'||s.opacity!=='1')return null;
-     const a=luminance(fg),b=luminance(bg);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
-    });
+   // Independently measure color pairs with a solid background in the rendered ancestry.
+   // Do not infer contrast through imagery, semi-transparency or visual overlays.
+   const selectors=['.row-number','#verb-results .example > div:first-child','#verb-results .example small','textarea','.atlas-banner > span b','.atlas-banner > span small','.chapter > span','#modal p','#modal small','#modal .npc-tag'];
+   function pair(el){
+    const fg=rgb(getComputedStyle(el).color);
+    if(!fg)return null;
+    let bg=null;
+    for(let n=el;n;n=n.parentElement){
+     const s=getComputedStyle(n);
+     if(s.opacity!=='1')return null;
+     if(!bg){
+      if(s.backgroundImage!=='none')return null;
+      bg=rgb(s.backgroundColor);
+      if(!bg&&s.backgroundColor!=='rgba(0, 0, 0, 0)'&&s.backgroundColor!=='transparent')return null;
+     }
+    }
+    if(!bg)return null;
+    const a=luminance(fg),b=luminance(bg);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+   }
+   for(const selector of selectors){
+    const pairs=[...document.querySelectorAll(selector)].filter(el=>el.getClientRects().length).map(pair);
     if(pairs.length)solidPairs.push({selector,count:pairs.length,unresolved:pairs.filter(x=>x===null).length,min:Math.min(...pairs.filter(x=>x!==null))});
    }
-   return {violations:r.violations.map(v=>({id:v.id,count:v.nodes.length,examples:v.nodes.slice(0,5).map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:r.incomplete.map(v=>({id:v.id,count:v.nodes.length,targets:v.nodes.map(n=>n.target)})),solidPairs,passes:r.passes.length};
+   const contrastReview={measured:0,unresolved:[],min:null};
+   for(const n of r.incomplete.filter(x=>x.id==='color-contrast').flatMap(x=>x.nodes)){
+    let el=null;try{if(n.target.length===1&&typeof n.target[0]==='string')el=document.querySelector(n.target[0]);}catch{}
+    const ratio=el&&selectors.some(s=>el.matches(s))?pair(el):null;
+    if(ratio===null)contrastReview.unresolved.push(n.target);
+    else{contrastReview.measured++;contrastReview.min=Math.min(contrastReview.min??Infinity,ratio);}
+   }
+   return {violations:r.violations.map(v=>({id:v.id,count:v.nodes.length,examples:v.nodes.slice(0,5).map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:r.incomplete.map(v=>({id:v.id,count:v.nodes.length,targets:v.nodes.map(n=>n.target)})),solidPairs,contrastReview,passes:r.passes.length};
   });
   console.log('PHASE04 AXE '+JSON.stringify({route,...result}));
   for(const p of result.solidPairs){assert.equal(p.unresolved,0,route+' '+p.selector);assert.ok(p.min>=4.5,route+' '+JSON.stringify(p));}
+  if(result.contrastReview.measured)assert.ok(result.contrastReview.min>=4.5,route+' unresolved contrast ratio');
   return {route,...result};
  }
  const audits=[];
@@ -129,7 +151,7 @@ try{
  await page.emulateMedia({forcedColors:'none'});
  assert.deepEqual(errors,[]);
  await ctx.close();
- console.log('PHASE04 AXE SUMMARY '+JSON.stringify({routes:audits.length,violations:audits.reduce((n,a)=>n+a.violations.reduce((m,v)=>m+v.count,0),0),incomplete:audits.reduce((n,a)=>n+a.incomplete.reduce((m,v)=>m+v.count,0),0),findings:audits.filter(a=>a.violations.length).map(a=>({route:a.route,violations:a.violations.map(v=>({id:v.id,count:v.count}))}))}));
+ console.log('PHASE04 AXE SUMMARY '+JSON.stringify({routes:audits.length,violations:audits.reduce((n,a)=>n+a.violations.reduce((m,v)=>m+v.count,0),0),incomplete:audits.reduce((n,a)=>n+a.incomplete.reduce((m,v)=>m+v.count,0),0),contrastMeasured:audits.reduce((n,a)=>n+a.contrastReview.measured,0),contrastUnresolved:audits.flatMap(a=>a.contrastReview.unresolved.map(target=>({route:a.route,target}))),findings:audits.filter(a=>a.violations.length).map(a=>({route:a.route,violations:a.violations.map(v=>({id:v.id,count:v.count}))}))}));
  // Cold load under explicit CDP network throttling, no service worker.
  const slow=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'}),slowPage=await slow.newPage();
  const cdp=await slow.newCDPSession(slowPage);

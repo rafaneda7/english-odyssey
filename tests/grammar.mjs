@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';
+import {grammarCourses,grammarTasks} from '../dist/academy/grammar-courses.mjs';
+assert.equal(grammarCourses.length,14);assert.equal(new Set(grammarCourses.map(c=>c.id)).size,grammarCourses.length);assert.ok(grammarCourses.every(c=>c.sections.length>=4&&c.examples.length>=4));const tasks=grammarCourses.flatMap(grammarTasks);assert.equal(tasks.length,83);assert.equal(new Set(tasks.map(t=>t.id)).size,tasks.length);assert.ok(tasks.every(t=>t.why&&t.options.length===3&&new Set(t.options).size===3&&t.options.includes(t.answers[0])));console.log('PASS '+grammarCourses.length+' grammar topics and '+tasks.length+' task records');

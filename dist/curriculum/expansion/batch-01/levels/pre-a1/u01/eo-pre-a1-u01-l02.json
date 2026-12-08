@@ -1,0 +1,944 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "eo-pre-a1-u01-l02",
+  "level": "Pre-A1",
+  "unitId": "eo-pre-a1-u01",
+  "position": 2,
+  "title": "El alfabeto",
+  "goal": "Reconocer las 26 letras, distinguir nombres de letras y sonidos, y localizar iniciales.",
+  "objectives": [
+    "Reconocer mayúsculas y minúsculas de las 26 letras.",
+    "Identificar al menos 8 de 10 nombres de letras al escucharlos lentamente.",
+    "Decir y escribir las iniciales de nombres y objetos conocidos."
+  ],
+  "prerequisites": [
+    "first-hello"
+  ],
+  "durationMinutes": 40,
+  "cefr": {
+    "level": "Pre-A1",
+    "alignment": "Objetivos operativos propios, inspirados en las escalas del MCER; no equivalencia certificadora.",
+    "competencies": [
+      "Comprensión oral: identificar letras pronunciadas lenta y claramente.",
+      "Comprensión escrita: reconocer letras y etiquetas familiares.",
+      "Producción oral: repetir nombres de letras de forma inteligible."
+    ]
+  },
+  "tip": "El inglés utiliza 26 letras. Las mayúsculas (A, B, C) y las minúsculas (a, b, c) representan las mismas letras. Los nombres de personas, como Lina, empiezan con mayúscula. Aprende primero a reconocer y nombrar las letras; no necesitas leer todas las palabras todavía.",
+  "theory": [
+    {
+      "title": "El alfabeto inglés",
+      "explanationEs": "El inglés utiliza 26 letras. Las mayúsculas (A, B, C) y las minúsculas (a, b, c) representan las mismas letras. Los nombres de personas, como Lina, empiezan con mayúscula. Aprende primero a reconocer y nombrar las letras; no necesitas leer todas las palabras todavía."
+    },
+    {
+      "title": "Nombre de la letra ≠ sonido en una palabra",
+      "explanationEs": "La letra A se llama /eɪ/ pero no siempre suena así dentro de una palabra: apple empieza con el sonido /æ/. La B se llama /biː/ y al inicio de bag representa /b/. Hoy practicamos los nombres, no todas las reglas de lectura. El inglés no se lee exactamente como el español."
+    },
+    {
+      "title": "Guía de pronunciación",
+      "explanationEs": "Escucha las letras en bloques de 5 o 6. Las transcripciones IPA son una referencia, no un requisito para aprobar. A /eɪ/, B /biː/, C /siː/, D /diː/, E /iː/, F /ef/, G /dʒiː/, H /eɪtʃ/, I /aɪ/, J /dʒeɪ/, K /keɪ/, L /el/, M /em/, N /en/, O /əʊ/ (británico) o /oʊ/ (estadounidense), P /piː/, Q /kjuː/, R /ɑː/ (británico no rótico) o /ɑr/ (estadounidense), S /es/, T /tiː/, U /juː/, V /viː/, W /ˈdʌbəljuː/, X /eks/, Y /waɪ/, Z /zed/ (británico) o /ziː/ (estadounidense)."
+    },
+    {
+      "title": "Letras que suelen confundirse",
+      "explanationEs": "E /iː/ no es I /aɪ/. G /dʒiː/ no es J /dʒeɪ/. B /biː/ y V /viː/ se distinguen porque V se pronuncia con el labio inferior y los dientes superiores. M y N terminan en consonantes distintas. No añadas una vocal española después de F, L, M, N o S. Zed y zee son variantes válidas, no errores."
+    },
+    {
+      "title": "Cómo practicar",
+      "explanationEs": "Mira una letra, intenta decir su nombre y después escucha el modelo. Luego hazlo al revés: escucha sin mirar y elige la letra. Lee las iniciales de etiquetas; no intentes deducir toda la pronunciación de las palabras a partir del alfabeto."
+    }
+  ],
+  "words": [
+    {
+      "en": "letter",
+      "es": "letra",
+      "pos": "noun",
+      "example": "A is a letter.",
+      "exampleEs": "A es una letra.",
+      "id": "eo-pre-a1-u01-l02-v01"
+    },
+    {
+      "en": "alphabet",
+      "es": "alfabeto",
+      "pos": "noun",
+      "example": "The English alphabet.",
+      "exampleEs": "El alfabeto inglés.",
+      "id": "eo-pre-a1-u01-l02-v02"
+    },
+    {
+      "en": "capital letter",
+      "es": "mayúscula",
+      "pos": "noun phrase",
+      "example": "L is a capital letter.",
+      "exampleEs": "L es una mayúscula.",
+      "id": "eo-pre-a1-u01-l02-v03"
+    },
+    {
+      "en": "lowercase letter",
+      "es": "minúscula",
+      "pos": "noun phrase",
+      "example": "l is a lowercase letter.",
+      "exampleEs": "l es una minúscula.",
+      "id": "eo-pre-a1-u01-l02-v04"
+    },
+    {
+      "en": "first letter",
+      "es": "primera letra",
+      "pos": "noun phrase",
+      "example": "L is the first letter.",
+      "exampleEs": "L es la primera letra.",
+      "id": "eo-pre-a1-u01-l02-v05"
+    },
+    {
+      "en": "last letter",
+      "es": "última letra",
+      "pos": "noun phrase",
+      "example": "A is the last letter in Lina.",
+      "exampleEs": "A es la última letra de Lina.",
+      "id": "eo-pre-a1-u01-l02-v06"
+    },
+    {
+      "en": "read",
+      "es": "leer",
+      "pos": "verb",
+      "example": "Read the letter.",
+      "exampleEs": "Lee la letra.",
+      "id": "eo-pre-a1-u01-l02-v07"
+    },
+    {
+      "en": "listen",
+      "es": "escuchar",
+      "pos": "verb",
+      "example": "Listen to the letter.",
+      "exampleEs": "Escucha la letra.",
+      "id": "eo-pre-a1-u01-l02-v08"
+    },
+    {
+      "en": "say",
+      "es": "decir",
+      "pos": "verb",
+      "example": "Say the letter.",
+      "exampleEs": "Di la letra.",
+      "id": "eo-pre-a1-u01-l02-v09"
+    },
+    {
+      "en": "write",
+      "es": "escribir",
+      "pos": "verb",
+      "example": "Write the letter.",
+      "exampleEs": "Escribe la letra.",
+      "id": "eo-pre-a1-u01-l02-v10"
+    }
+  ],
+  "examples": [
+    {
+      "en": "A, B, C.",
+      "es": "A, B, C (nombres de letras)."
+    },
+    {
+      "en": "L and l.",
+      "es": "L y l: la misma letra."
+    },
+    {
+      "en": "Lina starts with L.",
+      "es": "Lina empieza por L."
+    },
+    {
+      "en": "Milo starts with M.",
+      "es": "Milo empieza por M."
+    },
+    {
+      "en": "Listen and repeat.",
+      "es": "Escucha y repite."
+    },
+    {
+      "en": "Is this the letter E? Yes, it is.",
+      "es": "¿Es esta la letra E? Sí. (Fórmula de reconocimiento; no se exige dominar su gramática.)"
+    }
+  ],
+  "tasks": [
+    {
+      "kind": "choice",
+      "prompt": "¿Cuál es la minúscula de G?",
+      "options": [
+        "j",
+        "g",
+        "q"
+      ],
+      "answers": [
+        "g"
+      ],
+      "hint": "Fíjate en la forma de la letra.",
+      "why": "G y g son dos formas de la misma letra.",
+      "feedback": "j corresponde a J; q corresponde a Q.",
+      "grading": "exact_option",
+      "id": "eo-pre-a1-u01-l02-a01",
+      "skill": "language_recognition",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "match",
+      "prompt": "Une las mayúsculas con sus minúsculas.",
+      "rightOptions": [
+        "t",
+        "r",
+        "a",
+        "m"
+      ],
+      "answers": [
+        {
+          "A": "a",
+          "M": "m",
+          "T": "t",
+          "R": "r"
+        }
+      ],
+      "hint": "No cambies de letra al cambiar el tamaño.",
+      "why": "A/a, M/m, T/t y R/r son parejas equivalentes.",
+      "feedback": "Si confundiste M con N, observa el número de trazos.",
+      "grading": "all_pairs",
+      "id": "eo-pre-a1-u01-l02-a02",
+      "leftItems": [
+        "A",
+        "M",
+        "T",
+        "R"
+      ],
+      "skill": "lexical_recognition",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "listen",
+      "audio": "E.",
+      "prompt": "Escucha sin leer la transcripción. ¿Qué letra oyes?",
+      "options": [
+        "A",
+        "I",
+        "E"
+      ],
+      "answers": [
+        "E"
+      ],
+      "hint": "Una vocal larga parecida a una i española.",
+      "why": "E se llama /iː/.",
+      "feedback": "I se llama /aɪ/ y A /eɪ/; no corresponden a ese sonido.",
+      "grading": "exact_option",
+      "transcriptPolicy": "after_attempt",
+      "id": "eo-pre-a1-u01-l02-a03",
+      "skill": "listening",
+      "scoringPolicy": "1 point if correct, 0 otherwise",
+      "audioFiles": {
+        "normal": "audio/eo-pre-a1-u01-l02-a03-normal.mp3",
+        "slow": "audio/eo-pre-a1-u01-l02-a03-slow.mp3"
+      }
+    },
+    {
+      "kind": "order",
+      "prompt": "Ordena las cinco primeras letras.",
+      "tokens": [
+        "D",
+        "B",
+        "E",
+        "A",
+        "C"
+      ],
+      "answers": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ]
+      ],
+      "hint": "A abre el alfabeto.",
+      "why": "La secuencia convencional empieza A, B, C, D, E.",
+      "feedback": "No confundas el nombre de la letra con su posición.",
+      "grading": "token_sequence",
+      "id": "eo-pre-a1-u01-l02-a04",
+      "skill": "language_structure",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "write",
+      "prompt": "Escribe la primera letra de «Milo» en mayúscula.",
+      "answers": [
+        "M"
+      ],
+      "hint": "Mira el principio del nombre.",
+      "why": "M es la inicial de Milo.",
+      "feedback": "L pertenece al nombre Lina; i no es la primera letra.",
+      "grading": "normalized_exact",
+      "id": "eo-pre-a1-u01-l02-a05",
+      "skill": "controlled_writing",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "reading",
+      "prompt": "¿Qué nombre empieza por N?",
+      "passage": "Lina · Milo · Nora",
+      "options": [
+        "Lina",
+        "Nora",
+        "Milo"
+      ],
+      "answers": [
+        "Nora"
+      ],
+      "hint": "Mira la primera letra de cada nombre.",
+      "why": "Nora comienza con N.",
+      "feedback": "Lina comienza con L y Milo con M.",
+      "grading": "exact_option",
+      "id": "eo-pre-a1-u01-l02-a06",
+      "skill": "reading",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "listen",
+      "audio": "V.",
+      "prompt": "Escucha el nombre de la letra.",
+      "options": [
+        "B",
+        "V",
+        "D"
+      ],
+      "answers": [
+        "V"
+      ],
+      "hint": "Escucha el sonido al comienzo.",
+      "why": "V comienza por /v/, con dientes y labio.",
+      "feedback": "B comienza por /b/, con ambos labios; D por /d/.",
+      "grading": "exact_option",
+      "transcriptPolicy": "after_attempt",
+      "id": "eo-pre-a1-u01-l02-a07",
+      "skill": "listening",
+      "scoringPolicy": "1 point if correct, 0 otherwise",
+      "audioFiles": {
+        "normal": "audio/eo-pre-a1-u01-l02-a07-normal.mp3",
+        "slow": "audio/eo-pre-a1-u01-l02-a07-slow.mp3"
+      }
+    },
+    {
+      "kind": "choice",
+      "prompt": "¿Qué afirmación es correcta?",
+      "options": [
+        "A siempre suena /eɪ/ en palabras.",
+        "Mayúsculas y minúsculas son letras distintas.",
+        "Una letra tiene un nombre y puede representar diferentes sonidos."
+      ],
+      "answers": [
+        "Una letra tiene un nombre y puede representar diferentes sonidos."
+      ],
+      "hint": "Recuerda el contraste A y apple.",
+      "why": "Los nombres de letras no son reglas universales de pronunciación.",
+      "feedback": "El nombre de A es /eɪ/, pero apple empieza por /æ/.",
+      "grading": "exact_option",
+      "id": "eo-pre-a1-u01-l02-a08",
+      "skill": "language_recognition",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "speaking",
+      "prompt": "Di en voz alta A, E, I, G y J; grábate o pide a otra persona que elija qué letra ha oído.",
+      "answers": [
+        "A /eɪ/, E /iː/, I /aɪ/, G /dʒiː/, J /dʒeɪ/."
+      ],
+      "hint": "Separa cada letra con una pausa.",
+      "why": "La meta es la inteligibilidad, no imitar perfectamente un acento.",
+      "feedback": "Si E e I suenan iguales, repite el contraste con el audio antes de probar otra vez.",
+      "grading": "human_or_self_rubric",
+      "rubric": [
+        {
+          "criterion": "Se distinguen A, E e I.",
+          "points": 1
+        },
+        {
+          "criterion": "Se distinguen G y J.",
+          "points": 1
+        },
+        {
+          "criterion": "Se pueden identificar las cinco letras sin ver el texto.",
+          "points": 1
+        }
+      ],
+      "acceptedAlternatives": [
+        "Cualquier pronunciación inteligible de las cinco letras en una variedad reconocible de inglés."
+      ],
+      "passPoints": 3,
+      "autoGrade": false,
+      "id": "eo-pre-a1-u01-l02-a09",
+      "skill": "spoken_production",
+      "scoringPolicy": "1 point per criterion; not included in automatic score"
+    },
+    {
+      "kind": "writing",
+      "prompt": "Crea tres etiquetas: escribe el nombre Lina, Milo y Nora, y debajo de cada uno su primera letra en mayúscula.",
+      "answers": [
+        "Lina — L; Milo — M; Nora — N."
+      ],
+      "hint": "Compara la primera posición.",
+      "why": "Las etiquetas relacionan la grafía con un referente.",
+      "feedback": "Si escribes l, m o n, reconoces la letra, pero falta la mayúscula pedida.",
+      "grading": "human_or_self_rubric",
+      "rubric": [
+        {
+          "criterion": "Escribe los tres nombres completos.",
+          "points": 1
+        },
+        {
+          "criterion": "Las tres iniciales corresponden al nombre.",
+          "points": 1
+        },
+        {
+          "criterion": "Las iniciales son mayúsculas.",
+          "points": 1
+        }
+      ],
+      "acceptedAlternatives": [
+        "Cada pareja en una línea o en formato de tarjeta."
+      ],
+      "passPoints": 3,
+      "autoGrade": false,
+      "id": "eo-pre-a1-u01-l02-a10",
+      "skill": "written_production",
+      "scoringPolicy": "1 point per criterion; not included in automatic score"
+    }
+  ],
+  "assessment": {
+    "id": "eo-pre-a1-u01-l02-check",
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Selecciona la minúscula de Q.",
+        "options": [
+          "p",
+          "q",
+          "g"
+        ],
+        "answers": [
+          "q"
+        ],
+        "hint": "Compara ambas formas.",
+        "why": "Q y q representan la misma letra.",
+        "feedback": "p pertenece a P y g pertenece a G.",
+        "grading": "exact_option",
+        "id": "eo-pre-a1-u01-l02-e01",
+        "skill": "language_recognition",
+        "scoringPolicy": "1 point if correct, 0 otherwise"
+      },
+      {
+        "kind": "listen",
+        "audio": "J.",
+        "prompt": "¿Qué letra oyes?",
+        "options": [
+          "G",
+          "Y",
+          "J"
+        ],
+        "answers": [
+          "J"
+        ],
+        "hint": "Termina en /eɪ/.",
+        "why": "J se llama /dʒeɪ/.",
+        "feedback": "G termina en /iː/ y Y empieza por /w/.",
+        "grading": "exact_option",
+        "transcriptPolicy": "after_attempt",
+        "id": "eo-pre-a1-u01-l02-e02",
+        "skill": "listening",
+        "scoringPolicy": "1 point if correct, 0 otherwise",
+        "audioFiles": {
+          "normal": "audio/eo-pre-a1-u01-l02-e02-normal.mp3",
+          "slow": "audio/eo-pre-a1-u01-l02-e02-slow.mp3"
+        }
+      },
+      {
+        "kind": "write",
+        "prompt": "Escribe la última letra de «Nora» en mayúscula.",
+        "answers": [
+          "A"
+        ],
+        "hint": "Observa el final.",
+        "why": "Nora termina por A.",
+        "feedback": "N es la primera, no la última.",
+        "grading": "normalized_exact",
+        "id": "eo-pre-a1-u01-l02-e03",
+        "skill": "controlled_writing",
+        "scoringPolicy": "1 point if correct, 0 otherwise"
+      },
+      {
+        "kind": "order",
+        "prompt": "Ordena las tres letras siguientes a A.",
+        "tokens": [
+          "D",
+          "C",
+          "B"
+        ],
+        "answers": [
+          [
+            "B",
+            "C",
+            "D"
+          ]
+        ],
+        "hint": "Empieza por B.",
+        "why": "Después de A van B, C y D.",
+        "feedback": "Repasa la primera secuencia del alfabeto.",
+        "grading": "token_sequence",
+        "id": "eo-pre-a1-u01-l02-e04",
+        "skill": "language_structure",
+        "scoringPolicy": "1 point if correct, 0 otherwise"
+      },
+      {
+        "kind": "speaking",
+        "prompt": "Pronuncia L, M, N y W sin leer la guía IPA; comprueba con una persona o con el modelo después.",
+        "answers": [
+          "L /el/, M /em/, N /en/, W /ˈdʌbəljuː/."
+        ],
+        "hint": "Escucha tu grabación.",
+        "why": "Nombrar las letras permite transmitir iniciales.",
+        "feedback": "W tiene más de una sílaba; no la nombres como una V.",
+        "grading": "human_or_self_rubric",
+        "rubric": [
+          {
+            "criterion": "Las cuatro se reconocen.",
+            "points": 1
+          },
+          {
+            "criterion": "M y N no se confunden.",
+            "points": 1
+          }
+        ],
+        "acceptedAlternatives": [
+          "Pronunciaciones británicas o estadounidenses inteligibles."
+        ],
+        "passPoints": 2,
+        "autoGrade": false,
+        "id": "eo-pre-a1-u01-l02-e05",
+        "skill": "spoken_production",
+        "scoringPolicy": "1 point per criterion; not included in automatic score"
+      }
+    ],
+    "pass": {
+      "autoCorrectMin": 3,
+      "autoTotal": 4,
+      "manualRequired": true,
+      "manualPolicy": "Todos los criterios de la tarea de producción; repetir con un ejemplo diferente si no se cumplen."
+    }
+  },
+  "quest": {
+    "npc": "Lina",
+    "region": "The First Village",
+    "title": "Las runas del registro",
+    "contextEs": "El registro de viajeros tiene fichas con iniciales mezcladas. Lina necesita ordenarlas para identificar tres nombres.",
+    "objective": "Identificar letras por su nombre y su grafía.",
+    "steps": [
+      {
+        "npcEn": "Listen to the letter.",
+        "npcEs": "Escucha la letra.",
+        "playerAction": "Escuchar M y seleccionar la ficha M/m.",
+        "successCondition": "M seleccionada."
+      },
+      {
+        "npcEn": "Write the first letter.",
+        "npcEs": "Escribe la primera letra.",
+        "playerAction": "Escribir N para Nora.",
+        "successCondition": "Inicial N."
+      },
+      {
+        "npcEn": "Say the letter.",
+        "npcEs": "Di la letra.",
+        "playerAction": "Pronunciar E y después I sin ver el texto.",
+        "successCondition": "Autorrevisión: ambas distinguibles."
+      }
+    ],
+    "reward": {
+      "type": "learning_badge",
+      "id": "eo-pre-a1-u01-l02-reward",
+      "label": "Runas del alfabeto",
+      "suggestedXp": 30
+    },
+    "failureRecovery": "Reproducir lentamente el par confundido y ofrecer otra inicial.",
+    "engineStatus": "design_only"
+  },
+  "review": {
+    "daysAfterCompletion": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ],
+    "taskIds": [
+      "eo-pre-a1-u01-l02-a01",
+      "eo-pre-a1-u01-l02-a03",
+      "eo-pre-a1-u01-l02-a05",
+      "eo-pre-a1-u01-l02-a08"
+    ],
+    "method": "Recuperar sin mirar; reordenar opciones; alternar comprensión y producción. Los fallos regresan al día 1."
+  },
+  "alphabetAudio": [
+    {
+      "letter": "A",
+      "mode": "normal",
+      "path": "audio/alphabet/a-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "350cd3254613fc8d70dbc11ac6698eab99dadc21e429fb6a3d89ea689693c10f"
+    },
+    {
+      "letter": "A",
+      "mode": "slow",
+      "path": "audio/alphabet/a-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "1a5fcd4932cfa588875f531095e7891d4dceae3ff2e942b7ad03f140ebf2253c"
+    },
+    {
+      "letter": "B",
+      "mode": "normal",
+      "path": "audio/alphabet/b-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "163541207c7167af85e20f10ae27ffc7089d552aaac20e4e9c46d7afdc3785a8"
+    },
+    {
+      "letter": "B",
+      "mode": "slow",
+      "path": "audio/alphabet/b-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "d55a8d917645b83c2c9317192a0cdefd83269bba4fbeb9f63d71d13c31796047"
+    },
+    {
+      "letter": "C",
+      "mode": "normal",
+      "path": "audio/alphabet/c-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "4c78128ca6873dbc421f3cfaf493f7b85ef40d76030edbc3bf0bf48ea5df5335"
+    },
+    {
+      "letter": "C",
+      "mode": "slow",
+      "path": "audio/alphabet/c-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "a55578368aff9de850f49186286e95f2d0b94cc68d393950d1571f30ba0b92f9"
+    },
+    {
+      "letter": "D",
+      "mode": "normal",
+      "path": "audio/alphabet/d-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "f9530707175fea69a15a111a91834ff07b79fc19dc7905264787becbec5b11fd"
+    },
+    {
+      "letter": "D",
+      "mode": "slow",
+      "path": "audio/alphabet/d-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "ac14f9656814c8c276c7444d7358935e68258a6407217242b9f0a30d3fe6d233"
+    },
+    {
+      "letter": "E",
+      "mode": "normal",
+      "path": "audio/alphabet/e-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "295b879a1aeced9c67e22b62599243fc301044cbe581a31590ffb88e3597a9ea"
+    },
+    {
+      "letter": "E",
+      "mode": "slow",
+      "path": "audio/alphabet/e-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "c7cb3369a0a042ee49d6c0759eed3df56d8653085ade17e54246cd59b3628a21"
+    },
+    {
+      "letter": "F",
+      "mode": "normal",
+      "path": "audio/alphabet/f-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "ed1a17de042a761cf7808546517ae3f0bac87be4d64306646bef6bb80aadb455"
+    },
+    {
+      "letter": "F",
+      "mode": "slow",
+      "path": "audio/alphabet/f-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "b0b3d32b29e1d758f64f5ca3f5e09a60ea80187de34972d1d880805709d13c21"
+    },
+    {
+      "letter": "G",
+      "mode": "normal",
+      "path": "audio/alphabet/g-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "ea3d05dac319e90a8117b40db2277632e6aa9fc0dcb2d7a820610628156db641"
+    },
+    {
+      "letter": "G",
+      "mode": "slow",
+      "path": "audio/alphabet/g-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "7df6a60c3c9a845efaa15b34d5472f00ffee4a2de5a9c82942c26f6d1d28ec85"
+    },
+    {
+      "letter": "H",
+      "mode": "normal",
+      "path": "audio/alphabet/h-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "5ade7d7aecbc7fc7047212fca96c1f6b80392d1a3a8dc39c54b9b66a802263f2"
+    },
+    {
+      "letter": "H",
+      "mode": "slow",
+      "path": "audio/alphabet/h-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "40813872c2f53a10149a621a057ea79861ae825767d0dae30c9e094ddb5e4785"
+    },
+    {
+      "letter": "I",
+      "mode": "normal",
+      "path": "audio/alphabet/i-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "6cb802a69b94ec54c654427e12e31b44a660391a600c53565090662fecaf5a86"
+    },
+    {
+      "letter": "I",
+      "mode": "slow",
+      "path": "audio/alphabet/i-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "8b6dd9f9cdbf6f348cc2d2119256933a81f5c03f4d14b456dfc344a77fc2a31f"
+    },
+    {
+      "letter": "J",
+      "mode": "normal",
+      "path": "audio/alphabet/j-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "af1636251365221a515ea98f0f3aed32d7cd3e5791568973dca518a58837b072"
+    },
+    {
+      "letter": "J",
+      "mode": "slow",
+      "path": "audio/alphabet/j-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "f9c6b20a7229ee8591416ca70e0b03ed88fabdb4d3d79c2d5e6dba1691c060ec"
+    },
+    {
+      "letter": "K",
+      "mode": "normal",
+      "path": "audio/alphabet/k-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "cbd08ee49727fa695c91cdc97721be3ab0912e956e3a094a2a10fce4d003af03"
+    },
+    {
+      "letter": "K",
+      "mode": "slow",
+      "path": "audio/alphabet/k-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "1f7c07ee0c65002ec238e015f8116dc5d80bc9c8755e871f8da0518c7395c3d6"
+    },
+    {
+      "letter": "L",
+      "mode": "normal",
+      "path": "audio/alphabet/l-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "807053237052667c9450a42c05f49bb836bbb9bd361622fd0c882b6299e5febc"
+    },
+    {
+      "letter": "L",
+      "mode": "slow",
+      "path": "audio/alphabet/l-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "bf356a9cdc5b808852fb60668b988954779d533df1e5b9bd3b4e9aeaeef57a79"
+    },
+    {
+      "letter": "M",
+      "mode": "normal",
+      "path": "audio/alphabet/m-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "de81c22e42cd37ba61a9377eeb4dc65c060f325c180bb34b85dfbf3a9f8c856b"
+    },
+    {
+      "letter": "M",
+      "mode": "slow",
+      "path": "audio/alphabet/m-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "0f28e43dc1beb77bc749eb73a71c4533830539ca07f1283337d500a8c121490c"
+    },
+    {
+      "letter": "N",
+      "mode": "normal",
+      "path": "audio/alphabet/n-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "5f55e2085bcf404c51fac3e163ad97b5f53ca111fdea09411652e9afcc0c38b3"
+    },
+    {
+      "letter": "N",
+      "mode": "slow",
+      "path": "audio/alphabet/n-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "1cccf8ec17472c30eff3af77a8167fa61862f658462e49a26faf5403d45932f2"
+    },
+    {
+      "letter": "O",
+      "mode": "normal",
+      "path": "audio/alphabet/o-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "66fc4aa9946b9f62d1e780ee93cbb4036ce841fc20336ee52fff975be6e64320"
+    },
+    {
+      "letter": "O",
+      "mode": "slow",
+      "path": "audio/alphabet/o-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "57ef58bf3f440e0315691238b8f04e842c3ca44bf927d026e2021d41f22fea8b"
+    },
+    {
+      "letter": "P",
+      "mode": "normal",
+      "path": "audio/alphabet/p-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "b12cdb6a2610814979eb82aaba4c63ac92c68e64ed7cf0a05cb2199ccb9cd763"
+    },
+    {
+      "letter": "P",
+      "mode": "slow",
+      "path": "audio/alphabet/p-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "196f56ac4b2612835b7e682d98e2b02d67328edfbf9079533bdad38db561cecd"
+    },
+    {
+      "letter": "Q",
+      "mode": "normal",
+      "path": "audio/alphabet/q-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "69acabb5d2f7bbecc3da2c5058e542d04d3d0fa08dd97524affbf135b36b8989"
+    },
+    {
+      "letter": "Q",
+      "mode": "slow",
+      "path": "audio/alphabet/q-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "dd151ea615bf4c3eeaa68194d4732d13cd302a683174d7e4a50623e0372f90c7"
+    },
+    {
+      "letter": "R",
+      "mode": "normal",
+      "path": "audio/alphabet/r-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "c0cd99165df2c40995de741d4ade5246c17f9d96f15de877f5e9bf64f480e6ea"
+    },
+    {
+      "letter": "R",
+      "mode": "slow",
+      "path": "audio/alphabet/r-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "202584d8e91c954476aa5e41ab0a63c0b346408380454d0d56406c1f2681ea2d"
+    },
+    {
+      "letter": "S",
+      "mode": "normal",
+      "path": "audio/alphabet/s-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "6c71a0ccd5e0e8a2eef6ff9014f42b51d6e9aee1b8cd41b0b3b1f0e2fa0ef3ba"
+    },
+    {
+      "letter": "S",
+      "mode": "slow",
+      "path": "audio/alphabet/s-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "a58faaf3f5ea2d6f4cb8b15d6c782d39c413b7afc79d082454b315d41af990b6"
+    },
+    {
+      "letter": "T",
+      "mode": "normal",
+      "path": "audio/alphabet/t-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "8de545a0499e08a21c1d4280f17d568d106e2fb8f0dcf012c629d75194a520d2"
+    },
+    {
+      "letter": "T",
+      "mode": "slow",
+      "path": "audio/alphabet/t-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "800dd2860cb286add7aeb155b3d0e091ca974c7de38e21a1807472cca59ab9d8"
+    },
+    {
+      "letter": "U",
+      "mode": "normal",
+      "path": "audio/alphabet/u-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "e96c39710f4ad218af178043c99229c4272f7b05d3955e7bd6af098853078a80"
+    },
+    {
+      "letter": "U",
+      "mode": "slow",
+      "path": "audio/alphabet/u-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "cd633f21f4fdac06a8ed07012aa6d3978e5d106ad12fadb8caecc467f8f192c0"
+    },
+    {
+      "letter": "V",
+      "mode": "normal",
+      "path": "audio/alphabet/v-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "a532fcfd9404475a5b19288fe8e2af19aed4571ca098f2b4c103c0af8a7bab13"
+    },
+    {
+      "letter": "V",
+      "mode": "slow",
+      "path": "audio/alphabet/v-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "95f6a8cfca222054293017a95ffbcd38e9404ee850112f7c7d37809c8d17d054"
+    },
+    {
+      "letter": "W",
+      "mode": "normal",
+      "path": "audio/alphabet/w-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "fb11f32d81f9456784aecb77d511d8fc3f12718282c74a854201b2bab88a91ce"
+    },
+    {
+      "letter": "W",
+      "mode": "slow",
+      "path": "audio/alphabet/w-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "1d538506c94d435904774a0b6ababd07108673348adfd3e9496e3e3594f3ff43"
+    },
+    {
+      "letter": "X",
+      "mode": "normal",
+      "path": "audio/alphabet/x-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "2cd8b75bee8e4e37751750a6d7ed17a74df63e678e6214a2402a8f3e7065bea6"
+    },
+    {
+      "letter": "X",
+      "mode": "slow",
+      "path": "audio/alphabet/x-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "7fa31060adb6afa2755e409daf2993ac182956883e837993dc0506334416ef1b"
+    },
+    {
+      "letter": "Y",
+      "mode": "normal",
+      "path": "audio/alphabet/y-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "0d9f31cafbde6b8d69cd99ecc63fa5b5e8009464e51b9bee3804bbe76546622b"
+    },
+    {
+      "letter": "Y",
+      "mode": "slow",
+      "path": "audio/alphabet/y-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "41b5b8c4229d9f23c9a955510530c888eb15136e69b40e9605e10fc5dd277101"
+    },
+    {
+      "letter": "Z",
+      "mode": "normal",
+      "path": "audio/alphabet/z-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "134641075cff3008a51da8a6f1d5148387e8e58a9524813be65c134d5fd4539e"
+    },
+    {
+      "letter": "Z",
+      "mode": "slow",
+      "path": "audio/alphabet/z-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "3985d29b8710e99944401e7144435cc7680ede1d0167baaa3b16208b6adafaf7"
+    }
+  ]
+}

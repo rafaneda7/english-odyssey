@@ -1,0 +1,852 @@
+{
+  "voice": "eSpeak en-us",
+  "status": "synthetic_unreviewed_by_human",
+  "taskAudio": [
+    {
+      "taskId": "eo-pre-a1-u01-l02-a03",
+      "mode": "normal",
+      "text": "E.",
+      "path": "audio/eo-pre-a1-u01-l02-a03-normal.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 135,
+      "synthetic": true,
+      "sha256": "295b879a1aeced9c67e22b62599243fc301044cbe581a31590ffb88e3597a9ea"
+    },
+    {
+      "taskId": "eo-pre-a1-u01-l02-a03",
+      "mode": "slow",
+      "text": "E.",
+      "path": "audio/eo-pre-a1-u01-l02-a03-slow.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 105,
+      "synthetic": true,
+      "sha256": "c7cb3369a0a042ee49d6c0759eed3df56d8653085ade17e54246cd59b3628a21"
+    },
+    {
+      "taskId": "eo-pre-a1-u01-l02-a07",
+      "mode": "normal",
+      "text": "V.",
+      "path": "audio/eo-pre-a1-u01-l02-a07-normal.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 135,
+      "synthetic": true,
+      "sha256": "a532fcfd9404475a5b19288fe8e2af19aed4571ca098f2b4c103c0af8a7bab13"
+    },
+    {
+      "taskId": "eo-pre-a1-u01-l02-a07",
+      "mode": "slow",
+      "text": "V.",
+      "path": "audio/eo-pre-a1-u01-l02-a07-slow.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 105,
+      "synthetic": true,
+      "sha256": "95f6a8cfca222054293017a95ffbcd38e9404ee850112f7c7d37809c8d17d054"
+    },
+    {
+      "taskId": "eo-pre-a1-u01-l02-e02",
+      "mode": "normal",
+      "text": "J.",
+      "path": "audio/eo-pre-a1-u01-l02-e02-normal.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 135,
+      "synthetic": true,
+      "sha256": "af1636251365221a515ea98f0f3aed32d7cd3e5791568973dca518a58837b072"
+    },
+    {
+      "taskId": "eo-pre-a1-u01-l02-e02",
+      "mode": "slow",
+      "text": "J.",
+      "path": "audio/eo-pre-a1-u01-l02-e02-slow.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 105,
+      "synthetic": true,
+      "sha256": "f9c6b20a7229ee8591416ca70e0b03ed88fabdb4d3d79c2d5e6dba1691c060ec"
+    },
+    {
+      "taskId": "eo-pre-a1-u01-l03-a02",
+      "mode": "normal",
+      "text": "M. I. R. A.",
+      "path": "audio/eo-pre-a1-u01-l03-a02-normal.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 135,
+      "synthetic": true,
+      "sha256": "8abf0b08060ae1d76b3ada3d917bedc801fd400ad5f60aaea9ab405028c94250"
+    },
+    {
+      "taskId": "eo-pre-a1-u01-l03-a02",
+      "mode": "slow",
+      "text": "M. I. R. A.",
+      "path": "audio/eo-pre-a1-u01-l03-a02-slow.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 105,
+      "synthetic": true,
+      "sha256": "b16387d48e6d88a5eb6a4c797d96755cf4fbea5c939845f8d35a69dd36d41636"
+    },
+    {
+      "taskId": "eo-pre-a1-u01-l03-a07",
+      "mode": "normal",
+      "text": "E. L. L. A.",
+      "path": "audio/eo-pre-a1-u01-l03-a07-normal.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 135,
+      "synthetic": true,
+      "sha256": "09cb7beb7b8d070ecea64bf532fd5283bc984ad3c720bc685760b2912d37a6b7"
+    },
+    {
+      "taskId": "eo-pre-a1-u01-l03-a07",
+      "mode": "slow",
+      "text": "E. L. L. A.",
+      "path": "audio/eo-pre-a1-u01-l03-a07-slow.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 105,
+      "synthetic": true,
+      "sha256": "ed9dd6d7558bca71b7f206d72bb7e60ea8a93b25c5cab37eb30998f39335b675"
+    },
+    {
+      "taskId": "eo-pre-a1-u01-l03-e02",
+      "mode": "normal",
+      "text": "N. O. R. A.",
+      "path": "audio/eo-pre-a1-u01-l03-e02-normal.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 135,
+      "synthetic": true,
+      "sha256": "26d38dd0acd6987903af4e5594f8c9115dfed83c4d73ad2d739d6a8afedc8676"
+    },
+    {
+      "taskId": "eo-pre-a1-u01-l03-e02",
+      "mode": "slow",
+      "text": "N. O. R. A.",
+      "path": "audio/eo-pre-a1-u01-l03-e02-slow.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 105,
+      "synthetic": true,
+      "sha256": "4404ad165a651df40667ce0f6743c0143c308aa32fa3ded8de657a95f25f33c4"
+    },
+    {
+      "taskId": "eo-pre-a1-u02-l02-a03",
+      "mode": "normal",
+      "text": "Fourteen apples.",
+      "path": "audio/eo-pre-a1-u02-l02-a03-normal.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 135,
+      "synthetic": true,
+      "sha256": "8eba0e103aba6a14f60e2bc94cf31b1b4505dde30a3ac7f5a3d79676f3ce24e8"
+    },
+    {
+      "taskId": "eo-pre-a1-u02-l02-a03",
+      "mode": "slow",
+      "text": "Fourteen apples.",
+      "path": "audio/eo-pre-a1-u02-l02-a03-slow.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 105,
+      "synthetic": true,
+      "sha256": "587832e18e2686e701cd31a879231573ca08d4feb4cb19f5e7c1c5ec767cddf6"
+    },
+    {
+      "taskId": "eo-pre-a1-u02-l02-a07",
+      "mode": "normal",
+      "text": "Seventeen keys.",
+      "path": "audio/eo-pre-a1-u02-l02-a07-normal.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 135,
+      "synthetic": true,
+      "sha256": "e88d8f147aca6326ec86199da99924ba2d6b5d1cded0463d56a21802f4d77791"
+    },
+    {
+      "taskId": "eo-pre-a1-u02-l02-a07",
+      "mode": "slow",
+      "text": "Seventeen keys.",
+      "path": "audio/eo-pre-a1-u02-l02-a07-slow.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 105,
+      "synthetic": true,
+      "sha256": "c1051b0e2b65e508a1ed236be6b316d07f4115cca6797e526d7c105938219c79"
+    },
+    {
+      "taskId": "eo-pre-a1-u02-l02-e02",
+      "mode": "normal",
+      "text": "Nineteen bags.",
+      "path": "audio/eo-pre-a1-u02-l02-e02-normal.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 135,
+      "synthetic": true,
+      "sha256": "4e7bb87d53b24e388b904faee0a738c4730c66cdf8ce3b6994f8975dc62bf04b"
+    },
+    {
+      "taskId": "eo-pre-a1-u02-l02-e02",
+      "mode": "slow",
+      "text": "Nineteen bags.",
+      "path": "audio/eo-pre-a1-u02-l02-e02-slow.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 105,
+      "synthetic": true,
+      "sha256": "4b665b92b030d21d4f7091f2dda44e154d4eac2af4973637cdf1f551fedb8034"
+    },
+    {
+      "taskId": "eo-pre-a1-u02-l03-a03",
+      "mode": "normal",
+      "text": "Seven brown bags.",
+      "path": "audio/eo-pre-a1-u02-l03-a03-normal.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 135,
+      "synthetic": true,
+      "sha256": "678e15f2d508123a614363035a57936a635607556cb08bdeddb91edb36493b19"
+    },
+    {
+      "taskId": "eo-pre-a1-u02-l03-a03",
+      "mode": "slow",
+      "text": "Seven brown bags.",
+      "path": "audio/eo-pre-a1-u02-l03-a03-slow.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 105,
+      "synthetic": true,
+      "sha256": "7b60dbd8b7222ac8f7efc066adc43ad6367e9bfd1d9997d24da2c4d293f5434b"
+    },
+    {
+      "taskId": "eo-pre-a1-u02-l03-a07",
+      "mode": "normal",
+      "text": "Three white stones.",
+      "path": "audio/eo-pre-a1-u02-l03-a07-normal.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 135,
+      "synthetic": true,
+      "sha256": "bd0a7deb07a05286fd90c83fbb811da64b02af45c8d15147b63ca88e6eb16c35"
+    },
+    {
+      "taskId": "eo-pre-a1-u02-l03-a07",
+      "mode": "slow",
+      "text": "Three white stones.",
+      "path": "audio/eo-pre-a1-u02-l03-a07-slow.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 105,
+      "synthetic": true,
+      "sha256": "c2fca42d88c2432a2fd6f19629f948dc76681d1181643b1cc6ad467fea22f7c9"
+    },
+    {
+      "taskId": "eo-pre-a1-u02-l03-e02",
+      "mode": "normal",
+      "text": "Eleven black keys.",
+      "path": "audio/eo-pre-a1-u02-l03-e02-normal.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 135,
+      "synthetic": true,
+      "sha256": "d6b418325f8da34def55a5ae0cdf5ec64d28771084cc7741c6ff75ceff392a2c"
+    },
+    {
+      "taskId": "eo-pre-a1-u02-l03-e02",
+      "mode": "slow",
+      "text": "Eleven black keys.",
+      "path": "audio/eo-pre-a1-u02-l03-e02-slow.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 105,
+      "synthetic": true,
+      "sha256": "b375cd94e24702c84dcfec76a2d15f5d9a1fed0bfd1d05e4d460f79844dd6f4f"
+    },
+    {
+      "taskId": "eo-pre-a1-u03-l01-a03",
+      "mode": "normal",
+      "text": "A black pen.",
+      "path": "audio/eo-pre-a1-u03-l01-a03-normal.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 135,
+      "synthetic": true,
+      "sha256": "eb2ab54a003c1fe7c44e36110985a71a88121e094e853ce0ccba64923c15b634"
+    },
+    {
+      "taskId": "eo-pre-a1-u03-l01-a03",
+      "mode": "slow",
+      "text": "A black pen.",
+      "path": "audio/eo-pre-a1-u03-l01-a03-slow.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 105,
+      "synthetic": true,
+      "sha256": "719df8d9cb3c9826bbad5dbece76dcff1fcb3407b3d8151ff08e2b7d2d820e98"
+    },
+    {
+      "taskId": "eo-pre-a1-u03-l01-a07",
+      "mode": "normal",
+      "text": "An envelope.",
+      "path": "audio/eo-pre-a1-u03-l01-a07-normal.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 135,
+      "synthetic": true,
+      "sha256": "ff43caef5989d510323eee4aa7af28ff22ad13fa07cb1a39610641f3f56a0914"
+    },
+    {
+      "taskId": "eo-pre-a1-u03-l01-a07",
+      "mode": "slow",
+      "text": "An envelope.",
+      "path": "audio/eo-pre-a1-u03-l01-a07-slow.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 105,
+      "synthetic": true,
+      "sha256": "ced7ceb8d31a5e8a78d69123a43adba38f43bf5817f78fc3948f14640c37c7e0"
+    },
+    {
+      "taskId": "eo-pre-a1-u03-l01-e02",
+      "mode": "normal",
+      "text": "An orange bag.",
+      "path": "audio/eo-pre-a1-u03-l01-e02-normal.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 135,
+      "synthetic": true,
+      "sha256": "8de15f3fa486dfa70ee600889db428f01bc78947d1f75a33bcbb232d016950e6"
+    },
+    {
+      "taskId": "eo-pre-a1-u03-l01-e02",
+      "mode": "slow",
+      "text": "An orange bag.",
+      "path": "audio/eo-pre-a1-u03-l01-e02-slow.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 105,
+      "synthetic": true,
+      "sha256": "b3136fe34c73672d3abb8a0093b55473e1d5463de77363be092d704cf94859d3"
+    },
+    {
+      "taskId": "eo-pre-a1-u03-l02-a03",
+      "mode": "normal",
+      "text": "What is that?",
+      "path": "audio/eo-pre-a1-u03-l02-a03-normal.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 135,
+      "synthetic": true,
+      "sha256": "596ec4c9c7dd7350da9b210198866f62fb835d31fa9f85208d8c79cfd43a213c"
+    },
+    {
+      "taskId": "eo-pre-a1-u03-l02-a03",
+      "mode": "slow",
+      "text": "What is that?",
+      "path": "audio/eo-pre-a1-u03-l02-a03-slow.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 105,
+      "synthetic": true,
+      "sha256": "2a1e10802c695ec6bce2b2a34b6145a77651e35c7affb0261d2aa5dcf9e14239"
+    },
+    {
+      "taskId": "eo-pre-a1-u03-l02-a07",
+      "mode": "normal",
+      "text": "Is that a chair?",
+      "path": "audio/eo-pre-a1-u03-l02-a07-normal.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 135,
+      "synthetic": true,
+      "sha256": "e8b9cc8ccea994a9d2b5acc6620bdbcef640ed3837a813aa120e197da1552e49"
+    },
+    {
+      "taskId": "eo-pre-a1-u03-l02-a07",
+      "mode": "slow",
+      "text": "Is that a chair?",
+      "path": "audio/eo-pre-a1-u03-l02-a07-slow.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 105,
+      "synthetic": true,
+      "sha256": "92cff12376f5e61fae948af988a6f79796b4b4f07d3e6c6cbf83c6d7ac9ae26c"
+    },
+    {
+      "taskId": "eo-pre-a1-u03-l02-e02",
+      "mode": "normal",
+      "text": "What is this?",
+      "path": "audio/eo-pre-a1-u03-l02-e02-normal.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 135,
+      "synthetic": true,
+      "sha256": "683142e47aa81b6e4932804923dfce141c7253554aafbc7c7b107ac3eedd9d94"
+    },
+    {
+      "taskId": "eo-pre-a1-u03-l02-e02",
+      "mode": "slow",
+      "text": "What is this?",
+      "path": "audio/eo-pre-a1-u03-l02-e02-slow.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 105,
+      "synthetic": true,
+      "sha256": "f2aafcc98620d361753a9906befd698956766cce4ede5b70865e8c289ab6779b"
+    },
+    {
+      "taskId": "eo-pre-a1-u01-assessment-a02",
+      "mode": "normal",
+      "text": "Hello. My name is Ada.",
+      "path": "audio/eo-pre-a1-u01-assessment-a02-normal.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 135,
+      "synthetic": true,
+      "sha256": "6288734aa381632aaca190a578fd0dffbbdfcfe90186eb1de5b8f99d25078854"
+    },
+    {
+      "taskId": "eo-pre-a1-u01-assessment-a02",
+      "mode": "slow",
+      "text": "Hello. My name is Ada.",
+      "path": "audio/eo-pre-a1-u01-assessment-a02-slow.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 105,
+      "synthetic": true,
+      "sha256": "1ac436cf11eb17759fb0c390f7fb8f9ca26887eae3da17565370057d8f3a8835"
+    },
+    {
+      "taskId": "eo-pre-a1-u01-assessment-a04",
+      "mode": "normal",
+      "text": "I. V. A. N.",
+      "path": "audio/eo-pre-a1-u01-assessment-a04-normal.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 135,
+      "synthetic": true,
+      "sha256": "e74e021fc489c93a9555a09b7743e93d1b9ad9cd60e96cb9b8404a47fdc01d7d"
+    },
+    {
+      "taskId": "eo-pre-a1-u01-assessment-a04",
+      "mode": "slow",
+      "text": "I. V. A. N.",
+      "path": "audio/eo-pre-a1-u01-assessment-a04-slow.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 105,
+      "synthetic": true,
+      "sha256": "709bf130c8ec5539763e6105c6dd9223e0e2a6a0080d4760b762491c117d60bf"
+    },
+    {
+      "taskId": "eo-pre-a1-u02-assessment-a02",
+      "mode": "normal",
+      "text": "Five green apples.",
+      "path": "audio/eo-pre-a1-u02-assessment-a02-normal.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 135,
+      "synthetic": true,
+      "sha256": "deecf78bca3d598acc40fac14cae3fab165aec518b6f513705eb6804f7de613e"
+    },
+    {
+      "taskId": "eo-pre-a1-u02-assessment-a02",
+      "mode": "slow",
+      "text": "Five green apples.",
+      "path": "audio/eo-pre-a1-u02-assessment-a02-slow.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 105,
+      "synthetic": true,
+      "sha256": "811c304b845e1a4663a595627a9cbcad22c3601aa8b74224540078424df2cb4d"
+    },
+    {
+      "taskId": "eo-pre-a1-u02-assessment-a05",
+      "mode": "normal",
+      "text": "Eight yellow keys.",
+      "path": "audio/eo-pre-a1-u02-assessment-a05-normal.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 135,
+      "synthetic": true,
+      "sha256": "443918a55eb0a01537473593b1b896f8b9a82453cdfad18486b17a3a17960c32"
+    },
+    {
+      "taskId": "eo-pre-a1-u02-assessment-a05",
+      "mode": "slow",
+      "text": "Eight yellow keys.",
+      "path": "audio/eo-pre-a1-u02-assessment-a05-slow.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 105,
+      "synthetic": true,
+      "sha256": "7ad1ec22ed165561f1246ecb97813099b6400cf920ae77f97c238fbeb270ac53"
+    },
+    {
+      "taskId": "eo-pre-a1-u03-assessment-a02",
+      "mode": "normal",
+      "text": "An orange cup.",
+      "path": "audio/eo-pre-a1-u03-assessment-a02-normal.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 135,
+      "synthetic": true,
+      "sha256": "3dfebc479ae91b1c0031d49d5199b21fb2e4c8f5690f20da517a268fbda88087"
+    },
+    {
+      "taskId": "eo-pre-a1-u03-assessment-a02",
+      "mode": "slow",
+      "text": "An orange cup.",
+      "path": "audio/eo-pre-a1-u03-assessment-a02-slow.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 105,
+      "synthetic": true,
+      "sha256": "f9d2a47773a368f5dba765fcac3454efabae7cd53359458738b590bf232f52b7"
+    },
+    {
+      "taskId": "eo-pre-a1-u03-assessment-a05",
+      "mode": "normal",
+      "text": "Two red apples, please.",
+      "path": "audio/eo-pre-a1-u03-assessment-a05-normal.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 135,
+      "synthetic": true,
+      "sha256": "f115850b17e60e278efd9b497ae7be302802f8f2c4cc13a531585d323bdc0671"
+    },
+    {
+      "taskId": "eo-pre-a1-u03-assessment-a05",
+      "mode": "slow",
+      "text": "Two red apples, please.",
+      "path": "audio/eo-pre-a1-u03-assessment-a05-slow.mp3",
+      "voice": "espeak en-us",
+      "wordsPerMinuteSetting": 105,
+      "synthetic": true,
+      "sha256": "4ecec96e609ee14db52313be6c1816c5d97aee28375a2713e70096ce3c580e8f"
+    }
+  ],
+  "alphabetAudio": [
+    {
+      "letter": "A",
+      "mode": "normal",
+      "path": "audio/alphabet/a-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "350cd3254613fc8d70dbc11ac6698eab99dadc21e429fb6a3d89ea689693c10f"
+    },
+    {
+      "letter": "A",
+      "mode": "slow",
+      "path": "audio/alphabet/a-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "1a5fcd4932cfa588875f531095e7891d4dceae3ff2e942b7ad03f140ebf2253c"
+    },
+    {
+      "letter": "B",
+      "mode": "normal",
+      "path": "audio/alphabet/b-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "163541207c7167af85e20f10ae27ffc7089d552aaac20e4e9c46d7afdc3785a8"
+    },
+    {
+      "letter": "B",
+      "mode": "slow",
+      "path": "audio/alphabet/b-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "d55a8d917645b83c2c9317192a0cdefd83269bba4fbeb9f63d71d13c31796047"
+    },
+    {
+      "letter": "C",
+      "mode": "normal",
+      "path": "audio/alphabet/c-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "4c78128ca6873dbc421f3cfaf493f7b85ef40d76030edbc3bf0bf48ea5df5335"
+    },
+    {
+      "letter": "C",
+      "mode": "slow",
+      "path": "audio/alphabet/c-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "a55578368aff9de850f49186286e95f2d0b94cc68d393950d1571f30ba0b92f9"
+    },
+    {
+      "letter": "D",
+      "mode": "normal",
+      "path": "audio/alphabet/d-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "f9530707175fea69a15a111a91834ff07b79fc19dc7905264787becbec5b11fd"
+    },
+    {
+      "letter": "D",
+      "mode": "slow",
+      "path": "audio/alphabet/d-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "ac14f9656814c8c276c7444d7358935e68258a6407217242b9f0a30d3fe6d233"
+    },
+    {
+      "letter": "E",
+      "mode": "normal",
+      "path": "audio/alphabet/e-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "295b879a1aeced9c67e22b62599243fc301044cbe581a31590ffb88e3597a9ea"
+    },
+    {
+      "letter": "E",
+      "mode": "slow",
+      "path": "audio/alphabet/e-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "c7cb3369a0a042ee49d6c0759eed3df56d8653085ade17e54246cd59b3628a21"
+    },
+    {
+      "letter": "F",
+      "mode": "normal",
+      "path": "audio/alphabet/f-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "ed1a17de042a761cf7808546517ae3f0bac87be4d64306646bef6bb80aadb455"
+    },
+    {
+      "letter": "F",
+      "mode": "slow",
+      "path": "audio/alphabet/f-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "b0b3d32b29e1d758f64f5ca3f5e09a60ea80187de34972d1d880805709d13c21"
+    },
+    {
+      "letter": "G",
+      "mode": "normal",
+      "path": "audio/alphabet/g-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "ea3d05dac319e90a8117b40db2277632e6aa9fc0dcb2d7a820610628156db641"
+    },
+    {
+      "letter": "G",
+      "mode": "slow",
+      "path": "audio/alphabet/g-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "7df6a60c3c9a845efaa15b34d5472f00ffee4a2de5a9c82942c26f6d1d28ec85"
+    },
+    {
+      "letter": "H",
+      "mode": "normal",
+      "path": "audio/alphabet/h-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "5ade7d7aecbc7fc7047212fca96c1f6b80392d1a3a8dc39c54b9b66a802263f2"
+    },
+    {
+      "letter": "H",
+      "mode": "slow",
+      "path": "audio/alphabet/h-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "40813872c2f53a10149a621a057ea79861ae825767d0dae30c9e094ddb5e4785"
+    },
+    {
+      "letter": "I",
+      "mode": "normal",
+      "path": "audio/alphabet/i-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "6cb802a69b94ec54c654427e12e31b44a660391a600c53565090662fecaf5a86"
+    },
+    {
+      "letter": "I",
+      "mode": "slow",
+      "path": "audio/alphabet/i-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "8b6dd9f9cdbf6f348cc2d2119256933a81f5c03f4d14b456dfc344a77fc2a31f"
+    },
+    {
+      "letter": "J",
+      "mode": "normal",
+      "path": "audio/alphabet/j-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "af1636251365221a515ea98f0f3aed32d7cd3e5791568973dca518a58837b072"
+    },
+    {
+      "letter": "J",
+      "mode": "slow",
+      "path": "audio/alphabet/j-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "f9c6b20a7229ee8591416ca70e0b03ed88fabdb4d3d79c2d5e6dba1691c060ec"
+    },
+    {
+      "letter": "K",
+      "mode": "normal",
+      "path": "audio/alphabet/k-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "cbd08ee49727fa695c91cdc97721be3ab0912e956e3a094a2a10fce4d003af03"
+    },
+    {
+      "letter": "K",
+      "mode": "slow",
+      "path": "audio/alphabet/k-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "1f7c07ee0c65002ec238e015f8116dc5d80bc9c8755e871f8da0518c7395c3d6"
+    },
+    {
+      "letter": "L",
+      "mode": "normal",
+      "path": "audio/alphabet/l-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "807053237052667c9450a42c05f49bb836bbb9bd361622fd0c882b6299e5febc"
+    },
+    {
+      "letter": "L",
+      "mode": "slow",
+      "path": "audio/alphabet/l-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "bf356a9cdc5b808852fb60668b988954779d533df1e5b9bd3b4e9aeaeef57a79"
+    },
+    {
+      "letter": "M",
+      "mode": "normal",
+      "path": "audio/alphabet/m-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "de81c22e42cd37ba61a9377eeb4dc65c060f325c180bb34b85dfbf3a9f8c856b"
+    },
+    {
+      "letter": "M",
+      "mode": "slow",
+      "path": "audio/alphabet/m-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "0f28e43dc1beb77bc749eb73a71c4533830539ca07f1283337d500a8c121490c"
+    },
+    {
+      "letter": "N",
+      "mode": "normal",
+      "path": "audio/alphabet/n-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "5f55e2085bcf404c51fac3e163ad97b5f53ca111fdea09411652e9afcc0c38b3"
+    },
+    {
+      "letter": "N",
+      "mode": "slow",
+      "path": "audio/alphabet/n-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "1cccf8ec17472c30eff3af77a8167fa61862f658462e49a26faf5403d45932f2"
+    },
+    {
+      "letter": "O",
+      "mode": "normal",
+      "path": "audio/alphabet/o-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "66fc4aa9946b9f62d1e780ee93cbb4036ce841fc20336ee52fff975be6e64320"
+    },
+    {
+      "letter": "O",
+      "mode": "slow",
+      "path": "audio/alphabet/o-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "57ef58bf3f440e0315691238b8f04e842c3ca44bf927d026e2021d41f22fea8b"
+    },
+    {
+      "letter": "P",
+      "mode": "normal",
+      "path": "audio/alphabet/p-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "b12cdb6a2610814979eb82aaba4c63ac92c68e64ed7cf0a05cb2199ccb9cd763"
+    },
+    {
+      "letter": "P",
+      "mode": "slow",
+      "path": "audio/alphabet/p-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "196f56ac4b2612835b7e682d98e2b02d67328edfbf9079533bdad38db561cecd"
+    },
+    {
+      "letter": "Q",
+      "mode": "normal",
+      "path": "audio/alphabet/q-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "69acabb5d2f7bbecc3da2c5058e542d04d3d0fa08dd97524affbf135b36b8989"
+    },
+    {
+      "letter": "Q",
+      "mode": "slow",
+      "path": "audio/alphabet/q-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "dd151ea615bf4c3eeaa68194d4732d13cd302a683174d7e4a50623e0372f90c7"
+    },
+    {
+      "letter": "R",
+      "mode": "normal",
+      "path": "audio/alphabet/r-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "c0cd99165df2c40995de741d4ade5246c17f9d96f15de877f5e9bf64f480e6ea"
+    },
+    {
+      "letter": "R",
+      "mode": "slow",
+      "path": "audio/alphabet/r-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "202584d8e91c954476aa5e41ab0a63c0b346408380454d0d56406c1f2681ea2d"
+    },
+    {
+      "letter": "S",
+      "mode": "normal",
+      "path": "audio/alphabet/s-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "6c71a0ccd5e0e8a2eef6ff9014f42b51d6e9aee1b8cd41b0b3b1f0e2fa0ef3ba"
+    },
+    {
+      "letter": "S",
+      "mode": "slow",
+      "path": "audio/alphabet/s-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "a58faaf3f5ea2d6f4cb8b15d6c782d39c413b7afc79d082454b315d41af990b6"
+    },
+    {
+      "letter": "T",
+      "mode": "normal",
+      "path": "audio/alphabet/t-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "8de545a0499e08a21c1d4280f17d568d106e2fb8f0dcf012c629d75194a520d2"
+    },
+    {
+      "letter": "T",
+      "mode": "slow",
+      "path": "audio/alphabet/t-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "800dd2860cb286add7aeb155b3d0e091ca974c7de38e21a1807472cca59ab9d8"
+    },
+    {
+      "letter": "U",
+      "mode": "normal",
+      "path": "audio/alphabet/u-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "e96c39710f4ad218af178043c99229c4272f7b05d3955e7bd6af098853078a80"
+    },
+    {
+      "letter": "U",
+      "mode": "slow",
+      "path": "audio/alphabet/u-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "cd633f21f4fdac06a8ed07012aa6d3978e5d106ad12fadb8caecc467f8f192c0"
+    },
+    {
+      "letter": "V",
+      "mode": "normal",
+      "path": "audio/alphabet/v-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "a532fcfd9404475a5b19288fe8e2af19aed4571ca098f2b4c103c0af8a7bab13"
+    },
+    {
+      "letter": "V",
+      "mode": "slow",
+      "path": "audio/alphabet/v-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "95f6a8cfca222054293017a95ffbcd38e9404ee850112f7c7d37809c8d17d054"
+    },
+    {
+      "letter": "W",
+      "mode": "normal",
+      "path": "audio/alphabet/w-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "fb11f32d81f9456784aecb77d511d8fc3f12718282c74a854201b2bab88a91ce"
+    },
+    {
+      "letter": "W",
+      "mode": "slow",
+      "path": "audio/alphabet/w-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "1d538506c94d435904774a0b6ababd07108673348adfd3e9496e3e3594f3ff43"
+    },
+    {
+      "letter": "X",
+      "mode": "normal",
+      "path": "audio/alphabet/x-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "2cd8b75bee8e4e37751750a6d7ed17a74df63e678e6214a2402a8f3e7065bea6"
+    },
+    {
+      "letter": "X",
+      "mode": "slow",
+      "path": "audio/alphabet/x-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "7fa31060adb6afa2755e409daf2993ac182956883e837993dc0506334416ef1b"
+    },
+    {
+      "letter": "Y",
+      "mode": "normal",
+      "path": "audio/alphabet/y-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "0d9f31cafbde6b8d69cd99ecc63fa5b5e8009464e51b9bee3804bbe76546622b"
+    },
+    {
+      "letter": "Y",
+      "mode": "slow",
+      "path": "audio/alphabet/y-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "41b5b8c4229d9f23c9a955510530c888eb15136e69b40e9605e10fc5dd277101"
+    },
+    {
+      "letter": "Z",
+      "mode": "normal",
+      "path": "audio/alphabet/z-normal.mp3",
+      "voice": "espeak en-us",
+      "sha256": "134641075cff3008a51da8a6f1d5148387e8e58a9524813be65c134d5fd4539e"
+    },
+    {
+      "letter": "Z",
+      "mode": "slow",
+      "path": "audio/alphabet/z-slow.mp3",
+      "voice": "espeak en-us",
+      "sha256": "3985d29b8710e99944401e7144435cc7680ede1d0167baaa3b16208b6adafaf7"
+    }
+  ]
+}

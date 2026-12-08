@@ -1,0 +1,589 @@
+[
+  {
+    "lessonId": "eo-pre-a1-u01-l02",
+    "en": "letter",
+    "es": "letra",
+    "pos": "noun",
+    "example": "A is a letter.",
+    "exampleEs": "A es una letra.",
+    "id": "eo-pre-a1-u01-l02-v01"
+  },
+  {
+    "lessonId": "eo-pre-a1-u01-l02",
+    "en": "alphabet",
+    "es": "alfabeto",
+    "pos": "noun",
+    "example": "The English alphabet.",
+    "exampleEs": "El alfabeto inglés.",
+    "id": "eo-pre-a1-u01-l02-v02"
+  },
+  {
+    "lessonId": "eo-pre-a1-u01-l02",
+    "en": "capital letter",
+    "es": "mayúscula",
+    "pos": "noun phrase",
+    "example": "L is a capital letter.",
+    "exampleEs": "L es una mayúscula.",
+    "id": "eo-pre-a1-u01-l02-v03"
+  },
+  {
+    "lessonId": "eo-pre-a1-u01-l02",
+    "en": "lowercase letter",
+    "es": "minúscula",
+    "pos": "noun phrase",
+    "example": "l is a lowercase letter.",
+    "exampleEs": "l es una minúscula.",
+    "id": "eo-pre-a1-u01-l02-v04"
+  },
+  {
+    "lessonId": "eo-pre-a1-u01-l02",
+    "en": "first letter",
+    "es": "primera letra",
+    "pos": "noun phrase",
+    "example": "L is the first letter.",
+    "exampleEs": "L es la primera letra.",
+    "id": "eo-pre-a1-u01-l02-v05"
+  },
+  {
+    "lessonId": "eo-pre-a1-u01-l02",
+    "en": "last letter",
+    "es": "última letra",
+    "pos": "noun phrase",
+    "example": "A is the last letter in Lina.",
+    "exampleEs": "A es la última letra de Lina.",
+    "id": "eo-pre-a1-u01-l02-v06"
+  },
+  {
+    "lessonId": "eo-pre-a1-u01-l02",
+    "en": "read",
+    "es": "leer",
+    "pos": "verb",
+    "example": "Read the letter.",
+    "exampleEs": "Lee la letra.",
+    "id": "eo-pre-a1-u01-l02-v07"
+  },
+  {
+    "lessonId": "eo-pre-a1-u01-l02",
+    "en": "listen",
+    "es": "escuchar",
+    "pos": "verb",
+    "example": "Listen to the letter.",
+    "exampleEs": "Escucha la letra.",
+    "id": "eo-pre-a1-u01-l02-v08"
+  },
+  {
+    "lessonId": "eo-pre-a1-u01-l02",
+    "en": "say",
+    "es": "decir",
+    "pos": "verb",
+    "example": "Say the letter.",
+    "exampleEs": "Di la letra.",
+    "id": "eo-pre-a1-u01-l02-v09"
+  },
+  {
+    "lessonId": "eo-pre-a1-u01-l02",
+    "en": "write",
+    "es": "escribir",
+    "pos": "verb",
+    "example": "Write the letter.",
+    "exampleEs": "Escribe la letra.",
+    "id": "eo-pre-a1-u01-l02-v10"
+  },
+  {
+    "lessonId": "eo-pre-a1-u01-l03",
+    "en": "spell",
+    "es": "deletrear",
+    "pos": "verb",
+    "example": "Spell your name, please.",
+    "exampleEs": "Deletrea tu nombre, por favor.",
+    "id": "eo-pre-a1-u01-l03-v01"
+  },
+  {
+    "lessonId": "eo-pre-a1-u01-l03",
+    "en": "How do you spell…?",
+    "es": "¿Cómo se deletrea…?",
+    "pos": "fixed question",
+    "example": "How do you spell Mira?",
+    "exampleEs": "¿Cómo se deletrea Mira?",
+    "id": "eo-pre-a1-u01-l03-v02"
+  },
+  {
+    "lessonId": "eo-pre-a1-u01-l03",
+    "en": "again",
+    "es": "otra vez",
+    "pos": "adverb",
+    "example": "Again, please.",
+    "exampleEs": "Otra vez, por favor.",
+    "id": "eo-pre-a1-u01-l03-v03"
+  },
+  {
+    "lessonId": "eo-pre-a1-u01-l03",
+    "en": "slowly",
+    "es": "despacio",
+    "pos": "adverb",
+    "example": "Slowly, please.",
+    "exampleEs": "Despacio, por favor.",
+    "id": "eo-pre-a1-u01-l03-v04"
+  },
+  {
+    "lessonId": "eo-pre-a1-u01-l03",
+    "en": "yes",
+    "es": "sí",
+    "pos": "interjection",
+    "example": "Yes, M-I-L-O.",
+    "exampleEs": "Sí, M-I-L-O.",
+    "id": "eo-pre-a1-u01-l03-v05"
+  },
+  {
+    "lessonId": "eo-pre-a1-u01-l03",
+    "en": "no",
+    "es": "no",
+    "pos": "interjection",
+    "example": "No, M-I-R-A.",
+    "exampleEs": "No, M-I-R-A.",
+    "id": "eo-pre-a1-u01-l03-v06"
+  },
+  {
+    "lessonId": "eo-pre-a1-u01-l03",
+    "en": "repeat",
+    "es": "repetir",
+    "pos": "verb",
+    "example": "Repeat, please.",
+    "exampleEs": "Repite, por favor.",
+    "id": "eo-pre-a1-u01-l03-v07"
+  },
+  {
+    "lessonId": "eo-pre-a1-u01-l03",
+    "en": "double",
+    "es": "doble",
+    "pos": "adjective",
+    "example": "Double L.",
+    "exampleEs": "Dos eles seguidas.",
+    "id": "eo-pre-a1-u01-l03-v08"
+  },
+  {
+    "lessonId": "eo-pre-a1-u01-l03",
+    "en": "correct",
+    "es": "correcto",
+    "pos": "adjective",
+    "example": "Correct!",
+    "exampleEs": "¡Correcto!",
+    "id": "eo-pre-a1-u01-l03-v09"
+  },
+  {
+    "lessonId": "eo-pre-a1-u01-l03",
+    "en": "surname",
+    "es": "apellido",
+    "pos": "noun",
+    "example": "Your surname, please.",
+    "exampleEs": "Tu apellido, por favor.",
+    "id": "eo-pre-a1-u01-l03-v10"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l02",
+    "en": "six",
+    "es": "seis",
+    "pos": "cardinal number",
+    "example": "Six apples.",
+    "exampleEs": "Seis manzanas.",
+    "id": "eo-pre-a1-u02-l02-v01"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l02",
+    "en": "seven",
+    "es": "siete",
+    "pos": "cardinal number",
+    "example": "Seven apples.",
+    "exampleEs": "Siete manzanas.",
+    "id": "eo-pre-a1-u02-l02-v02"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l02",
+    "en": "eight",
+    "es": "ocho",
+    "pos": "cardinal number",
+    "example": "Eight apples.",
+    "exampleEs": "Ocho manzanas.",
+    "id": "eo-pre-a1-u02-l02-v03"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l02",
+    "en": "nine",
+    "es": "nueve",
+    "pos": "cardinal number",
+    "example": "Nine apples.",
+    "exampleEs": "Nueve manzanas.",
+    "id": "eo-pre-a1-u02-l02-v04"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l02",
+    "en": "ten",
+    "es": "diez",
+    "pos": "cardinal number",
+    "example": "Ten apples.",
+    "exampleEs": "Diez manzanas.",
+    "id": "eo-pre-a1-u02-l02-v05"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l02",
+    "en": "eleven",
+    "es": "once",
+    "pos": "cardinal number",
+    "example": "Eleven apples.",
+    "exampleEs": "Once manzanas.",
+    "id": "eo-pre-a1-u02-l02-v06"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l02",
+    "en": "twelve",
+    "es": "doce",
+    "pos": "cardinal number",
+    "example": "Twelve apples.",
+    "exampleEs": "Doce manzanas.",
+    "id": "eo-pre-a1-u02-l02-v07"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l02",
+    "en": "thirteen",
+    "es": "trece",
+    "pos": "cardinal number",
+    "example": "Thirteen apples.",
+    "exampleEs": "Trece manzanas.",
+    "id": "eo-pre-a1-u02-l02-v08"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l02",
+    "en": "fourteen",
+    "es": "catorce",
+    "pos": "cardinal number",
+    "example": "Fourteen apples.",
+    "exampleEs": "Catorce manzanas.",
+    "id": "eo-pre-a1-u02-l02-v09"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l02",
+    "en": "fifteen",
+    "es": "quince",
+    "pos": "cardinal number",
+    "example": "Fifteen apples.",
+    "exampleEs": "Quince manzanas.",
+    "id": "eo-pre-a1-u02-l02-v10"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l02",
+    "en": "sixteen",
+    "es": "dieciséis",
+    "pos": "cardinal number",
+    "example": "Sixteen apples.",
+    "exampleEs": "Dieciséis manzanas.",
+    "id": "eo-pre-a1-u02-l02-v11"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l02",
+    "en": "seventeen",
+    "es": "diecisiete",
+    "pos": "cardinal number",
+    "example": "Seventeen apples.",
+    "exampleEs": "Diecisiete manzanas.",
+    "id": "eo-pre-a1-u02-l02-v12"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l02",
+    "en": "eighteen",
+    "es": "dieciocho",
+    "pos": "cardinal number",
+    "example": "Eighteen apples.",
+    "exampleEs": "Dieciocho manzanas.",
+    "id": "eo-pre-a1-u02-l02-v13"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l02",
+    "en": "nineteen",
+    "es": "diecinueve",
+    "pos": "cardinal number",
+    "example": "Nineteen apples.",
+    "exampleEs": "Diecinueve manzanas.",
+    "id": "eo-pre-a1-u02-l02-v14"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l02",
+    "en": "twenty",
+    "es": "veinte",
+    "pos": "cardinal number",
+    "example": "Twenty apples.",
+    "exampleEs": "Veinte manzanas.",
+    "id": "eo-pre-a1-u02-l02-v15"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l03",
+    "en": "black",
+    "es": "negro",
+    "pos": "adjective",
+    "example": "A black bag.",
+    "exampleEs": "Una bolsa negra.",
+    "id": "eo-pre-a1-u02-l03-v01"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l03",
+    "en": "white",
+    "es": "blanco",
+    "pos": "adjective",
+    "example": "A white key.",
+    "exampleEs": "Una llave blanca.",
+    "id": "eo-pre-a1-u02-l03-v02"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l03",
+    "en": "yellow",
+    "es": "amarillo",
+    "pos": "adjective",
+    "example": "Two yellow bags.",
+    "exampleEs": "Dos bolsas amarillas.",
+    "id": "eo-pre-a1-u02-l03-v03"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l03",
+    "en": "orange",
+    "es": "naranja",
+    "pos": "adjective",
+    "example": "An orange bag.",
+    "exampleEs": "Una bolsa naranja.",
+    "id": "eo-pre-a1-u02-l03-v04"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l03",
+    "en": "pink",
+    "es": "rosa",
+    "pos": "adjective",
+    "example": "A pink bag.",
+    "exampleEs": "Una bolsa rosa.",
+    "id": "eo-pre-a1-u02-l03-v05"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l03",
+    "en": "purple",
+    "es": "morado",
+    "pos": "adjective",
+    "example": "Three purple bags.",
+    "exampleEs": "Tres bolsas moradas.",
+    "id": "eo-pre-a1-u02-l03-v06"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l03",
+    "en": "brown",
+    "es": "marrón",
+    "pos": "adjective",
+    "example": "Six brown stones.",
+    "exampleEs": "Seis piedras marrones.",
+    "id": "eo-pre-a1-u02-l03-v07"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l03",
+    "en": "grey",
+    "es": "gris",
+    "pos": "adjective",
+    "example": "A grey stone.",
+    "exampleEs": "Una piedra gris.",
+    "id": "eo-pre-a1-u02-l03-v08",
+    "gb": "grey",
+    "us": "gray"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l03",
+    "en": "light",
+    "es": "claro (tono)",
+    "pos": "adjective",
+    "example": "A light blue bag.",
+    "exampleEs": "Una bolsa azul claro.",
+    "id": "eo-pre-a1-u02-l03-v09"
+  },
+  {
+    "lessonId": "eo-pre-a1-u02-l03",
+    "en": "dark",
+    "es": "oscuro (tono)",
+    "pos": "adjective",
+    "example": "Two dark green bags.",
+    "exampleEs": "Dos bolsas verde oscuro.",
+    "id": "eo-pre-a1-u02-l03-v10"
+  },
+  {
+    "lessonId": "eo-pre-a1-u03-l01",
+    "en": "book",
+    "es": "libro",
+    "pos": "countable noun",
+    "example": "A book.",
+    "exampleEs": "Un libro.",
+    "id": "eo-pre-a1-u03-l01-v01"
+  },
+  {
+    "lessonId": "eo-pre-a1-u03-l01",
+    "en": "pen",
+    "es": "bolígrafo",
+    "pos": "countable noun",
+    "example": "A black pen.",
+    "exampleEs": "Un bolígrafo negro.",
+    "id": "eo-pre-a1-u03-l01-v02"
+  },
+  {
+    "lessonId": "eo-pre-a1-u03-l01",
+    "en": "lamp",
+    "es": "lámpara",
+    "pos": "countable noun",
+    "example": "A lamp.",
+    "exampleEs": "Una lámpara.",
+    "id": "eo-pre-a1-u03-l01-v03"
+  },
+  {
+    "lessonId": "eo-pre-a1-u03-l01",
+    "en": "cup",
+    "es": "taza",
+    "pos": "countable noun",
+    "example": "A white cup.",
+    "exampleEs": "Una taza blanca.",
+    "id": "eo-pre-a1-u03-l01-v04"
+  },
+  {
+    "lessonId": "eo-pre-a1-u03-l01",
+    "en": "box",
+    "es": "caja",
+    "pos": "countable noun",
+    "example": "A box.",
+    "exampleEs": "Una caja.",
+    "id": "eo-pre-a1-u03-l01-v05"
+  },
+  {
+    "lessonId": "eo-pre-a1-u03-l01",
+    "en": "egg",
+    "es": "huevo",
+    "pos": "countable noun",
+    "example": "An egg.",
+    "exampleEs": "Un huevo.",
+    "id": "eo-pre-a1-u03-l01-v06"
+  },
+  {
+    "lessonId": "eo-pre-a1-u03-l01",
+    "en": "umbrella",
+    "es": "paraguas",
+    "pos": "countable noun",
+    "example": "An umbrella.",
+    "exampleEs": "Un paraguas.",
+    "id": "eo-pre-a1-u03-l01-v07"
+  },
+  {
+    "lessonId": "eo-pre-a1-u03-l01",
+    "en": "envelope",
+    "es": "sobre",
+    "pos": "countable noun",
+    "example": "An envelope.",
+    "exampleEs": "Un sobre.",
+    "id": "eo-pre-a1-u03-l01-v08"
+  },
+  {
+    "lessonId": "eo-pre-a1-u03-l01",
+    "en": "orange",
+    "es": "naranja (fruta)",
+    "pos": "countable noun",
+    "example": "An orange.",
+    "exampleEs": "Una naranja.",
+    "id": "eo-pre-a1-u03-l01-v09"
+  },
+  {
+    "lessonId": "eo-pre-a1-u03-l01",
+    "en": "hat",
+    "es": "sombrero",
+    "pos": "countable noun",
+    "example": "A brown hat.",
+    "exampleEs": "Un sombrero marrón.",
+    "id": "eo-pre-a1-u03-l01-v10"
+  },
+  {
+    "lessonId": "eo-pre-a1-u03-l02",
+    "en": "this",
+    "es": "este/esta/esto",
+    "pos": "demonstrative",
+    "example": "This is a map.",
+    "exampleEs": "Esto es un mapa.",
+    "id": "eo-pre-a1-u03-l02-v01"
+  },
+  {
+    "lessonId": "eo-pre-a1-u03-l02",
+    "en": "that",
+    "es": "ese/esa/eso/aquel",
+    "pos": "demonstrative",
+    "example": "That is a door.",
+    "exampleEs": "Esa es una puerta.",
+    "id": "eo-pre-a1-u03-l02-v02"
+  },
+  {
+    "lessonId": "eo-pre-a1-u03-l02",
+    "en": "here",
+    "es": "aquí",
+    "pos": "adverb",
+    "example": "This map here.",
+    "exampleEs": "Este mapa de aquí.",
+    "id": "eo-pre-a1-u03-l02-v03"
+  },
+  {
+    "lessonId": "eo-pre-a1-u03-l02",
+    "en": "there",
+    "es": "allí",
+    "pos": "adverb",
+    "example": "That bag there.",
+    "exampleEs": "Esa bolsa de allí.",
+    "id": "eo-pre-a1-u03-l02-v04"
+  },
+  {
+    "lessonId": "eo-pre-a1-u03-l02",
+    "en": "map",
+    "es": "mapa",
+    "pos": "countable noun",
+    "example": "This is a map.",
+    "exampleEs": "Esto es un mapa.",
+    "id": "eo-pre-a1-u03-l02-v05"
+  },
+  {
+    "lessonId": "eo-pre-a1-u03-l02",
+    "en": "door",
+    "es": "puerta",
+    "pos": "countable noun",
+    "example": "That is a door.",
+    "exampleEs": "Esa es una puerta.",
+    "id": "eo-pre-a1-u03-l02-v06"
+  },
+  {
+    "lessonId": "eo-pre-a1-u03-l02",
+    "en": "ticket",
+    "es": "billete/entrada",
+    "pos": "countable noun",
+    "example": "It’s a ticket.",
+    "exampleEs": "Es un billete.",
+    "id": "eo-pre-a1-u03-l02-v07"
+  },
+  {
+    "lessonId": "eo-pre-a1-u03-l02",
+    "en": "coin",
+    "es": "moneda",
+    "pos": "countable noun",
+    "example": "This is a coin.",
+    "exampleEs": "Esto es una moneda.",
+    "id": "eo-pre-a1-u03-l02-v08"
+  },
+  {
+    "lessonId": "eo-pre-a1-u03-l02",
+    "en": "chair",
+    "es": "silla",
+    "pos": "countable noun",
+    "example": "That is a chair.",
+    "exampleEs": "Esa es una silla.",
+    "id": "eo-pre-a1-u03-l02-v09"
+  },
+  {
+    "lessonId": "eo-pre-a1-u03-l02",
+    "en": "It’s…",
+    "es": "Es…",
+    "pos": "fixed expression",
+    "example": "It’s a coin.",
+    "exampleEs": "Es una moneda.",
+    "id": "eo-pre-a1-u03-l02-v10"
+  }
+]

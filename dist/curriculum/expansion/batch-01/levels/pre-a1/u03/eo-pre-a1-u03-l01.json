@@ -1,0 +1,570 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "eo-pre-a1-u03-l01",
+  "level": "Pre-A1",
+  "unitId": "eo-pre-a1-u03",
+  "position": 1,
+  "title": "Objetos y a/an",
+  "goal": "Nombrar objetos cotidianos en singular con a o an según su sonido inicial.",
+  "objectives": [
+    "Identificar diez objetos cotidianos de forma oral y escrita.",
+    "Elegir a/an atendiendo al sonido inicial de la palabra siguiente.",
+    "Formar grupos nominales con artículo, color opcional y sustantivo."
+  ],
+  "prerequisites": [
+    "colours-and-numbers",
+    "eo-pre-a1-u02-l03"
+  ],
+  "durationMinutes": 45,
+  "cefr": {
+    "level": "Pre-A1",
+    "alignment": "Objetivos operativos propios, inspirados en las escalas del MCER; no equivalencia certificadora.",
+    "competencies": [
+      "Comprensión escrita: identificar palabras acompañadas de etiquetas o referentes.",
+      "Comprensión oral: identificar nombres de objetos concretos.",
+      "Producción: nombrar objetos familiares con expresiones breves."
+    ]
+  },
+  "tip": "En inglés, los nombres contables en singular normalmente necesitan un determinante cuando forman una frase: a book (un libro), an egg (un huevo). A y an significan un/una y no distinguen género. Aquí solo los usamos para mencionar un objeto cualquiera, no uno ya identificado.",
+  "theory": [
+    {
+      "title": "Nombrar un objeto",
+      "explanationEs": "En inglés, los nombres contables en singular normalmente necesitan un determinante cuando forman una frase: a book (un libro), an egg (un huevo). A y an significan un/una y no distinguen género. Aquí solo los usamos para mencionar un objeto cualquiera, no uno ya identificado."
+    },
+    {
+      "title": "A antes de consonante; an antes de vocal (sonidos)",
+      "explanationEs": "Usa a si el siguiente sonido es consonante: a book, a lamp. Usa an si es vocal: an egg, an umbrella. La clave es lo que oyes, no únicamente la primera letra escrita. A suele reducirse a /ə/ y an a /ən/ en una frase natural. En esta lección usamos palabras con comienzos transparentes; más adelante veremos excepciones como a university y an hour."
+    },
+    {
+      "title": "Artículo + adjetivo + objeto",
+      "explanationEs": "Si añades un color, el artículo se adapta al sonido del adjetivo, que es lo que viene justo después: an apple, pero a red apple; a bag, pero an orange bag. El orden es artículo + color + nombre. No uses an red apple ni a orange bag."
+    },
+    {
+      "title": "Un objeto o varios",
+      "explanationEs": "A y an indican uno solo, por eso no se combinan con el plural: a key, two keys; an egg, three eggs. No digas a keys ni an two eggs. One y a/an pueden nombrar una unidad; one enfatiza la cantidad. Usa a/an para el ejercicio que pida un artículo y one cuando el número sea lo importante."
+    },
+    {
+      "title": "Palabras para sobrevivir en el juego",
+      "explanationEs": "Aprende un objeto a la vez asociándolo con su significado y un ejemplo. Si la etiqueta está sola, Book puede ser un rótulo válido; cuando contestas qué hay en una bolsa, A book es una respuesta natural. El artículo the se estudiará con más detalle en A1; no hace falta dominarlo aquí."
+    }
+  ],
+  "words": [
+    {
+      "en": "book",
+      "es": "libro",
+      "pos": "countable noun",
+      "example": "A book.",
+      "exampleEs": "Un libro.",
+      "id": "eo-pre-a1-u03-l01-v01"
+    },
+    {
+      "en": "pen",
+      "es": "bolígrafo",
+      "pos": "countable noun",
+      "example": "A black pen.",
+      "exampleEs": "Un bolígrafo negro.",
+      "id": "eo-pre-a1-u03-l01-v02"
+    },
+    {
+      "en": "lamp",
+      "es": "lámpara",
+      "pos": "countable noun",
+      "example": "A lamp.",
+      "exampleEs": "Una lámpara.",
+      "id": "eo-pre-a1-u03-l01-v03"
+    },
+    {
+      "en": "cup",
+      "es": "taza",
+      "pos": "countable noun",
+      "example": "A white cup.",
+      "exampleEs": "Una taza blanca.",
+      "id": "eo-pre-a1-u03-l01-v04"
+    },
+    {
+      "en": "box",
+      "es": "caja",
+      "pos": "countable noun",
+      "example": "A box.",
+      "exampleEs": "Una caja.",
+      "id": "eo-pre-a1-u03-l01-v05"
+    },
+    {
+      "en": "egg",
+      "es": "huevo",
+      "pos": "countable noun",
+      "example": "An egg.",
+      "exampleEs": "Un huevo.",
+      "id": "eo-pre-a1-u03-l01-v06"
+    },
+    {
+      "en": "umbrella",
+      "es": "paraguas",
+      "pos": "countable noun",
+      "example": "An umbrella.",
+      "exampleEs": "Un paraguas.",
+      "id": "eo-pre-a1-u03-l01-v07"
+    },
+    {
+      "en": "envelope",
+      "es": "sobre",
+      "pos": "countable noun",
+      "example": "An envelope.",
+      "exampleEs": "Un sobre.",
+      "id": "eo-pre-a1-u03-l01-v08"
+    },
+    {
+      "en": "orange",
+      "es": "naranja (fruta)",
+      "pos": "countable noun",
+      "example": "An orange.",
+      "exampleEs": "Una naranja.",
+      "id": "eo-pre-a1-u03-l01-v09"
+    },
+    {
+      "en": "hat",
+      "es": "sombrero",
+      "pos": "countable noun",
+      "example": "A brown hat.",
+      "exampleEs": "Un sombrero marrón.",
+      "id": "eo-pre-a1-u03-l01-v10"
+    }
+  ],
+  "examples": [
+    {
+      "en": "A book.",
+      "es": "Un libro."
+    },
+    {
+      "en": "An umbrella.",
+      "es": "Un paraguas."
+    },
+    {
+      "en": "An apple. / A red apple.",
+      "es": "Una manzana. / Una manzana roja."
+    },
+    {
+      "en": "A bag. / An orange bag.",
+      "es": "Una bolsa. / Una bolsa naranja."
+    },
+    {
+      "en": "A key. / Two keys.",
+      "es": "Una llave. / Dos llaves."
+    },
+    {
+      "en": "What is it? — A lamp.",
+      "es": "¿Qué es? — Una lámpara. (Fórmula fija de reconocimiento.)"
+    }
+  ],
+  "tasks": [
+    {
+      "kind": "choice",
+      "prompt": "Completa «___ umbrella».",
+      "options": [
+        "a",
+        "an",
+        "two"
+      ],
+      "answers": [
+        "an"
+      ],
+      "hint": "Umbrella empieza con sonido vocálico.",
+      "why": "An precede al sonido /ʌ/.",
+      "feedback": "A se usa antes de consonante; two indicaría dos y exigiría plural.",
+      "grading": "exact_option",
+      "id": "eo-pre-a1-u03-l01-a01",
+      "skill": "language_recognition",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "match",
+      "prompt": "Une los objetos con sus traducciones.",
+      "rightOptions": [
+        "sombrero",
+        "taza",
+        "libro",
+        "sobre"
+      ],
+      "answers": [
+        {
+          "book": "libro",
+          "cup": "taza",
+          "envelope": "sobre",
+          "hat": "sombrero"
+        }
+      ],
+      "hint": "Relaciona cada objeto con su función.",
+      "why": "Book, cup, envelope y hat tienen referentes distintos.",
+      "feedback": "Envelope no es una caja: es un sobre.",
+      "grading": "all_pairs",
+      "id": "eo-pre-a1-u03-l01-a02",
+      "leftItems": [
+        "book",
+        "cup",
+        "envelope",
+        "hat"
+      ],
+      "skill": "lexical_recognition",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "listen",
+      "audio": "A black pen.",
+      "prompt": "¿Qué objeto describe?",
+      "options": [
+        "Un bolígrafo negro",
+        "Un libro negro",
+        "Una taza blanca"
+      ],
+      "answers": [
+        "Un bolígrafo negro"
+      ],
+      "hint": "Pen significa bolígrafo.",
+      "why": "A black pen nombra un bolígrafo negro.",
+      "feedback": "Book es libro y cup es taza.",
+      "grading": "exact_option",
+      "transcriptPolicy": "after_attempt",
+      "id": "eo-pre-a1-u03-l01-a03",
+      "skill": "listening",
+      "scoringPolicy": "1 point if correct, 0 otherwise",
+      "audioFiles": {
+        "normal": "audio/eo-pre-a1-u03-l01-a03-normal.mp3",
+        "slow": "audio/eo-pre-a1-u03-l01-a03-slow.mp3"
+      }
+    },
+    {
+      "kind": "write",
+      "prompt": "Completa con a o an: «___ red apple».",
+      "answers": [
+        "a"
+      ],
+      "hint": "Escucha el sonido de red, no el de apple.",
+      "why": "Red empieza por consonante, por eso a red apple.",
+      "feedback": "An apple sería correcto sin red.",
+      "grading": "normalized_exact",
+      "id": "eo-pre-a1-u03-l01-a04",
+      "skill": "controlled_writing",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "order",
+      "prompt": "Construye «una bolsa naranja».",
+      "tokens": [
+        "bag",
+        "orange",
+        "An"
+      ],
+      "answers": [
+        [
+          "An",
+          "orange",
+          "bag"
+        ]
+      ],
+      "hint": "Artículo, color, objeto.",
+      "why": "Orange empieza con sonido vocálico; an orange bag.",
+      "feedback": "No pongas el color al final.",
+      "grading": "token_sequence",
+      "id": "eo-pre-a1-u03-l01-a05",
+      "skill": "language_structure",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "reading",
+      "prompt": "¿Qué objeto tiene el artículo incorrecto?",
+      "passage": "A book\nAn lamp\nAn egg",
+      "options": [
+        "A book",
+        "An lamp",
+        "An egg"
+      ],
+      "answers": [
+        "An lamp"
+      ],
+      "hint": "Lamp empieza por /l/.",
+      "why": "La forma correcta es a lamp.",
+      "feedback": "Book empieza por consonante y egg por vocal.",
+      "grading": "exact_option",
+      "id": "eo-pre-a1-u03-l01-a06",
+      "skill": "reading",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "listen",
+      "audio": "An envelope.",
+      "prompt": "¿Qué debes entregar?",
+      "options": [
+        "Un paraguas",
+        "Un sobre",
+        "Un huevo"
+      ],
+      "answers": [
+        "Un sobre"
+      ],
+      "hint": "Envelope es un objeto de papel.",
+      "why": "An envelope significa un sobre.",
+      "feedback": "Umbrella es paraguas y egg es huevo.",
+      "grading": "exact_option",
+      "transcriptPolicy": "after_attempt",
+      "id": "eo-pre-a1-u03-l01-a07",
+      "skill": "listening",
+      "scoringPolicy": "1 point if correct, 0 otherwise",
+      "audioFiles": {
+        "normal": "audio/eo-pre-a1-u03-l01-a07-normal.mp3",
+        "slow": "audio/eo-pre-a1-u03-l01-a07-slow.mp3"
+      }
+    },
+    {
+      "kind": "write",
+      "prompt": "Corrige solo el artículo en «a egg».",
+      "answers": [
+        "an"
+      ],
+      "hint": "Egg empieza por /e/ (también transcrito /ɛ/).",
+      "why": "An egg es la combinación correcta.",
+      "feedback": "No utilices a delante de ese sonido vocálico.",
+      "grading": "normalized_exact",
+      "id": "eo-pre-a1-u03-l01-a08",
+      "skill": "controlled_writing",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "writing",
+      "prompt": "Escribe cuatro etiquetas para un libro, un huevo, un paraguas y un sombrero marrón. Usa a o an.",
+      "answers": [
+        "A book. An egg. An umbrella. A brown hat."
+      ],
+      "hint": "Escribe las palabras sin mirar el banco primero.",
+      "why": "La etiqueta debe incluir el determinante que corresponde.",
+      "feedback": "A umbrella y an brown hat confunden el sonido inicial.",
+      "grading": "human_or_self_rubric",
+      "rubric": [
+        {
+          "criterion": "Los cuatro objetos son correctos.",
+          "points": 1
+        },
+        {
+          "criterion": "Los cuatro artículos corresponden al sonido siguiente.",
+          "points": 1
+        },
+        {
+          "criterion": "Brown precede a hat.",
+          "points": 1
+        }
+      ],
+      "acceptedAlternatives": [
+        "Etiquetas en minúsculas o mayúscula inicial; sin puntuación también son válidas."
+      ],
+      "passPoints": 3,
+      "autoGrade": false,
+      "id": "eo-pre-a1-u03-l01-a09",
+      "skill": "written_production",
+      "scoringPolicy": "1 point per criterion; not included in automatic score"
+    },
+    {
+      "kind": "speaking",
+      "prompt": "Milo señala una taza blanca y un sobre. Nombra ambos en inglés con a/an y, para la taza, su color.",
+      "answers": [
+        "A white cup. An envelope."
+      ],
+      "hint": "Practica los dos comienzos de sonido.",
+      "why": "Nombrar objetos permite preparar un pedido con precisión.",
+      "feedback": "An white cup no es correcto porque white empieza por /w/.",
+      "grading": "human_or_self_rubric",
+      "rubric": [
+        {
+          "criterion": "Nombra correctamente cup y envelope.",
+          "points": 1
+        },
+        {
+          "criterion": "Emplea a y an según corresponda.",
+          "points": 1
+        },
+        {
+          "criterion": "Incluye white antes de cup.",
+          "points": 1
+        }
+      ],
+      "acceptedAlternatives": [
+        "A white cup, please. An envelope, please."
+      ],
+      "passPoints": 3,
+      "autoGrade": false,
+      "id": "eo-pre-a1-u03-l01-a10",
+      "skill": "spoken_production",
+      "scoringPolicy": "1 point per criterion; not included in automatic score"
+    }
+  ],
+  "assessment": {
+    "id": "eo-pre-a1-u03-l01-check",
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "Selecciona el artículo correcto para «___ book».",
+        "options": [
+          "an",
+          "two",
+          "a"
+        ],
+        "answers": [
+          "a"
+        ],
+        "hint": "Book empieza por /b/.",
+        "why": "A book es correcto.",
+        "feedback": "An corresponde a un sonido vocálico.",
+        "grading": "exact_option",
+        "id": "eo-pre-a1-u03-l01-e01",
+        "skill": "language_recognition",
+        "scoringPolicy": "1 point if correct, 0 otherwise"
+      },
+      {
+        "kind": "listen",
+        "audio": "An orange bag.",
+        "prompt": "¿Qué se pide?",
+        "options": [
+          "Una naranja (fruta)",
+          "Una bolsa naranja",
+          "Una bolsa roja"
+        ],
+        "answers": [
+          "Una bolsa naranja"
+        ],
+        "hint": "Escucha el sustantivo al final.",
+        "why": "Bag es el objeto; orange lo describe.",
+        "feedback": "An orange sin bag sería la fruta.",
+        "grading": "exact_option",
+        "transcriptPolicy": "after_attempt",
+        "id": "eo-pre-a1-u03-l01-e02",
+        "skill": "listening",
+        "scoringPolicy": "1 point if correct, 0 otherwise",
+        "audioFiles": {
+          "normal": "audio/eo-pre-a1-u03-l01-e02-normal.mp3",
+          "slow": "audio/eo-pre-a1-u03-l01-e02-slow.mp3"
+        }
+      },
+      {
+        "kind": "write",
+        "prompt": "Completa «___ black umbrella».",
+        "answers": [
+          "a"
+        ],
+        "hint": "La palabra siguiente es black.",
+        "why": "Black empieza por /b/.",
+        "feedback": "An umbrella es correcto si no hay black delante.",
+        "grading": "normalized_exact",
+        "id": "eo-pre-a1-u03-l01-e03",
+        "skill": "controlled_writing",
+        "scoringPolicy": "1 point if correct, 0 otherwise"
+      },
+      {
+        "kind": "choice",
+        "prompt": "¿Cuál puede nombrar varias llaves?",
+        "options": [
+          "A keys",
+          "An keys",
+          "Two keys"
+        ],
+        "answers": [
+          "Two keys"
+        ],
+        "hint": "A/an son para singular.",
+        "why": "Two keys expresa dos objetos.",
+        "feedback": "A keys y an keys mezclan singular y plural.",
+        "grading": "exact_option",
+        "id": "eo-pre-a1-u03-l01-e04",
+        "skill": "language_recognition",
+        "scoringPolicy": "1 point if correct, 0 otherwise"
+      },
+      {
+        "kind": "writing",
+        "prompt": "Escribe dos etiquetas para una caja y un huevo; añade una tercera para un paraguas azul.",
+        "answers": [
+          "A box. An egg. A blue umbrella."
+        ],
+        "hint": "Comprueba box, egg y blue.",
+        "why": "La elección depende de la palabra que sigue al artículo.",
+        "feedback": "An blue umbrella no es correcto aunque umbrella empiece por vocal.",
+        "grading": "human_or_self_rubric",
+        "rubric": [
+          {
+            "criterion": "Los tres objetos son correctos.",
+            "points": 1
+          },
+          {
+            "criterion": "Los artículos corresponden al sonido siguiente.",
+            "points": 1
+          },
+          {
+            "criterion": "Blue está antes de umbrella.",
+            "points": 1
+          }
+        ],
+        "acceptedAlternatives": [
+          "a box; an egg; a blue umbrella"
+        ],
+        "passPoints": 3,
+        "autoGrade": false,
+        "id": "eo-pre-a1-u03-l01-e05",
+        "skill": "written_production",
+        "scoringPolicy": "1 point per criterion; not included in automatic score"
+      }
+    ],
+    "pass": {
+      "autoCorrectMin": 3,
+      "autoTotal": 4,
+      "manualRequired": true,
+      "manualPolicy": "Todos los criterios de la tarea de producción; repetir con un ejemplo diferente si no se cumplen."
+    }
+  },
+  "quest": {
+    "npc": "Milo",
+    "region": "The First Village",
+    "title": "Las etiquetas del almacén",
+    "contextEs": "El inventario tiene objetos sueltos sin rótulos. Milo pide al aprendiz redactar etiquetas y entregar dos objetos exactos.",
+    "objective": "Nombrar un objeto con a/an y descripción opcional.",
+    "steps": [
+      {
+        "npcEn": "An umbrella, please.",
+        "npcEs": "Un paraguas, por favor.",
+        "playerAction": "Seleccionar el paraguas entre libro, paraguas y sobre.",
+        "successCondition": "Paraguas."
+      },
+      {
+        "npcEn": "Write the label.",
+        "npcEs": "Escribe la etiqueta.",
+        "playerAction": "Escribir a red apple para una manzana roja.",
+        "successCondition": "Artículo y orden correctos."
+      },
+      {
+        "npcEn": "An orange bag.",
+        "npcEs": "Una bolsa naranja.",
+        "playerAction": "Escoger la bolsa naranja, no la fruta.",
+        "successCondition": "Bolsa naranja."
+      }
+    ],
+    "reward": {
+      "type": "learning_badge",
+      "id": "eo-pre-a1-u03-l01-reward",
+      "label": "Guardiana de las etiquetas",
+      "suggestedXp": 40
+    },
+    "failureRecovery": "Reproducir artículo y siguiente palabra lentamente, resaltando el comienzo del sonido.",
+    "engineStatus": "design_only"
+  },
+  "review": {
+    "daysAfterCompletion": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ],
+    "taskIds": [
+      "eo-pre-a1-u03-l01-a01",
+      "eo-pre-a1-u03-l01-a03",
+      "eo-pre-a1-u03-l01-a05",
+      "eo-pre-a1-u03-l01-a08"
+    ],
+    "method": "Recuperar sin mirar; reordenar opciones; alternar comprensión y producción. Los fallos regresan al día 1."
+  }
+}

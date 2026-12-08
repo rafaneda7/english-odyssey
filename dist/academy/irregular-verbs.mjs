@@ -1,4 +1,4 @@
-// Broad British IPA for the base form. Examples are illustrative, not corpus frequency rankings.
+// Broad mainly British IPA; labelled variants are illustrative, not corpus frequency rankings or a human-reviewed phonetic audit.
 export const irregularVerbs=[
   {
     "id": "be",
@@ -13,7 +13,12 @@ export const irregularVerbs=[
     "ipa": "biː",
     "example": "I was tired.",
     "translation": "Estaba cansado.",
-    "note": "Was con I/he/she/it; were con you/we/they."
+    "note": "Was con I/he/she/it; were con you/we/they. Was con I/he/she/it; were con you/we/they. Been puede pronunciarse /bɪn/ (frecuente en AmE).",
+    "ipaPast": "wɒz/wɜː",
+    "ipaParticiple": "biːn",
+    "perfectExample": "They have been here before.",
+    "perfectTranslation": "Ya han estado aquí.",
+    "priority": "core"
   },
   {
     "id": "become",
@@ -27,7 +32,12 @@ export const irregularVerbs=[
     "ipa": "bɪˈkʌm",
     "example": "She became a teacher.",
     "translation": "Se convirtió en profesora.",
-    "note": ""
+    "note": "",
+    "ipaPast": "bɪˈkeɪm",
+    "ipaParticiple": "bɪˈkʌm",
+    "perfectExample": "The town has become bigger.",
+    "perfectTranslation": "La ciudad ha crecido.",
+    "priority": "core"
   },
   {
     "id": "begin",
@@ -41,7 +51,12 @@ export const irregularVerbs=[
     "ipa": "bɪˈɡɪn",
     "example": "The class began at nine.",
     "translation": "La clase empezó a las nueve.",
-    "note": ""
+    "note": "",
+    "ipaPast": "bɪˈɡæn",
+    "ipaParticiple": "bɪˈɡʌn",
+    "perfectExample": "The show has begun.",
+    "perfectTranslation": "El espectáculo ha comenzado.",
+    "priority": "core"
   },
   {
     "id": "break",
@@ -55,7 +70,12 @@ export const irregularVerbs=[
     "ipa": "breɪk",
     "example": "He broke a glass.",
     "translation": "Rompió un vaso.",
-    "note": ""
+    "note": "",
+    "ipaPast": "brəʊk",
+    "ipaParticiple": "ˈbrəʊkən",
+    "perfectExample": "She has broken her phone.",
+    "perfectTranslation": "Ha roto su teléfono.",
+    "priority": "core"
   },
   {
     "id": "bring",
@@ -69,7 +89,12 @@ export const irregularVerbs=[
     "ipa": "brɪŋ",
     "example": "I brought my lunch.",
     "translation": "Traje mi almuerzo.",
-    "note": ""
+    "note": "",
+    "ipaPast": "brɔːt",
+    "ipaParticiple": "brɔːt",
+    "perfectExample": "I have brought your bag.",
+    "perfectTranslation": "He traído tu bolsa.",
+    "priority": "core"
   },
   {
     "id": "build",
@@ -83,7 +108,12 @@ export const irregularVerbs=[
     "ipa": "bɪld",
     "example": "They built a bridge.",
     "translation": "Construyeron un puente.",
-    "note": ""
+    "note": "",
+    "ipaPast": "bɪlt",
+    "ipaParticiple": "bɪlt",
+    "perfectExample": "We have built a small house.",
+    "perfectTranslation": "Hemos construido una casa pequeña.",
+    "priority": "core"
   },
   {
     "id": "buy",
@@ -97,7 +127,12 @@ export const irregularVerbs=[
     "ipa": "baɪ",
     "example": "We bought some bread.",
     "translation": "Compramos pan.",
-    "note": ""
+    "note": "",
+    "ipaPast": "bɔːt",
+    "ipaParticiple": "bɔːt",
+    "perfectExample": "She has bought a new coat.",
+    "perfectTranslation": "Se ha comprado un abrigo nuevo.",
+    "priority": "core"
   },
   {
     "id": "catch",
@@ -111,7 +146,12 @@ export const irregularVerbs=[
     "ipa": "kætʃ",
     "example": "I caught the bus.",
     "translation": "Cogí el autobús.",
-    "note": ""
+    "note": "",
+    "ipaPast": "kɔːt",
+    "ipaParticiple": "kɔːt",
+    "perfectExample": "We have caught the last train.",
+    "perfectTranslation": "Hemos cogido el último tren.",
+    "priority": "core"
   },
   {
     "id": "choose",
@@ -125,7 +165,12 @@ export const irregularVerbs=[
     "ipa": "tʃuːz",
     "example": "She chose the blue dress.",
     "translation": "Eligió el vestido azul.",
-    "note": ""
+    "note": "",
+    "ipaPast": "tʃəʊz",
+    "ipaParticiple": "ˈtʃəʊzən",
+    "perfectExample": "They have chosen a date.",
+    "perfectTranslation": "Han elegido una fecha.",
+    "priority": "core"
   },
   {
     "id": "come",
@@ -139,7 +184,12 @@ export const irregularVerbs=[
     "ipa": "kʌm",
     "example": "He came home late.",
     "translation": "Llegó a casa tarde.",
-    "note": ""
+    "note": "",
+    "ipaPast": "keɪm",
+    "ipaParticiple": "kʌm",
+    "perfectExample": "My friends have come to visit.",
+    "perfectTranslation": "Mis amigos han venido de visita.",
+    "priority": "core"
   },
   {
     "id": "cost",
@@ -153,7 +203,12 @@ export const irregularVerbs=[
     "ipa": "kɒst",
     "example": "The ticket cost ten pounds.",
     "translation": "El billete costó diez libras.",
-    "note": "Cost para expresar precio; costed para calcular costes."
+    "note": "Cost para expresar precio; costed para calcular costes.",
+    "ipaPast": "kɒst",
+    "ipaParticiple": "kɒst",
+    "perfectExample": "The repairs have cost a lot.",
+    "perfectTranslation": "Las reparaciones han costado mucho.",
+    "priority": "core"
   },
   {
     "id": "cut",
@@ -167,7 +222,12 @@ export const irregularVerbs=[
     "ipa": "kʌt",
     "example": "I cut the paper.",
     "translation": "Corté el papel.",
-    "note": ""
+    "note": "",
+    "ipaPast": "kʌt",
+    "ipaParticiple": "kʌt",
+    "perfectExample": "I have cut the paper in half.",
+    "perfectTranslation": "He cortado el papel por la mitad.",
+    "priority": "core"
   },
   {
     "id": "do",
@@ -181,7 +241,12 @@ export const irregularVerbs=[
     "ipa": "duː",
     "example": "I did my homework.",
     "translation": "Hice mis deberes.",
-    "note": ""
+    "note": "Did como auxiliar exige la base: Did you do it?",
+    "ipaPast": "dɪd",
+    "ipaParticiple": "dʌn",
+    "perfectExample": "We have done all the work.",
+    "perfectTranslation": "Hemos hecho todo el trabajo.",
+    "priority": "core"
   },
   {
     "id": "draw",
@@ -195,7 +260,12 @@ export const irregularVerbs=[
     "ipa": "drɔː",
     "example": "She drew a map.",
     "translation": "Dibujó un mapa.",
-    "note": ""
+    "note": "",
+    "ipaPast": "druː",
+    "ipaParticiple": "drɔːn",
+    "perfectExample": "I have drawn a picture.",
+    "perfectTranslation": "He hecho un dibujo.",
+    "priority": "core"
   },
   {
     "id": "drink",
@@ -209,7 +279,12 @@ export const irregularVerbs=[
     "ipa": "drɪŋk",
     "example": "He drank some water.",
     "translation": "Bebió agua.",
-    "note": ""
+    "note": "",
+    "ipaPast": "dræŋk",
+    "ipaParticiple": "drʌŋk",
+    "perfectExample": "He has drunk his tea.",
+    "perfectTranslation": "Se ha bebido el té.",
+    "priority": "core"
   },
   {
     "id": "drive",
@@ -223,7 +298,12 @@ export const irregularVerbs=[
     "ipa": "draɪv",
     "example": "We drove to the coast.",
     "translation": "Fuimos en coche a la costa.",
-    "note": ""
+    "note": "",
+    "ipaPast": "drəʊv",
+    "ipaParticiple": "ˈdrɪvən",
+    "perfectExample": "I have driven this car before.",
+    "perfectTranslation": "Ya he conducido este coche.",
+    "priority": "core"
   },
   {
     "id": "eat",
@@ -237,7 +317,12 @@ export const irregularVerbs=[
     "ipa": "iːt",
     "example": "I ate an apple.",
     "translation": "Comí una manzana.",
-    "note": ""
+    "note": "Ate admite /et/ y /eɪt/ en inglés británico.",
+    "ipaPast": "et/eɪt",
+    "ipaParticiple": "ˈiːtən",
+    "perfectExample": "They have eaten already.",
+    "perfectTranslation": "Ya han comido.",
+    "priority": "core"
   },
   {
     "id": "fall",
@@ -251,7 +336,12 @@ export const irregularVerbs=[
     "ipa": "fɔːl",
     "example": "The book fell.",
     "translation": "El libro se cayó.",
-    "note": ""
+    "note": "",
+    "ipaPast": "fel",
+    "ipaParticiple": "ˈfɔːlən",
+    "perfectExample": "Some leaves have fallen.",
+    "perfectTranslation": "Han caído algunas hojas.",
+    "priority": "core"
   },
   {
     "id": "feel",
@@ -265,7 +355,12 @@ export const irregularVerbs=[
     "ipa": "fiːl",
     "example": "I felt better.",
     "translation": "Me sentí mejor.",
-    "note": ""
+    "note": "",
+    "ipaPast": "felt",
+    "ipaParticiple": "felt",
+    "perfectExample": "She has felt better since Monday.",
+    "perfectTranslation": "Se ha sentido mejor desde el lunes.",
+    "priority": "core"
   },
   {
     "id": "fight",
@@ -279,7 +374,12 @@ export const irregularVerbs=[
     "ipa": "faɪt",
     "example": "They fought for freedom.",
     "translation": "Lucharon por la libertad.",
-    "note": ""
+    "note": "",
+    "ipaPast": "fɔːt",
+    "ipaParticiple": "fɔːt",
+    "perfectExample": "She has fought hard for her team.",
+    "perfectTranslation": "Ha luchado mucho por su equipo.",
+    "priority": "extension"
   },
   {
     "id": "find",
@@ -293,7 +393,12 @@ export const irregularVerbs=[
     "ipa": "faɪnd",
     "example": "I found my keys.",
     "translation": "Encontré mis llaves.",
-    "note": ""
+    "note": "",
+    "ipaPast": "faʊnd",
+    "ipaParticiple": "faʊnd",
+    "perfectExample": "I have found your wallet.",
+    "perfectTranslation": "He encontrado tu cartera.",
+    "priority": "core"
   },
   {
     "id": "fly",
@@ -307,7 +412,12 @@ export const irregularVerbs=[
     "ipa": "flaɪ",
     "example": "We flew to London.",
     "translation": "Volamos a Londres.",
-    "note": ""
+    "note": "",
+    "ipaPast": "fluː",
+    "ipaParticiple": "fləʊn",
+    "perfectExample": "She has flown to Rome twice.",
+    "perfectTranslation": "Ha volado a Roma dos veces.",
+    "priority": "core"
   },
   {
     "id": "forget",
@@ -321,7 +431,12 @@ export const irregularVerbs=[
     "ipa": "fəˈɡet",
     "example": "I forgot your name.",
     "translation": "Olvidé tu nombre.",
-    "note": ""
+    "note": "",
+    "ipaPast": "fəˈɡɒt",
+    "ipaParticiple": "fəˈɡɒtən",
+    "perfectExample": "He has forgotten the password.",
+    "perfectTranslation": "Ha olvidado la contraseña.",
+    "priority": "core"
   },
   {
     "id": "forgive",
@@ -335,7 +450,12 @@ export const irregularVerbs=[
     "ipa": "fəˈɡɪv",
     "example": "She forgave him.",
     "translation": "Ella lo perdonó.",
-    "note": ""
+    "note": "",
+    "ipaPast": "fəˈɡeɪv",
+    "ipaParticiple": "fəˈɡɪvən",
+    "perfectExample": "I have forgiven him.",
+    "perfectTranslation": "Lo he perdonado.",
+    "priority": "extension"
   },
   {
     "id": "freeze",
@@ -349,7 +469,12 @@ export const irregularVerbs=[
     "ipa": "friːz",
     "example": "The lake froze.",
     "translation": "El lago se congeló.",
-    "note": ""
+    "note": "",
+    "ipaPast": "frəʊz",
+    "ipaParticiple": "ˈfrəʊzən",
+    "perfectExample": "I have frozen the leftover soup.",
+    "perfectTranslation": "He congelado la sopa que sobró.",
+    "priority": "extension"
   },
   {
     "id": "get",
@@ -364,7 +489,12 @@ export const irregularVerbs=[
     "ipa": "ɡet",
     "example": "I got a new job.",
     "translation": "Conseguí un trabajo nuevo.",
-    "note": "Got es el participio usual británico; gotten es frecuente en EE. UU. para adquisición o cambio."
+    "note": "Got es el participio usual británico; gotten es frecuente en EE. UU. para adquisición o cambio. Got es habitual en BrE; gotten en AmE para adquisición o cambio. Have got para posesión conserva got.",
+    "ipaPast": "ɡɒt",
+    "ipaParticiple": "ɡɒt/ˈɡɑtən",
+    "perfectExample": "She has got much better at English.",
+    "perfectTranslation": "Ha mejorado mucho en inglés.",
+    "priority": "core"
   },
   {
     "id": "give",
@@ -378,7 +508,12 @@ export const irregularVerbs=[
     "ipa": "ɡɪv",
     "example": "He gave me a gift.",
     "translation": "Me dio un regalo.",
-    "note": ""
+    "note": "",
+    "ipaPast": "ɡeɪv",
+    "ipaParticiple": "ˈɡɪvən",
+    "perfectExample": "They have given us good advice.",
+    "perfectTranslation": "Nos han dado buenos consejos.",
+    "priority": "core"
   },
   {
     "id": "go",
@@ -392,7 +527,12 @@ export const irregularVerbs=[
     "ipa": "ɡəʊ",
     "example": "They went home.",
     "translation": "Se fueron a casa.",
-    "note": ""
+    "note": "Have been to suele indicar visita y regreso; have gone to indica que se ha ido.",
+    "ipaPast": "went",
+    "ipaParticiple": "ɡɒn",
+    "perfectExample": "She has gone home.",
+    "perfectTranslation": "Se ha ido a casa.",
+    "priority": "core"
   },
   {
     "id": "grow",
@@ -406,7 +546,12 @@ export const irregularVerbs=[
     "ipa": "ɡrəʊ",
     "example": "The tree grew quickly.",
     "translation": "El árbol creció rápido.",
-    "note": ""
+    "note": "",
+    "ipaPast": "ɡruː",
+    "ipaParticiple": "ɡrəʊn",
+    "perfectExample": "Our garden has grown a lot.",
+    "perfectTranslation": "Nuestro jardín ha crecido mucho.",
+    "priority": "core"
   },
   {
     "id": "hang",
@@ -420,7 +565,12 @@ export const irregularVerbs=[
     "ipa": "hæŋ",
     "example": "I hung the picture.",
     "translation": "Colgué el cuadro.",
-    "note": "Hung para colgar objetos; hanged se usa para ejecuciones."
+    "note": "Hung para colgar objetos; hanged se usa para ejecuciones. Hung para objetos; hanged se usa en el sentido de ejecutar por ahorcamiento.",
+    "ipaPast": "hʌŋ",
+    "ipaParticiple": "hʌŋ",
+    "perfectExample": "We have hung the picture on the wall.",
+    "perfectTranslation": "Hemos colgado el cuadro en la pared.",
+    "priority": "extension"
   },
   {
     "id": "have",
@@ -434,7 +584,12 @@ export const irregularVerbs=[
     "ipa": "hæv",
     "example": "We had a good day.",
     "translation": "Tuvimos un buen día.",
-    "note": ""
+    "note": "Como auxiliar, have/has + participio; en preguntas léxicas es común do/does/did.",
+    "ipaPast": "hæd",
+    "ipaParticiple": "hæd",
+    "perfectExample": "I have had this bike for years.",
+    "perfectTranslation": "Tengo esta bicicleta desde hace años.",
+    "priority": "core"
   },
   {
     "id": "hear",
@@ -448,7 +603,12 @@ export const irregularVerbs=[
     "ipa": "hɪə",
     "example": "I heard a noise.",
     "translation": "Oí un ruido.",
-    "note": ""
+    "note": "",
+    "ipaPast": "hɜːd",
+    "ipaParticiple": "hɜːd",
+    "perfectExample": "Have you heard the news?",
+    "perfectTranslation": "¿Has oído las noticias?",
+    "priority": "core"
   },
   {
     "id": "hide",
@@ -462,7 +622,12 @@ export const irregularVerbs=[
     "ipa": "haɪd",
     "example": "He hid the letter.",
     "translation": "Escondió la carta.",
-    "note": ""
+    "note": "",
+    "ipaPast": "hɪd",
+    "ipaParticiple": "ˈhɪdən",
+    "perfectExample": "Someone has hidden the letter.",
+    "perfectTranslation": "Alguien ha escondido la carta.",
+    "priority": "core"
   },
   {
     "id": "hit",
@@ -476,7 +641,12 @@ export const irregularVerbs=[
     "ipa": "hɪt",
     "example": "The ball hit the wall.",
     "translation": "La pelota golpeó la pared.",
-    "note": ""
+    "note": "",
+    "ipaPast": "hɪt",
+    "ipaParticiple": "hɪt",
+    "perfectExample": "The storm has hit the coast.",
+    "perfectTranslation": "La tormenta ha azotado la costa.",
+    "priority": "core"
   },
   {
     "id": "hold",
@@ -490,7 +660,12 @@ export const irregularVerbs=[
     "ipa": "həʊld",
     "example": "She held my hand.",
     "translation": "Me sostuvo la mano.",
-    "note": ""
+    "note": "",
+    "ipaPast": "held",
+    "ipaParticiple": "held",
+    "perfectExample": "I have held the baby before.",
+    "perfectTranslation": "Ya he sostenido al bebé antes.",
+    "priority": "core"
   },
   {
     "id": "hurt",
@@ -504,7 +679,12 @@ export const irregularVerbs=[
     "ipa": "hɜːt",
     "example": "I hurt my knee.",
     "translation": "Me lastimé la rodilla.",
-    "note": ""
+    "note": "",
+    "ipaPast": "hɜːt",
+    "ipaParticiple": "hɜːt",
+    "perfectExample": "He has hurt his knee.",
+    "perfectTranslation": "Se ha hecho daño en la rodilla.",
+    "priority": "extension"
   },
   {
     "id": "keep",
@@ -518,7 +698,12 @@ export const irregularVerbs=[
     "ipa": "kiːp",
     "example": "He kept the receipt.",
     "translation": "Guardó el recibo.",
-    "note": ""
+    "note": "",
+    "ipaPast": "kept",
+    "ipaParticiple": "kept",
+    "perfectExample": "We have kept your seat free.",
+    "perfectTranslation": "Te hemos guardado el asiento.",
+    "priority": "core"
   },
   {
     "id": "know",
@@ -532,7 +717,12 @@ export const irregularVerbs=[
     "ipa": "nəʊ",
     "example": "I knew the answer.",
     "translation": "Sabía la respuesta.",
-    "note": ""
+    "note": "Know es normalmente verbo de estado: no suele usarse en continuo.",
+    "ipaPast": "njuː",
+    "ipaParticiple": "nəʊn",
+    "perfectExample": "We have known Lina for years.",
+    "perfectTranslation": "Conocemos a Lina desde hace años.",
+    "priority": "core"
   },
   {
     "id": "lay",
@@ -546,7 +736,12 @@ export const irregularVerbs=[
     "ipa": "leɪ",
     "example": "She laid the book on the table.",
     "translation": "Puso el libro sobre la mesa.",
-    "note": "Colocar algo, requiere objeto."
+    "note": "Colocar algo, requiere objeto. Lay lleva objeto; lie (tumbarse) no.",
+    "ipaPast": "leɪd",
+    "ipaParticiple": "leɪd",
+    "perfectExample": "The hen has laid an egg.",
+    "perfectTranslation": "La gallina ha puesto un huevo.",
+    "priority": "extension"
   },
   {
     "id": "lead",
@@ -560,7 +755,12 @@ export const irregularVerbs=[
     "ipa": "liːd",
     "example": "He led the group.",
     "translation": "Guio al grupo.",
-    "note": ""
+    "note": "",
+    "ipaPast": "led",
+    "ipaParticiple": "led",
+    "perfectExample": "He has led the team since June.",
+    "perfectTranslation": "Dirige el equipo desde junio.",
+    "priority": "extension"
   },
   {
     "id": "leave",
@@ -574,7 +774,12 @@ export const irregularVerbs=[
     "ipa": "liːv",
     "example": "We left early.",
     "translation": "Nos fuimos temprano.",
-    "note": ""
+    "note": "",
+    "ipaPast": "left",
+    "ipaParticiple": "left",
+    "perfectExample": "I have left my bag at home.",
+    "perfectTranslation": "Me he dejado la bolsa en casa.",
+    "priority": "core"
   },
   {
     "id": "lend",
@@ -588,7 +793,12 @@ export const irregularVerbs=[
     "ipa": "lend",
     "example": "I lent her a pen.",
     "translation": "Le presté un bolígrafo.",
-    "note": ""
+    "note": "Lend = prestar; borrow = pedir prestado.",
+    "ipaPast": "lent",
+    "ipaParticiple": "lent",
+    "perfectExample": "I have lent him my book.",
+    "perfectTranslation": "Le he prestado mi libro.",
+    "priority": "core"
   },
   {
     "id": "let",
@@ -602,7 +812,12 @@ export const irregularVerbs=[
     "ipa": "let",
     "example": "They let us in.",
     "translation": "Nos dejaron entrar.",
-    "note": ""
+    "note": "Let + persona + verbo base, sin to.",
+    "ipaPast": "let",
+    "ipaParticiple": "let",
+    "perfectExample": "They have let me use the room.",
+    "perfectTranslation": "Me han dejado usar la habitación.",
+    "priority": "core"
   },
   {
     "id": "lie",
@@ -616,7 +831,12 @@ export const irregularVerbs=[
     "ipa": "laɪ",
     "example": "I lay on the sofa.",
     "translation": "Me tumbé en el sofá.",
-    "note": "Tumbarse (lay/lain), no mentir (lied/lied)."
+    "note": "Tumbarse (lay/lain), no mentir (lied/lied). Lie (mentir) es regular: lied/lied. Lay (poner) es laid/laid.",
+    "ipaPast": "leɪ",
+    "ipaParticiple": "leɪn",
+    "perfectExample": "He has lain in bed all morning.",
+    "perfectTranslation": "Ha estado tumbado en la cama toda la mañana.",
+    "priority": "core"
   },
   {
     "id": "lose",
@@ -630,7 +850,12 @@ export const irregularVerbs=[
     "ipa": "luːz",
     "example": "She lost her phone.",
     "translation": "Perdió su teléfono.",
-    "note": ""
+    "note": "",
+    "ipaPast": "lɒst",
+    "ipaParticiple": "lɒst",
+    "perfectExample": "She has lost her ticket.",
+    "perfectTranslation": "Ha perdido su billete.",
+    "priority": "core"
   },
   {
     "id": "make",
@@ -644,7 +869,12 @@ export const irregularVerbs=[
     "ipa": "meɪk",
     "example": "I made dinner.",
     "translation": "Preparé la cena.",
-    "note": ""
+    "note": "",
+    "ipaPast": "meɪd",
+    "ipaParticiple": "meɪd",
+    "perfectExample": "I have made a mistake.",
+    "perfectTranslation": "He cometido un error.",
+    "priority": "core"
   },
   {
     "id": "mean",
@@ -658,7 +888,12 @@ export const irregularVerbs=[
     "ipa": "miːn",
     "example": "I meant no harm.",
     "translation": "No quise hacer daño.",
-    "note": ""
+    "note": "",
+    "ipaPast": "ment",
+    "ipaParticiple": "ment",
+    "perfectExample": "I have always meant well.",
+    "perfectTranslation": "Siempre he tenido buena intención.",
+    "priority": "core"
   },
   {
     "id": "meet",
@@ -672,7 +907,12 @@ export const irregularVerbs=[
     "ipa": "miːt",
     "example": "We met at school.",
     "translation": "Nos conocimos en la escuela.",
-    "note": ""
+    "note": "",
+    "ipaPast": "met",
+    "ipaParticiple": "met",
+    "perfectExample": "We have met before.",
+    "perfectTranslation": "Nos conocemos de antes.",
+    "priority": "core"
   },
   {
     "id": "pay",
@@ -686,7 +926,12 @@ export const irregularVerbs=[
     "ipa": "peɪ",
     "example": "He paid the bill.",
     "translation": "Pagó la cuenta.",
-    "note": ""
+    "note": "",
+    "ipaPast": "peɪd",
+    "ipaParticiple": "peɪd",
+    "perfectExample": "I have paid the bill.",
+    "perfectTranslation": "He pagado la cuenta.",
+    "priority": "core"
   },
   {
     "id": "put",
@@ -700,7 +945,12 @@ export const irregularVerbs=[
     "ipa": "pʊt",
     "example": "I put the bag here.",
     "translation": "Puse la bolsa aquí.",
-    "note": ""
+    "note": "",
+    "ipaPast": "pʊt",
+    "ipaParticiple": "pʊt",
+    "perfectExample": "We have put the food in the fridge.",
+    "perfectTranslation": "Hemos puesto la comida en la nevera.",
+    "priority": "core"
   },
   {
     "id": "read",
@@ -714,7 +964,12 @@ export const irregularVerbs=[
     "ipa": "riːd",
     "example": "She read the message.",
     "translation": "Leyó el mensaje.",
-    "note": "La base se pronuncia /riːd/; pasado y participio, /red/."
+    "note": "La base se pronuncia /riːd/; pasado y participio, /red/. Misma escritura, pero /riːd/ en base y /red/ en pasado/participio. Escucha las frases contextualizadas.",
+    "ipaPast": "red",
+    "ipaParticiple": "red",
+    "perfectExample": "I have read that book twice.",
+    "perfectTranslation": "He leído ese libro dos veces.",
+    "priority": "core"
   },
   {
     "id": "ride",
@@ -728,7 +983,12 @@ export const irregularVerbs=[
     "ipa": "raɪd",
     "example": "He rode a bike.",
     "translation": "Montó en bicicleta.",
-    "note": ""
+    "note": "",
+    "ipaPast": "rəʊd",
+    "ipaParticiple": "ˈrɪdən",
+    "perfectExample": "She has ridden a horse before.",
+    "perfectTranslation": "Ya ha montado a caballo.",
+    "priority": "core"
   },
   {
     "id": "ring",
@@ -742,7 +1002,12 @@ export const irregularVerbs=[
     "ipa": "rɪŋ",
     "example": "The bell rang.",
     "translation": "Sonó la campana.",
-    "note": ""
+    "note": "",
+    "ipaPast": "ræŋ",
+    "ipaParticiple": "rʌŋ",
+    "perfectExample": "Someone has rung the doorbell.",
+    "perfectTranslation": "Alguien ha llamado al timbre.",
+    "priority": "core"
   },
   {
     "id": "rise",
@@ -756,7 +1021,12 @@ export const irregularVerbs=[
     "ipa": "raɪz",
     "example": "The sun rose.",
     "translation": "Salió el sol.",
-    "note": ""
+    "note": "Rise es normalmente intransitivo; raise (elevar algo) es regular.",
+    "ipaPast": "rəʊz",
+    "ipaParticiple": "ˈrɪzən",
+    "perfectExample": "Prices have risen this year.",
+    "perfectTranslation": "Los precios han subido este año.",
+    "priority": "core"
   },
   {
     "id": "run",
@@ -770,7 +1040,12 @@ export const irregularVerbs=[
     "ipa": "rʌn",
     "example": "I ran to the station.",
     "translation": "Corrí a la estación.",
-    "note": ""
+    "note": "",
+    "ipaPast": "ræn",
+    "ipaParticiple": "rʌn",
+    "perfectExample": "I have run five kilometres today.",
+    "perfectTranslation": "Hoy he corrido cinco kilómetros.",
+    "priority": "core"
   },
   {
     "id": "say",
@@ -784,7 +1059,12 @@ export const irregularVerbs=[
     "ipa": "seɪ",
     "example": "He said hello.",
     "translation": "Dijo hola.",
-    "note": ""
+    "note": "Say something; tell someone something.",
+    "ipaPast": "sed",
+    "ipaParticiple": "sed",
+    "perfectExample": "I have said the same thing twice.",
+    "perfectTranslation": "He dicho lo mismo dos veces.",
+    "priority": "core"
   },
   {
     "id": "see",
@@ -798,7 +1078,12 @@ export const irregularVerbs=[
     "ipa": "siː",
     "example": "We saw a bird.",
     "translation": "Vimos un pájaro.",
-    "note": ""
+    "note": "",
+    "ipaPast": "sɔː",
+    "ipaParticiple": "siːn",
+    "perfectExample": "Have you seen my phone?",
+    "perfectTranslation": "¿Has visto mi teléfono?",
+    "priority": "core"
   },
   {
     "id": "sell",
@@ -812,7 +1097,12 @@ export const irregularVerbs=[
     "ipa": "sel",
     "example": "She sold her car.",
     "translation": "Vendió su coche.",
-    "note": ""
+    "note": "",
+    "ipaPast": "səʊld",
+    "ipaParticiple": "səʊld",
+    "perfectExample": "The shop has sold all the bread.",
+    "perfectTranslation": "La tienda ha vendido todo el pan.",
+    "priority": "core"
   },
   {
     "id": "send",
@@ -826,7 +1116,12 @@ export const irregularVerbs=[
     "ipa": "send",
     "example": "I sent an email.",
     "translation": "Envié un correo.",
-    "note": ""
+    "note": "",
+    "ipaPast": "sent",
+    "ipaParticiple": "sent",
+    "perfectExample": "I have sent the documents.",
+    "perfectTranslation": "He enviado los documentos.",
+    "priority": "core"
   },
   {
     "id": "set",
@@ -840,7 +1135,12 @@ export const irregularVerbs=[
     "ipa": "set",
     "example": "He set the alarm.",
     "translation": "Puso la alarma.",
-    "note": ""
+    "note": "",
+    "ipaPast": "set",
+    "ipaParticiple": "set",
+    "perfectExample": "We have set a date.",
+    "perfectTranslation": "Hemos fijado una fecha.",
+    "priority": "core"
   },
   {
     "id": "shake",
@@ -854,7 +1154,12 @@ export const irregularVerbs=[
     "ipa": "ʃeɪk",
     "example": "She shook the bottle.",
     "translation": "Agitó la botella.",
-    "note": ""
+    "note": "",
+    "ipaPast": "ʃʊk",
+    "ipaParticiple": "ˈʃeɪkən",
+    "perfectExample": "The wind has shaken the trees.",
+    "perfectTranslation": "El viento ha sacudido los árboles.",
+    "priority": "core"
   },
   {
     "id": "shine",
@@ -870,7 +1175,12 @@ export const irregularVerbs=[
     "ipa": "ʃaɪn",
     "example": "The sun shone.",
     "translation": "Brilló el sol.",
-    "note": "Shone es habitual para emitir luz; shined suele usarse al pulir."
+    "note": "Shone es habitual para emitir luz; shined suele usarse al pulir. Shone suele describir luz emitida; shined es frecuente al pulir y también se usa para la luz, sobre todo en AmE. No son siempre intercambiables.",
+    "ipaPast": "ʃɒn/ʃaɪnd",
+    "ipaParticiple": "ʃɒn/ʃaɪnd",
+    "perfectExample": "He has shined his shoes.",
+    "perfectTranslation": "Ha lustrado sus zapatos.",
+    "priority": "core"
   },
   {
     "id": "shoot",
@@ -884,7 +1194,12 @@ export const irregularVerbs=[
     "ipa": "ʃuːt",
     "example": "He shot the ball into the net.",
     "translation": "Lanzó el balón a la red.",
-    "note": ""
+    "note": "",
+    "ipaPast": "ʃɒt",
+    "ipaParticiple": "ʃɒt",
+    "perfectExample": "She has shot several short films.",
+    "perfectTranslation": "Ha rodado varios cortometrajes.",
+    "priority": "core"
   },
   {
     "id": "show",
@@ -899,7 +1214,12 @@ export const irregularVerbs=[
     "ipa": "ʃəʊ",
     "example": "She showed me the photo.",
     "translation": "Me mostró la foto.",
-    "note": "Shown es el participio preferido; showed también aparece."
+    "note": "Shown es el participio preferido; showed también aparece. Shown es el participio usual; showed también aparece en algunas variedades. Aquí se practica shown.",
+    "ipaPast": "ʃəʊd",
+    "ipaParticiple": "ʃəʊn/ʃəʊd",
+    "perfectExample": "I have shown you the answer.",
+    "perfectTranslation": "Te he mostrado la respuesta.",
+    "priority": "core"
   },
   {
     "id": "shut",
@@ -913,7 +1233,12 @@ export const irregularVerbs=[
     "ipa": "ʃʌt",
     "example": "I shut the door.",
     "translation": "Cerré la puerta.",
-    "note": ""
+    "note": "",
+    "ipaPast": "ʃʌt",
+    "ipaParticiple": "ʃʌt",
+    "perfectExample": "We have shut the gate.",
+    "perfectTranslation": "Hemos cerrado la verja.",
+    "priority": "core"
   },
   {
     "id": "sing",
@@ -927,7 +1252,12 @@ export const irregularVerbs=[
     "ipa": "sɪŋ",
     "example": "They sang a song.",
     "translation": "Cantaron una canción.",
-    "note": ""
+    "note": "",
+    "ipaPast": "sæŋ",
+    "ipaParticiple": "sʌŋ",
+    "perfectExample": "They have sung this song before.",
+    "perfectTranslation": "Ya han cantado esta canción.",
+    "priority": "core"
   },
   {
     "id": "sit",
@@ -941,7 +1271,12 @@ export const irregularVerbs=[
     "ipa": "sɪt",
     "example": "We sat outside.",
     "translation": "Nos sentamos fuera.",
-    "note": ""
+    "note": "",
+    "ipaPast": "sæt",
+    "ipaParticiple": "sæt",
+    "perfectExample": "I have sat here for an hour.",
+    "perfectTranslation": "Llevo una hora sentado aquí.",
+    "priority": "core"
   },
   {
     "id": "sleep",
@@ -955,7 +1290,12 @@ export const irregularVerbs=[
     "ipa": "sliːp",
     "example": "I slept well.",
     "translation": "Dormí bien.",
-    "note": ""
+    "note": "",
+    "ipaPast": "slept",
+    "ipaParticiple": "slept",
+    "perfectExample": "The baby has slept for two hours.",
+    "perfectTranslation": "El bebé ha dormido dos horas.",
+    "priority": "core"
   },
   {
     "id": "smell",
@@ -971,7 +1311,12 @@ export const irregularVerbs=[
     "ipa": "smel",
     "example": "The soup smelt good.",
     "translation": "La sopa olía bien.",
-    "note": ""
+    "note": "Smelt y smelled son válidos; smelled predomina en AmE.",
+    "ipaPast": "smelt/smeld",
+    "ipaParticiple": "smelt/smeld",
+    "perfectExample": "She has smelled the flowers.",
+    "perfectTranslation": "Ha olido las flores.",
+    "priority": "extension"
   },
   {
     "id": "speak",
@@ -985,7 +1330,12 @@ export const irregularVerbs=[
     "ipa": "spiːk",
     "example": "She spoke slowly.",
     "translation": "Habló despacio.",
-    "note": ""
+    "note": "",
+    "ipaPast": "spəʊk",
+    "ipaParticiple": "ˈspəʊkən",
+    "perfectExample": "We have spoken about this before.",
+    "perfectTranslation": "Ya hemos hablado de esto.",
+    "priority": "core"
   },
   {
     "id": "spend",
@@ -999,7 +1349,12 @@ export const irregularVerbs=[
     "ipa": "spend",
     "example": "We spent a week there.",
     "translation": "Pasamos una semana allí.",
-    "note": ""
+    "note": "",
+    "ipaPast": "spent",
+    "ipaParticiple": "spent",
+    "perfectExample": "They have spent a week in London.",
+    "perfectTranslation": "Han pasado una semana en Londres.",
+    "priority": "core"
   },
   {
     "id": "stand",
@@ -1013,7 +1368,12 @@ export const irregularVerbs=[
     "ipa": "stænd",
     "example": "He stood by the door.",
     "translation": "Estuvo de pie junto a la puerta.",
-    "note": ""
+    "note": "",
+    "ipaPast": "stʊd",
+    "ipaParticiple": "stʊd",
+    "perfectExample": "I have stood here for ten minutes.",
+    "perfectTranslation": "Llevo diez minutos de pie aquí.",
+    "priority": "core"
   },
   {
     "id": "steal",
@@ -1027,7 +1387,12 @@ export const irregularVerbs=[
     "ipa": "stiːl",
     "example": "Someone stole my bike.",
     "translation": "Alguien robó mi bicicleta.",
-    "note": ""
+    "note": "",
+    "ipaPast": "stəʊl",
+    "ipaParticiple": "ˈstəʊlən",
+    "perfectExample": "They have stolen the painting.",
+    "perfectTranslation": "Han robado el cuadro.",
+    "priority": "core"
   },
   {
     "id": "stick",
@@ -1041,7 +1406,12 @@ export const irregularVerbs=[
     "ipa": "stɪk",
     "example": "I stuck a note on the fridge.",
     "translation": "Pegué una nota en la nevera.",
-    "note": ""
+    "note": "",
+    "ipaPast": "stʌk",
+    "ipaParticiple": "stʌk",
+    "perfectExample": "The key has stuck in the lock.",
+    "perfectTranslation": "La llave se ha quedado atascada en la cerradura.",
+    "priority": "extension"
   },
   {
     "id": "swim",
@@ -1055,7 +1425,12 @@ export const irregularVerbs=[
     "ipa": "swɪm",
     "example": "We swam in the sea.",
     "translation": "Nadamos en el mar.",
-    "note": ""
+    "note": "",
+    "ipaPast": "swæm",
+    "ipaParticiple": "swʌm",
+    "perfectExample": "She has swum in this lake before.",
+    "perfectTranslation": "Ya ha nadado en este lago.",
+    "priority": "core"
   },
   {
     "id": "take",
@@ -1069,7 +1444,12 @@ export const irregularVerbs=[
     "ipa": "teɪk",
     "example": "I took a photo.",
     "translation": "Hice una foto.",
-    "note": ""
+    "note": "",
+    "ipaPast": "tʊk",
+    "ipaParticiple": "ˈteɪkən",
+    "perfectExample": "She has taken the wrong key.",
+    "perfectTranslation": "Ha cogido la llave equivocada.",
+    "priority": "core"
   },
   {
     "id": "teach",
@@ -1083,7 +1463,12 @@ export const irregularVerbs=[
     "ipa": "tiːtʃ",
     "example": "She taught English.",
     "translation": "Enseñó inglés.",
-    "note": ""
+    "note": "",
+    "ipaPast": "tɔːt",
+    "ipaParticiple": "tɔːt",
+    "perfectExample": "He has taught this class for years.",
+    "perfectTranslation": "Ha impartido esta clase durante años.",
+    "priority": "core"
   },
   {
     "id": "tear",
@@ -1097,7 +1482,12 @@ export const irregularVerbs=[
     "ipa": "teə",
     "example": "He tore the paper.",
     "translation": "Rasgó el papel.",
-    "note": ""
+    "note": "Tear (lágrima) se pronuncia /tɪə/.",
+    "ipaPast": "tɔː",
+    "ipaParticiple": "tɔːn",
+    "perfectExample": "I have torn my shirt.",
+    "perfectTranslation": "Me he rasgado la camisa.",
+    "priority": "extension"
   },
   {
     "id": "tell",
@@ -1111,7 +1501,12 @@ export const irregularVerbs=[
     "ipa": "tel",
     "example": "She told me a story.",
     "translation": "Me contó una historia.",
-    "note": ""
+    "note": "Tell normalmente lleva destinatario; say no lo exige.",
+    "ipaPast": "təʊld",
+    "ipaParticiple": "təʊld",
+    "perfectExample": "I have told you the truth.",
+    "perfectTranslation": "Te he dicho la verdad.",
+    "priority": "core"
   },
   {
     "id": "think",
@@ -1125,7 +1520,12 @@ export const irregularVerbs=[
     "ipa": "θɪŋk",
     "example": "I thought about it.",
     "translation": "Pensé en ello.",
-    "note": ""
+    "note": "",
+    "ipaPast": "θɔːt",
+    "ipaParticiple": "θɔːt",
+    "perfectExample": "We have thought about the problem.",
+    "perfectTranslation": "Hemos pensado en el problema.",
+    "priority": "core"
   },
   {
     "id": "throw",
@@ -1139,7 +1539,12 @@ export const irregularVerbs=[
     "ipa": "θrəʊ",
     "example": "He threw the ball.",
     "translation": "Lanzó la pelota.",
-    "note": ""
+    "note": "",
+    "ipaPast": "θruː",
+    "ipaParticiple": "θrəʊn",
+    "perfectExample": "She has thrown away the old boxes.",
+    "perfectTranslation": "Ha tirado las cajas viejas.",
+    "priority": "core"
   },
   {
     "id": "understand",
@@ -1153,7 +1558,12 @@ export const irregularVerbs=[
     "ipa": "ˌʌndəˈstænd",
     "example": "I understood the question.",
     "translation": "Entendí la pregunta.",
-    "note": ""
+    "note": "",
+    "ipaPast": "ˌʌndəˈstʊd",
+    "ipaParticiple": "ˌʌndəˈstʊd",
+    "perfectExample": "We have understood your instructions.",
+    "perfectTranslation": "Hemos entendido tus instrucciones.",
+    "priority": "core"
   },
   {
     "id": "wake",
@@ -1167,7 +1577,12 @@ export const irregularVerbs=[
     "ipa": "weɪk",
     "example": "I woke up early.",
     "translation": "Me desperté temprano.",
-    "note": ""
+    "note": "",
+    "ipaPast": "wəʊk",
+    "ipaParticiple": "ˈwəʊkən",
+    "perfectExample": "The baby has woken up.",
+    "perfectTranslation": "El bebé se ha despertado.",
+    "priority": "core"
   },
   {
     "id": "wear",
@@ -1181,7 +1596,12 @@ export const irregularVerbs=[
     "ipa": "weə",
     "example": "She wore a red coat.",
     "translation": "Llevó un abrigo rojo.",
-    "note": ""
+    "note": "",
+    "ipaPast": "wɔː",
+    "ipaParticiple": "wɔːn",
+    "perfectExample": "I have worn these shoes before.",
+    "perfectTranslation": "Ya me he puesto estos zapatos.",
+    "priority": "core"
   },
   {
     "id": "win",
@@ -1195,7 +1615,12 @@ export const irregularVerbs=[
     "ipa": "wɪn",
     "example": "Our team won.",
     "translation": "Nuestro equipo ganó.",
-    "note": ""
+    "note": "",
+    "ipaPast": "wʌn",
+    "ipaParticiple": "wʌn",
+    "perfectExample": "Our team has won three matches.",
+    "perfectTranslation": "Nuestro equipo ha ganado tres partidos.",
+    "priority": "core"
   },
   {
     "id": "write",
@@ -1209,7 +1634,12 @@ export const irregularVerbs=[
     "ipa": "raɪt",
     "example": "I wrote a letter.",
     "translation": "Escribí una carta.",
-    "note": ""
+    "note": "",
+    "ipaPast": "rəʊt",
+    "ipaParticiple": "ˈrɪtən",
+    "perfectExample": "She has written three letters.",
+    "perfectTranslation": "Ha escrito tres cartas.",
+    "priority": "extension"
   },
   {
     "id": "bite",
@@ -1223,7 +1653,12 @@ export const irregularVerbs=[
     "ipa": "baɪt",
     "example": "The dog bit the toy.",
     "translation": "El perro mordió el juguete.",
-    "note": ""
+    "note": "",
+    "ipaPast": "bɪt",
+    "ipaParticiple": "ˈbɪtən",
+    "perfectExample": "Something has bitten my hand.",
+    "perfectTranslation": "Algo me ha mordido la mano.",
+    "priority": "extension"
   },
   {
     "id": "blow",
@@ -1237,7 +1672,12 @@ export const irregularVerbs=[
     "ipa": "bləʊ",
     "example": "The wind blew hard.",
     "translation": "El viento sopló fuerte.",
-    "note": ""
+    "note": "",
+    "ipaPast": "bluː",
+    "ipaParticiple": "bləʊn",
+    "perfectExample": "He has blown out the candles.",
+    "perfectTranslation": "Ha apagado las velas soplando.",
+    "priority": "extension"
   },
   {
     "id": "burn",
@@ -1253,7 +1693,12 @@ export const irregularVerbs=[
     "ipa": "bɜːn",
     "example": "I burnt the toast.",
     "translation": "Quemé la tostada.",
-    "note": ""
+    "note": "Burnt es frecuente en BrE; burned es habitual en AmE.",
+    "ipaPast": "bɜːnt/bɜːnd",
+    "ipaParticiple": "bɜːnt/bɜːnd",
+    "perfectExample": "She has burned her finger.",
+    "perfectTranslation": "Se ha quemado el dedo.",
+    "priority": "extension"
   },
   {
     "id": "deal",
@@ -1267,7 +1712,12 @@ export const irregularVerbs=[
     "ipa": "diːl",
     "example": "She dealt the cards.",
     "translation": "Repartió las cartas.",
-    "note": ""
+    "note": "",
+    "ipaPast": "delt",
+    "ipaParticiple": "delt",
+    "perfectExample": "We have dealt with the problem.",
+    "perfectTranslation": "Hemos abordado el problema.",
+    "priority": "extension"
   },
   {
     "id": "dig",
@@ -1281,7 +1731,12 @@ export const irregularVerbs=[
     "ipa": "dɪɡ",
     "example": "They dug a hole.",
     "translation": "Cavaron un agujero.",
-    "note": ""
+    "note": "",
+    "ipaPast": "dʌɡ",
+    "ipaParticiple": "dʌɡ",
+    "perfectExample": "The dog has dug under the fence.",
+    "perfectTranslation": "El perro ha cavado debajo de la valla.",
+    "priority": "extension"
   },
   {
     "id": "feed",
@@ -1295,7 +1750,12 @@ export const irregularVerbs=[
     "ipa": "fiːd",
     "example": "He fed the cat.",
     "translation": "Alimentó al gato.",
-    "note": ""
+    "note": "",
+    "ipaPast": "fed",
+    "ipaParticiple": "fed",
+    "perfectExample": "I have fed the birds.",
+    "perfectTranslation": "He dado de comer a los pájaros.",
+    "priority": "extension"
   },
   {
     "id": "fit",
@@ -1311,7 +1771,12 @@ export const irregularVerbs=[
     "ipa": "fɪt",
     "example": "The shoes fitted perfectly.",
     "translation": "Los zapatos encajaban perfectamente.",
-    "note": "Fitted es habitual en Reino Unido; fit también se usa en EE. UU. para encajar."
+    "note": "Fitted es habitual en Reino Unido; fit también se usa en EE. UU. para encajar. Fitted es habitual en BrE; fit en AmE para el sentido de quedar bien. Fitted también significa instalado.",
+    "ipaPast": "ˈfɪtɪd/fɪt",
+    "ipaParticiple": "ˈfɪtɪd/fɪt",
+    "perfectExample": "The new clothes have fit me well so far.",
+    "perfectTranslation": "La ropa nueva me ha quedado bien hasta ahora.",
+    "priority": "extension"
   },
   {
     "id": "flee",
@@ -1325,7 +1790,12 @@ export const irregularVerbs=[
     "ipa": "fliː",
     "example": "They fled the storm.",
     "translation": "Huyeron de la tormenta.",
-    "note": ""
+    "note": "",
+    "ipaPast": "fled",
+    "ipaParticiple": "fled",
+    "perfectExample": "The birds have fled the nest.",
+    "perfectTranslation": "Los pájaros han huido del nido.",
+    "priority": "extension"
   },
   {
     "id": "forbid",
@@ -1339,7 +1809,12 @@ export const irregularVerbs=[
     "ipa": "fəˈbɪd",
     "example": "The rules forbade smoking.",
     "translation": "Las normas prohibían fumar.",
-    "note": ""
+    "note": "",
+    "ipaPast": "fəˈbæd/fəˈbeɪd",
+    "ipaParticiple": "fəˈbɪdən",
+    "perfectExample": "The rules have forbidden entry after midnight.",
+    "perfectTranslation": "Las normas han prohibido la entrada después de medianoche.",
+    "priority": "extension"
   },
   {
     "id": "light",
@@ -1355,7 +1830,12 @@ export const irregularVerbs=[
     "ipa": "laɪt",
     "example": "She lit a candle.",
     "translation": "Encendió una vela.",
-    "note": "Lit y lighted son variantes."
+    "note": "Lit y lighted son variantes. Lit es muy común; lighted es también posible.",
+    "ipaPast": "lɪt/ˈlaɪtɪd",
+    "ipaParticiple": "lɪt/ˈlaɪtɪd",
+    "perfectExample": "They have lit the lanterns.",
+    "perfectTranslation": "Han encendido los faroles.",
+    "priority": "extension"
   },
   {
     "id": "prove",
@@ -1370,7 +1850,12 @@ export const irregularVerbs=[
     "ipa": "pruːv",
     "example": "He proved his point.",
     "translation": "Demostró su argumento.",
-    "note": "Proved y proven son variantes del participio."
+    "note": "Proved y proven son variantes del participio. Proved y proven son posibles participios.",
+    "ipaPast": "pruːvd",
+    "ipaParticiple": "pruːvd/ˈpruːvən",
+    "perfectExample": "The experiment has proved our theory correct.",
+    "perfectTranslation": "El experimento ha demostrado que nuestra teoría era correcta.",
+    "priority": "extension"
   },
   {
     "id": "seek",
@@ -1384,7 +1869,12 @@ export const irregularVerbs=[
     "ipa": "siːk",
     "example": "They sought advice.",
     "translation": "Buscaron consejo.",
-    "note": ""
+    "note": "Más formal que look for.",
+    "ipaPast": "sɔːt",
+    "ipaParticiple": "sɔːt",
+    "perfectExample": "We have sought advice from a teacher.",
+    "perfectTranslation": "Hemos pedido consejo a un profesor.",
+    "priority": "extension"
   },
   {
     "id": "slide",
@@ -1398,7 +1888,12 @@ export const irregularVerbs=[
     "ipa": "slaɪd",
     "example": "The box slid across the floor.",
     "translation": "La caja se deslizó por el suelo.",
-    "note": ""
+    "note": "",
+    "ipaPast": "slɪd",
+    "ipaParticiple": "slɪd",
+    "perfectExample": "The box has slid across the floor.",
+    "perfectTranslation": "La caja se ha deslizado por el suelo.",
+    "priority": "extension"
   },
   {
     "id": "sweep",
@@ -1412,7 +1907,12 @@ export const irregularVerbs=[
     "ipa": "swiːp",
     "example": "I swept the kitchen.",
     "translation": "Barrí la cocina.",
-    "note": ""
+    "note": "",
+    "ipaPast": "swept",
+    "ipaParticiple": "swept",
+    "perfectExample": "I have swept the kitchen.",
+    "perfectTranslation": "He barrido la cocina.",
+    "priority": "extension"
   },
   {
     "id": "beat",
@@ -1426,7 +1926,12 @@ export const irregularVerbs=[
     "ipa": "biːt",
     "example": "We beat the other team.",
     "translation": "Vencimos al otro equipo.",
-    "note": ""
+    "note": "",
+    "ipaPast": "biːt",
+    "ipaParticiple": "ˈbiːtən",
+    "perfectExample": "Our team has beaten the champions.",
+    "perfectTranslation": "Nuestro equipo ha vencido a los campeones.",
+    "priority": "extension"
   },
   {
     "id": "bend",
@@ -1440,7 +1945,12 @@ export const irregularVerbs=[
     "ipa": "bend",
     "example": "He bent the wire.",
     "translation": "Dobló el alambre.",
-    "note": ""
+    "note": "",
+    "ipaPast": "bent",
+    "ipaParticiple": "bent",
+    "perfectExample": "The wind has bent the branches.",
+    "perfectTranslation": "El viento ha doblado las ramas.",
+    "priority": "extension"
   },
   {
     "id": "bleed",
@@ -1454,7 +1964,12 @@ export const irregularVerbs=[
     "ipa": "bliːd",
     "example": "My finger bled.",
     "translation": "Me sangró el dedo.",
-    "note": ""
+    "note": "",
+    "ipaPast": "bled",
+    "ipaParticiple": "bled",
+    "perfectExample": "My finger has bled for a few minutes.",
+    "perfectTranslation": "Me ha sangrado el dedo durante unos minutos.",
+    "priority": "extension"
   },
   {
     "id": "dream",
@@ -1470,7 +1985,12 @@ export const irregularVerbs=[
     "ipa": "driːm",
     "example": "I dreamt about the sea.",
     "translation": "Soñé con el mar.",
-    "note": ""
+    "note": "Dreamt y dreamed son variantes válidas.",
+    "ipaPast": "dremt/driːmd",
+    "ipaParticiple": "dremt/driːmd",
+    "perfectExample": "I have dreamed of visiting Scotland for years.",
+    "perfectTranslation": "Llevo años soñando con visitar Escocia.",
+    "priority": "extension"
   },
   {
     "id": "learn",
@@ -1486,7 +2006,12 @@ export const irregularVerbs=[
     "ipa": "lɜːn",
     "example": "We learnt a new word.",
     "translation": "Aprendimos una palabra nueva.",
-    "note": ""
+    "note": "Ambas formas son válidas; learned predomina en AmE.",
+    "ipaPast": "lɜːnt/lɜːnd",
+    "ipaParticiple": "lɜːnt/lɜːnd",
+    "perfectExample": "She has learned to cook.",
+    "perfectTranslation": "Ha aprendido a cocinar.",
+    "priority": "extension"
   },
   {
     "id": "spread",
@@ -1500,7 +2025,12 @@ export const irregularVerbs=[
     "ipa": "spred",
     "example": "I spread butter on the bread.",
     "translation": "Unté mantequilla en el pan.",
-    "note": ""
+    "note": "",
+    "ipaPast": "spred",
+    "ipaParticiple": "spred",
+    "perfectExample": "The news has spread quickly.",
+    "perfectTranslation": "La noticia se ha difundido rápido.",
+    "priority": "extension"
   },
   {
     "id": "split",
@@ -1514,7 +2044,71 @@ export const irregularVerbs=[
     "ipa": "splɪt",
     "example": "We split the bill.",
     "translation": "Dividimos la cuenta.",
-    "note": ""
+    "note": "",
+    "ipaPast": "splɪt",
+    "ipaParticiple": "splɪt",
+    "perfectExample": "They have split the work into two parts.",
+    "perfectTranslation": "Han dividido el trabajo en dos partes.",
+    "priority": "extension"
+  },
+  {
+    "id": "quit",
+    "past": [
+      "quit"
+    ],
+    "participle": [
+      "quit"
+    ],
+    "es": "dejar; abandonar",
+    "ipa": "kwɪt",
+    "example": "I quit my old job last year.",
+    "translation": "Dejé mi antiguo trabajo el año pasado.",
+    "note": "Quit es la forma habitual en ambos estándares; quitted es menos frecuente. Aquí se practica quit.",
+    "ipaPast": "kwɪt",
+    "ipaParticiple": "kwɪt",
+    "perfectExample": "She has quit smoking.",
+    "perfectTranslation": "Ha dejado de fumar.",
+    "priority": "extension"
+  },
+  {
+    "id": "spell",
+    "past": [
+      "spelt",
+      "spelled"
+    ],
+    "participle": [
+      "spelt",
+      "spelled"
+    ],
+    "es": "deletrear",
+    "ipa": "spel",
+    "example": "He spelt his name slowly.",
+    "translation": "Deletreó su nombre despacio.",
+    "note": "Spelled es habitual en AmE; spelt es frecuente en BrE.",
+    "ipaPast": "spelt/speld",
+    "ipaParticiple": "spelt/speld",
+    "perfectExample": "I have spelled the address correctly.",
+    "perfectTranslation": "He deletreado correctamente la dirección.",
+    "priority": "extension"
+  },
+  {
+    "id": "strike",
+    "past": [
+      "struck"
+    ],
+    "participle": [
+      "struck"
+    ],
+    "es": "golpear; impactar",
+    "ipa": "straɪk",
+    "example": "The clock struck twelve.",
+    "translation": "El reloj dio las doce.",
+    "note": "Struck es el participio normal; stricken /ˈstrɪkən/ se restringe a ciertos sentidos, especialmente estar afligido.",
+    "ipaPast": "strʌk",
+    "ipaParticiple": "strʌk",
+    "perfectExample": "Lightning has struck the tree.",
+    "perfectTranslation": "Un rayo ha alcanzado el árbol.",
+    "priority": "extension"
   }
 ];
 export const pattern=v=>v.past.includes(v.id)&&v.participle.includes(v.id)?'AAA':v.past.some(p=>v.participle.includes(p))?'ABB':v.participle.includes(v.id)?'ABA':'Otros';

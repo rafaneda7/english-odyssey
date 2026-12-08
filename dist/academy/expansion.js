@@ -79,6 +79,7 @@ function run(tasks,title,sessionId,back,policy=null,quest=null,scope=ns){
  const show=(title,html)=>wrap(title,html,scope===ns?'English Foundations · Lote 01':'English Curriculum · Practice Library');
  const getRecord=(area,id)=>rec(area,id,scope),setRecord=(area,id,value)=>write(area,id,value,scope);
  let index=0,done=false,totals={autoCorrect:0,autoTotal:0,manualMet:0,manualTotal:0};
+ const checkpoint=scope==='curriculumBank'&&sessionId.startsWith('checkpoint-')&&!!policy,skillResults={};
  if(!tasks.length){show(title,'<p>No hay actividades.</p>'+a(back,'Volver'));return;}
  const advance=()=>{index++;if(index===tasks.length)finish();else draw();};
  function finish(){
@@ -87,7 +88,9 @@ function run(tasks,title,sessionId,back,policy=null,quest=null,scope=ns){
   const previous=getRecord('sessions',sessionId);
   let notice='',saved=false;
   try{setRecord('sessions',sessionId,{...totals,passed:passed||previous?.passed===true,lastPassed:passed,runs:Math.min(Number.MAX_SAFE_INTEGER,(Number.isSafeInteger(previous?.runs)&&previous.runs>=0?previous.runs:0)+1),at:Date.now()});saved=true;}catch(e){notice='<p role="alert">'+esc(e.message)+'</p>';}
-  show(title,p('Resultados','<p>Respuestas controladas: '+totals.autoCorrect+' / '+totals.autoTotal+'</p><p>Criterios de producción autoevaluados: '+totals.manualMet+' / '+totals.manualTotal+' tareas completas.</p>'+(policy?'<p><b>'+(passed?'Autoevaluación superada':'Necesitas reforzar algunos criterios')+'</b></p><p>El resultado manual es declarado por el estudiante, no una calificación fonética o semántica automática.</p>':'<p>Práctica finalizada; no equivale a dominio certificado.</p>')+(quest?'<p>'+esc(passed&&saved?'Insignia conseguida: '+quest.reward.label:'Puedes repetir el encargo. '+quest.failureRecovery)+'</p>'+a('aventura','Volver a la plaza'):'')+notice+a(back,'Volver')+'<button class="btn primary" id="batch-again">Repetir</button>'));
+  const names={reading:'Reading',listening:'Listening',grammar:'Gramática',vocabulary:'Vocabulario',writing:'Writing',speaking:'Speaking'};
+  const diagnostic=checkpoint?'<section aria-labelledby="checkpoint-diagnostic"><h3 id="checkpoint-diagnostic">Resultado por destreza en esta sesión</h3><ul>'+Object.entries(skillResults).map(([skill,r])=>'<li>'+esc(names[skill]||skill)+': '+r.met+'/'+r.total+(r.manual?' · autoevaluación':' · controladas')+(r.met===0?' · requiere refuerzo':'')+'</li>').join('')+'</ul><p>El umbral global no compensa la falta de evidencia en una destreza. Repasa las áreas con dificultades antes de avanzar; no es una acreditación MCER.</p>'+a('banco/itinerario','Volver al itinerario recomendado')+'</section>':'';
+  show(title,p('Resultados','<p>Respuestas controladas: '+totals.autoCorrect+' / '+totals.autoTotal+'</p><p>Criterios de producción autoevaluados: '+totals.manualMet+' / '+totals.manualTotal+' tareas completas.</p>'+(policy?'<p><b>'+(passed?(checkpoint?'Umbral global alcanzado':'Autoevaluación superada'):'Necesitas reforzar algunos criterios')+'</b></p><p>El resultado manual es declarado por el estudiante, no una calificación fonética o semántica automática.</p>':'<p>Práctica finalizada; no equivale a dominio certificado.</p>')+(quest?'<p>'+esc(passed&&saved?'Insignia conseguida: '+quest.reward.label:'Puedes repetir el encargo. '+quest.failureRecovery)+'</p>'+a('aventura','Volver a la plaza'):'')+diagnostic+notice+a(back,'Volver')+'<button class="btn primary" id="batch-again">Repetir</button>'));
   const resultsHeading=main().querySelector('h2');if(resultsHeading){resultsHeading.tabIndex=-1;resultsHeading.focus();}
   document.querySelector('#batch-again').onclick=()=>run(tasks,title,sessionId,back,policy,quest,scope);
  }
@@ -112,6 +115,7 @@ function run(tasks,title,sessionId,back,policy=null,quest=null,scope=ns){
   let answered=false;
   const record=(ok,manualMode)=>{
    if(manualMode){totals.manualTotal++;if(ok)totals.manualMet++;}else{totals.autoTotal++;if(ok)totals.autoCorrect++;}
+   if(checkpoint){const s=skillResults[t.skill]??={total:0,met:0,manual:manualMode};s.total++;if(ok)s.met++;}
    let warning='';try{setRecord('tasks',t.id,nextTaskRecord(getRecord('tasks',t.id),ok,manualMode));}catch(e){warning='<p role="alert">'+esc(e.message)+'</p>';}
    return warning;
   };

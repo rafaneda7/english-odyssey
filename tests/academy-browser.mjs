@@ -38,6 +38,13 @@ try{
  assert.equal((await stored()).learning.tenseLabs['identifier:present-simple'].last,100);
  await page.reload();await page.locator('#tense-lab-start').waitFor();
  assert.match(await page.locator('main').innerText(),/Última: 100 %/);
+ await route('diccionario','#search');
+ await page.waitForFunction(()=>document.querySelector('#vocab-loading')?.textContent.includes('disponible'));
+ await page.locator('#search').fill('alfabeto');
+ await page.locator('#entries h3').filter({hasText:'alphabet'}).waitFor();
+ const card=page.locator('#entries article').filter({has:page.locator('h3',{hasText:/^alphabet$/})});
+ await card.locator('[data-vocab]').click();
+ assert.ok((await stored()).learning.curriculumBatch01.words['eo-pre-a1-u01-l02-v02']);
  await route('everyday/cafe/reading','#everyday-start');
  await page.locator('#everyday-start').click();
  for(const answer of ['£4','At 11 a.m.']){

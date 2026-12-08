@@ -63,3 +63,7 @@ Seis escenas ficticias originales (cafetería, orientaciones, citas, trabajo, vi
 ## Browser CI
 
 A separate GitHub Actions browser job installs a pinned Playwright version only for CI and runs Chromium against a local static server. It covers actual tense-lab/Everyday interactions, persisted scores, privacy of written attempts, old-save fields, multiple viewport widths and existing disposable JRPG regression fixture. Desktop/mobile widths simulate layout, not physical devices; TTS audio quality and pronunciation remain human-review tasks. No runtime dependency or deployment is introduced. Results must be read from Actions, not inferred from the presence of the workflow.
+
+## Vocabulary Academy: unified search
+
+The primary dictionary derives one index from the 42 historical and 65 Batch 01 source records. Exact normalized English/Spanish pairs are grouped without deleting source records or changing any review ID. Search covers both spellings and translations; optional source filter. Existing review schedules remain independent; if a grouped expression already has a card in either deck, no additional duplicate is scheduled. If the batch cannot be loaded, the original dictionary remains usable. Existing complementary and review routes remain accessible. Everyday model phrases are not yet added to the review index.

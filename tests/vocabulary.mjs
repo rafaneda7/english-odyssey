@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {lessons} from '../dist/curriculum.js';
+import {mergeVocabulary,searchVocabulary,reviewTarget,pairKey} from '../dist/academy/vocabulary-model.mjs';
+const batch=JSON.parse(readFileSync(new URL('../dist/curriculum/expansion/batch-01/vocabulary.json',import.meta.url),'utf8'));
+const groups=mergeVocabulary(lessons,batch),entries=groups.flatMap(g=>g.entries);
+assert.equal(entries.length,107);assert.equal(new Set(entries.map(e=>e.source+':'+e.id)).size,107);
+assert.equal(groups.length,new Set(entries.map(e=>pairKey(e.w))).size);
+assert.equal(entries.filter(e=>e.source==='batch01').length,65);
+assert.ok(searchVocabulary(groups,'alfabeto','batch01').some(g=>g.entries.some(e=>e.w.en==='alphabet')));
+assert.ok(searchVocabulary(groups,'gray').some(g=>g.entries.some(e=>e.w.gb==='grey'||e.w.en==='gray')));
+const test=mergeVocabulary([{id:'l',words:[{en:'Tea',es:'té'}]}],[{id:'v',en:'tea',es:'té'}])[0];
+assert.equal(test.entries.length,2);assert.equal(reviewTarget(test).target.id,'l@0');
+assert.equal(reviewTarget(test,{}, {v:{box:1,due:1}}).target.id,'v');
+assert.equal(reviewTarget(test,{'l@0':{}},{v:{}}).active.length,2);
+assert.equal(searchVocabulary([test],'te').length,1);
+console.log('PASS unified vocabulary: '+groups.length+' distinct pairs, 107 source records and stable review identities');

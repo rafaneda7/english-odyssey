@@ -52,14 +52,36 @@ export function stageEvidence(stage,units,records={}){
   return {skill,id,scale,description,unitId:entry.unit.id,taskSkill:entry.task.skill,manual,status:!attempted?'new':r.last?(manual?'self':'correct'):'retry'};
  });
 }
-export function recommendStage(stage,units,records={}){
+const attempted=r=>Number.isSafeInteger(r?.attempts)&&r.attempts>0&&typeof r.last==='boolean';
+// Historical checkpoints without a diagnostic are unknown, never reconstructed from later task attempts.
+export function checkpointDiagnostic(session,unit){
+ const data=session?.skillResults;if(!data||typeof data!=='object'||Array.isArray(data)||!unit?.assessment)return null;
+ const expected={};
+ for(const t of unit.tasks){const r=expected[t.skill]??={total:0,manual:t.grading==='human_or_self_rubric'};r.total++;}
+ if(Object.keys(data).length!==Object.keys(expected).length)return null;
+ const result={};
+ for(const [skill,e] of Object.entries(expected)){
+  const r=data[skill];
+  if(!r||r.total!==e.total||r.manual!==e.manual||!Number.isSafeInteger(r.met)||r.met<0||r.met>e.total)return null;
+  result[skill]={total:e.total,met:r.met,manual:e.manual};
+ }
+ const controlled=Object.values(result).filter(r=>!r.manual),manual=Object.values(result).filter(r=>r.manual);
+ if(controlled.reduce((n,r)=>n+r.met,0)!==session.autoCorrect||controlled.reduce((n,r)=>n+r.total,0)!==session.autoTotal||manual.reduce((n,r)=>n+r.met,0)!==session.manualMet||manual.reduce((n,r)=>n+r.total,0)!==session.manualTotal)return null;
+ return result;
+}
+export function recommendStage(stage,units,records={},sessions={}){
  const byId=new Map(units.map(u=>[u.id,u]));
  // Practice recommendations only: existing activities stay open.
  for(const id of stage.modules){
   const u=byId.get(id);if(!u)throw Error('Missing module '+id);
-  if(u.tasks.some(t=>!(Number.isSafeInteger(records?.[t.id]?.attempts)&&records[t.id].attempts>0)))return {id,reason:'practice'};
+  if(u.tasks.some(t=>attempted(records?.[t.id])&&records[t.id].last===false))return {id,reason:'review'};
+  if(u.tasks.some(t=>!attempted(records?.[t.id])))return {id,reason:'practice'};
  }
- const evidence=stageEvidence(stage,units,records);
- const weak=evidence.find(e=>e.status==='retry'||e.status==='new');
- return weak?{id:weak.unitId,reason:'review'}:{id:'checkpoint-'+stage.level,reason:'checkpoint'};
+ const id='checkpoint-'+stage.level,session=sessions?.[id+':all'],diagnostic=checkpointDiagnostic(session,byId.get(id));
+ if(diagnostic){
+  const weak=Object.entries(diagnostic).find(([,r])=>r.met===0);
+  if(weak){const [skill]=weak;const target=stage.modules.find(id=>byId.get(id).tasks.some(t=>t.skill===skill));if(target)return {id:target,skill,reason:'checkpoint-review'};}
+  if(session.lastPassed===true)return {id,reason:'checkpoint-met'};
+ }
+ return {id,reason:'checkpoint'};
 }

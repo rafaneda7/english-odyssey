@@ -454,11 +454,11 @@ export const contrastPacks=[
     ],
     [
       [
-        "He asked me ___ I had a ticket.",
-        "whether",
-        "do",
-        "that to",
-        "Whether introduce pregunta sí/no."
+        "La guía preguntó ayer: 'Are the gates open?' Hoy transmites su pregunta sobre aquel momento. Elige la formulación indirecta completa.",
+        "She asked whether the gates were open.",
+        "She asked whether were the gates open.",
+        "She asked that the gates were open.",
+        "Whether o if introduce la pregunta de sí/no; gates precede a were porque la subordinada no conserva la inversión. Were sitúa el estado en el momento pasado referido."
       ],
       [
         "She asked where ___.",

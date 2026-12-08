@@ -139,3 +139,7 @@ Six formative checkpoints (one per instructional band) with 60 separate original
 ## Optional local speaking recorder
 
 All guided speaking tasks in the rich runner now offer an opt-in MediaRecorder control with start/stop, local preview, deletion and a 60-second limit. No upload or persistence; tracks are released, blob URL revoked and pending requests invalidated on navigation/next task. Requires a secure context, microphone permission and browser support; fallback is oral practice without recording. Chromium test uses a synthetic microphone, not human audio or acoustic scoring. No new activity count.
+
+## Culture and daily-life comprehension
+
+18 modules and 216 additional authored tasks: 72 reading, 72 listening, 36 language-in-context, 36 open productions. Fictional notices, timetables, animal shelter, events, travel and community activities, oral history, music, heritage, literary interpretation, urban design and scientific communication. Independent listening passages, explicit textual evidence and reference productions. Reuses the existing runner, unchanged old IDs and saves. No synthetic question multiplication.

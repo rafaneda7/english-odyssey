@@ -256,6 +256,51 @@ try{
  }
  assert.deepEqual(errors,[]);
  console.log('PASS no page errors or failed same-origin resources in smoke routes');
+ await page.setViewportSize({width:320,height:640});
+ await route('inicio','.hero');
+ await page.keyboard.press('Tab'); // focus may already be on main after hash navigation
+ await page.locator('.skip').focus();await page.keyboard.press('Enter');
+ assert.equal(await page.evaluate(()=>document.activeElement.id),'content');
+ await page.locator('#hamb').focus();await page.keyboard.press('Enter');
+ assert.equal(await page.locator('#hamb').getAttribute('aria-expanded'),'true');
+ assert.equal(await page.evaluate(()=>document.activeElement.closest('nav')?.id),'main-nav');
+ await page.keyboard.press('Escape');
+ assert.equal(await page.locator('#hamb').getAttribute('aria-expanded'),'false');
+ assert.equal(await page.evaluate(()=>document.activeElement.id),'hamb');
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await route('aventura','#field');
+ await page.locator('.location-list [data-place="lina"]').click();
+ await page.locator('#modal[open]').waitFor();
+ await page.keyboard.press('Escape');
+ assert.equal(await page.locator('#modal[open]').count(),0);
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await route('progreso','#offline-prepare');
+ assert.equal(await page.evaluate(async()=>!!(await navigator.serviceWorker.getRegistration())),false,'No automatic offline installation');
+ await page.locator('#offline-prepare').click();
+ await page.locator('#offline-status').filter({hasText:'Paquete offline preparado:'}).waitFor({timeout:90000});
+ await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ const beforeOffline=await stored();
+ await context.setOffline(true);
+ await page.reload();await page.locator('#offline-status').filter({hasText:'Paquete offline preparado:'}).waitFor();
+ await route('banco/skills-register/reading','#batch-form');
+ await page.locator('#batch-form input[type=radio][value="Nia\'s"]').evaluate(el=>el.click());
+ await page.locator('#batch-form button[type=submit]').click();
+ await page.locator('#batch-feedback .good').waitFor();
+ assert.equal((await stored()).learning.curriculumBank.tasks['skills-register-r1'].last,true);
+ await route('expansion/eo-pre-a1-u01-l02/practica','#batch-form');
+ const offlineMedia=await page.evaluate(async()=>{
+  const base='curriculum/expansion/batch-01/audio/';
+  const r=await fetch(base+'alphabet/a-normal.mp3',{headers:{Range:'bytes=0-31'}});
+  return {status:r.status,length:(await r.arrayBuffer()).byteLength,range:r.headers.get('Content-Range')};
+ });
+ assert.equal(offlineMedia.status,206);assert.equal(offlineMedia.length,32);assert.match(offlineMedia.range,/^bytes 0-31\//);
+ await route('aventura','#field');
+ assert.equal((await stored()).name,beforeOffline.name);
+ await route('progreso','#offline-prepare');
+ const downloadPromise=page.waitForEvent('download');await page.locator('#export').click();const downloaded=await downloadPromise;
+ assert.equal(downloaded.suggestedFilename(),'english-odyssey-partida.json');
+ await context.setOffline(false);
+ console.log('PASS mobile keyboard menu, reduced motion travel, opt-in offline reload, curriculum, audio range, game and local save/export');
  await context.close();
  // Existing disposable browser regression fixture; same app, isolated save keys.
  const legacy=await browser.newPage({viewport:{width:1440,height:960}});

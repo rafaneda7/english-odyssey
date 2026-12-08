@@ -227,7 +227,7 @@ export const checkpointRaw=[
         "grammar",
         "She ___ her wallet on the train yesterday. (leave)",
         "left",
-        "has left tomorrow",
+        "has left",
         "leaved",
         "Leave → left."
       ],
@@ -438,9 +438,9 @@ export const checkpointRaw=[
         "grammar",
         "The figures look promising; ___, the sample is too narrow to generalise.",
         "however",
-        "therefore of",
-        "because it",
-        "However introduce contraste."
+        "therefore",
+        "in addition",
+        "However contrapone resultados prometedores y muestra insuficiente; therefore indica consecuencia e in addition agrega información."
       ]
     ],
     "writing": [
@@ -470,17 +470,17 @@ export const checkpointRaw=[
         "A pilot mentoring programme recorded higher course completion among participants than non-participants. Participation was voluntary, and mentors were initially assigned to learners who requested assistance. The report does not compare the groups' initial motivation or previous completion rates. Its authors recommend expansion, claiming that the programme caused the improvement. A reviewer argues that the association is promising but cannot isolate the programme's effect from differences between the groups.",
         "What is the reviewer's main objection?",
         "The comparison does not isolate a causal effect",
-        "The programme cannot have benefited anyone",
-        "The completion rate was never measured",
+        "The comparison shows that mentoring has no positive effect",
+        "The report already accounts for differences in initial motivation",
         "La selección voluntaria puede introducir diferencias."
       ],
       [
         "A city trialled longer library opening hours. Visitors reported greater convenience, and evening attendance increased. Staffing costs also rose, but the report does not provide costs per additional visitor or evidence about users who would otherwise be unable to visit. The committee wants to decide whether to retain the service.",
         "Which information would most improve the evaluation?",
         "Incremental costs and access benefits for users",
-        "The colour of the library furniture",
-        "A guarantee that attendance always increases",
-        "Se necesitan costes adicionales y beneficios de acceso."
+        "The total number of registered library members, without information on evening use",
+        "The average staffing costs across all branches, without measuring access benefits",
+        "La decisión exige relacionar el coste adicional de ampliar el horario con las mejoras de acceso; los indicadores generales no resuelven esa comparación."
       ]
     ],
     "listening": [
@@ -488,16 +488,16 @@ export const checkpointRaw=[
         "I accept that the initial results are consistent with a positive effect. Nevertheless, the comparison group was recruited differently and we cannot rule out selection bias. A larger sample would improve precision, but it would not automatically remove systematic differences between groups.",
         "¿Qué distinción establece?",
         "Sample size may improve precision without eliminating bias",
-        "Larger samples always prove causation",
-        "Selection bias disappears whenever results are positive",
+        "A larger sample would make the two groups directly comparable",
+        "Different recruitment methods mainly affect the precision of the estimate",
         "Distingue precisión y sesgo."
       ],
       [
         "The revised proposal is more practical than the original, in that it specifies who will monitor compliance. My remaining reservation concerns the appeal process. Unless participants can challenge inaccurate decisions, I would be reluctant to recommend a permanent rollout.",
         "¿Cuál es la reserva principal?",
         "The ability to challenge inaccurate decisions",
-        "The absence of any monitoring",
-        "The original proposal's font",
+        "Whether staff can monitor compliance under the revised proposal",
+        "Whether the permanent rollout would reduce the amount of monitoring",
         "Appeal process es el mecanismo de recurso."
       ]
     ],
@@ -514,8 +514,8 @@ export const checkpointRaw=[
         "grammar",
         "The findings ___ indicate a benefit, but further comparison is required.",
         "appear to",
-        "prove to must",
-        "are appearing it",
+        "are appeared to",
+        "appear indicating",
         "Appear to matiza la inferencia."
       ],
       [
@@ -523,16 +523,16 @@ export const checkpointRaw=[
         "___ the potential advantages, the decision should remain provisional.",
         "Despite",
         "Although",
-        "Whereas of",
+        "In spite",
         "Despite + grupo nominal."
       ],
       [
         "vocabulary",
         "To substantiate a claim means…",
         "to provide evidence supporting it",
-        "to repeat it more confidently",
-        "to reject all opposing views",
-        "Substantiate = fundamentar."
+        "to qualify a claim by limiting its scope",
+        "to formulate a claim that could be tested later",
+        "Substantiate = aportar pruebas que respaldan una afirmación; qualify introduce matices y formular una hipótesis no aporta pruebas por sí solo."
       ]
     ],
     "writing": [

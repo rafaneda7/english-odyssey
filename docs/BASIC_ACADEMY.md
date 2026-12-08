@@ -99,3 +99,7 @@ Restores all six earlier communicative units from fb37a4d without changing their
 ## Canonical curriculum inventory
 
 `npm run curriculum:inventory` derives totals from the actual runtime course sources and imported curriculum JSON. It checks global stable task IDs and retained source floors; it reports exact-content signatures separately from task records. The baseline at 5247f83 is 1,003 comparable task records (56 historic lessons + 114 Batch 01 + 117 tense courses + 137 grammar + 87 tense labs + 48 Everyday + 18 village quests + 426 Practice Library). No historical unit exam questions, vocabulary/irregular cards, alternate accepted answers, shuffled choices, review attempts or conjugator combinations are counted toward this comparable target. Exact-content detection is not a semantic similarity or human linguistic audit.
+
+## Extended comprehension modules
+
+12 units (two per instructional band) with 144 authored activities: 48 reading, 36 listening, 36 grammar/vocabulary and 24 open production rubrics. Separate reading and listening passages. B2 readings exceed 180 words; listening texts exceed 90 words. Existing runner and stable save namespace reused. TTS remains browser-dependent; no new MP3. Tests verify grading, inventory and real browser response flow, not actual listening quality. Existing units and IDs unchanged.

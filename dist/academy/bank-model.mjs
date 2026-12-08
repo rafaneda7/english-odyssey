@@ -1,6 +1,7 @@
 import {tenseUnitsRaw} from './bank-tense-data.mjs';
 import {skillUnitsRaw} from './bank-skills-data.mjs';
 import {lexicalPacks} from './bank-lexicon-data.mjs';
+import {extendedUnitsRaw} from './bank-extended-data.mjs';
 import {lexicalId,bankLexicon} from './bank-lexicon.mjs';
 export const levelsBank=['Pre-A1','A1','A2','B1','B1+','B2'];
 export const skillsBank=[['grammar','Gramática'],['vocabulary','Vocabulario'],['reading','Reading'],['listening','Listening'],['writing','Writing'],['speaking','Speaking']];
@@ -26,7 +27,15 @@ function lexicalUnit([key,level,title,goal,rows]){
  const id='lex-'+key,cards=bankLexicon.filter(w=>w.lessonId===id);
  return {id,level,title,goal,theory:['Estudia las expresiones dentro de frases completas, no como traducciones aisladas.','Recupera la expresión inglesa a partir de la frase y su significado; añade al repaso las que te cuesten.'],examples:cards.map(w=>[w.example,w.exampleEs]),topics:['vocabulary',...(level==='Pre-A1'?['foundations']:[])],tasks:rows.map(([en,es,cloze,b,c,exampleEs,why],i)=>choice(lexicalId(key,i)+'-practice','vocabulary','choice',['Completa según la traducción: '+cloze,en,b,c,why],{supportEs:exampleEs}))};
 }
-export const bankUnits=[...tenseUnitsRaw.map(tenseUnit),...skillUnitsRaw.map(skillUnit),...lexicalPacks.map(lexicalUnit)];
+function extendedUnit(u){
+ const id='extended-'+u.id;
+ return {id,level:u.level,title:u.title,goal:u.goal,theory:u.theory,examples:u.examples,topics:['reading','listening','writing','speaking','grammar','vocabulary','everyday',...(u.level==='Pre-A1'?['foundations']:[])],tasks:[
+ ...u.reading.map((q,i)=>choice(id+'-r'+(i+1),'reading','read',[u.title+' — '+q[0],...q.slice(1)],{passage:u.passage})),
+ ...u.listening.map((q,i)=>choice(id+'-l'+(i+1),'listening','listen',[u.title+' — '+q[0],...q.slice(1)],{audio:u.audio})),
+ ...u.language.map(([skill,...q],i)=>choice(id+'-g'+(i+1),skill,'choice',q)),
+ production(id+'-w1','writing',u.writing),production(id+'-s1','speaking',u.speaking)]};
+}
+export const bankUnits=[...tenseUnitsRaw.map(tenseUnit),...skillUnitsRaw.map(skillUnit),...lexicalPacks.map(lexicalUnit),...extendedUnitsRaw.map(extendedUnit)];
 export const bankTasks=bankUnits.flatMap(u=>u.tasks);
 export const byTopic=topic=>bankUnits.filter(u=>u.topics.includes(topic));
 export const bankSession=(id,skill='all')=>id+':'+skill;

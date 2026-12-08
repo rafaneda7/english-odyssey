@@ -42,6 +42,17 @@ try{
  assert.equal((await stored()).learning.tenseLabs['identifier:present-simple'].last,100);
  await page.reload();await page.locator('#tense-lab-start').waitFor();
  assert.match(await page.locator('main').innerText(),/Última: 100 %/);
+ await route('banco/extended-market-list/reading','#batch-form');
+ await page.locator('#batch-form label').filter({has:page.locator('input[value="Stall 3"]')}).click();
+ await page.locator('#batch-form button[type=submit]').click();
+ await page.locator('#batch-feedback .good').waitFor();
+ assert.equal((await stored()).learning.curriculumBank.tasks['extended-market-list-r1'].last,true);
+ await route('banco/extended-news-framing/listening','#batch-form');
+ assert.ok(!(await page.locator('main').innerText()).includes("I wouldn't describe the two articles"));
+ await page.locator('#batch-form label').filter({has:page.locator('input[value="Growth and unused capacity can coexist"]')}).click();
+ await page.locator('#batch-form button[type=submit]').click();
+ await page.locator('#batch-feedback .good').waitFor();
+ assert.equal((await stored()).learning.curriculumBank.tasks['extended-news-framing-l1'].last,true);
  await route('banco/deep-present-simple/grammar','#batch-form');
  await page.locator('#batch-form label').filter({has:page.locator('input[value="belongs"]')}).click();
  await page.locator('#batch-form button[type=submit]').click();

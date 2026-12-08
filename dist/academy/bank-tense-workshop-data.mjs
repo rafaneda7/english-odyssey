@@ -720,9 +720,9 @@ export const tenseWorkshopPacks=[
         "Will have + participio."
       ],
       [
-        "Inserta already en el hueco, sin cambiar el orden de las demás palabras: By the time the guests arrive, we will have ___ set the tables.",
-        "already",
-        "Already puede ir entre have y el participio; destaca que la preparación estará terminada antes de la llegada."
+        "Reescribe la frase completa añadiendo already entre have y el participio: By the time the guests arrive, we will have set the tables.",
+        "By the time the guests arrive, we will have already set the tables.",
+        "Already entre have y el participio destaca que la preparación estará terminada antes de la llegada."
       ],
       [
         "Transforma a negativa sin contracción: She will have finished by noon.",

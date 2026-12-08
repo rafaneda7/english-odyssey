@@ -159,3 +159,49 @@ assert.equal(gradeControlled(reported,'She asked whether were the gates open.'),
 assert.match(byTaskId('skills-register-p2').prompt,/país de origen/);
 assert.match(byTaskId('skills-home-routine-p2').prompt,/incluye una hora/);
 console.log('PASS audit 02 revised aspect, spelling transfer, reported speech and rubric instructions');
+
+/* Audit 03: representative CEFR coverage, non-blocking route and formative checkpoints. */
+import {cefrPath,stageEvidence,recommendStage} from '../dist/academy/cefr-path.mjs';
+assert.deepEqual(cefrPath.map(s=>s.level),levelsBank);
+const mappingIds=new Set(),coverage=[];
+for(const stage of cefrPath){
+ const expected=['reading','listening','writing','speaking','interaction','mediation'];
+ assert.deepEqual(stage.evidence.map(e=>e[0]),expected);
+ const units=bankUnits.filter(u=>u.level===stage.level);
+ for(const id of stage.modules)assert.ok(units.some(u=>u.id===id&&!u.assessment),id);
+ assert.equal(new Set(stage.modules).size,stage.modules.length);
+ const mapped=stageEvidence(stage,bankUnits);
+ for(const e of mapped){
+  assert.ok(!mappingIds.has(e.id),e.id);mappingIds.add(e.id);
+  assert.ok(stage.modules.includes(e.unitId),e.id);
+  const t=byTaskId(e.id);
+  assert.ok(e.scale&&e.description,e.id);
+  assert.equal(e.status,'new');
+  if(['interaction','mediation','writing','speaking'].includes(e.skill))assert.equal(e.manual,true,e.id);
+  if(e.skill==='mediation')assert.ok(t.passage,e.id+' missing source');
+  if(e.skill==='interaction')assert.ok(e.unitId.startsWith('dialogue-'),e.id);
+ }
+ assert.equal(recommendStage(stage,bankUnits).id,stage.modules[0]);
+ const completed=Object.fromEntries(units.flatMap(u=>u.tasks.map(t=>[t.id,{attempts:1,last:true}])));
+ assert.equal(recommendStage(stage,bankUnits,completed).id,'checkpoint-'+stage.level);
+ assert.equal(stageEvidence(stage,bankUnits,completed).find(e=>e.skill==='mediation').status,'self');
+ const weak=mapped[0];completed[weak.id].last=false;
+ assert.equal(recommendStage(stage,bankUnits,completed).id,weak.unitId);
+ const counts={};
+ for(const t of units.flatMap(u=>u.tasks))counts[t.skill]=(counts[t.skill]||0)+1;
+ coverage.push({level:stage.level,modules:units.length,total:units.reduce((n,u)=>n+u.tasks.length,0),skills:counts,manual:units.flatMap(u=>u.tasks).filter(t=>t.grading==='human_or_self_rubric').length});
+}
+assert.equal(mappingIds.size,36);
+assert.equal(coverage.reduce((n,r)=>n+r.total,0),bankTasks.length);
+for(const [id,fragment] of [['checkpoint-B1-s1','six-week trial'],['checkpoint-B2-w1','Mentoring review'],['checkpoint-B2-s1','At the board meeting']]){
+ const t=byTaskId(id);assert.ok(t.passage?.includes(fragment),id);
+ const unit=bankUnits.find(u=>u.tasks.includes(t));
+ assert.ok(!unit.tasks.filter(x=>x.skill==='reading').some(x=>x.passage===t.passage),id);
+}
+for(const [id,fragment] of [['culture-workshop-board-w1','Lina'],['culture-train-options-w1','compañero'],['culture-community-garden-w1','voluntario']]){
+ const t=byTaskId(id);assert.ok(t.prompt.includes(fragment)&&t.passage,id);
+}
+assert.ok(!byTaskId('checkpoint-B2-r2').options.some(x=>x.includes('furniture')));
+assert.ok(!byTaskId('checkpoint-B2-l2').options.some(x=>x.includes('font')));
+console.log('CEFR LIBRARY DISTRIBUTION '+JSON.stringify(coverage));
+console.log('PASS audit 03: 36 representative task mappings, stage recommendations, mediation and independent checkpoint production stimuli');

@@ -54,7 +54,13 @@ try{
  await page.locator('#batch-form button[type=submit]').click();
  await page.locator('#batch-feedback .good').waitFor();
  assert.equal((await stored()).learning.curriculumBank.tasks['extended-news-framing-l1'].last,true);
+ await route('banco/itinerario','.thematic-academy');
+ await page.getByRole('heading',{name:'Itinerario MCER recomendado',exact:true}).waitFor();
+ assert.equal(await page.getByRole('heading',{name:'Evidencias representativas',exact:true}).count(),6);
+ assert.equal(await page.getByRole('heading',{name:'Transferencia al mundo del juego',exact:true}).count(),6);
+ assert.equal(await page.locator('a[href="#banco/checkpoint-B2"]').count(),1);
  await route('banco/adaptativo','#adaptive-start');
+ assert.equal(await page.locator('#adaptive-level').inputValue(),'A2');
  await page.locator('#adaptive-level').selectOption('Pre-A1');
  await page.locator('#adaptive-skill').selectOption('reading');
  await page.locator('#adaptive-mode').selectOption('new');
@@ -69,6 +75,27 @@ try{
  await page.locator('#batch-form button[type=submit]').click();
  await page.locator('#batch-feedback .good').waitFor();
  assert.equal((await stored()).learning.curriculumBank.tasks['checkpoint-Pre-A1-r1'].last,true);
+ // Deliberately miss both reading items, then meet the other criteria.
+ // Historical global threshold remains, but the diagnostic must flag reading.
+ await route('banco/checkpoint-Pre-A1/all','#batch-form');
+ for(const answer of ['9','Box A','Twelve','On the chair','am','boxes','door','an']){
+  await page.locator('#batch-form input[type=radio]').filter({}).first().waitFor();
+  await page.locator('#batch-form input[type=radio]').evaluateAll((els,answer)=>{const el=els.find(x=>x.value===answer);if(!el)throw Error('Missing option '+answer);el.click();},answer);
+  await page.locator('#batch-form button[type=submit]').click();
+  await page.locator('#batch-next').click();
+ }
+ await page.locator('#manual-text').fill('First name: Sara. Surname: Bell. Country: Spain. Room: 5.');
+ await page.locator('#attempted').check();
+ await page.locator('#batch-form button[type=submit]').click();
+ for(const checkbox of await page.locator('#rubric-form input').all())await checkbox.check();
+ await page.locator('#rubric-form button').click();await page.locator('#batch-next').click();
+ await page.locator('#attempted').check();await page.locator('#batch-form button[type=submit]').click();
+ for(const checkbox of await page.locator('#rubric-form input').all())await checkbox.check();
+ await page.locator('#rubric-form button').click();await page.locator('#batch-next').click();
+ await page.getByText('Umbral global alcanzado',{exact:true}).waitFor();
+ await page.getByText('Reading: 0/2 · controladas · requiere refuerzo',{exact:true}).waitFor();
+ assert.equal((await stored()).learning.curriculumBank.sessions['checkpoint-Pre-A1:all'].lastPassed,true);
+ console.log('PASS checkpoint diagnostic exposes missing reception evidence despite global threshold');
  await route('banco/pronunciation-short-long-i/speaking','#speaking-recorder');
  await page.locator('#speaking-recorder summary').click();
  await page.locator('#record-start').click();
@@ -193,7 +220,7 @@ try{
  console.log('PASS actual Chromium: tense lab, reading, writing rubric, reload, legacy data and private text');
  for(const [width,height] of [[320,640],[390,844],[768,1024],[1280,800]]){
   await page.setViewportSize({width,height});
-  for(const [hash,selector] of [['academia/path','.thematic-academy'],['tiempo/past-simple','#tense-practice'],['tense-labs/machine/past-simple','#tense-lab-start'],['everyday/cafe','.thematic-academy'],['everyday/reading','.lab-grid'],['everyday/cafe/write-production','#everyday-text'],['expansion/vocabulario','#batch-search'],['irregulares','#verb-results'],['banco/level-B2','.lab-grid'],['banco/skills-name-badge','.thematic-academy'],['aventura','#field']]){
+  for(const [hash,selector] of [['academia/path','.thematic-academy'],['tiempo/past-simple','#tense-practice'],['tense-labs/machine/past-simple','#tense-lab-start'],['everyday/cafe','.thematic-academy'],['everyday/reading','.lab-grid'],['everyday/cafe/write-production','#everyday-text'],['expansion/vocabulario','#batch-search'],['irregulares','#verb-results'],['banco/level-B2','.lab-grid'],['banco/itinerario','.thematic-academy'],['banco/skills-name-badge','.thematic-academy'],['aventura','#field']]){
    await route(hash,selector);
    const fit=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
    assert.ok(fit.scroll<=fit.width+1,hash+' at '+width+'px: '+JSON.stringify(fit));

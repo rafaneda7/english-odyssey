@@ -192,6 +192,11 @@ function read() {
 export let state = read();
 export const exportSave = () => copy(payload(state));
 export const saveIssue = () => issue;
+export function showSaveIssue(){
+  if(typeof document==='undefined')return;
+  const box=document.querySelector('#save-alert'),label=document.querySelector('#save-alert-text');
+  if(box&&label){label.textContent=issue;box.hidden=!issue;}
+}
 
 export function backupCopies() {
   let copies = [];
@@ -203,6 +208,7 @@ export function backupCopies() {
 
 function warn(message) {
   issue = message;
+  showSaveIssue();
   if (lastToast !== message && typeof document !== 'undefined' && document.querySelector('#toast')) toast(message);
   lastToast = message;
   return false;
@@ -222,6 +228,7 @@ export function save() {
     if (next !== lastRaw) localStorage.setItem(KEY, next);
     lastRaw = next;
     issue = lastToast = '';
+    showSaveIssue();
     return true;
   } catch {
     return warn('No se ha podido guardar en este navegador. Puedes exportar tu partida desde Mi progreso.');
@@ -252,7 +259,13 @@ export function importSave(data, raw) {
   pending = null;
   blocked = false;
   issue = lastToast = '';
+  showSaveIssue();
 }
+
+// A storage event from another tab never replaces live progress automatically.
+if(typeof window!=='undefined')window.addEventListener('storage',e=>{
+  if(e.key===KEY&&e.newValue!==lastRaw)warn('La partida local cambió en otra pestaña. Exporta tu avance o recarga para abrir la copia más reciente.');
+});
 
 export function addReview(lesson, index) {
   const key = reviewKey(lesson, index);

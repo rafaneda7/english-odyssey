@@ -42,3 +42,12 @@ The branch contains 116 files in dist/curriculum/expansion/batch-01: 6 modular l
 
 ### Biblioteca de verbos irregulares
 107 fichas con base, pasado, participio, significado, IPA británico de la base, ejemplos bilingües y audio del navegador. Búsqueda, filtro por patrones y práctica escrita con repetición espaciada en `learning.irregularVerbs`. No contiene MP3 nuevos ni IPA completo de todas las formas. Pruebas unitarias añadidas; pendiente ejecución integral en navegador.
+
+
+## Estado de entrega — revisión del 8 de diciembre de 2026
+
+- La rama contiene navegación temática, 12 introducciones a tiempos verbales, 14 unidades de gramática, 146 preguntas nuevas, 107 fichas de verbos y el lote 01 con 114 actividades/preguntas y 100 MP3. Las seis propuestas de misiones aún no son jugables.
+- Se comprobaron los módulos publicados de temas, tiempos, gramática y verbos mediante ejecución de sus pruebas lógicas en un entorno JavaScript V8 con adaptador de módulos y aserciones; pasaron. También pasó una simulación de persistencia, recarga y conservación de XP usando el código publicado de store.js con almacenamiento en memoria.
+- Se ejecutaron comprobaciones Node del adaptador del lote 01 en la copia de trabajo local, incluidos los hashes de los 100 MP3, y la validación original del ZIP. Los archivos importados se verificaron por hash Git.
+- Se añadieron tests reproducibles de Node y rutas de navegador. La ejecución integral de npm test y las pruebas reales de navegador no se han realizado contra un checkout de la rama: el entorno no puede resolver github.com para clonar. Tampoco se verificaron por audición humana todos los audios ni la calidad lingüística mediante un revisor independiente.
+- No se ha modificado main ni publicado una release. No se recomienda fusionar sin revisar las limitaciones. El objetivo de 2.400 ejercicios, los laboratorios avanzados, las nuevas misiones jugables, la expansión de las cuatro destrezas y la evaluación comunicativa exhaustiva siguen pendientes.

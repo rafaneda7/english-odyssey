@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+const old={version:1,name:'Prueba',locale:'gb',level:'A2',quest:3,pos:{x:.625,y:.3},completed:{'first-hello':100},review:{'first-hello@0':{due:0,box:1}},exam:{B1:90},learning:{challenges:{},foreign:{x:1}},duel:{turn:1,energy:1,hintUsed:false,wrong:[]},expeditions:{A1:{seen:['first'],complete:false}},unknown:{v:1}};
+const map=new Map([['englishOdyssey.save.v1',JSON.stringify(old)]]);
+Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,String(v))}});
+const store=await import('../dist/store.js');
+const xp=store.xp(),before=store.exportSave();
+Object.assign(store.state.learning,{tenseCourses:{'past-simple':{best:100,last:100,runs:1}},grammarTopics:{'to-be':{best:75,last:75,runs:1}},curriculumBatch01:{attempts:{example:{attempts:1,correct:1}}},irregularVerbs:{go:{box:1,due:123456}}});
+assert.equal(store.save(),true);
+const after=store.exportSave();
+for(const k of Object.keys(before))if(k!=='learning')assert.deepEqual(after[k],before[k],k);
+assert.deepEqual(after.learning.foreign,old.learning.foreign);
+assert.equal(store.xp(),xp);
+const reload=await import('../dist/store.js?academy-reload');
+assert.deepEqual(reload.exportSave(),after);
+assert.equal(reload.xp(),xp);
+console.log('PASS old save, new learning namespaces, XP and reload');

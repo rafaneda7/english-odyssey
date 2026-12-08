@@ -235,6 +235,14 @@ async function run() {
         check(get('.line-info b').textContent.trim() === '1 / 4', 'La prueba de ' + unit + ' no ofrece cuatro preguntas');
       }
     });
+    await test('Rutas de la academia temática y herramientas nuevas', async () => {
+      for (const [route, selector] of [
+        ['academia/path','.thematic-academy'], ['fundamentos','.lab-grid'], ['gramatica','.lab-grid'],
+        ['tiempos','.lab-grid'], ['tiempo/past-simple','#tense-practice'], ['pilares','#pillar-results'],
+        ['conjugador','#conj-output'], ['irregulares','#verb-results'], ['irregulares/repaso','#verb-answer'],
+        ['expansion/vocabulario','#batch-search'], ['expansion','.lesson-list']
+      ]) await navigate(route,selector);
+    });
     await test('Perfil nuevo, presentación ante Lina, primera recompensa y recarga', async () => {
       await navigate('aventura', '#field');
       await waitFor(() => query('#modal[open] #profile-form'), 'el perfil nuevo');

@@ -256,6 +256,24 @@ try{
  }
  assert.deepEqual(errors,[]);
  console.log('PASS no page errors or failed same-origin resources in smoke routes');
+ // Independent audit context: no cached assets or progress fixtures.
+ const audit=await browser.newContext({viewport:{width:320,height:640},reducedMotion:'reduce'});
+ const auditPage=await audit.newPage();
+ await auditPage.goto(base+'index.html#inicio');
+ await auditPage.locator('.hero').waitFor();
+ const initial=await auditPage.evaluate(()=>({navigation:performance.getEntriesByType('navigation').map(e=>({domContentLoadedMs:Math.round(e.domContentLoadedEventEnd),loadMs:Math.round(e.loadEventEnd)}))[0],resources:performance.getEntriesByType('resource').length,decodedBytes:performance.getEntriesByType('resource').reduce((n,e)=>n+e.decodedBodySize,0),audioRequests:performance.getEntriesByType('resource').filter(e=>e.name.endsWith('.mp3')).length}));
+ console.log('PERFORMANCE SAMPLE '+JSON.stringify(initial));
+ assert.equal(initial.audioRequests,0,'No eager MP3 downloads on home');
+ const axePath=fileURLToPath(new URL('../node_modules/axe-core/axe.min.js',import.meta.url));
+ const audits=[];
+ for(const [hash,selector] of [['inicio','.hero'],['academia/path','.thematic-academy'],['banco/itinerario','.thematic-academy'],['banco/skills-register/reading','#batch-form'],['banco/skills-name-badge/writing','#manual-text'],['progreso','#offline-prepare']]){
+  await auditPage.goto(base+'index.html#'+hash);await auditPage.locator(selector).first().waitFor();
+  if(!await auditPage.evaluate(()=>!!window.axe))await auditPage.addScriptTag({path:axePath});
+  const result=await auditPage.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});return {violations:r.violations.map(v=>({id:v.id,impact:v.impact,count:v.nodes.length,examples:v.nodes.slice(0,3).map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:r.incomplete.map(v=>({id:v.id,count:v.nodes.length})),passes:r.passes.length};});
+  audits.push({hash,...result});
+ }
+ console.log('ACCESSIBILITY AUDIT '+JSON.stringify(audits));
+ await audit.close();
  await page.setViewportSize({width:320,height:640});
  await route('inicio','.hero');
  await page.keyboard.press('Tab'); // focus may already be on main after hash navigation

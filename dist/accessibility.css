@@ -42,3 +42,7 @@ input:not([type="radio"]):not([type="checkbox"]), select, textarea { min-width:0
 
 #save-alert { background:#fff3d4; color:#49300d; border-bottom:2px solid #986019; padding:.75rem max(14px,calc((100vw - 1200px)/2)); overflow-wrap:anywhere; }
 #save-alert a { display:inline-block; text-decoration:underline; font-weight:700; padding-block:.4rem; }
+
+.cefr-sequence { padding-inline-start:1.55rem; }
+.cefr-sequence li { margin-block:.15rem; }
+.cefr-sequence a { display:inline-flex; align-items:center; min-height:44px; max-width:100%; padding-block:.25rem; text-decoration:underline; text-underline-offset:.18em; overflow-wrap:anywhere; }

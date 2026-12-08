@@ -31,7 +31,7 @@ try{
  await route('tense-labs/identifier/present-simple','#tense-lab-start');
  const old=await stored();
  await page.locator('#tense-lab-start').click();
- await page.locator('#answer input[value="Present Simple"]').check();
+ await page.locator('#answer label').filter({has:page.locator('input[value="Present Simple"]')}).click();
  await page.locator('#answer button[type=submit]').click();
  await page.locator('#feedback .good').waitFor();
  await page.locator('#advance').click();await page.locator('.results').waitFor();

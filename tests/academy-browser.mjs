@@ -42,6 +42,24 @@ try{
  assert.equal((await stored()).learning.tenseLabs['identifier:present-simple'].last,100);
  await page.reload();await page.locator('#tense-lab-start').waitFor();
  assert.match(await page.locator('main').innerText(),/Última: 100 %/);
+ await route('banco/deep-present-simple/grammar','#batch-form');
+ await page.locator('#batch-form label').filter({has:page.locator('input[value="belongs"]')}).click();
+ await page.locator('#batch-form button[type=submit]').click();
+ await page.locator('#batch-feedback .good').waitFor();
+ assert.equal((await stored()).learning.curriculumBank.tasks['deep-present-simple-g1'].last,true);
+ await route('banco/skills-name-badge/writing','#manual-text');
+ await page.locator('#manual-text').fill('First name: Leo. Surname: Brown. Room: 4.');
+ await page.locator('#attempted').check();
+ await page.locator('#batch-form button[type=submit]').click();
+ for(const checkbox of await page.locator('#rubric-form input').all())await checkbox.check();
+ await page.locator('#rubric-form button').click();
+ await page.locator('#batch-feedback .good').waitFor();
+ await page.locator('#batch-next').click();
+ assert.equal((await stored()).learning.curriculumBank.sessions['skills-name-badge:writing'].manualMet,1);
+ assert.ok(!JSON.stringify(await stored()).includes('First name: Leo. Surname: Brown. Room: 4.'));
+ await page.reload();await page.locator('#manual-text').waitFor();
+ assert.equal((await stored()).learning.curriculumBank.tasks['skills-name-badge-p1'].mode,'self');
+ assert.equal((await stored()).quest,old.quest);
  await route('diccionario','#search');
  await page.waitForFunction(()=>document.querySelector('#vocab-loading')?.textContent.includes('disponible'));
  await page.locator('#search').fill('alfabeto');
@@ -91,7 +109,7 @@ try{
  console.log('PASS actual Chromium: tense lab, reading, writing rubric, reload, legacy data and private text');
  for(const [width,height] of [[320,640],[390,844],[768,1024],[1280,800]]){
   await page.setViewportSize({width,height});
-  for(const [hash,selector] of [['academia/path','.thematic-academy'],['tiempo/past-simple','#tense-practice'],['tense-labs/machine/past-simple','#tense-lab-start'],['everyday/cafe','.thematic-academy'],['everyday/reading','.lab-grid'],['everyday/cafe/write-production','#everyday-text'],['expansion/vocabulario','#batch-search'],['irregulares','#verb-results'],['aventura','#field']]){
+  for(const [hash,selector] of [['academia/path','.thematic-academy'],['tiempo/past-simple','#tense-practice'],['tense-labs/machine/past-simple','#tense-lab-start'],['everyday/cafe','.thematic-academy'],['everyday/reading','.lab-grid'],['everyday/cafe/write-production','#everyday-text'],['expansion/vocabulario','#batch-search'],['irregulares','#verb-results'],['banco/level-B2','.lab-grid'],['banco/skills-name-badge','.thematic-academy'],['aventura','#field']]){
    await route(hash,selector);
    const fit=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
    assert.ok(fit.scroll<=fit.width+1,hash+' at '+width+'px: '+JSON.stringify(fit));

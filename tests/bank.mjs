@@ -10,3 +10,9 @@ const first=bankTasks[0];assert.deepEqual(bankStats({[first.id]:{attempts:1,last
 console.log('PASS practice library: '+bankUnits.length+' modules, '+bankTasks.length+' unique tasks, all grading and rubric cases');
 
 const skillUnits=bankUnits.filter(u=>u.id.startsWith('skills-'));assert.equal(skillUnits.length,6);assert.deepEqual(skillUnits.map(u=>u.level),levelsBank);assert.equal(skillUnits.flatMap(u=>u.tasks).length,72);for(const u of skillUnits){assert.equal(u.tasks.length,12);assert.ok(['reading','listening','writing','speaking','vocabulary','grammar'].every(skill=>bankSelection(u,skill).length>0));}console.log('PASS six skill modules, all bands and 72 original tasks');
+
+const integrated=bankUnits.filter(u=>u.id.startsWith('skills-'));assert.equal(integrated.length,18);
+assert.equal(integrated.flatMap(u=>u.tasks).length,162);assert.equal(bankTasks.length,234);
+for(const level of levelsBank){const units=integrated.filter(u=>u.level===level);assert.equal(units.length,3);for(const skill of ['reading','listening','writing','speaking','grammar','vocabulary'])assert.ok(units.flatMap(u=>bankSelection(u,skill)).length>0,level+':'+skill);}
+for(const u of integrated){assert.equal(u.tasks.filter(t=>t.skill==='reading').length,2);assert.equal(u.tasks.filter(t=>t.skill==='listening').length,2);assert.equal(u.tasks.filter(t=>t.grading==='human_or_self_rubric').length,2);assert.ok(u.tasks.filter(t=>t.skill==='reading').every(t=>t.passage));}
+console.log('PASS 18 integrated units, 162 activities, all six bands and four communication skills');

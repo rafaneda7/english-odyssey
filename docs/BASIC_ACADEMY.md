@@ -80,3 +80,7 @@ All nine continuous/perfect/perfect-continuous course pages now have four furthe
 
 ## Practice Library — communicative skills
 Six new units spanning approximate Pre-A1 to B2 bands (including B1+ consolidation). Each offers three reading, three listening, three lexical/grammatical questions, one ordering task, and separate writing and speaking rubrics. Total: 72 original activities. Fictional texts are authored for this project; listening uses available browser TTS, not reviewed human recordings. No mandatory level gate. All sessions reuse existing rich-practice and persistent IDs.
+
+## Practice Library — integrated communication
+
+18 original modules, three per instructional band (Pre-A1, A1, A2, B1, B1+ consolidation, B2). Each has theory, bilingual models, a short reading, two separate listening passages, grammar/vocabulary practice, a token-order activity and two production tasks. 162 tasks (126 controlled, 36 rubric); alongside the 72 tense-deepening tasks, 234 library tasks. These are authored contexts, not combinatorial variants. Reading/listening transcripts are not disclosed before the response except in the reading passage. TTS depends on the available browser voice; no new audio files. Production self-rubrics do not certify communicative competence. Added regression, save roundtrip and real-browser checks; CI status must be verified for the commit.

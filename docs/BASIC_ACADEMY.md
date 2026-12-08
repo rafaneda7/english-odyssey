@@ -147,3 +147,7 @@ All guided speaking tasks in the rich runner now offer an opt-in MediaRecorder c
 ## Expanded thematic lexicon
 
 15 additional packs, 120 original context-based activities and cards: animals, personal belongings, position words, urban services, clothing, ingredients, sports, household repairs, landmarks, creative arts, nature, emotional nuance, collaboration idioms, literary analysis and media literacy. Previous cards and review IDs remain unchanged. The dictionary incorporates the additional records through its existing merge function. Cards are not separately counted toward the activity target.
+
+## Grammar application and integrative capstone
+
+15 modules and 120 additional tasks (60 controlled written forms, 60 contextual choices) covering foundational demonstratives, questions, time/place, possession, requests, verb patterns, adverbs, causatives, past modality, multi-word verb syntax, wishes, participle clauses and argument linking. One additional B2 capstone uses two fictional Citadel sources, a 180–230 word proposal and a three-criterion self-assessment rubric. The capstone is a library task, not a new JRPG boss or certified level exam. Final curriculum inventory target enforced at 2,400 distinct exact-content records; prior IDs preserved.

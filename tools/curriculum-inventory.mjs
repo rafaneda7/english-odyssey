@@ -36,5 +36,7 @@ const rows=groups.map(([source,tasks])=>({source,total:tasks.length,controlled:t
 const distinct=seen.size,goal=2400;
 const report={records:all.length,distinctExactContent:distinct,exactDuplicatePairs:duplicates,goal,remaining:Math.max(0,goal-distinct),controlled:rows.reduce((n,r)=>n+r.controlled,0),manual:rows.reduce((n,r)=>n+r.manual,0),sources:rows,libraryUnits:bankUnits.length,excluded:{legacyAssessmentQuestions:Object.values(assessments).flat().length,irregularVerbCards:irregularVerbs.length,newLexicalCards:bankLexicon.length,originalVocabularyCards:lessons.flatMap(l=>l.words).length,batchVocabularyCards:json('vocabulary.json').length}};
 console.log(JSON.stringify(report,null,2));
-assert.ok(all.length>=1003,'Comparable curriculum inventory fell below verified baseline');
+assert.ok(all.length>=2400,'Comparable curriculum inventory fell below the 2,400-task target');
+assert.ok(distinct>=2400,'Distinct exact-content signatures fell below target');
+assert.equal(duplicates.length,0,'Exact duplicate task signatures');
 console.log('PASS curriculum inventory: '+all.length+' task records, '+distinct+' exact-content signatures; '+duplicates.length+' exact duplicate pairs');

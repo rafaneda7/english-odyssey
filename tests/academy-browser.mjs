@@ -60,6 +60,14 @@ try{
  assert.match(await page.locator('#adaptive-count').innerText(),/Sesión: 12 actividades/);
  await page.locator('#adaptive-start').click();
  await page.locator('#batch-form').waitFor();
+ await route('banco/checkpoint-Pre-A1','.thematic-academy');
+ await page.getByText('Iniciar comprobación',{exact:true}).click();
+ await page.locator('#batch-form').waitFor();
+ assert.equal(await page.locator('#batch-form .hint').count(),0);
+ await page.locator('#batch-form label').filter({has:page.locator('input[value="6"]')}).click();
+ await page.locator('#batch-form button[type=submit]').click();
+ await page.locator('#batch-feedback .good').waitFor();
+ assert.equal((await stored()).learning.curriculumBank.tasks['checkpoint-Pre-A1-r1'].last,true);
  await route('banco/deep-present-simple/grammar','#batch-form');
  await page.locator('#batch-form label').filter({has:page.locator('input[value="belongs"]')}).click();
  await page.locator('#batch-form button[type=submit]').click();

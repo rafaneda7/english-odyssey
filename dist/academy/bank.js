@@ -1,7 +1,7 @@
 import {main,esc,crumb} from '../common.js';
 import {state} from '../store.js';
 import {audioButton} from '../sound.js';
-import {runCurriculumPractice,runCurriculumReview} from './expansion.js';
+import {runCurriculumPractice,runCurriculumReview,runCurriculumAssessment} from './expansion.js';
 import {bankLexicon} from './bank-lexicon.mjs';
 import {recoveryCandidates,recoveryPlan,evidenceSummary} from './bank-adaptive.mjs';
 import {bankUnits,bankTasks,levelsBank,skillsBank,byTopic,bankSession,bankSelection,bankStats} from './bank-model.mjs';
@@ -19,7 +19,12 @@ export function bankHome(id='',skill=''){
  if(!u){
   const topic=id.startsWith('topic-')?id.slice(6):null,band=id.startsWith('level-')?id.slice(6):null;
   const items=topic?byTopic(topic):band?bankUnits.filter(u=>u.level===band):bankUnits;
-  wrap('Biblioteca de práctica',p('Aprende por objetivos','<p>'+bankUnits.length+' módulos y '+bankTasks.length+' actividades de esta ampliación. Las etiquetas MCER son orientativas; B1+ es consolidación. Puedes elegir cualquier contenido sin desbloqueos.</p><div class="actions">'+levelsBank.map(l=>a('banco/level-'+l,l)).join('')+a('banco','Todos')+a('banco/adaptativo','Práctica adaptativa')+a('diccionario','Diccionario')+a('banco/repaso','Repasar vocabulario nuevo')+'</div><div class="actions">'+skillsBank.map(([key,label])=>a('banco/topic-'+key,label)).join('')+'</div>')+p('Módulos',items.length?links(items):'<p>No hay módulos en esta selección.</p>'));return;
+  wrap('Biblioteca de práctica',p('Aprende por objetivos','<p>'+bankUnits.length+' módulos y '+bankTasks.length+' actividades de esta ampliación. Las etiquetas MCER son orientativas; B1+ es consolidación. Puedes elegir cualquier contenido sin desbloqueos.</p><div class="actions">'+levelsBank.map(l=>a('banco/level-'+l,l)).join('')+a('banco','Todos')+a('banco/adaptativo','Práctica adaptativa')+a('banco/topic-assessment','Comprobaciones')+a('diccionario','Diccionario')+a('banco/repaso','Repasar vocabulario nuevo')+'</div><div class="actions">'+skillsBank.map(([key,label])=>a('banco/topic-'+key,label)).join('')+'</div>')+p('Módulos',items.length?links(items):'<p>No hay módulos en esta selección.</p>'));return;
+ }
+ if(u.assessment){
+  const previous=result(id);
+  if(skill==='all'){runCurriculumAssessment(u.tasks,u.title,bankSession(id),'banco/'+id,u.policy);return;}
+  wrap(u.title,p('Comprobación orientativa','<p>'+esc(u.goal)+'</p><p>'+u.tasks.length+' tareas: ocho respuestas controladas y dos producciones autoevaluadas. Referencia: al menos seis de ocho respuestas y los criterios declarados de ambas producciones. Sin pistas, con feedback después de cada pregunta. No es un examen oficial ni certificación.</p><p>'+esc(status(id))+'</p>'+(previous?'<p>Última comprobación: '+(previous.lastPassed?'criterios alcanzados':'criterios pendientes')+' · Alguna vez alcanzados: '+(previous.passed?'sí':'no')+'</p>':'')+a('banco/'+id+'/all','Iniciar comprobación')+a('banco/topic-assessment','Todas las comprobaciones')));return;
  }
  if(skill==='all'||skillsBank.some(([key])=>key===skill)){
   const ts=bankSelection(u,skill);

@@ -111,3 +111,7 @@ Restores all six earlier communicative units from fb37a4d without changing their
 ## Adaptive recovery
 
 The Practice Library now recommends up to twelve existing activities per session. Filters by band, skill and retry/review/unseen. Failed tasks are prioritised, correct items become eligible for review after 3–14 days based on recorded correct attempts; recent correct results are excluded. This is a transparent heuristic, not a validated mastery model. Evidence separates controlled results from self-rated production. The existing stable task record namespace is reused; no activity count increases from adaptive repetitions. Corrected two malformed cloze stems and a relative-clause instruction while retaining IDs. Added unit and Chromium flow checks.
+
+## Transfer checkpoints
+
+Six formative checkpoints (one per instructional band) with 60 separate original tasks: 48 controlled items and 12 open-production rubrics. Independent reading/listening stimuli avoid transcript carryover between questions; no hints, immediate feedback. Reference criterion 6/8 controlled and both self-rated productions meeting their declared criteria. Results in the existing curriculumBank sessions namespace, no legacy save migration, no certified CEFR claim. Checkpoint items are excluded from adaptive practice recommendations, preserving their distinct role. The historical assessments remain available.

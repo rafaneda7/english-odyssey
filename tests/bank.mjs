@@ -15,7 +15,7 @@ const firstBatch=["skills-register","skills-home-routine","skills-travel-change"
 const preserved=skillUnits.filter(u=>firstBatch.includes(u.id)),integrated=skillUnits.filter(u=>!firstBatch.includes(u.id));
 assert.equal(preserved.length,6);assert.deepEqual(preserved.map(u=>u.level),levelsBank);assert.equal(preserved.flatMap(u=>u.tasks).length,72);
 for(const u of preserved){assert.equal(u.tasks.length,12);assert.ok(['reading','listening','writing','speaking','vocabulary','grammar'].every(skill=>bankSelection(u,skill).length>0));}
-assert.equal(integrated.length,18);assert.equal(integrated.flatMap(u=>u.tasks).length,162);assert.equal(bankTasks.length,658);
+assert.equal(integrated.length,18);assert.equal(integrated.flatMap(u=>u.tasks).length,162);assert.equal(bankTasks.length,718);
 for(const level of levelsBank){const units=skillUnits.filter(u=>u.level===level);assert.equal(units.length,4);for(const skill of ['reading','listening','writing','speaking','grammar','vocabulary'])assert.ok(units.flatMap(u=>bankSelection(u,skill)).length>0,level+':'+skill);}
 for(const u of integrated){assert.equal(u.tasks.filter(t=>t.skill==='reading').length,2);assert.equal(u.tasks.filter(t=>t.skill==='listening').length,2);assert.equal(u.tasks.filter(t=>t.grading==='human_or_self_rubric').length,2);assert.ok(u.tasks.filter(t=>t.skill==='reading').every(t=>t.passage));}
 for(const [id,min,max] of [['skills-evidence-argument',90,130],['skills-public-debate',100,150],['skills-formal-resolution',110,160]]){const t=bankUnits.find(u=>u.id===id).tasks.find(t=>t.skill==='writing'&&t.grading==='human_or_self_rubric');const n=t.answers[0].trim().split(/\s+/).length;assert.ok(n>=min&&n<=max,id);}
@@ -51,3 +51,10 @@ assert.deepEqual(evidenceSummary(fixture,history,'A1').speaking,{total:1,attempt
 assert.ok(recoveryPlan(bankUnits,{},'all','all','new',12,now).length===12);
 assert.equal(new Set(recoveryPlan(bankUnits,{},'all','all','new',12,now).map(x=>x.task.id)).size,12);
 console.log('PASS adaptive recovery, deterministic priorities, filters, evidence separation and stable IDs');
+
+import {passAssessment} from '../dist/academy/expansion-model.mjs';
+const checkpoints=bankUnits.filter(u=>u.assessment);
+assert.equal(checkpoints.length,6);assert.deepEqual(checkpoints.map(u=>u.level),levelsBank);assert.equal(checkpoints.flatMap(u=>u.tasks).length,60);
+for(const u of checkpoints){assert.equal(u.tasks.filter(t=>t.grading!=='human_or_self_rubric').length,8);assert.equal(u.tasks.filter(t=>t.grading==='human_or_self_rubric').length,2);assert.equal(new Set(bankSelection(u,'reading').map(t=>t.passage)).size,2);assert.equal(new Set(bankSelection(u,'listening').map(t=>t.audio)).size,2);assert.equal(passAssessment(u.policy,{autoTotal:8,autoCorrect:6,manualTotal:2,manualMet:2},2),true);assert.equal(passAssessment(u.policy,{autoTotal:8,autoCorrect:5,manualTotal:2,manualMet:2},2),false);assert.equal(passAssessment(u.policy,{autoTotal:8,autoCorrect:8,manualTotal:2,manualMet:1},2),false);}
+assert.equal(recoveryPlan(checkpoints,{},'all','all','new',12,now).length,0);
+console.log('PASS six transfer checkpoints, 60 distinct tasks, independent stimuli and grading policy');

@@ -3,6 +3,7 @@ import {skillUnitsRaw} from './bank-skills-data.mjs';
 import {lexicalPacks} from './bank-lexicon-data.mjs';
 import {extendedUnitsRaw} from './bank-extended-data.mjs';
 import {contrastPacks} from './bank-contrast-data.mjs';
+import {checkpointRaw} from './bank-checkpoint-data.mjs';
 import {lexicalId,bankLexicon} from './bank-lexicon.mjs';
 export const levelsBank=['Pre-A1','A1','A2','B1','B1+','B2'];
 export const skillsBank=[['grammar','Gramática'],['vocabulary','Vocabulario'],['reading','Reading'],['listening','Listening'],['writing','Writing'],['speaking','Speaking']];
@@ -40,7 +41,15 @@ function contrastUnit([key,level,title,goal,theory,a,b,rows]){
  const id='contrast-'+key;
  return {id,level,title,goal,theory:[theory,'Comprueba la función comunicativa de la estructura antes de elegir una forma. Explica por qué las alternativas no encajan en el contexto.'],examples:[a,b],topics:['grammar'],tasks:rows.map((q,i)=>choice(id+'-g'+(i+1),'grammar','choice',[title+' — '+q[0],...q.slice(1)]))};
 }
-export const bankUnits=[...tenseUnitsRaw.map(tenseUnit),...skillUnitsRaw.map(skillUnit),...lexicalPacks.map(lexicalUnit),...extendedUnitsRaw.map(extendedUnit),...contrastPacks.map(contrastUnit)];
+function checkpointUnit(c){
+ const id='checkpoint-'+c.level;
+ return {id,level:c.level,title:'Comprobación '+c.level,goal:c.goal,assessment:true,policy:{autoTotal:8,autoCorrectMin:6,manualRequired:true},theory:['Resuelve situaciones nuevas sin consultar las respuestas de las lecciones. Recibirás explicación inmediata y podrás repetir.','La comprobación orienta el repaso; no equivale a una certificación MCER. Los ocho ítems controlados y las dos producciones autoevaluadas se registran por separado.'],examples:[['Check your answers.','Revisa tus respuestas.'],['Explain your choice.','Explica tu elección.']],topics:['assessment'],tasks:[
+ ...c.reading.map(([passage,...q],i)=>choice(id+'-r'+(i+1),'reading','read',['Comprobación '+c.level+' — '+q[0],...q.slice(1)],{passage})),
+ ...c.listening.map(([audio,...q],i)=>choice(id+'-l'+(i+1),'listening','listen',['Comprobación '+c.level+' — '+q[0],...q.slice(1)],{audio})),
+ ...c.language.map(([skill,...q],i)=>choice(id+'-g'+(i+1),skill,'choice',['Comprobación '+c.level+' — '+q[0],...q.slice(1)])),
+ production(id+'-w1','writing',c.writing),production(id+'-s1','speaking',c.speaking)]};
+}
+export const bankUnits=[...tenseUnitsRaw.map(tenseUnit),...skillUnitsRaw.map(skillUnit),...lexicalPacks.map(lexicalUnit),...extendedUnitsRaw.map(extendedUnit),...contrastPacks.map(contrastUnit),...checkpointRaw.map(checkpointUnit)];
 export const bankTasks=bankUnits.flatMap(u=>u.tasks);
 export const byTopic=topic=>bankUnits.filter(u=>u.topics.includes(topic));
 export const bankSession=(id,skill='all')=>id+':'+skill;

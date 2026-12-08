@@ -73,6 +73,7 @@ function showLesson(l){
  if(alphabet){const select=document.querySelector('#alphabet-letter'),target=document.querySelector('#alphabet-player');const render=()=>{target.querySelectorAll('audio').forEach(el=>el.pause());target.innerHTML=l.alphabetAudio.filter(x=>x.letter===select.value).map(x=>audio(x.path,x.mode==='normal'?'Velocidad normal':'Velocidad lenta')).join('');};select.onchange=render;render();}
 }
 export function runCurriculumPractice(tasks,title,sessionId,back){return run(tasks,title,sessionId,back,null,null,'curriculumBank');}
+export function runCurriculumAssessment(tasks,title,sessionId,back,policy){return run(tasks,title,sessionId,back,policy,null,'curriculumBank');}
 function run(tasks,title,sessionId,back,policy=null,quest=null,scope=ns){
  const show=(title,html)=>wrap(title,html,scope===ns?'English Foundations · Lote 01':'English Curriculum · Practice Library');
  const getRecord=(area,id)=>rec(area,id,scope),setRecord=(area,id,value)=>write(area,id,value,scope);

@@ -2,7 +2,7 @@
 const DAY=86400000;
 function validAttempt(r){return r&&Number.isSafeInteger(r.attempts)&&r.attempts>0&&typeof r.last==='boolean';}
 export function recoveryCandidates(units,records={},level='all',skill='all',now=Date.now()){
- const candidates=units.filter(u=>level==='all'||u.level===level).flatMap(u=>u.tasks.filter(t=>skill==='all'||t.skill===skill).map(t=>({task:t,unit:u})));
+ const candidates=units.filter(u=>!u.assessment&&(level==='all'||u.level===level)).flatMap(u=>u.tasks.filter(t=>skill==='all'||t.skill===skill).map(t=>({task:t,unit:u})));
  return candidates.map(c=>{
   const r=records?.[c.task.id],attempted=validAttempt(r),at=Number.isFinite(r?.at)?Math.min(r.at,now):0;
   // Failed tasks due after a day; successful tasks after three days, increasing with correct attempts.

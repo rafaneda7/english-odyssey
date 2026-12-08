@@ -201,6 +201,46 @@ try{
  const keys=p=>p.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('english-odyssey-offline:')));
  const oldKeys=await keys(oldPage);assert.equal(oldKeys.length,1);assert.ok(oldKeys[0].endsWith(version));
  const saveBefore=await oldPage.evaluate(key=>localStorage.getItem(key),key);
+ // R1-QA-003: mutate an existing cache entry, not merely a network response.
+ const askWorker=(p,type)=>p.evaluate(type=>new Promise((resolve,reject)=>{
+  const channel=new MessageChannel(),timer=setTimeout(()=>reject(Error('R1 worker timeout')),60000);
+  channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data);};
+  navigator.serviceWorker.controller.postMessage({type},[channel.port2]);
+ }),type);
+ const poison=(p,k)=>p.evaluate(async k=>{
+  await (await caches.open(k)).put(new URL('index.html',location.href),new Response('R1 corrupted shell',{headers:{'Content-Type':'text/html'}}));
+ },k);
+ const getShell=p=>p.evaluate(async()=>{const r=await fetch('./index.html');return {status:r.status,text:await r.text()};});
+ await poison(oldPage,oldKeys[0]);
+ const invalid=await askWorker(oldPage,'EO_STATUS');
+ assert.equal(invalid.ready,false);assert.equal(invalid.count,assets.length-1);
+ await offline.setOffline(true);
+ assert.equal((await askWorker(oldPage,'EO_PREPARE')).ready,false);
+ assert.equal((await getShell(oldPage)).status,503);
+ assert.equal(await oldPage.evaluate(key=>localStorage.getItem(key),key),saveBefore);
+ await offline.setOffline(false);
+ corruptPath='index.html';
+ assert.equal((await askWorker(oldPage,'EO_PREPARE')).ready,false);
+ assert.equal((await getShell(oldPage)).status,503);
+ corruptPath='';
+ assert.equal((await askWorker(oldPage,'EO_PREPARE')).ready,true);
+ assert.deepEqual(await getShell(oldPage),{status:200,text:html});
+ // Mutation after a successful prepare must not be hidden by an in-memory validity flag.
+ await poison(oldPage,oldKeys[0]);
+ assert.deepEqual(await getShell(oldPage),{status:200,text:html});
+ assert.equal((await askWorker(oldPage,'EO_STATUS')).ready,true);
+ // Measure a bounded sequence of hot cache hits; report timings, not a physical-device claim.
+ await offline.setOffline(true);
+ const hot=await oldPage.evaluate(async()=>{
+  const start=performance.now();
+  for(let i=0;i<20;i++){const r=await fetch('./index.html');if(r.status!==200)throw Error('offline hot fetch failed');await r.arrayBuffer();}
+  return performance.now()-start;
+ });
+ assert.ok(hot<15000,'20 local cached shell reads exceeded generous 15 s regression bound');
+ console.log('R1 OFFLINE HOT CACHE '+JSON.stringify({requests:20,ms:Math.round(hot)}));
+ await offline.setOffline(false);
+ assert.equal(await oldPage.evaluate(key=>localStorage.getItem(key),key),saveBefore);
+ console.log('PASS R1 existing-cache corruption status/prepare/fetch, offline failure, wrong-byte rejection, online repair and saved progress');
  revision=2;failedPath='art/book.webp';
  async function tryUpdate(p){
   return p.evaluate(async()=>{
@@ -228,6 +268,12 @@ try{
  await oldPage.locator('#offline-prepare').click();await oldPage.getByText('Actualización preparada.',{exact:false}).waitFor();
  const second=await offline.newPage();await second.goto(base+'index.html#inicio');
  assert.equal(await second.evaluate(async()=> (await(await fetch('./index.html')).text()).includes('QA version two')),false,'Old client must keep old release');
+ // A corrupted old resource likewise cannot be replaced by bytes of a waiting release.
+ await poison(oldPage,oldKeys[0]);
+ assert.equal((await askWorker(oldPage,'EO_STATUS')).ready,false);
+ assert.equal((await askWorker(oldPage,'EO_PREPARE')).ready,false);
+ assert.equal((await getShell(oldPage)).status,503);
+ assert.deepEqual(await keys(oldPage),during);
  // Missing old resource cannot be silently replaced by newer bytes.
  await oldPage.evaluate(async k=>{await (await caches.open(k)).delete(new URL('index.html',location.href));},oldKeys[0]);
  assert.equal(await oldPage.evaluate(async()=> (await fetch('./index.html')).status),503);

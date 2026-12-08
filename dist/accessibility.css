@@ -16,3 +16,26 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; }
 }
+
+/* Accessible controls and content reflow; preserve native check/radio semantics. */
+.profile, .hamb, .close, .text-btn { min-height: 44px; }
+.answers label, #batch-form label:has(input[type="checkbox"]),
+#rubric-form label, #everyday-attempt label:has(input[type="checkbox"]),
+#everyday-score label { min-height: 44px; display:flex; align-items:center; gap:.65rem; }
+input[type="checkbox"], input[type="radio"] { flex:0 0 auto; width:20px; height:20px; margin:4px; accent-color:#216351; }
+input:not([type="radio"]):not([type="checkbox"]), select, textarea { min-width:0; max-width:100%; }
+:focus-visible { scroll-margin-block: 12px; }
+#mast .profile:focus-visible, #mast .hamb:focus-visible { outline-color:#efc67d; }
+#modal { max-height:calc(100dvh - 24px); overflow:auto; }
+#modal h2, #modal h3 { overflow-wrap:anywhere; }
+@media (max-width:690px) {
+  #mast.expanded nav { position:static; flex-basis:100%; box-shadow:none; padding:0 0 10px; }
+  #mast.expanded .header-inner { flex-wrap:wrap; }
+  #mast.expanded nav { order:4; }
+  #mast.expanded nav a { min-height:44px; }
+  input, select, textarea { font-size:16px; }
+  #modal { max-width:calc(100vw - 24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-iteration-count:1 !important; scroll-behavior:auto !important; transition:none !important; }
+}

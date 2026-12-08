@@ -1255,13 +1255,14 @@ export const dialoguePacks=[
     ],
     [
       [
-        "Presenta oralmente un aumento de registros, distingue asistencia y propone una comprobación.",
+        "A partir de las cifras de la nota, presenta oralmente el cambio en registros, distingue la asistencia real y propone una comprobación.",
         "Registrations increased from 80 to 120, but we don't know actual attendance. We should compare events at similar times and record who attends.",
         [
           "Cifras correctas.",
           "Limitación.",
           "Comprobación."
-        ]
+        ],
+        "Briefing note: First event: 80 registrations. Second event: 120 registrations. Actual attendance was not recorded. The events were held at different times."
       ],
       [
         "Responde a un responsable que pide una conclusión definitiva antes de completar la revisión.",

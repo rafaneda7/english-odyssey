@@ -40,3 +40,60 @@ assert.ok(all.length>=2400,'Comparable curriculum inventory fell below the 2,400
 assert.ok(distinct>=2400,'Distinct exact-content signatures fell below target');
 assert.equal(duplicates.length,0,'Exact duplicate task signatures');
 console.log('PASS curriculum inventory: '+all.length+' task records, '+distinct+' exact-content signatures; '+duplicates.length+' exact duplicate pairs');
+
+/* Reproducible candidate screening, not an automatic deletion or semantic verdict.
+ * Compare full inventory. Shared readings with distinct questions are legitimate.
+ * --audit prints all candidates (default: summary and first 20).
+ */
+const fold=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[‘’]/g,"'").replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const stem=t=>fold(String(t.prompt??'').replace(/^[^—]{1,100}\s+—\s+/,''));
+const set=s=>new Set(s.split(' ').filter(Boolean));
+const overlap=(a,b)=>{let n=0;for(const w of a)if(b.has(w))n++;return [n,n/(a.size+b.size-n||1)];};
+const answerKey=t=>JSON.stringify((Array.isArray(t.answers)?t.answers:[t.model]).filter(x=>x!=null).map(x=>typeof x==='string'?fold(x):JSON.stringify(x)).sort());
+const modality=t=>t.grading==='human_or_self_rubric'?'production':t.audio||t.audioFiles?'listening':t.passage?'reading':t.grading||t.kind||'other';
+function auditCandidates(tasks){
+ const prepared=tasks.map(t=>{const prompt=stem(t);return {t,prompt,tokens:set(prompt),answer:answerKey(t),audio:fold(t.audio),passage:fold(t.passage),support:fold(t.supportEs),mode:modality(t)};});
+ const candidates=[],collisions=[],wordRanges=[];
+ for(const a of prepared){
+  const t=a.t;
+  if(Array.isArray(t.options)&&t.options.every(x=>typeof x==='string')){
+   const keys=t.options.map(fold);
+   if(new Set(keys).size<keys.length)collisions.push({id:t.id,options:t.options});
+  }
+  if(t.grading==='human_or_self_rubric'){
+   const range=t.prompt.match(/(\d+)\s*[–-]\s*(\d+)\s*(?:palabras|words)/i);
+   const model=t.answers?.[0]??t.model;
+   if(range&&typeof model==='string'){
+    const n=model.trim().split(/\s+/).length;
+    if(n<+range[1]||n>+range[2])wordRanges.push({id:t.id,words:n,min:+range[1],max:+range[2]});
+   }
+  }
+ }
+ for(let i=0;i<prepared.length;i++)for(let j=i+1;j<prepared.length;j++){
+  const a=prepared[i],b=prepared[j];
+  if(a.mode!==b.mode||a.answer==='[]'||a.answer!==b.answer)continue;
+  const sameStimulus=a.audio===b.audio&&a.passage===b.passage&&a.support===b.support;
+  if(!sameStimulus)continue;
+  const [common,similarity]=overlap(a.tokens,b.tokens);
+  let reason;
+  if(a.prompt===b.prompt)reason='same normalized question, stimulus and answer';
+  else if(a.audio&&a.mode==='listening')reason='same audio and answer; review distinct listening purpose';
+  else if(common>=4&&similarity>=.60)reason='high token overlap with same stimulus and answer';
+  if(reason)candidates.push({a:a.t.id,b:b.t.id,sourceA:a.t.source,sourceB:b.t.source,similarity:+similarity.toFixed(3),reason});
+ }
+ candidates.sort((a,b)=>b.similarity-a.similarity||a.a.localeCompare(b.a)||a.b.localeCompare(b.b));
+ return {records:tasks.length,pairsConsidered:tasks.length*(tasks.length-1)/2,candidateCount:candidates.length,optionNormalizationCollisions:collisions,modelWordRangeIssues:wordRanges,candidates};
+}
+const fixture=[
+ {id:'a',source:'test',kind:'choice',prompt:'Unit A — What colour is the bag?',answers:['Red']},
+ {id:'b',source:'test',kind:'choice',prompt:'Unit B — What colour is the bag?',answers:['red']},
+ {id:'c',source:'test',kind:'choice',prompt:'What colour is the bag?',answers:['red'],passage:'Different context'},
+ {id:'d',source:'test',kind:'listen',prompt:'Which word?',answers:['red'],audio:'Red'},
+ {id:'e',source:'test',kind:'listen',prompt:'Identify the colour.',answers:['red'],audio:'Red'}
+];
+const testAudit=auditCandidates(fixture);
+assert.equal(testAudit.pairsConsidered,10);
+assert.deepEqual(testAudit.candidates.map(x=>[x.a,x.b]),[['a','b'],['d','e']]);
+const editorial=auditCandidates(all);
+console.log('CURRICULUM EDITORIAL AUDIT '+JSON.stringify({...editorial,candidates:process.argv.includes('--audit')?editorial.candidates:editorial.candidates.slice(0,20)}));
+console.log('PASS candidate screening: '+editorial.records+' records, '+editorial.pairsConsidered+' possible pairs, '+editorial.candidateCount+' candidates for human review (not confirmed duplicates)');

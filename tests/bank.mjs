@@ -205,3 +205,40 @@ assert.ok(!byTaskId('checkpoint-B2-r2').options.some(x=>x.includes('furniture'))
 assert.ok(!byTaskId('checkpoint-B2-l2').options.some(x=>x.includes('font')));
 console.log('CEFR LIBRARY DISTRIBUTION '+JSON.stringify(coverage));
 console.log('PASS audit 03: 36 representative task mappings, stage recommendations, mediation and independent checkpoint production stimuli');
+
+/* Audit 03 follow-up: traceability, simulated online exchanges and durable skill diagnosis. */
+import {checkpointDiagnostic} from '../dist/academy/cefr-path.mjs';
+import {evidenceRegister,coverageGaps,supplementaryEvidence} from '../dist/academy/cefr-coverage.mjs';
+const expandedEvidence=evidenceRegister(cefrPath,bankUnits);
+assert.equal(expandedEvidence.length,66);
+assert.equal(new Set(expandedEvidence.map(e=>e.id)).size,66);
+for(const stage of cefrPath)assert.equal(expandedEvidence.filter(e=>e.level===stage.level).length,11);
+assert.equal(supplementaryEvidence.length,30);
+assert.ok(coverageGaps.some(g=>g[1]==='Authentic interaction'));
+const onlineIds=['production-daily-messages-p4','production-travel-problems-p1','production-team-handover-p2','production-negotiation-brief-p3','production-formal-resolution-p3'];
+for(const id of onlineIds){
+ const t=byTaskId(id);
+ assert.ok(t.passage&&/simulad[oa]/.test(t.prompt),id);
+ assert.equal(t.grading,'human_or_self_rubric');
+ assert.equal(expandedEvidence.find(e=>e.id===id).mode,'guided');
+}
+assert.ok(byTaskId('dialogue-evidence-briefing-s1').passage.includes('120 registrations'));
+assert.equal(byTaskId('dialogue-evidence-briefing-l1').passage,undefined);
+const stage03=cefrPath[0],cp03=bankUnits.find(u=>u.id==='checkpoint-Pre-A1');
+const done03=Object.fromEntries(bankUnits.filter(u=>u.level===stage03.level).flatMap(u=>u.tasks.map(t=>[t.id,{attempts:1,last:true}])));
+const session03={autoTotal:8,autoCorrect:6,manualTotal:2,manualMet:2,lastPassed:true,passed:true,skillResults:{reading:{total:2,met:0,manual:false},listening:{total:2,met:2,manual:false},grammar:{total:3,met:3,manual:false},vocabulary:{total:1,met:1,manual:false},writing:{total:1,met:1,manual:true},speaking:{total:1,met:1,manual:true}}};
+assert.deepEqual(checkpointDiagnostic(session03,cp03),session03.skillResults);
+const old03={...session03};delete old03.skillResults;
+assert.equal(checkpointDiagnostic(old03,cp03),null);
+assert.equal(checkpointDiagnostic({...session03,autoCorrect:7},cp03),null);
+assert.equal(checkpointDiagnostic({...session03,skillResults:{...session03.skillResults,reading:{total:2,met:3,manual:false}}},cp03),null);
+const sessions03={'checkpoint-Pre-A1:all':session03};
+assert.deepEqual(recommendStage(stage03,bankUnits,done03,sessions03),{id:'skills-register',skill:'reading',reason:'checkpoint-review'});
+const extraTask=bankUnits.find(u=>u.id===stage03.modules[0]).tasks.find(t=>!stage03.evidence.some(e=>e[1]===t.id));
+done03[extraTask.id].last=false;
+assert.deepEqual(recommendStage(stage03,bankUnits,done03,sessions03),{id:stage03.modules[0],reason:'review'});
+done03[extraTask.id].last=true;
+const improved03={...session03,autoCorrect:8,skillResults:{...session03.skillResults,reading:{total:2,met:2,manual:false}}};
+assert.equal(recommendStage(stage03,bankUnits,done03,{'checkpoint-Pre-A1:all':improved03}).reason,'checkpoint-met');
+assert.equal(recommendStage(stage03,bankUnits,done03,{'checkpoint-Pre-A1:all':old03}).reason,'checkpoint');
+console.log('PASS audit 03 follow-up: 66 distinct evidence references, five online simulations, complete remediation and validated checkpoint history');

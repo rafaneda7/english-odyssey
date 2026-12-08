@@ -5,6 +5,7 @@ import {extendedUnitsRaw} from './bank-extended-data.mjs';
 import {contrastPacks} from './bank-contrast-data.mjs';
 import {checkpointRaw} from './bank-checkpoint-data.mjs';
 import {productionPacks} from './bank-production-data.mjs';
+import {dialoguePacks} from './bank-dialogue-data.mjs';
 import {lexicalId,bankLexicon} from './bank-lexicon.mjs';
 export const levelsBank=['Pre-A1','A1','A2','B1','B1+','B2'];
 export const skillsBank=[['grammar','Gramática'],['vocabulary','Vocabulario'],['reading','Reading'],['listening','Listening'],['writing','Writing'],['speaking','Speaking']];
@@ -54,7 +55,11 @@ function productionUnit([key,level,title,goal,theory,a,b,rows]){
  const id='production-'+key;
  return {id,level,title,goal,theory:[theory,'Realiza primero tu intento. Usa el modelo como referencia, no como una respuesta única. Revisa los tres criterios y repite si detectas una dificultad.'],examples:[a,b],topics:['writing','speaking','production','everyday',...(level==='Pre-A1'?['foundations']:[])],tasks:rows.map(([skill,prompt,answer,criteria],i)=>production(id+'-p'+(i+1),skill,[title+' — '+prompt,answer,criteria]))};
 }
-export const bankUnits=[...tenseUnitsRaw.map(tenseUnit),...skillUnitsRaw.map(skillUnit),...lexicalPacks.map(lexicalUnit),...extendedUnitsRaw.map(extendedUnit),...contrastPacks.map(contrastUnit),...checkpointRaw.map(checkpointUnit),...productionPacks.map(productionUnit)];
+function dialogueUnit([key,level,title,goal,theory,a,b,turns,oral]){
+ const id='dialogue-'+key;
+ return {id,level,title,goal,theory:[theory,'Escucha el turno de tu interlocutor antes de seleccionar una respuesta. Los últimos turnos son simulaciones guiadas con autoevaluación, no conversaciones libres con IA.'],examples:[a,b],topics:['dialogue','everyday','listening','speaking',...(level==='Pre-A1'?['foundations']:[])],tasks:[...turns.map(([audio,prompt,answer,b,c,why],i)=>choice(id+'-l'+(i+1),'listening','listen',[title+' · Turno '+(i+1)+' — '+prompt,answer,b,c,why],{audio})),...oral.map((q,i)=>production(id+'-s'+(i+1),'speaking',[title+' — '+q[0],q[1],q[2]]))]};
+}
+export const bankUnits=[...tenseUnitsRaw.map(tenseUnit),...skillUnitsRaw.map(skillUnit),...lexicalPacks.map(lexicalUnit),...extendedUnitsRaw.map(extendedUnit),...contrastPacks.map(contrastUnit),...checkpointRaw.map(checkpointUnit),...productionPacks.map(productionUnit),...dialoguePacks.map(dialogueUnit)];
 export const bankTasks=bankUnits.flatMap(u=>u.tasks);
 export const byTopic=topic=>bankUnits.filter(u=>u.topics.includes(topic));
 export const bankSession=(id,skill='all')=>id+':'+skill;

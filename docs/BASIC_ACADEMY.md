@@ -123,3 +123,7 @@ Six formative checkpoints (one per instructional band) with 60 separate original
 ## Production labs
 
 12 dedicated writing/speaking modules (two per instructional band), 96 original open-production activities: 48 writing and 48 speaking. Each has a reference response and three context-specific criteria. Beginner tasks emphasise functional messages; intermediate tasks include practical problems, handovers, negotiation and cautious reporting; B2 tasks include extended argumentation and formal correspondence. Uses the existing rubric runner and stable progress namespace. These are guided role-play and self-assessment tasks, not live conversations with an AI or automatically scored speech.
+
+## Guided dialogues
+
+18 scenarios, three per band, 144 original tasks (108 independent listening/response decisions, 36 oral self-rubric tasks). From village gate, supplies and directions through service exchanges to negotiation, research discussion and formal dispute. The existing runner supplies the spoken interlocutor turn using browser TTS, hides its transcript until feedback, and saves stable task IDs. Learner selects a response or speaks aloud and self-assesses; these are scripted turn exercises, not a branching or live speech-recognition conversation. No new paid service. Added grading/inventory and browser response checks.

@@ -68,6 +68,11 @@ try{
  await page.locator('#batch-form button[type=submit]').click();
  await page.locator('#batch-feedback .good').waitFor();
  assert.equal((await stored()).learning.curriculumBank.tasks['checkpoint-Pre-A1-r1'].last,true);
+ await route('banco/dialogue-gate-check/listening','#batch-form');
+ await page.locator('#batch-form label').filter({has:page.locator('input[value="Good morning!"]')}).click();
+ await page.locator('#batch-form button[type=submit]').click();
+ await page.locator('#batch-feedback .good').waitFor();
+ assert.equal((await stored()).learning.curriculumBank.tasks['dialogue-gate-check-l1'].last,true);
  await route('banco/deep-present-simple/grammar','#batch-form');
  await page.locator('#batch-form label').filter({has:page.locator('input[value="belongs"]')}).click();
  await page.locator('#batch-form button[type=submit]').click();

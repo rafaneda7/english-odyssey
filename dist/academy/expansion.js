@@ -8,19 +8,19 @@ const ROOT='./curriculum/expansion/batch-01/';
 const ns='curriculumBatch01';
 const object=v=>v&&typeof v==='object'&&!Array.isArray(v);
 const asObject=v=>object(v)?v:{};
-const read=()=>asObject(state.learning?.[ns]);
-function write(area,id,value){
- state.learning??={};const old=state.learning[ns];
+const read=(scope=ns)=>asObject(state.learning?.[scope]);
+function write(area,id,value,scope=ns){
+ state.learning??={};const old=state.learning[scope];
  if(old!=null&&!object(old))throw Error('Registro curricular incompatible; restaura una copia anterior.');
  if(old?.[area]!=null&&!object(old[area]))throw Error('Registro curricular incompatible en '+area);
- state.learning[ns]={...old,[area]:{...asObject(old?.[area]),[id]:value}};
+ state.learning[scope]={...old,[area]:{...asObject(old?.[area]),[id]:value}};
  if(!save())throw Error('No se pudo persistir el resultado; exporta tu partida.');
 }
-const rec=(area,id)=>read()[area]?.[id];
+const rec=(area,id,scope=ns)=>read(scope)[area]?.[id];
 const a=(route,label)=>'<a class="btn outline" href="#'+esc(route)+'">'+esc(label)+'</a>';
 const p=(title,body)=>'<section class="panel"><h2>'+esc(title)+'</h2>'+body+'</section>';
 const ul=items=>'<ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
-const wrap=(title,html)=>{main().innerHTML='<div class="page-wrap thematic-academy">'+crumb(title,'Academia','academia')+'<div class="page-heading"><div class="eyebrow">English Foundations · Lote 01</div><h1>'+esc(title)+'</h1></div>'+html+'</div>';main().querySelector('.thematic-academy')?.addEventListener('play',e=>{if(e.target instanceof HTMLAudioElement)main().querySelectorAll('audio').forEach(el=>{if(el!==e.target)el.pause();});},true);};
+const wrap=(title,html,eyebrow='English Foundations · Lote 01')=>{main().innerHTML='<div class="page-wrap thematic-academy">'+crumb(title,'Academia','academia')+'<div class="page-heading"><div class="eyebrow">'+esc(eyebrow)+'</div><h1>'+esc(title)+'</h1></div>'+html+'</div>';main().querySelector('.thematic-academy')?.addEventListener('play',e=>{if(e.target instanceof HTMLAudioElement)main().querySelectorAll('audio').forEach(el=>{if(el!==e.target)el.pause();});},true);};
 const cache=new Map();
 async function json(path){
  if(!/^(?:catalog|vocabulary)\.json$|^levels\/pre-a1\/u0[1-3]\/(?:assessment|eo-pre-a1-u0[1-3]-l0[1-3])\.json$/.test(path))throw Error('Ruta curricular no válida');
@@ -72,30 +72,33 @@ function showLesson(l){
  wrap(l.title,p('Objetivos','<p>'+esc(l.goal)+'</p>'+ul(l.objectives)+'<p>Duración orientativa: '+esc(l.durationMinutes)+' min. Prerrequisitos sugeridos: '+esc(l.prerequisites.join(', '))+'</p>')+p('Teoría',theory)+alphabet+p('Ejemplos bilingües',bilingual(l.examples))+p('Vocabulario',words)+p('Practica','<p>'+l.tasks.length+' actividades de distintos tipos.</p>'+a('expansion/'+l.id+'/practica','Empezar práctica')+a('expansion/'+l.id+'/comprobar','Comprueba tu comprensión')+'<p>'+esc(status(l.assessment.id))+'</p>')+p('Aventura',quest)+a('expansion','Volver a las lecciones'));
  if(alphabet){const select=document.querySelector('#alphabet-letter'),target=document.querySelector('#alphabet-player');const render=()=>{target.querySelectorAll('audio').forEach(el=>el.pause());target.innerHTML=l.alphabetAudio.filter(x=>x.letter===select.value).map(x=>audio(x.path,x.mode==='normal'?'Velocidad normal':'Velocidad lenta')).join('');};select.onchange=render;render();}
 }
-function run(tasks,title,sessionId,back,policy=null,quest=null){
+export function runCurriculumPractice(tasks,title,sessionId,back){return run(tasks,title,sessionId,back,null,null,'curriculumBank');}
+function run(tasks,title,sessionId,back,policy=null,quest=null,scope=ns){
+ const show=(title,html)=>wrap(title,html,scope===ns?'English Foundations · Lote 01':'English Curriculum · Practice Library');
+ const getRecord=(area,id)=>rec(area,id,scope),setRecord=(area,id,value)=>write(area,id,value,scope);
  let index=0,done=false,totals={autoCorrect:0,autoTotal:0,manualMet:0,manualTotal:0};
- if(!tasks.length){wrap(title,'<p>No hay actividades.</p>'+a(back,'Volver'));return;}
+ if(!tasks.length){show(title,'<p>No hay actividades.</p>'+a(back,'Volver'));return;}
  const advance=()=>{index++;if(index===tasks.length)finish();else draw();};
  function finish(){
   if(done)return;done=true;pauseMedia();
   const passed=policy?passAssessment(policy,totals,tasks.filter(t=>t.grading==='human_or_self_rubric').length):false;
-  const previous=rec('sessions',sessionId);
+  const previous=getRecord('sessions',sessionId);
   let notice='',saved=false;
-  try{write('sessions',sessionId,{...totals,passed:passed||previous?.passed===true,lastPassed:passed,runs:Math.min(Number.MAX_SAFE_INTEGER,(Number.isSafeInteger(previous?.runs)&&previous.runs>=0?previous.runs:0)+1),at:Date.now()});saved=true;}catch(e){notice='<p role="alert">'+esc(e.message)+'</p>';}
-  wrap(title,p('Resultados','<p>Respuestas controladas: '+totals.autoCorrect+' / '+totals.autoTotal+'</p><p>Criterios de producción autoevaluados: '+totals.manualMet+' / '+totals.manualTotal+' tareas completas.</p>'+(policy?'<p><b>'+(passed?'Autoevaluación superada':'Necesitas reforzar algunos criterios')+'</b></p><p>El resultado manual es declarado por el estudiante, no una calificación fonética o semántica automática.</p>':'<p>Práctica finalizada; no equivale a dominio certificado.</p>')+(quest?'<p>'+esc(passed&&saved?'Insignia conseguida: '+quest.reward.label:'Puedes repetir el encargo. '+quest.failureRecovery)+'</p>'+a('aventura','Volver a la plaza'):'')+notice+a(back,'Volver')+'<button class="btn primary" id="batch-again">Repetir</button>'));
-  document.querySelector('#batch-again').onclick=()=>run(tasks,title,sessionId,back,policy,quest);
+  try{setRecord('sessions',sessionId,{...totals,passed:passed||previous?.passed===true,lastPassed:passed,runs:Math.min(Number.MAX_SAFE_INTEGER,(Number.isSafeInteger(previous?.runs)&&previous.runs>=0?previous.runs:0)+1),at:Date.now()});saved=true;}catch(e){notice='<p role="alert">'+esc(e.message)+'</p>';}
+  show(title,p('Resultados','<p>Respuestas controladas: '+totals.autoCorrect+' / '+totals.autoTotal+'</p><p>Criterios de producción autoevaluados: '+totals.manualMet+' / '+totals.manualTotal+' tareas completas.</p>'+(policy?'<p><b>'+(passed?'Autoevaluación superada':'Necesitas reforzar algunos criterios')+'</b></p><p>El resultado manual es declarado por el estudiante, no una calificación fonética o semántica automática.</p>':'<p>Práctica finalizada; no equivale a dominio certificado.</p>')+(quest?'<p>'+esc(passed&&saved?'Insignia conseguida: '+quest.reward.label:'Puedes repetir el encargo. '+quest.failureRecovery)+'</p>'+a('aventura','Volver a la plaza'):'')+notice+a(back,'Volver')+'<button class="btn primary" id="batch-again">Repetir</button>'));
+  document.querySelector('#batch-again').onclick=()=>run(tasks,title,sessionId,back,policy,quest,scope);
  }
  function draw(){
   pauseMedia();const t=tasks[index],manual=t.grading==='human_or_self_rubric';let chosen=[],input='';
   const opts=shuffledChoices(t.options??[]);
-  if(manual){input=(t.kind==='writing'?'<label for="manual-text">Tu texto (no se guarda)</label><textarea id="manual-text" required rows="5"></textarea>':'<p>Realiza la producción en voz alta. Puedes pedir a otra persona que te escuche o usar una grabadora externa.</p>')+'<label><input type="checkbox" id="attempted" required> He realizado mi intento antes de consultar el modelo.</label>';}
+  if(manual){input=(t.kind==='writing'?'<label for="manual-text">Tu texto (no se guarda)</label><textarea id="manual-text" required rows="5" maxlength="4000" lang="en"></textarea>':'<p>Realiza la producción en voz alta. Puedes pedir a otra persona que te escuche o usar una grabadora externa.</p>')+'<label><input type="checkbox" id="attempted" required> He realizado mi intento antes de consultar el modelo.</label>';}
   else if(opts.length){input='<div class="answers" role="radiogroup" aria-labelledby="batch-prompt">'+opts.map(x=>'<label><input name="answer" type="radio" value="'+esc(x)+'" required><span>'+esc(x)+'</span></label>').join('')+'</div>';}
   else if(t.grading==='all_pairs'){input=t.leftItems.map((left,i)=>'<label for="match-'+i+'">'+esc(left)+'</label><select id="match-'+i+'" required><option value="">Selecciona</option>'+t.rightOptions.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('')+'</select>').join('');}
   else if(t.grading==='token_sequence'){input='<p>Selecciona las fichas en el orden correcto.</p><div id="batch-tokens" class="actions">'+t.tokens.map((x,i)=>'<button type="button" class="btn outline" data-token="'+i+'">'+esc(x)+'</button>').join('')+'</div><p id="chosen" aria-live="polite"></p><button type="button" id="clear-tokens" class="text-btn">Reiniciar orden</button>';}
   else {input='<label for="batch-answer">Escribe en inglés</label><input id="batch-answer" required autocomplete="off" autocapitalize="off" spellcheck="false">';}
   const listening=t.kind==='listen'?'<div class="batch-audio">'+(t.audioFiles?audio(t.audioFiles.normal,'Velocidad normal')+audio(t.audioFiles.slow,'Velocidad lenta'):audioButton(t.audio)+audioButton(t.audio,true))+'</div>':'';
   const passage=t.passage?'<div class="panel" lang="en">'+esc(t.passage)+'</div>':'';
-  wrap(title,'<article class="panel exercise"><div class="line-info"><span>'+esc(t.kind)+'</span><b>'+(index+1)+' / '+tasks.length+'</b></div>'+bar(index,tasks.length)+'<h2 id="batch-prompt" tabindex="-1">'+esc(t.prompt)+'</h2>' +passage+(t.supportEs?'<p>'+esc(t.supportEs)+'</p>':'')+listening+'<form id="batch-form">'+input+(!policy?'<details class="hint"><summary>Ver pista</summary>'+esc(t.hint)+'</details>':'')+'<button class="btn primary" type="submit">'+(manual?'Revisar con rúbrica':'Comprobar respuesta')+'</button></form><div id="batch-feedback" aria-live="polite"></div></article>');
+  show(title,'<article class="panel exercise"><div class="line-info"><span>'+esc(t.kind)+'</span><b>'+(index+1)+' / '+tasks.length+'</b></div>'+bar(index,tasks.length)+'<h2 id="batch-prompt" tabindex="-1">'+esc(t.prompt)+'</h2>' +passage+(t.supportEs?'<p>'+esc(t.supportEs)+'</p>':'')+listening+'<form id="batch-form">'+input+(!policy?'<details class="hint"><summary>Ver pista</summary>'+esc(t.hint)+'</details>':'')+'<button class="btn primary" type="submit">'+(manual?'Revisar con rúbrica':'Comprobar respuesta')+'</button></form><div id="batch-feedback" aria-live="polite"></div></article>');
   document.querySelector('#batch-prompt').focus();const form=document.querySelector('#batch-form'),feedback=document.querySelector('#batch-feedback');
   if(t.grading==='token_sequence'){
    const redraw=()=>{document.querySelector('#chosen').textContent=chosen.map(i=>t.tokens[i]).join(' ');form.querySelectorAll('[data-token]').forEach(b=>b.disabled=chosen.includes(Number(b.dataset.token)));};
@@ -105,7 +108,7 @@ function run(tasks,title,sessionId,back,policy=null,quest=null){
   let answered=false;
   const record=(ok,manualMode)=>{
    if(manualMode){totals.manualTotal++;if(ok)totals.manualMet++;}else{totals.autoTotal++;if(ok)totals.autoCorrect++;}
-   let warning='';try{write('tasks',t.id,nextTaskRecord(rec('tasks',t.id),ok,manualMode));}catch(e){warning='<p role="alert">'+esc(e.message)+'</p>';}
+   let warning='';try{setRecord('tasks',t.id,nextTaskRecord(getRecord('tasks',t.id),ok,manualMode));}catch(e){warning='<p role="alert">'+esc(e.message)+'</p>';}
    return warning;
   };
   const showNext=html=>{feedback.innerHTML=html+'<button class="btn primary" id="batch-next">'+(index===tasks.length-1?'Ver resultado':'Continuar')+'</button>';const b=document.querySelector('#batch-next');b.focus();b.onclick=()=>{if(b.disabled)return;b.disabled=true;advance();};};
@@ -121,7 +124,7 @@ function run(tasks,title,sessionId,back,policy=null,quest=null){
    if(manual&&t.kind==='writing'&&!document.querySelector('#manual-text').value.trim()){toast('Escribe tu intento antes de revisar.');return;}
    answered=true;form.querySelectorAll('input,select,button,textarea').forEach(el=>el.disabled=true);
    if(manual){
-    feedback.innerHTML='<div class="feedback"><h3>Modelo de referencia</h3><p>'+esc(t.answers[0])+'</p>'+(quest&&t.kind==='speaking'?(t.answers[0]==='E / I'?audio('audio/alphabet/e-normal.mp3','E')+audio('audio/alphabet/i-normal.mp3','I'):audioButton(t.answers[0])):'')+'<p>'+esc(t.why)+'</p><p>'+esc(t.feedback)+'</p><p>Alternativas: '+esc(t.acceptedAlternatives.join(' · '))+'</p></div><form id="rubric-form"><h3>Autoevaluación</h3><p>Marca solo los criterios que realmente cumple tu intento. Esta rúbrica no comprueba el contenido automáticamente.</p>'+t.rubric.map((c,i)=>'<label><input type="checkbox" name="criterion" value="'+i+'"> '+esc(c.criterion)+' ('+c.points+')</label>').join('')+'<button class="btn primary" type="submit">Guardar autoevaluación</button></form>';
+    feedback.innerHTML='<div class="feedback"><h3>Modelo de referencia</h3><p>'+esc(t.answers[0])+'</p>'+(t.kind==='speaking'?(t.answers[0]==='E / I'?audio('audio/alphabet/e-normal.mp3','E')+audio('audio/alphabet/i-normal.mp3','I'):audioButton(t.answers[0])):'')+'<p>'+esc(t.why)+'</p><p>'+esc(t.feedback)+'</p><p>Alternativas: '+esc(t.acceptedAlternatives.join(' · '))+'</p></div><form id="rubric-form"><h3>Autoevaluación</h3><p>Marca solo los criterios que realmente cumple tu intento. Esta rúbrica no comprueba el contenido automáticamente.</p>'+t.rubric.map((c,i)=>'<label><input type="checkbox" name="criterion" value="'+i+'"> '+esc(c.criterion)+' ('+c.points+')</label>').join('')+'<button class="btn primary" type="submit">Guardar autoevaluación</button></form>';
     const rubric=document.querySelector('#rubric-form');rubric.querySelector('button').focus();let submitted=false;
     rubric.onsubmit=ev=>{ev.preventDefault();if(submitted)return;submitted=true;const r=scoreRubric(t,new FormData(rubric).getAll('criterion').map(Number));const warning=record(r.met,true);showNext('<div class="feedback '+(r.met?'good':'retry')+'"><strong>Autoevaluación: '+r.points+' / '+r.max+'</strong><p>'+esc(t.feedback)+'</p></div>'+warning);};return;
    }

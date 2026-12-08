@@ -73,3 +73,7 @@ Six original Batch 01 quest proposals are implemented as optional, three-step mi
 
 ## Masterclass: deeper aspect courses
 All nine continuous/perfect/perfect-continuous course pages now have four further teaching sections each and six additional authored controlled activities each. Together with the three deeper simple courses this covers all twelve structures. Existing practice IDs are preserved by appending only. 117 course activities (previous 63 + 54); the 87 separate lab activities are unchanged. Coverage is still introductory/intermediate rather than exhaustive, and independent pedagogical review remains pending.
+
+## Practice Library — tense deepening
+
+12 applied tense units, six distinct tasks each (72 items). Extended contrasts, bilingual examples, written controlled practice and separate speaking/writing self-rubric. The same rich activity runner is reused with a separate learning.curriculumBank namespace; original Batch 01 and quest records remain in their namespace. This increment is a pedagogical extension, not a certified level syllabus. The level tags are approximate.

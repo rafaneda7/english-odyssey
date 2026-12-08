@@ -1,0 +1,26 @@
+import {main,esc,crumb} from '../common.js';
+import {state} from '../store.js';
+import {audioButton} from '../sound.js';
+import {runCurriculumPractice} from './expansion.js';
+import {bankUnits,bankTasks,levelsBank,skillsBank,byTopic,bankSession,bankSelection,bankStats} from './bank-model.mjs';
+const a=(route,label)=>'<a class="btn outline" href="#'+esc(route)+'">'+esc(label)+'</a>';
+const p=(title,body)=>'<section class="panel"><h2>'+esc(title)+'</h2>'+body+'</section>';
+const records=()=>state.learning?.curriculumBank?.tasks||{};
+const result=(id,skill='all')=>state.learning?.curriculumBank?.sessions?.[bankSession(id,skill)];
+const status=(id,skill='all')=>{const r=result(id,skill);return r?'Última sesión: '+r.autoCorrect+'/'+r.autoTotal+' controladas; '+r.manualMet+'/'+r.manualTotal+' autoevaluadas.':'Sin sesión terminada';};
+const links=items=>'<div class="lab-grid">'+items.map(u=>'<a class="panel lab-tile" href="#banco/'+esc(u.id)+'"><b>'+esc(u.title)+'</b><small>'+esc(u.level)+' · '+u.tasks.length+' actividades</small><small>'+esc(u.goal)+'</small></a>').join('')+'</div>';
+const wrap=(title,body)=>{main().innerHTML='<div class="page-wrap thematic-academy">'+crumb(title,'Academia','academia')+'<div class="page-heading"><div class="eyebrow">English Curriculum · Practice Library</div><h1>'+esc(title)+'</h1></div>'+body+'</div>';};
+export function bankHome(id='',skill=''){
+ const u=bankUnits.find(u=>u.id===id);
+ if(!u){
+  const topic=id.startsWith('topic-')?id.slice(6):null,band=id.startsWith('level-')?id.slice(6):null;
+  const items=topic?byTopic(topic):band?bankUnits.filter(u=>u.level===band):bankUnits;
+  wrap('Biblioteca de práctica',p('Aprende por objetivos','<p>'+bankUnits.length+' módulos y '+bankTasks.length+' actividades de esta ampliación. Las etiquetas MCER son orientativas; B1+ es consolidación. Puedes elegir cualquier contenido sin desbloqueos.</p><div class="actions">'+levelsBank.map(l=>a('banco/level-'+l,l)).join('')+a('banco','Todos')+'</div><div class="actions">'+skillsBank.map(([key,label])=>a('banco/topic-'+key,label)).join('')+'</div>')+p('Módulos',items.length?links(items):'<p>No hay módulos en esta selección.</p>'));return;
+ }
+ if(skill==='all'||skillsBank.some(([key])=>key===skill)){
+  const ts=bankSelection(u,skill);
+  if(ts.length){runCurriculumPractice(ts,u.title,bankSession(id,skill),'banco/'+id);return;}
+ }
+ wrap(u.title,p('Objetivo · '+u.level,'<p>'+esc(u.goal)+'</p><p>'+esc(status(id))+'</p>'+u.theory.map(t=>'<p>'+esc(t)+'</p>').join(''))+p('Modelos bilingües',u.examples.map(([en,es])=>'<div class="example"><div><strong lang="en">'+esc(en)+'</strong><small>'+esc(es)+'</small></div>'+audioButton(en)+'</div>').join(''))+p('Practica','<p>Actividades controladas y producción con rúbricas. La escucha nueva usa síntesis del navegador; no se guarda el texto de producción libre. Las rúbricas no certifican dominio.</p>'+a('banco/'+id+'/all','Sesión completa · '+u.tasks.length)+skillsBank.filter(([k])=>bankSelection(u,k).length).map(([k,label])=>'<p>'+a('banco/'+id+'/'+k,label+' · '+bankSelection(u,k).length)+' '+esc(status(id,k))+'</p>').join('')+a('banco','Todos los módulos')));
+}
+export function bankProgress(){const x=bankStats(records());return p('Biblioteca de práctica','<p>'+x.attempted+' / '+x.total+' actividades distintas intentadas. Último intento correcto: '+x.controlledCorrect+' controladas; '+x.selfMet+' producciones autoevaluadas con criterios completos.</p>'+a('banco','Continuar practicando'));}

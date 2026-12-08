@@ -1,0 +1,31 @@
+import {tenseUnitsRaw} from './bank-tense-data.mjs';
+import {skillUnitsRaw} from './bank-skills-data.mjs';
+export const levelsBank=['Pre-A1','A1','A2','B1','B1+','B2'];
+export const skillsBank=[['grammar','Gramática'],['vocabulary','Vocabulario'],['reading','Reading'],['listening','Listening'],['writing','Writing'],['speaking','Speaking']];
+const base=(id,skill,kind,prompt,answers,why,extra={})=>({id,skill,kind,prompt,answers,why,feedback:why,hint:'Vuelve a los modelos de la unidad y localiza la pista relevante.',grading:'normalized_exact',options:[],...extra});
+const choice=(id,skill,kind,[prompt,answer,b,c,why],extra={})=>base(id,skill,kind,prompt,[answer],why,{grading:'exact_option',options:[answer,b,c],...extra});
+const production=(id,skill,[prompt,model,criteria])=>base(id,skill,skill==='writing'?'writing':'speaking',prompt,[model],'Compara el modelo con tu intento; no es la única respuesta válida.',{grading:'human_or_self_rubric',rubric:criteria.map(criterion=>({criterion,points:1})),passPoints:criteria.length,acceptedAlternatives:[]});
+function tenseUnit([tense,level,title,goal,theory,examples,choices,writes,open]){
+ const id='deep-'+tense,skill=open[0].includes('oralmente')||open[0].includes('voz alta')?'speaking':'writing';
+ return {id,level,title,goal,theory,examples,topics:['grammar',tense],tasks:[...choices.map((q,i)=>choice(id+'-g'+(i+1),'grammar','choice',q)),...writes.map(([prompt,answers,why],i)=>base(id+'-w'+(i+1),'grammar','write',prompt,answers,why)),production(id+'-p1',skill,open)]};
+}
+function skillUnit([key,level,title,goal,theory,examples,passage,reading,listening,language,order,writing,speaking]){
+ const id='skills-'+key;
+ const [prompt,tokens,why]=order;
+ const shuffled=[...tokens.slice(2),...tokens.slice(0,2)].reverse();
+ return {id,level,title,goal,theory,examples,topics:['everyday','vocabulary','reading','listening','writing','speaking','grammar',...(level==='Pre-A1'?['foundations']:[])],tasks:[
+ ...reading.map((q,i)=>choice(id+'-r'+(i+1),'reading','read',q,{passage})),
+ ...listening.map(([audio,...q],i)=>choice(id+'-l'+(i+1),'listening','listen',q,{audio})),
+ ...language.map(([skill,...q],i)=>choice(id+'-v'+(i+1),skill,'choice',q)),
+ base(id+'-o1','grammar','order',prompt,[tokens],why,{grading:'token_sequence',tokens:shuffled}),
+ production(id+'-p1','writing',writing),production(id+'-p2','speaking',speaking)]};
+}
+export const bankUnits=[...tenseUnitsRaw.map(tenseUnit),...skillUnitsRaw.map(skillUnit)];
+export const bankTasks=bankUnits.flatMap(u=>u.tasks);
+export const byTopic=topic=>bankUnits.filter(u=>u.topics.includes(topic));
+export const bankSession=(id,skill='all')=>id+':'+skill;
+export function bankSelection(unit,skill='all'){return skill==='all'?unit.tasks:unit.tasks.filter(t=>t.skill===skill);}
+export function bankStats(records={}){
+ const completed=bankTasks.filter(t=>Number.isSafeInteger(records?.[t.id]?.attempts)&&records[t.id].attempts>0);
+ return {total:bankTasks.length,attempted:completed.length,controlledCorrect:completed.filter(t=>t.grading!=='human_or_self_rubric'&&records[t.id].last===true).length,selfMet:completed.filter(t=>t.grading==='human_or_self_rubric'&&records[t.id].last===true).length};
+}

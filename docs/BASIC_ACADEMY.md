@@ -70,3 +70,6 @@ The primary dictionary derives one index from the 42 historical and 65 Batch 01 
 
 ## Village side quests
 Six original Batch 01 quest proposals are implemented as optional, three-step mission sessions accessible from the world board and the two NPC dialogs. Source JSON remains unchanged (design provenance). 18 new tasks, including two speaking self-rubrics. Existing expansion grading/session machinery is reused. Badges derive from passed session IDs; no new XP or main quest counter changes. Recorded M audio is reused; other new listening prompts use browser speech synthesis. Progress is saved on completion (not mid-session); retry starts the mission again. The original four quests remain unchanged. Actual browser acceptance must be confirmed from CI.
+
+## Masterclass: deeper aspect courses
+All nine continuous/perfect/perfect-continuous course pages now have four further teaching sections each and six additional authored controlled activities each. Together with the three deeper simple courses this covers all twelve structures. Existing practice IDs are preserved by appending only. 117 course activities (previous 63 + 54); the 87 separate lab activities are unchanged. Coverage is still introductory/intermediate rather than exhaustive, and independent pedagogical review remains pending.

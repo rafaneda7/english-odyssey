@@ -30,6 +30,8 @@ try{
   console.log('ROUTE',hash);await page.goto(base+'index.html#'+hash);try{await page.locator(selector).first().waitFor({state:'visible',timeout:12000});}catch(e){console.error('ROUTE DIAGNOSTIC',JSON.stringify({url:page.url(),errors,body:(await page.locator('body').innerText()).slice(0,2000)}));throw e;}
  }
  await route('pilares','#pillar-results');
+ await route('tiempo/future-perfect-continuous','#tense-practice');
+ await page.getByRole('heading',{name:'Duración acumulada hasta un futuro'}).waitFor();
  await route('tense-labs/identifier/present-simple','#tense-lab-start');
  const old=await stored();
  await page.locator('#tense-lab-start').click();

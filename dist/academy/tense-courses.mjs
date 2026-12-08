@@ -580,6 +580,48 @@ export const courses=[
         "writeing",
         "writting",
         "Se elimina la e muda."
+      ],
+      [
+        "Lina is at the inn for just this month. She ___ there temporarily.",
+        "is working",
+        "work",
+        "has work",
+        "Be + -ing expresa una situación temporal."
+      ],
+      [
+        "Look at the river! It ___ higher.",
+        "is getting",
+        "get",
+        "does getting",
+        "Get en continuo expresa un cambio en curso."
+      ],
+      [
+        "The appointment is arranged: We ___ the teacher at six tomorrow.",
+        "are meeting",
+        "meet yesterday",
+        "have meet",
+        "Present continuous es natural para un acuerdo futuro."
+      ],
+      [
+        "Elige la forma correcta de lie (tumbarse) + -ing.",
+        "lying",
+        "lieing",
+        "liying",
+        "Lie cambia ie por y antes de -ing."
+      ],
+      [
+        "She ___ about the problem right now.",
+        "is thinking",
+        "is think",
+        "does thinking",
+        "Think en sentido de actividad mental puede ser continuo."
+      ],
+      [
+        "Are the children reading? — No, ___.",
+        "they aren't",
+        "they don't",
+        "they doesn't",
+        "La respuesta corta repite be."
       ]
     ]
   },
@@ -654,6 +696,48 @@ export const courses=[
         "Did",
         "Was",
         "Invierte were con you."
+      ],
+      [
+        "At 6 p.m. yesterday, the baker ___ bread when the phone rang.",
+        "was making",
+        "is making",
+        "will be making",
+        "Was + -ing presenta la actividad en marcha en el pasado."
+      ],
+      [
+        "While I was packing, my friends ___ the tickets.",
+        "were checking",
+        "was checking",
+        "are checking",
+        "Friends es plural: were + -ing."
+      ],
+      [
+        "What ___ you doing when the lights went out?",
+        "were",
+        "did",
+        "have",
+        "Were + sujeto + -ing."
+      ],
+      [
+        "Elige el fondo de una historia: The streets were empty and the wind ___.",
+        "was blowing",
+        "will blow",
+        "is blow",
+        "Past continuous describe el fondo."
+      ],
+      [
+        "Completa el acontecimiento puntual: I was sleeping when the bell ___.",
+        "rang",
+        "was ring",
+        "rings tomorrow",
+        "Rang introduce el evento puntual en pasado."
+      ],
+      [
+        "Were you waiting outside? — Yes, ___.",
+        "I was",
+        "I did",
+        "I am",
+        "Repite el auxiliar was en la respuesta."
       ]
     ]
   },
@@ -728,6 +812,48 @@ export const courses=[
         "They aren't will sleeping.",
         "They won't sleeping.",
         "Won't be + -ing."
+      ],
+      [
+        "At 7 tomorrow, the team ___ on the new map.",
+        "will be working",
+        "will working",
+        "will have work",
+        "Will + be + -ing."
+      ],
+      [
+        "Pregunta por una previsión de uso: ___ you be using this desk at ten?",
+        "Will",
+        "Do",
+        "Have",
+        "Will encabeza la pregunta."
+      ],
+      [
+        "En ese momento no estará durmiendo: She ___.",
+        "won't be sleeping",
+        "won't sleeping",
+        "will not sleeps",
+        "Will not + be + -ing."
+      ],
+      [
+        "Elige una acción en marcha a una hora futura.",
+        "At noon I'll be having lunch.",
+        "Yesterday I had lunch.",
+        "I have had lunch already.",
+        "La referencia es una hora futura y se destaca el proceso."
+      ],
+      [
+        "En una predicción de estado: Tomorrow I ___ the answer.",
+        "will know",
+        "will be knowing",
+        "will knowing",
+        "Know como estado suele evitar el continuo."
+      ],
+      [
+        "Will they be travelling at eight? — Yes, ___.",
+        "they will",
+        "they be",
+        "they do",
+        "Respuesta corta con will."
       ]
     ]
   },
@@ -808,6 +934,48 @@ export const courses=[
         "have seen",
         "seen",
         "Yesterday exige aquí Past Simple."
+      ],
+      [
+        "Describe un resultado sin fecha pasada cerrada: The door is open; someone ___ it.",
+        "has unlocked",
+        "have unlock",
+        "will unlocked",
+        "Has + participio; resultado relevante ahora."
+      ],
+      [
+        "Have you ever ___ a horse?",
+        "ridden",
+        "rode",
+        "ride",
+        "El participio de ride es ridden."
+      ],
+      [
+        "She has not received the parcel ___. (todavía)",
+        "yet",
+        "ago",
+        "last Monday",
+        "Yet es habitual en negativas de perfecto."
+      ],
+      [
+        "I have known him ___ we were children.",
+        "since",
+        "for",
+        "during",
+        "Since introduce un momento o cláusula de inicio."
+      ],
+      [
+        "Pregunta de seguimiento sobre un viaje ya fechado: When ___ you arrive last Tuesday?",
+        "did",
+        "have",
+        "has",
+        "El periodo cerrado last Tuesday requiere aquí past simple."
+      ],
+      [
+        "Lina has ___ to the bank; she is not here right now.",
+        "gone",
+        "been",
+        "went",
+        "Gone to es coherente con que siga ausente."
       ]
     ]
   },
@@ -882,6 +1050,48 @@ export const courses=[
         "reading",
         "reads",
         "Hadn't + participio; read se escribe igual, cambia la pronunciación."
+      ],
+      [
+        "The guests were surprised: someone ___ the room before they arrived.",
+        "had decorated",
+        "has decorate",
+        "will have decorate",
+        "Had + participio expresa anterioridad a arrived."
+      ],
+      [
+        "I recognized him because we ___ met before.",
+        "had",
+        "have",
+        "will",
+        "Habíamos conocido antes del reconocimiento pasado."
+      ],
+      [
+        "Had Lina ___ the instructions before the test?",
+        "understood",
+        "understand",
+        "understanding",
+        "Se usa el participio understood."
+      ],
+      [
+        "En I'd finished the task before noon, 'd significa…",
+        "had",
+        "would",
+        "did",
+        "Finished es participio aquí; I'd = I had."
+      ],
+      [
+        "When the guard arrived, the thief had left. ¿Qué ocurrió antes?",
+        "The thief left.",
+        "The guard arrived.",
+        "Both happened at the same time.",
+        "Had left sitúa la salida antes de la llegada."
+      ],
+      [
+        "Had they seen the sign? — No, ___.",
+        "they hadn't",
+        "they didn't",
+        "they haven't",
+        "Se mantiene had en la respuesta corta."
       ]
     ]
   },
@@ -956,6 +1166,48 @@ export const courses=[
         "yesterday",
         "last week",
         "By Friday fija el límite futuro."
+      ],
+      [
+        "By the end of next month, they ___ the bridge.",
+        "will have repaired",
+        "will has repaired",
+        "will have repair",
+        "Will + have + participio."
+      ],
+      [
+        "Will she have ___ the report by five?",
+        "written",
+        "wrote",
+        "writing",
+        "Write → written como participio."
+      ],
+      [
+        "By the time you ___, I'll have cooked dinner.",
+        "arrive",
+        "will arrives",
+        "arrived yesterday",
+        "Presente simple en la cláusula temporal de futuro."
+      ],
+      [
+        "¿Qué expresa un plazo máximo?",
+        "by Thursday",
+        "for Thursday since",
+        "yesterday",
+        "By + fecha indica límite."
+      ],
+      [
+        "Expresa el resultado acumulado: By June, we ___ ten lessons.",
+        "will have completed",
+        "will be complete",
+        "will completing",
+        "La cantidad de lecciones completadas favorece el perfecto."
+      ],
+      [
+        "Will you have paid by tomorrow? — No, ___.",
+        "I won't",
+        "I haven't",
+        "I don't",
+        "Respuesta corta con will not."
       ]
     ]
   },
@@ -1030,6 +1282,48 @@ export const courses=[
         "since",
         "ago",
         "For expresa duración."
+      ],
+      [
+        "My clothes are wet because I ___ in the rain.",
+        "have been walking",
+        "have walking",
+        "am been walking",
+        "Actividad reciente con resultado visible."
+      ],
+      [
+        "How long ___ she been learning English?",
+        "has",
+        "is",
+        "does",
+        "Has + sujeto + been + -ing."
+      ],
+      [
+        "We have been practising ___ this morning. (desde)",
+        "since",
+        "for",
+        "ago",
+        "Since señala inicio."
+      ],
+      [
+        "Enfatiza un resultado cuantificado: I ___ four emails today.",
+        "have sent",
+        "have been send",
+        "am sent",
+        "Have sent destaca la cantidad completada."
+      ],
+      [
+        "Con un estado: She ___ the answer for hours.",
+        "has known",
+        "has been knowing",
+        "is knowing",
+        "Know normalmente no admite continuo en este sentido."
+      ],
+      [
+        "Have they been waiting long? — Yes, ___.",
+        "they have",
+        "they are",
+        "they do",
+        "Respuesta corta con have."
       ]
     ]
   },
@@ -1104,6 +1398,48 @@ export const courses=[
         "since",
         "ago",
         "For + duración."
+      ],
+      [
+        "His eyes were tired because he ___ all night.",
+        "had been reading",
+        "has been read",
+        "had reading",
+        "Proceso anterior a un estado pasado."
+      ],
+      [
+        "They had been ___ for two hours before the rain started.",
+        "walking",
+        "walked",
+        "walk",
+        "Been + forma -ing."
+      ],
+      [
+        "How long ___ you been waiting when the gate opened?",
+        "had",
+        "have",
+        "were",
+        "Had inicia la pregunta de perfecto continuo pasado."
+      ],
+      [
+        "Selecciona la duración anterior al pasado.",
+        "for half an hour before the meeting",
+        "tomorrow morning",
+        "every day next year",
+        "For + duración y referencia pasada."
+      ],
+      [
+        "Elige un estado previo: She ___ him for years before they met again.",
+        "had known",
+        "had been knowing",
+        "was know",
+        "Know de estado favorece el perfecto simple."
+      ],
+      [
+        "Had they been working all day? — No, ___.",
+        "they hadn't",
+        "they weren't",
+        "they didn't",
+        "Se responde con had not."
       ]
     ]
   },
@@ -1178,6 +1514,48 @@ export const courses=[
         "yesterday",
         "last year",
         "For + duración."
+      ],
+      [
+        "By September, she ___ for ten years.",
+        "will have been teaching",
+        "will has been teaching",
+        "will have teaching",
+        "Will + have + been + -ing."
+      ],
+      [
+        "How long will you have been ___ here by then?",
+        "living",
+        "lived",
+        "live",
+        "Been + -ing."
+      ],
+      [
+        "Completa la negativa: He ___ have been working here for a year by June.",
+        "won't",
+        "doesn't",
+        "hasn't",
+        "Won't + have been + -ing."
+      ],
+      [
+        "Elige la frase centrada en duración acumulada.",
+        "By noon I'll have been reading for three hours.",
+        "At noon I'll read one page.",
+        "Yesterday I read a book.",
+        "For three hours + punto futuro."
+      ],
+      [
+        "Para un estado: By July, I ___ her for ten years.",
+        "will have known",
+        "will have been knowing",
+        "will have knowing",
+        "Know es un estado en este contexto."
+      ],
+      [
+        "Will they have been studying for a year by June? — Yes, ___.",
+        "they will",
+        "they have",
+        "they are",
+        "Respuesta corta con will."
       ]
     ]
   }

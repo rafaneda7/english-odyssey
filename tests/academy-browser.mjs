@@ -94,6 +94,16 @@ try{
  await page.locator('#batch-form button[type=submit]').click();
  await page.locator('#batch-feedback .good').waitFor();
  assert.equal((await stored()).learning.curriculumBank.tasks['deep-present-simple-g1'].last,true);
+ await route('banco/skills-evidence-opinion/writing','#manual-text');
+ await page.getByText(/Visitor numbers increased by 18%/).waitFor();
+ assert.equal(await page.locator('#rubric-model').count(),0,'Model must remain hidden before attempt');
+ await route('banco/culture-train-options/writing','#manual-text');
+ await page.getByText(/It will now leave from platform six/).waitFor();
+ await route('banco/culture-train-options/listening','#batch-form');
+ assert.ok(!(await page.locator('main').innerText()).includes('It will now leave from platform six'));
+ await route('banco/capstone-citadel/all','#manual-text');
+ await page.getByText(/Guild representative:/).waitFor();
+ console.log('PASS source-based production: direct routes show source, listening does not reveal transcript');
  await route('banco/skills-name-badge/writing','#manual-text');
  await page.locator('#manual-text').fill('First name: Leo. Surname: Brown. Room: 4.');
  await page.locator('#attempted').check();

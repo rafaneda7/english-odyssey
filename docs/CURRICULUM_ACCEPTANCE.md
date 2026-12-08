@@ -75,3 +75,42 @@ The four workshop replacements preserve their task IDs, record keys, grading typ
 - Execution: GitHub Actions triggered by feature branch commits; use the PR checks for the exact final commit. This document does not declare CI success until its corresponding run completes. No local clone/browser execution in this session. Physical-device, screen-reader, contrast/zoom, audio quality and human evaluation remain open.
 
 Reviewer: ChatGPT assisted audit; independent bilingual/human acceptance pending.
+
+## Audit increment 02 — 8 December 2026
+
+Scope: second incremental editorial, semantic-candidate and functional audit on feature/basic-english-academy, starting from a6ffe6d. No additional activities, no main changes or release authorization. Prior acceptance checklist remains open.
+
+### Production validity and linguistic findings
+
+| Stable ID / scope | Defect | Correction |
+|---|---|---|
+| 23 source-dependent modules (46 production tasks) | Direct writing/speaking routes did not show the source required by the task | Attach relevant reading text to both production tasks; include written updates where needed. Listening routes do not show transcripts before response. |
+| skills-register-p2, skills-home-routine-p1/p2, skills-travel-change-p2, skills-complaint-resolution-p2, skills-daily-schedule-p2, skills-weekend-message-p1, skills-volunteer-project-p1, skills-team-negotiation-p1, skills-project-status-p2 | Instructions did not explicitly disclose all substantive rubric criteria | Align prompts with the existing rubric; no rubric scoring changes. |
+| application-phrasal-syntax-w3 | Valid fill out rejected | Accept in and out, explain both. |
+| application-participle-clauses-w1 | Valid Realizing rejected | Accept Realising and Realizing, explain spelling. |
+| workshop-future-simple-w7 | Unnatural positive-polarity use of anyone without context | Transform I will tell Lina to I will not tell Lina. |
+| pronunciation-ch-sh-l4 | Same audio stimulus and answer as pronunciation-s-sh-l4, different intended contrast | Use sheep in a new sentence and contrast with cheap; retain the s/sh ship example. |
+| past-perfect-continuous-practice-9, future-perfect-continuous-practice-9 | Repetitive short-answer drills with little advanced aspect demand | Assess preceding process vs completed result, and accumulated future duration vs result, respectively. |
+| contrast-reported-questions-g1 | Near-duplicate of reported-speech-g2 | Transform a complete yes/no question to reported form with explicit time context. |
+| village-side-eo-pre-a1-u01-l03-2 | Same spelling stimulus and name answer as eo-pre-a1-u01-l03-a02 | Identify the wrong letter in a traveller's card before correcting the full spelling; preserve the alias, audio and mission identity. |
+
+Source modules: skills-evidence-opinion, skills-digital-check, skills-evidence-argument, skills-public-debate, skills-formal-resolution; extended-repair-brief, extended-school-exchange, extended-energy-choice, extended-volunteer-conflict, extended-data-privacy, extended-news-framing; culture-sports-centre, culture-train-options, culture-photo-exhibition, culture-community-garden, culture-oral-history, culture-nature-trail, culture-heritage-display, culture-repair-cafe, culture-music-review, culture-unreliable-narrator, culture-urban-shade, culture-science-communication.
+
+The source-dependent tasks improve validity of existing reception-to-production and mediation practice. They do not establish exhaustive CEFR coverage or independent learner proficiency. Dialogue and oral production remain guided/self-assessed. The new reference region has an accessible heading and English language marking; empty alternative lists now explain that other rubric-compliant responses are valid.
+
+### Reproducible candidate screening
+
+Run `npm run curriculum:inventory -- --audit` for all candidates. Default CI output includes counts and up to 20 candidates. The tool considers the entire inventory, normalizes Unicode/case/punctuation for candidate retrieval only, checks comparable modality, shared answer and stimulus, and flags identical question or high token overlap (Jaccard >= .60 and >= 4 shared tokens), or identical listening audio and answer. Only known module display headings are stripped; preserve meaningful dialogue turns. Includes synthetic regression fixtures, option normalization collisions and numeric word-range checks for rubric models. These flags are not automatic deletion or grading rules.
+
+- Initial run [48163551988](https://github.com/rafaneda7/english-odyssey/actions/runs/48163551988): 2,400 records, 2,878,800 possible pairs considered, 4 candidates, 6 normalized-option collisions, 0 explicit numeric word-range issues.
+- Corrected heading/mode logic [48163947307](https://github.com/rafaneda7/english-odyssey/actions/runs/48163947307): 2 candidates (reported questions and spelling mission), same 6 collision flags and zero word-range flags; all four initial pairs reviewed. The repeated short-answer patterns were not identical questions; two were nevertheless replaced to increase aspect-specific practice. The basic future short answer and separate grammar exercise remain intentional reinforcement with different distractors/learning contexts.
+- Six normalized-option collisions are legitimate distinctions in apostrophe, capitalization, question punctuation or defining vs non-defining punctuation: nouns-plurals-g4, writing-basics-g1/g2/g5, skills-register-v3, contrast-relative-clauses-g6. Do not normalize these exact-choice distractors into identical accepted responses.
+- After the corrected scan, both remaining candidates were rewritten as documented above. See final CI for candidate counts. Shared source with different questions is not itself a duplicate. This lexical heuristic misses paraphrases, changed answers and different stimulus wording; a low count does not establish semantic uniqueness.
+
+### Verification and saved evidence
+- CI [48163473227](https://github.com/rafaneda7/english-odyssey/actions/runs/48163473227), commit 97f1eb7: Node and Chromium successful; logs show 46 source-based production tasks, direct routes, listening isolation, reviewed answer variants, inventory 2400/2400/0 exact duplicates, keyboard and JRPG regression.
+- Node tests now cover the new source mapping, accepted and rejected alternatives, stable activity IDs, revised aspect, reported speech and mission transfer, and representative rubric prompts. Chromium tests cover direct writing routes, hidden listening transcript, capstone source, labelled reference region, alternative guidance, and existing focus/persistence regressions. Use CI for the exact final commit to confirm all tests.
+- No save keys, IDs, count or rubric thresholds removed. Changed answer/learning demand at workshop-future-simple-w7, pronunciation-ch-sh-l4, past-perfect-continuous-practice-9, future-perfect-continuous-practice-9, contrast-reported-questions-g1 and village-side-eo-pre-a1-u01-l03-2 means earlier results remain historical, not proof of mastery of the replacement; recommend repeating affected tasks/courses/mission. Existing badge and progress retained. Changed prompts and source availability likewise improve later attempts without retroactively validating previous ones.
+- Still open: independent bilingual review, complete descriptor mapping, deeper paraphrase/semantic screening, production/interaction assessed by people, real audio and device validation, manual WCAG checks, offline and release acceptance. No human, physical-device, screen-reader or acoustic tests claimed.
+
+Reviewer: ChatGPT assisted audit; no independent human acceptance.

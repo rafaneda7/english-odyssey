@@ -23,7 +23,7 @@ function tenseUnit([tense,level,title,goal,theory,examples,choices,writes,open])
 // Source-dependent production must be usable from a standalone skill route.
 const skillSources=new Set(['evidence-opinion','digital-check','evidence-argument','public-debate','formal-resolution']);
 const extendedSources=new Set(['repair-brief','school-exchange','energy-choice','volunteer-conflict','data-privacy','news-framing']);
-const cultureSources=new Set(['sports-centre','train-options','photo-exhibition','community-garden','oral-history','nature-trail','heritage-display','repair-cafe','music-review','unreliable-narrator','urban-shade','science-communication']);
+const cultureSources=new Set(['workshop-board','sports-centre','train-options','photo-exhibition','community-garden','oral-history','nature-trail','heritage-display','repair-cafe','music-review','unreliable-narrator','urban-shade','science-communication']);
 const updateSources=new Set(['repair-brief','school-exchange','volunteer-conflict','sports-centre','train-options','photo-exhibition','community-garden','nature-trail']);
 function withSource(task,source){return source?{...task,passage:source}:task;}
 function skillUnit([key,level,title,goal,theory,examples,passage,reading,listening,language,order,writing,speaking]){
@@ -59,7 +59,7 @@ function checkpointUnit(c){
  ...c.reading.map(([passage,...q],i)=>choice(id+'-r'+(i+1),'reading','read',['Comprobación '+c.level+' — '+q[0],...q.slice(1)],{passage})),
  ...c.listening.map(([audio,...q],i)=>choice(id+'-l'+(i+1),'listening','listen',['Comprobación '+c.level+' — '+q[0],...q.slice(1)],{audio})),
  ...c.language.map(([skill,...q],i)=>choice(id+'-g'+(i+1),skill,'choice',['Comprobación '+c.level+' — '+q[0],...q.slice(1)])),
- production(id+'-w1','writing',c.writing),production(id+'-s1','speaking',c.speaking)]};
+ withSource(production(id+'-w1','writing',c.writing),c.productionSources?.writing),withSource(production(id+'-s1','speaking',c.speaking),c.productionSources?.speaking)]};
 }
 function productionUnit([key,level,title,goal,theory,a,b,rows]){
  const id='production-'+key;

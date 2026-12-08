@@ -38,3 +38,7 @@ The branch contains 116 files in dist/curriculum/expansion/batch-01: 6 modular l
 ## Increment 04 — Foundations and Grammar
 
 14 shared foundation/grammar topic pages, 83 original controlled practice activities, bilingual examples and explanations, essential vs enrichment grouping, sentence component labels and separate persisted topic practice results. Home emphasizes learning first. These are first substantive units, not an exhaustive grammar syllabus. Audio uses the original resolver/native speech fallback. Content QA: structural uniqueness and options checked in authoring; full Node and browser suite pending.
+
+
+### Biblioteca de verbos irregulares
+107 fichas con base, pasado, participio, significado, IPA británico de la base, ejemplos bilingües y audio del navegador. Búsqueda, filtro por patrones y práctica escrita con repetición espaciada en `learning.irregularVerbs`. No contiene MP3 nuevos ni IPA completo de todas las formas. Pruebas unitarias añadidas; pendiente ejecución integral en navegador.

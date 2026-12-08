@@ -742,7 +742,7 @@ export const grammarApplicationPacks=[
       [
         "Completa partícula: Please fill ___ this form. (rellena)",
         "in",
-        "Fill in (BrE) = completar."
+        "Fill in y fill out se usan para completar formularios; fill out es especialmente frecuente en inglés estadounidense."
       ],
       [
         "Completa con up/off: The meeting was put ___ until Friday. (aplazada)",
@@ -862,7 +862,7 @@ export const grammarApplicationPacks=[
       [
         "Completa con realise: ___ the error, she corrected the invoice. (al darse cuenta)",
         "Realising",
-        "-ing con mismo sujeto."
+        "-ing con mismo sujeto. Realising (BrE) y realizing (también válido en BrE y AmE) son grafías aceptadas."
       ],
       [
         "Completa con finish: Having ___ the review, they submitted the report.",

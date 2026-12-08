@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {runInNewContext} from 'node:vm';
 import {chromium} from 'playwright';
-const root=fileURLToPath(new URL('../dist/',import.meta.url));
+const root=process.env.EO_DIST?resolve(process.env.EO_DIST)+sep:fileURLToPath(new URL('../dist/',import.meta.url));
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.webp':'image/webp','.png':'image/png','.mp3':'audio/mpeg','.svg':'image/svg+xml'};
 const manifest={self:{}};
 runInNewContext(await readFile(resolve(root,'offline-assets.js'),'utf8'),manifest);

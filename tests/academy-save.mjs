@@ -14,3 +14,17 @@ const reload=await import('../dist/store.js?academy-reload');
 assert.deepEqual(reload.exportSave(),after);
 assert.equal(reload.xp(),xp);
 console.log('PASS old save, new learning namespaces, XP and reload');
+
+/* Audit 04: import must also keep progress that exists only in memory. */
+store.state.learning.curriculumBank.tasks['deep-present-simple-g1'].attempts=7;
+store.state.name='Unsaved learner progress';
+const unsaved=store.exportSave();
+store.importSave({version:1,name:'Replacement'});
+assert.equal(store.state.name,'Replacement');
+const recovered=store.backupCopies().find(x=>x.label==='Avance en memoria anterior a la importación');
+assert.ok(recovered);
+assert.deepEqual(JSON.parse(recovered.raw),unsaved);
+store.importSave(JSON.parse(recovered.raw),recovered.raw);
+assert.deepEqual(store.exportSave(),unsaved);
+assert.equal(store.xp(),xp);
+console.log('PASS unsaved memory backup and recovery through import');

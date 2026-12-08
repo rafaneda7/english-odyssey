@@ -98,7 +98,7 @@ console.log('PASS editorial regressions: explicit model word limits, four revise
 const byTaskId=id=>{const task=bankTasks.find(t=>t.id===id);assert.ok(task,id);return task;};
 const sourceModules=[
  ['skills-evidence-opinion','18%'],['skills-digital-check','200 households'],
- ['skills-evidence-argument','prior achievement'],['skills-public-debate','car-free'],
+ ['skills-evidence-argument','previous achievement'],['skills-public-debate','car-free'],
  ['skills-formal-resolution','twelve desk lamps'],
  ['extended-repair-brief','Update / additional information:'],
  ['extended-school-exchange','library'],['extended-energy-choice','£2,000'],

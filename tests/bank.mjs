@@ -70,3 +70,26 @@ const workshops=bankUnits.filter(u=>u.id.startsWith('workshop-'));assert.equal(w
 const cultural=bankUnits.filter(u=>u.id.startsWith('culture-'));assert.equal(cultural.length,18);assert.equal(cultural.flatMap(u=>u.tasks).length,216);for(const l of levelsBank)assert.equal(cultural.filter(u=>u.level===l).length,3);for(const u of cultural){assert.equal(bankSelection(u,'reading').length,4);assert.equal(bankSelection(u,'listening').length,4);assert.equal(bankSelection(u,'writing').length,1);assert.equal(bankSelection(u,'speaking').length,1);assert.notEqual(bankSelection(u,'reading')[0].passage,bankSelection(u,'listening')[0].audio);}console.log('PASS 18 culture and daily-life comprehension modules, 216 distinct tasks');
 
 const application=bankUnits.filter(u=>u.id.startsWith('application-'));assert.equal(application.length,15);assert.equal(application.flatMap(u=>u.tasks).length,120);for(const u of application){assert.equal(u.tasks.filter(t=>t.grading==='normalized_exact').length,4);assert.equal(u.tasks.filter(t=>t.grading==='exact_option').length,4);}const finalTask=bankUnits.find(u=>u.id==='capstone-citadel');assert.equal(finalTask.tasks.length,1);assert.ok(finalTask.tasks[0].passage.includes('Guild representative:'));assert.ok(finalTask.tasks[0].answers[0].split(/\s+/).length>=180);assert.equal(finalTask.tasks[0].grading,'human_or_self_rubric');console.log('PASS 120 grammar applications and final integrative B2 writing task');
+
+/* Editorial regression: all explicit word ranges, and revised near-duplicates. */
+for(const t of bankTasks.filter(t=>t.grading==='human_or_self_rubric')){
+ const range=t.prompt.match(/(\d+)\s*[–-]\s*(\d+)\s*(?:palabras|words)/i);
+ if(range){
+  const n=t.answers[0].trim().split(/\s+/).length;
+  assert.ok(n>=Number(range[1])&&n<=Number(range[2]),t.id+': model '+n+' words; expected '+range[1]+'–'+range[2]);
+ }
+}
+for(const [id,answer] of [
+ ['workshop-future-continuous-w1','will be discussing'],
+ ['workshop-future-perfect-w4','will have taken'],
+ ['workshop-future-perfect-w6','By the time the guests arrive, we will have already set the tables.'],
+ ['workshop-future-perfect-continuous-w1','will have been repairing']
+]){
+ const t=bankTasks.find(t=>t.id===id);assert.ok(t,id);
+ assert.equal(t.answers[0],answer,id);assert.ok(gradeControlled(t,answer),id);
+}
+import {lessons as originalLessons} from '../dist/curriculum.js';
+const witness=originalLessons.find(l=>l.id==='highlands-accounts').tasks[0];
+assert.ok(witness.prompt.includes('I heard the bell, then I saw a rider'));
+assert.equal(witness.answers[0],'Ambas oyeron una campana');
+console.log('PASS editorial regressions: explicit model word limits, four revised tense tasks and unambiguous witness evidence');

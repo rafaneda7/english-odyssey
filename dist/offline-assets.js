@@ -1,5 +1,5 @@
-// Explicit release asset list. Update the version for every offline release.
-self.EO_OFFLINE_VERSION = '2026-12-08-phase04-v1';
+// Explicit offline asset list. Version derived from content by npm run offline:version.
+self.EO_OFFLINE_VERSION = "sha256-67a43da99f05294ea748995b";
 self.EO_OFFLINE_ASSETS = [
   "academy.css",
   "academy.js",

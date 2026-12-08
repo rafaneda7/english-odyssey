@@ -440,9 +440,9 @@ export const tenseWorkshopPacks=[
     ],
     [
       [
-        "Completa auxiliar: At nine tomorrow, we will ___ waiting outside.",
-        "be",
-        "Will be + -ing."
+        "Una reunión empieza a las diez y acaba a las once. Completa con discuss en futuro continuo sin contracción: At 10:30, we ___ the budget.",
+        "will be discussing",
+        "La reunión estará en curso a las 10:30. Will be discussing expresa la acción en desarrollo, no su inicio ni su final."
       ],
       [
         "Completa con work: This time tomorrow, Lina will be ___ in the garden.",
@@ -710,9 +710,9 @@ export const tenseWorkshopPacks=[
         "Participio read, pronunciado /red/."
       ],
       [
-        "Completa con build: By June, they will have ___ the stage.",
-        "built",
-        "Build → built."
+        "El equipo debe hacer tres fotografías antes de las seis. Completa con take en futuro perfecto sin contracción: By six, they ___ all three photographs.",
+        "will have taken",
+        "Will have + taken (participio irregular de take) expresa el resultado previsto para el límite."
       ],
       [
         "Completa auxiliar: By five, the team will ___ finished.",
@@ -720,9 +720,9 @@ export const tenseWorkshopPacks=[
         "Will have + participio."
       ],
       [
-        "Completa by/until: We will have delivered it ___ Friday.",
-        "by",
-        "By marca límite."
+        "Inserta already en el hueco, sin cambiar el orden de las demás palabras: By the time the guests arrive, we will have ___ set the tables.",
+        "already",
+        "Already puede ir entre have y el participio; destaca que la preparación estará terminada antes de la llegada."
       ],
       [
         "Transforma a negativa sin contracción: She will have finished by noon.",
@@ -950,9 +950,9 @@ export const tenseWorkshopPacks=[
     ],
     [
       [
-        "Completa auxiliar: By July, she will have ___ working here for a decade.",
-        "been",
-        "Will have been + -ing."
+        "Las obras empezaron el 1 de enero y seguirán hasta septiembre. Completa con repair en futuro perfecto continuo sin contracción: By 1 July, they ___ the road for six months.",
+        "will have been repairing",
+        "Will have been repairing enlaza el comienzo pasado con seis meses de actividad acumulada hasta una referencia futura; no afirma que las obras hayan terminado."
       ],
       [
         "Completa auxiliar: By noon, we will ___ been waiting for two hours.",

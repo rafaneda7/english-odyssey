@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import {readFileSync,statSync,readdirSync} from 'node:fs';
+import {readFileSync,statSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {runInNewContext} from 'node:vm';
 import {posix} from 'node:path';
 const root=new URL('../dist/',import.meta.url),read=p=>readFileSync(new URL(p,root),'utf8');
@@ -9,9 +10,11 @@ const assets=Array.from(sandbox.self.EO_OFFLINE_ASSETS),set=new Set(assets);
 assert.equal(set.size,assets.length);
 assert.ok(sandbox.self.EO_OFFLINE_VERSION);
 let bytes=0;
+const digest=createHash('sha256');
 for(const path of assets){
  assert.ok(!path.startsWith('/')&&!path.includes('..'),path);
  const info=statSync(new URL(path,root));assert.ok(info.isFile()&&info.size>0,path);bytes+=info.size;
+ digest.update(path+'\\0').update(readFileSync(new URL(path,root))).update('\\0');
  if(/\.(js|mjs)$/.test(path)){
   const source=read(path);
   for(const match of source.matchAll(/\bimport\(\s*['"]([^'"]+)['"]\s*\)/g)){
@@ -27,3 +30,13 @@ for(const file of Object.values(audio).flatMap(v=>Object.values(v)))assert.ok(se
 const batch='curriculum/expansion/batch-01/',index=JSON.parse(read(batch+'audio-index.json')),catalog=JSON.parse(read(batch+'catalog.json'));
 for(const item of [...index.taskAudio,...index.alphabetAudio,...catalog.lessons,...catalog.assessments])assert.ok(set.has(batch+item.path),item.path);
 console.log('PASS offline asset manifest: '+assets.length+' existing resources, '+bytes+' bytes, import and indexed media closure');
+
+digest.update('sw.js\\0').update(readFileSync(new URL('sw.js',root)));
+const fingerprint='sha256-'+digest.digest('hex').slice(0,24);
+console.log('OFFLINE RELEASE FINGERPRINT '+fingerprint);
+if(process.argv.includes('--write')){
+ const manifest='// Explicit offline asset list. Version derived from content by npm run offline:version.\nself.EO_OFFLINE_VERSION = '+JSON.stringify(fingerprint)+';\nself.EO_OFFLINE_ASSETS = '+JSON.stringify(assets,null,2)+';\n';
+ writeFileSync(new URL('offline-assets.js',root),manifest);
+}else if(sandbox.self.EO_OFFLINE_VERSION.startsWith('sha256-')){
+ assert.equal(sandbox.self.EO_OFFLINE_VERSION,fingerprint,'Offline cache version is stale: npm run offline:version');
+}

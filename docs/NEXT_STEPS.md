@@ -1,5 +1,13 @@
 # Retomar desde otra sesión
 
+## Candidato actual — fase 05
+
+Para continuar el candidato, consulta [PR #1](https://github.com/rafaneda7/english-odyssey/pull/1), usa `feature/basic-english-academy` y sigue [RELEASE_CANDIDATE.md](RELEASE_CANDIDATE.md). No amplíes contenido ni publiques etiquetas, no fusiones el PR y no modifiques `main` sin autorización. Mantén las partidas v1 y los 2.400 IDs. La preparación de la distribución no equivale a aprobación de lanzamiento.
+
+## Instrucciones históricas de recuperación y primera subida
+
+Las instrucciones siguientes documentan la preparación inicial del repositorio, no son órdenes para el candidato actual.
+
 1. Consulta [el estado](PROJECT_STATUS.md) y [las pruebas](TEST_REPORT.md). La etiqueta `v1.0.0` identifica la versión del juego publicada. Las ramas `main` y `develop` incluyen la organización documental posterior.
 2. Extrae todo el ZIP, abre una terminal en `english-odyssey/` y ejecuta `git status`. El propio directorio ya contiene el historial Git.
 3. Ejecuta `python tools/manifest.py` y `npm test`. Cambia a la rama de trabajo con `git switch develop`.

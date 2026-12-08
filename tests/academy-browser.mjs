@@ -285,6 +285,21 @@ try{
  await racePage.waitForTimeout(500);assert.equal(await racePage.locator('.hero').count(),1);
  await race.close();
  await audit.close();
+ // Real two-tab conflict: warning must remain visible after the transient toast.
+ const conflict=await browser.newContext(),firstTab=await conflict.newPage(),secondTab=await conflict.newPage();
+ await firstTab.goto(base+'index.html#inicio');await firstTab.locator('.hero').waitFor();
+ await firstTab.locator('#profile').click();await firstTab.locator('#nick').fill('Primera pestaña');await firstTab.locator('#profile-form button[type=submit]').click();
+ await secondTab.goto(base+'index.html#inicio');await secondTab.locator('#profile').click();
+ await secondTab.locator('#nick').fill('Segunda pestaña');await secondTab.locator('#profile-form button[type=submit]').click();
+ await firstTab.locator('#save-alert').filter({hasText:'otra pestaña'}).waitFor();
+ await firstTab.locator('#profile').click();await firstTab.locator('#nick').fill('Avance local');await firstTab.locator('#profile-form button[type=submit]').click();
+ await firstTab.locator('#save-alert').filter({hasText:'otra pestaña'}).waitFor();
+ assert.equal(await firstTab.evaluate(()=>JSON.parse(localStorage.getItem('englishOdyssey.save.v1')).name),'Segunda pestaña');
+ await firstTab.locator('#save-alert a').click();await firstTab.locator('#export').waitFor();
+ const localDownload=firstTab.waitForEvent('download');await firstTab.locator('#export').click();
+ const localFile=await localDownload;assert.equal(JSON.parse(await readFile(await localFile.path(),'utf8')).name,'Avance local');
+ await conflict.close();
+ console.log('PASS real multi-tab conflict: persistent warning, newest save preserved, unsaved memory exported');
  await page.setViewportSize({width:320,height:640});
  await route('inicio','.hero');
  await page.keyboard.press('Tab'); // focus may already be on main after hash navigation
@@ -337,7 +352,21 @@ try{
  await route('progreso','#offline-prepare');
  const downloadPromise=page.waitForEvent('download');await page.locator('#export').click();const downloaded=await downloadPromise;
  assert.equal(downloaded.suggestedFilename(),'english-odyssey-partida.json');
+ const exported=JSON.parse(await readFile(await downloaded.path(),'utf8'));
+ assert.equal(exported.learning.curriculumBank.tasks['skills-register-r1'].last,true);
+ await page.locator('#import-file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{')});
+ await page.locator('#import-note').filter({hasText:'JSON válida'}).waitFor();
+ assert.equal((await stored()).name,exported.name);
+ await page.locator('#import-file').setInputFiles({name:'roundtrip.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...exported,name:'Restored offline'}))});
+ await page.locator('#confirm-load').click();await page.locator('#offline-prepare').waitFor();
+ assert.equal((await stored()).name,'Restored offline');
+ assert.equal((await stored()).learning.curriculumBank.tasks['skills-register-r1'].last,true);
  await context.setOffline(false);
+ const removed=await page.evaluate(async()=>{const key=(await caches.keys()).find(k=>k.startsWith('english-odyssey-offline:'));return (await caches.open(key)).delete(new URL('art/book.webp',location.href));});
+ assert.equal(removed,true);
+ await page.locator('#offline-prepare').click();
+ await page.locator('#offline-status').filter({hasText:'Paquete offline preparado:'}).waitFor();
+ console.log('PASS offline export/import roundtrip, invalid JSON preservation and missing resource repair');
  console.log('PASS mobile keyboard menu, reduced motion travel, opt-in offline reload, curriculum, audio range, game and local save/export');
  await context.close();
  // Existing disposable browser regression fixture; same app, isolated save keys.

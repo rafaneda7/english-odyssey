@@ -1,6 +1,7 @@
 import {unifiedDictionary} from './academy/vocabulary.js';
 import {levels,lessons,assessments} from './curriculum.js';
-import {esc,icon,main,go,toast,bar,crumb,normalize} from './common.js';
+import {esc,icon,main,go,toast,bar,crumb} from './common.js';
+import {assessActivity} from './learning/assessment-engine.mjs';
 import {state,save,dueCards,markCard,finishLesson,addReview} from './store.js';
 import {audioButton,silence} from './sound.js';
 const names=['Primeros pasos','Fundamentos','Vida cotidiana','Historias y opiniones','Conversaciones avanzadas','Argumentación y matices'];
@@ -78,19 +79,6 @@ export function recordAnswer(task, correct, kind = task.kind) {
     else delete challenges[key];
   }
   save();
-}
-
-// Each spelling pair represents the same word in the two written standards.
-const sharedSpelling = {
-  colour:'color', colours:'colors', coloured:'colored', favourite:'favorite',
-  favourites:'favorites', neighbour:'neighbor', neighbours:'neighbors',
-  centre:'center', centres:'centers', theatre:'theater', grey:'gray',
-  travelled:'traveled', travelling:'traveling', traveller:'traveler',
-  travellers:'travelers', organise:'organize', organised:'organized'
-};
-function writtenKey(value) {
-  return normalize(value).split(' ').map(word => Object.hasOwn(sharedSpelling, word)
-    ? sharedSpelling[word] : word).join(' ');
 }
 
 export function skillSummary() {
@@ -171,8 +159,7 @@ export function exercise(tasks, opt) {
       const answer = String(new FormData(form).get('choice') ?? '').trim();
       if (!answer) return;
       answered = true;
-      const key = task.kind === 'write' ? writtenKey : normalize;
-      const ok = task.answers.some(accepted => key(accepted) === key(answer));
+      const ok = assessActivity(task,answer,'legacy-normalized').met;
       if (ok) correct++;
       else mistakes.push(task);
       recordAnswer(task, ok);

@@ -5,7 +5,8 @@ import {state,save} from '../store.js';
 import {lessons as legacyLessons} from '../curriculum.js';
 import {audioButton} from '../sound.js';
 import {mountSpeakingRecorder,clearSpeakingRecorder} from './speaking-recorder.js';
-import {gradeControlled,scoreRubric,passAssessment,nextTaskRecord,nextReview,shuffledChoices} from './expansion-model.mjs';
+import {passAssessment,nextTaskRecord,nextReview,shuffledChoices} from './expansion-model.mjs';
+import {assessActivity} from '../learning/assessment-engine.mjs';
 const ROOT='./curriculum/expansion/batch-01/';
 const ns='curriculumBatch01';
 const object=v=>v&&typeof v==='object'&&!Array.isArray(v);
@@ -130,9 +131,9 @@ function run(tasks,title,sessionId,back,policy=null,quest=null,scope=ns){
    if(manual){
     feedback.innerHTML='<div class="feedback"><h3 id="rubric-model" tabindex="-1">Modelo de referencia</h3><p lang="en">'+esc(t.answers[0])+'</p>'+(t.kind==='speaking'?(t.answers[0]==='E / I'?audio('audio/alphabet/e-normal.mp3','E')+audio('audio/alphabet/i-normal.mp3','I'):audioButton(t.answers[0])):'')+'<p>'+esc(t.why)+'</p><p>'+esc(t.feedback)+'</p><p>Alternativas: '+esc(t.acceptedAlternatives?.length?t.acceptedAlternatives.join(' · '):'Otras respuestas pueden ser válidas si cumplen los criterios de la rúbrica.')+'</p></div><form id="rubric-form" aria-labelledby="rubric-heading"><h3 id="rubric-heading">Autoevaluación</h3><p>Marca solo los criterios que realmente cumple tu intento. Esta rúbrica no comprueba el contenido automáticamente.</p>'+t.rubric.map((c,i)=>'<label><input type="checkbox" name="criterion" value="'+i+'"> '+esc(c.criterion)+' ('+c.points+')</label>').join('')+'<button class="btn primary" type="submit">Guardar autoevaluación</button></form>';
     const rubric=document.querySelector('#rubric-form');document.querySelector('#rubric-model').focus();let submitted=false;
-    rubric.onsubmit=ev=>{ev.preventDefault();if(submitted)return;submitted=true;const r=scoreRubric(t,new FormData(rubric).getAll('criterion').map(Number));const warning=record(r.met,true);showNext('<div class="feedback '+(r.met?'good':'retry')+'"><strong>Autoevaluación: '+r.points+' / '+r.max+'</strong><p>'+esc(t.feedback)+'</p></div>'+warning);};return;
+    rubric.onsubmit=ev=>{ev.preventDefault();if(submitted)return;submitted=true;const r=assessActivity(t,new FormData(rubric).getAll('criterion').map(Number),'self-rubric');const warning=record(r.met,true);showNext('<div class="feedback '+(r.met?'good':'retry')+'"><strong>Autoevaluación: '+r.points+' / '+r.max+'</strong><p>'+esc(t.feedback)+'</p></div>'+warning);};return;
    }
-   const ok=gradeControlled(t,response),warning=record(ok,false),answer=t.answers[0];
+   const ok=assessActivity(t,response,'controlled').met,warning=record(ok,false),answer=t.answers[0];
    const shown=Array.isArray(answer)?answer.join(' '):typeof answer==='object'?Object.entries(answer).map(([k,v])=>k+' → '+v).join(' · '):answer;
    showNext('<div class="feedback '+(ok?'good':'retry')+'"><strong>'+(ok?'Respuesta correcta':'Repasa este concepto')+'</strong><p>Respuesta: '+esc(shown)+'</p><p>'+esc(t.why)+'</p><p>'+esc(t.feedback)+'</p>'+(t.audio?'<p lang="en">'+esc(t.audio)+'</p>':'')+'</div>'+warning);
   };

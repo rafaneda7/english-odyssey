@@ -20,6 +20,12 @@ function tenseUnit([tense,level,title,goal,theory,examples,choices,writes,open])
  const id='deep-'+tense,skill=open[0].includes('oralmente')||open[0].includes('voz alta')?'speaking':'writing';
  return {id,level,title,goal,theory,examples,topics:['grammar',tense],tasks:[...choices.map((q,i)=>choice(id+'-g'+(i+1),'grammar','choice',q)),...writes.map(([prompt,answers,why],i)=>base(id+'-w'+(i+1),'grammar','write',prompt,answers,why)),production(id+'-p1',skill,open)]};
 }
+// Source-dependent production must be usable from a standalone skill route.
+const skillSources=new Set(['evidence-opinion','digital-check','evidence-argument','public-debate','formal-resolution']);
+const extendedSources=new Set(['repair-brief','school-exchange','energy-choice','volunteer-conflict','data-privacy','news-framing']);
+const cultureSources=new Set(['sports-centre','train-options','photo-exhibition','community-garden','oral-history','nature-trail','heritage-display','repair-cafe','music-review','unreliable-narrator','urban-shade','science-communication']);
+const updateSources=new Set(['repair-brief','school-exchange','volunteer-conflict','sports-centre','train-options','photo-exhibition','community-garden','nature-trail']);
+function withSource(task,source){return source?{...task,passage:source}:task;}
 function skillUnit([key,level,title,goal,theory,examples,passage,reading,listening,language,order,writing,speaking]){
  const id='skills-'+key;
  const [prompt,tokens,why]=order;
@@ -29,7 +35,7 @@ function skillUnit([key,level,title,goal,theory,examples,passage,reading,listeni
  ...listening.map(([audio,...q],i)=>choice(id+'-l'+(i+1),'listening','listen',q,{audio})),
  ...language.map(([skill,...q],i)=>choice(id+'-v'+(i+1),skill,'choice',q)),
  base(id+'-o1','grammar','order',prompt,[tokens],why,{grading:'token_sequence',tokens:shuffled}),
- production(id+'-p1','writing',writing),production(id+'-p2','speaking',speaking)]};
+ withSource(production(id+'-p1','writing',writing),skillSources.has(key)?passage:null),withSource(production(id+'-p2','speaking',speaking),skillSources.has(key)?passage:null)]};
 }
 function lexicalUnit([key,level,title,goal,rows]){
  const id='lex-'+key,cards=bankLexicon.filter(w=>w.lessonId===id);
@@ -41,7 +47,7 @@ function extendedUnit(u,prefix='extended-'){
  ...u.reading.map((q,i)=>choice(id+'-r'+(i+1),'reading','read',[u.title+' — '+q[0],...q.slice(1)],{passage:u.passage})),
  ...u.listening.map((q,i)=>choice(id+'-l'+(i+1),'listening','listen',[u.title+' — '+q[0],...q.slice(1)],{audio:u.audio})),
  ...u.language.map(([skill,...q],i)=>choice(id+'-g'+(i+1),skill,'choice',q)),
- production(id+'-w1','writing',u.writing),production(id+'-s1','speaking',u.speaking)]};
+ ...['writing','speaking'].map((skill,i)=>{const sourceSet=prefix==='culture-'?cultureSources:extendedSources;const source=sourceSet.has(u.id)?u.passage+(updateSources.has(u.id)?'\n\nUpdate / additional information:\n'+u.audio:''):null;return withSource(production(id+(i?'-s1':'-w1'),skill,u[skill]),source);})]};
 }
 function contrastUnit([key,level,title,goal,theory,a,b,rows]){
  const id='contrast-'+key;

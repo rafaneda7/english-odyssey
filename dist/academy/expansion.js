@@ -1,0 +1,146 @@
+import {main,esc,crumb,bar,toast} from '../common.js';
+import {state,save} from '../store.js';
+import {lessons as legacyLessons} from '../curriculum.js';
+import {audioButton} from '../sound.js';
+import {gradeControlled,scoreRubric,passAssessment,nextTaskRecord,nextReview} from './expansion-model.mjs';
+const ROOT='./curriculum/expansion/batch-01/';
+const ns='curriculumBatch01';
+const object=v=>v&&typeof v==='object'&&!Array.isArray(v);
+const asObject=v=>object(v)?v:{};
+const read=()=>asObject(state.learning?.[ns]);
+function write(area,id,value){
+ state.learning??={};const old=state.learning[ns];
+ if(old!=null&&!object(old))throw Error('Registro curricular incompatible; restaura una copia anterior.');
+ if(old?.[area]!=null&&!object(old[area]))throw Error('Registro curricular incompatible en '+area);
+ state.learning[ns]={...old,[area]:{...asObject(old?.[area]),[id]:value}};
+ save();
+}
+const rec=(area,id)=>read()[area]?.[id];
+const a=(route,label)=>'<a class="btn outline" href="#'+esc(route)+'">'+esc(label)+'</a>';
+const p=(title,body)=>'<section class="panel"><h2>'+esc(title)+'</h2>'+body+'</section>';
+const ul=items=>'<ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+const wrap=(title,html)=>{main().innerHTML='<div class="page-wrap thematic-academy">'+crumb(title,'Academia','academia')+'<div class="page-heading"><div class="eyebrow">English Foundations · Lote 01</div><h1>'+esc(title)+'</h1></div>'+html+'</div>';};
+const cache=new Map();
+async function json(path){
+ if(!/^(?:catalog|vocabulary)\.json$|^levels\/pre-a1\/u0[1-3]\/(?:assessment|eo-pre-a1-u0[1-3]-l0[1-3])\.json$/.test(path))throw Error('Ruta curricular no válida');
+ if(!cache.has(path)){const pending=fetch(ROOT+path).then(r=>{if(!r.ok)throw Error('No se pudo cargar '+path);return r.json();});cache.set(path,pending);pending.catch(()=>{if(cache.get(path)===pending)cache.delete(path);});}
+ return cache.get(path);
+}
+let nonce=0;
+function pauseMedia(){main()?.querySelectorAll('audio').forEach(el=>{el.pause();});}
+export function leaveExpansion(){nonce++;pauseMedia();}
+function audio(path,label){if(!/^audio\/(?:alphabet\/)?[a-z0-9-]+\.mp3$/.test(path??''))return '<p>Audio no disponible.</p>';return '<label>'+esc(label)+'</label><audio aria-label="'+esc(label)+'" controls preload="none" src="'+esc(ROOT+path)+'"></audio>';}
+function bilingual(ex){return ex.map(x=>'<div class="example"><div><strong lang="en">'+esc(x.en)+'</strong><small>'+esc(x.es)+'</small></div>'+audioButton(x.en)+'</div>').join('');}
+const wordKey=w=>w.en.toLocaleLowerCase('en').trim()+'\u0000'+w.es.toLocaleLowerCase('es').trim();
+const legacyPairs=new Set(legacyLessons.flatMap(l=>l.words.map(wordKey)));
+const status=id=>rec('sessions',id)?.passed===true?'Autoevaluación superada':rec('sessions',id)?'En práctica':'No iniciado';
+function catalogList(c,filter){
+ const items=c.lessons.filter(filter);
+ return items.length?'<div class="lesson-list">'+items.map(l=>'<a class="lesson-row" href="#expansion/'+esc(l.id)+'"><span class="row-number">'+(rec('sessions',l.id+'-check')?.passed?'✓':'→')+'</span><span><strong>'+esc(l.title)+'</strong><small>Etapa '+l.stage+' · '+esc(l.topics.join(' / '))+'</small></span></a>').join('')+'</div>':'<p>No hay lecciones nuevas en esta selección.</p>';
+}
+export async function expansion(id='',mode=''){
+ const token=++nonce;wrap('Cargando recursos','<p role="status">Abriendo el currículo…</p>');
+ try{
+  const c=await json('catalog.json');if(token!==nonce)return;
+  if(c.batchId!=='eo-batch-01'||!Array.isArray(c.lessons)||!Array.isArray(c.assessments))throw Error('Catálogo incompatible.');
+  if(id==='vocabulario'||id==='repaso'){const words=await json('vocabulary.json');if(token!==nonce)return;return id==='vocabulario'?vocabulary(words):review(words);}
+  if(id==='evaluaciones'){wrap('Evaluaciones de unidad',p('Comprueba lo aprendido',c.assessments.map(x=>'<div class="example"><div><b>'+esc(x.title)+'</b><small>'+esc(status(x.id))+'</small></div>'+a('expansion/'+x.id,'Empezar')+'</div>').join(''))+a('expansion','Volver al lote'));return;}
+  if(id.startsWith('topic-')||id.startsWith('stage-')){const key=id.slice(id.indexOf('-')+1);wrap('Lecciones relacionadas',catalogList(c,l=>id.startsWith('stage-')?l.stage===Number(key):l.topics.includes(key))+a('expansion','Todas las lecciones del lote'));return;}
+  const entry=c.lessons.find(x=>x.id===id)||c.assessments.find(x=>x.id===id);
+  if(entry){
+   const data=await json(entry.path);if(token!==nonce)return;
+   if(data.id!==id)throw Error('Identificador curricular no coincide.');
+   if(c.assessments.includes(entry))return run(data.tasks,data.title,data.id,'expansion/evaluaciones',data.pass);
+   if(mode==='practica')return run(data.tasks,data.title+' · práctica',id+'-practice','expansion/'+id);
+   if(mode==='comprobar')return run(data.assessment.tasks,data.title+' · comprobación',data.assessment.id,'expansion/'+id,data.assessment.pass);
+   return showLesson(data);
+  }
+  wrap('English Foundations — Lote 01',p('Seis lecciones','<p>Alfabeto, deletreo, números, colores, artículos y demostrativos. Acceso libre; las recomendaciones no bloquean la navegación.</p>'+catalogList(c,()=>true))+p('Práctica complementaria',a('expansion/evaluaciones','Evaluaciones de unidad')+a('expansion/vocabulario','Vocabulario del lote')+a('expansion/repaso','Repasar fichas')));
+ }catch(error){if(token!==nonce)return;wrap('Recurso no disponible','<p role="alert">'+esc(error.message)+'</p>'+a('academia','Volver a la academia'));}
+}
+function showLesson(l){
+ const theory=l.theory.map(t=>'<article><h3>'+esc(t.title)+'</h3><p>'+esc(t.explanationEs)+'</p></article>').join('');
+ const words=l.words.map(w=>'<div class="example"><div><strong lang="en">'+esc(w.en)+'</strong><small>'+esc(w.es)+'</small><small>'+esc(w.example)+' — '+esc(w.exampleEs)+'</small></div>'+audioButton(w.en)+'</div>').join('');
+ const quest=l.quest?'<details><summary>Aplicación narrativa propuesta (no activa en el JRPG)</summary><h3>'+esc(l.quest.title)+'</h3><p>'+esc(l.quest.contextEs)+'</p><p>'+esc(l.quest.objective)+'</p></details>':'';
+ let alphabet='';
+ if(l.alphabetAudio?.length){alphabet=p('Escucha el alfabeto','<p>Grabaciones sintéticas de referencia (en-US), pendientes de revisión humana.</p><label for="alphabet-letter">Letra</label><select id="alphabet-letter">'+[...new Set(l.alphabetAudio.map(x=>x.letter))].map(x=>'<option>'+esc(x)+'</option>').join('')+'</select><div id="alphabet-player"></div>');}
+ wrap(l.title,p('Objetivos','<p>'+esc(l.goal)+'</p>'+ul(l.objectives)+'<p>Duración orientativa: '+esc(l.durationMinutes)+' min. Prerrequisitos sugeridos: '+esc(l.prerequisites.join(', '))+'</p>')+p('Teoría',theory)+alphabet+p('Ejemplos bilingües',bilingual(l.examples))+p('Vocabulario',words)+p('Practica','<p>'+l.tasks.length+' actividades de distintos tipos.</p>'+a('expansion/'+l.id+'/practica','Empezar práctica')+a('expansion/'+l.id+'/comprobar','Comprueba tu comprensión')+'<p>'+esc(status(l.assessment.id))+'</p>')+p('Aventura',quest)+a('expansion','Volver a las lecciones'));
+ if(alphabet){const select=document.querySelector('#alphabet-letter'),target=document.querySelector('#alphabet-player');const render=()=>{target.querySelectorAll('audio').forEach(el=>el.pause());target.innerHTML=l.alphabetAudio.filter(x=>x.letter===select.value).map(x=>audio(x.path,x.mode==='normal'?'Velocidad normal':'Velocidad lenta')).join('');};select.onchange=render;render();}
+}
+function run(tasks,title,sessionId,back,policy=null){
+ let index=0,done=false,totals={autoCorrect:0,autoTotal:0,manualMet:0,manualTotal:0};
+ if(!tasks.length){wrap(title,'<p>No hay actividades.</p>'+a(back,'Volver'));return;}
+ const advance=()=>{index++;if(index===tasks.length)finish();else draw();};
+ function finish(){
+  if(done)return;done=true;pauseMedia();
+  const passed=policy?passAssessment(policy,totals):false;
+  const previous=rec('sessions',sessionId);
+  let notice='';
+  try{write('sessions',sessionId,{...totals,passed:passed||previous?.passed===true,lastPassed:passed,runs:Math.min(Number.MAX_SAFE_INTEGER,(Number.isSafeInteger(previous?.runs)&&previous.runs>=0?previous.runs:0)+1),at:Date.now()});}catch(e){notice='<p role="alert">'+esc(e.message)+'</p>';}
+  wrap(title,p('Resultados','<p>Respuestas controladas: '+totals.autoCorrect+' / '+totals.autoTotal+'</p><p>Criterios de producción autoevaluados: '+totals.manualMet+' / '+totals.manualTotal+' tareas completas.</p>'+(policy?'<p><b>'+(passed?'Autoevaluación superada':'Necesitas reforzar algunos criterios')+'</b></p><p>El resultado manual es declarado por el estudiante, no una calificación fonética o semántica automática.</p>':'<p>Práctica finalizada; no equivale a dominio certificado.</p>')+notice+a(back,'Volver')+'<button class="btn primary" id="batch-again">Repetir</button>'));
+  document.querySelector('#batch-again').onclick=()=>run(tasks,title,sessionId,back,policy);
+ }
+ function draw(){
+  pauseMedia();const t=tasks[index],manual=t.grading==='human_or_self_rubric';let chosen=[],input='';
+  const opts=t.options??[];
+  if(manual){input=(t.kind==='writing'?'<label for="manual-text">Tu texto (no se guarda)</label><textarea id="manual-text" required rows="5"></textarea>':'<p>Realiza la producción en voz alta. Puedes pedir a otra persona que te escuche o usar una grabadora externa.</p>')+'<label><input type="checkbox" id="attempted" required> He realizado mi intento antes de consultar el modelo.</label>';}
+  else if(opts.length){input='<div class="answers" role="radiogroup" aria-labelledby="batch-prompt">'+opts.map(x=>'<label><input name="answer" type="radio" value="'+esc(x)+'" required><span>'+esc(x)+'</span></label>').join('')+'</div>';}
+  else if(t.grading==='all_pairs'){input=t.leftItems.map((left,i)=>'<label for="match-'+i+'">'+esc(left)+'</label><select id="match-'+i+'" required><option value="">Selecciona</option>'+t.rightOptions.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('')+'</select>').join('');}
+  else if(t.grading==='token_sequence'){input='<p>Selecciona las fichas en el orden correcto.</p><div id="batch-tokens" class="actions">'+t.tokens.map((x,i)=>'<button type="button" class="btn outline" data-token="'+i+'">'+esc(x)+'</button>').join('')+'</div><p id="chosen" aria-live="polite"></p><button type="button" id="clear-tokens" class="text-btn">Reiniciar orden</button>';}
+  else {input='<label for="batch-answer">Escribe en inglés</label><input id="batch-answer" required autocomplete="off" autocapitalize="off" spellcheck="false">';}
+  const listening=t.kind==='listen'?'<div class="batch-audio">'+audio(t.audioFiles?.normal,'Velocidad normal')+audio(t.audioFiles?.slow,'Velocidad lenta')+'</div>':'';
+  const passage=t.passage?'<div class="panel" lang="en">'+esc(t.passage)+'</div>':'';
+  wrap(title,'<article class="panel exercise"><div class="line-info"><span>'+esc(t.kind)+'</span><b>'+(index+1)+' / '+tasks.length+'</b></div>'+bar(index,tasks.length)+'<h2 id="batch-prompt" tabindex="-1">'+esc(t.prompt)+'</h2>'+passage+listening+'<form id="batch-form">'+input+(!policy?'<details class="hint"><summary>Ver pista</summary>'+esc(t.hint)+'</details>':'')+'<button class="btn primary" type="submit">'+(manual?'Revisar con rúbrica':'Comprobar respuesta')+'</button></form><div id="batch-feedback" aria-live="polite"></div></article>');
+  document.querySelector('#batch-prompt').focus();const form=document.querySelector('#batch-form'),feedback=document.querySelector('#batch-feedback');
+  if(t.grading==='token_sequence'){
+   const redraw=()=>{document.querySelector('#chosen').textContent=chosen.map(i=>t.tokens[i]).join(' ');form.querySelectorAll('[data-token]').forEach(b=>b.disabled=chosen.includes(Number(b.dataset.token)));};
+   form.querySelectorAll('[data-token]').forEach(b=>b.onclick=()=>{chosen.push(Number(b.dataset.token));redraw();});
+   document.querySelector('#clear-tokens').onclick=()=>{chosen=[];redraw();};redraw();
+  }
+  let answered=false;
+  const record=(ok,manualMode)=>{
+   if(manualMode){totals.manualTotal++;if(ok)totals.manualMet++;}else{totals.autoTotal++;if(ok)totals.autoCorrect++;}
+   let warning='';try{write('tasks',t.id,nextTaskRecord(rec('tasks',t.id),ok,manualMode));}catch(e){warning='<p role="alert">'+esc(e.message)+'</p>';}
+   return warning;
+  };
+  const showNext=html=>{feedback.innerHTML=html+'<button class="btn primary" id="batch-next">'+(index===tasks.length-1?'Ver resultado':'Continuar')+'</button>';const b=document.querySelector('#batch-next');b.focus();b.onclick=()=>{if(b.disabled)return;b.disabled=true;advance();};};
+  form.onsubmit=e=>{
+   e.preventDefault();if(answered)return;
+   let response;
+   if(!manual){
+    if(opts.length)response=new FormData(form).get('answer');
+    else if(t.grading==='all_pairs')response=Object.fromEntries(t.leftItems.map((x,i)=>[x,document.querySelector('#match-'+i).value]));
+    else if(t.grading==='token_sequence'){if(chosen.length!==t.tokens.length){toast('Ordena todas las fichas antes de comprobar.');return;}response=chosen.map(i=>t.tokens[i]);}
+    else response=document.querySelector('#batch-answer').value;
+   }
+   if(manual&&t.kind==='writing'&&!document.querySelector('#manual-text').value.trim()){toast('Escribe tu intento antes de revisar.');return;}
+   answered=true;form.querySelectorAll('input,select,button,textarea').forEach(el=>el.disabled=true);
+   if(manual){
+    feedback.innerHTML='<div class="feedback"><h3>Modelo de referencia</h3><p>'+esc(t.answers[0])+'</p><p>'+esc(t.why)+'</p><p>'+esc(t.feedback)+'</p><p>Alternativas: '+esc(t.acceptedAlternatives.join(' · '))+'</p></div><form id="rubric-form"><h3>Autoevaluación</h3><p>Marca solo los criterios que realmente cumple tu intento. Esta rúbrica no comprueba el contenido automáticamente.</p>'+t.rubric.map((c,i)=>'<label><input type="checkbox" name="criterion" value="'+i+'"> '+esc(c.criterion)+' ('+c.points+')</label>').join('')+'<button class="btn primary" type="submit">Guardar autoevaluación</button></form>';
+    const rubric=document.querySelector('#rubric-form');rubric.querySelector('button').focus();let submitted=false;
+    rubric.onsubmit=ev=>{ev.preventDefault();if(submitted)return;submitted=true;const r=scoreRubric(t,new FormData(rubric).getAll('criterion').map(Number));const warning=record(r.met,true);showNext('<div class="feedback '+(r.met?'good':'retry')+'"><strong>Autoevaluación: '+r.points+' / '+r.max+'</strong><p>'+esc(t.feedback)+'</p></div>'+warning);};return;
+   }
+   const ok=gradeControlled(t,response),warning=record(ok,false),answer=t.answers[0];
+   const shown=Array.isArray(answer)?answer.join(' '):typeof answer==='object'?Object.entries(answer).map(([k,v])=>k+' → '+v).join(' · '):answer;
+   showNext('<div class="feedback '+(ok?'good':'retry')+'"><strong>'+(ok?'Respuesta correcta':'Repasa este concepto')+'</strong><p>Respuesta: '+esc(shown)+'</p><p>'+esc(t.why)+'</p><p>'+esc(t.feedback)+'</p>'+(t.audio?'<p lang="en">'+esc(t.audio)+'</p>':'')+'</div>'+warning);
+  };
+ }
+ draw();
+}
+function vocabulary(words){
+ const seen=new Set(legacyPairs),unique=words.filter(w=>{const k=wordKey(w);if(seen.has(k))return false;seen.add(k);return true;});
+ wrap('Vocabulario del lote',p('Diccionario complementario','<p>Índice derivado de las seis lecciones originales. Las expresiones idénticas que ya existen en el diccionario histórico no se duplican en esta vista.</p><label for="batch-search">Buscar</label><input id="batch-search" type="search" placeholder="Inglés o español"><div id="batch-words" class="dict-grid"></div>')+a('diccionario','Diccionario original')+a('expansion/repaso','Repasar'));
+ const render=()=>{const q=document.querySelector('#batch-search').value.toLocaleLowerCase();document.querySelector('#batch-words').innerHTML=unique.filter(w=>[w.en,w.es,w.pos].some(s=>s.toLocaleLowerCase().includes(q))).map(w=>'<article class="panel dict-entry"><small>'+esc(w.pos)+'</small><h3 lang="en">'+esc(w.en)+'</h3><b>'+esc(w.es)+'</b><p>'+esc(w.example)+' — '+esc(w.exampleEs)+'</p>'+audioButton(w.en)+'<button class="btn outline" data-word="'+esc(w.id)+'">'+(rec('words',w.id)?'En tu repaso':'Añadir al repaso')+'</button></article>').join('')||'<p>No se han encontrado expresiones.</p>';};
+ document.querySelector('#batch-search').oninput=render;document.querySelector('#batch-words').onclick=e=>{const b=e.target.closest('[data-word]');if(!b||!unique.some(w=>w.id===b.dataset.word)||rec('words',b.dataset.word))return;try{write('words',b.dataset.word,{box:0,due:0});b.textContent='En tu repaso';}catch(err){toast(err.message);}};render();
+}
+function review(words){
+ const queue=words.filter(w=>{const x=rec('words',w.id);return x&&Number.isFinite(x.due)&&x.due<=Date.now();});let i=0;
+ const draw=()=>{const w=queue[i];if(!w){wrap('Repaso del lote',p('Repaso terminado','<p>No quedan tarjetas pendientes en esta sesión.</p>'+a('expansion/vocabulario','Vocabulario')));return;}
+ wrap('Repaso del lote',p('Recuperación activa','<p>'+(i+1)+' / '+queue.length+'</p><h3>¿Cómo dirías «'+esc(w.es)+'»?</h3><button class="btn primary" id="batch-reveal">Revelar</button><div id="batch-back"></div>'));
+ document.querySelector('#batch-reveal').onclick=e=>{e.currentTarget.disabled=true;document.querySelector('#batch-back').innerHTML='<h3 lang="en">'+esc(w.en)+'</h3><p>'+esc(w.example)+'</p>'+audioButton(w.en)+'<button class="btn outline" id="batch-hard">Me costó</button><button class="btn primary" id="batch-easy">La recordé</button>';let answered=false;for(const k of ['hard','easy'])document.querySelector('#batch-'+k).onclick=()=>{if(answered)return;answered=true;try{write('words',w.id,nextReview(rec('words',w.id),k==='easy'));i++;draw();}catch(err){toast(err.message);}};};};draw();
+}
+export function expansionProgress(){
+ const sessions=Object.entries(asObject(read().sessions));
+ const count=sessions.filter(([id,v])=>id.endsWith('-assessment')&&v?.passed===true).length;
+ return p('Currículo ampliado','<p>Resultados de prácticas, comprobaciones y evaluaciones del lote 01. Las producciones son autoevaluadas; no alteran XP ni sellos históricos.</p><p>'+sessions.length+' sesiones distintas con resultados guardados. '+count+' evaluaciones registradas como superadas.</p>'+a('expansion','Ver lecciones')+a('expansion/evaluaciones','Evaluaciones')+a('expansion/repaso','Repaso'));
+}

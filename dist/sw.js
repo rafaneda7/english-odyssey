@@ -15,11 +15,12 @@ async function prepare(){
   const missing=urls.filter(url=>!existing.has(url));
   // Limit parallel transfers and avoid storing partial range responses.
   for(let i=0;i<missing.length;i+=12){
-   await Promise.all(missing.slice(i,i+12).map(async url=>{
+   const results=await Promise.allSettled(missing.slice(i,i+12).map(async url=>{
     const response=await fetch(url,{cache:'reload',credentials:'same-origin'});
     if(!response.ok||response.status!==200||response.url!==url)throw Error('Asset unavailable: '+url);
     await cache.put(url,response);
    }));
+   const failure=results.find(r=>r.status==='rejected');if(failure)throw failure.reason;
   }
   return urls.length;
  })().finally(()=>{preparing=null;});

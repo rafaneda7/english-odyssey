@@ -99,12 +99,12 @@ export const cultureUnits=[
       ]
     ],
     "writing": [
-      "Escribe un aviso de dos talleres: día, hora y sala.",
-      "Monday: art, 10:00, Room 2. Friday: music, 11:00, Room 3.",
+      "Lina necesita una nota en inglés para asistir a dibujo y música. Usa el aviso de talleres: transmite el día, la hora y la sala de cada uno. Puedes escribir una lista, sin frases completas.",
+      "Drawing: Monday, 10:00, Room 2. Music: Tuesday, 11:00, Room 5.",
       [
-        "Dos talleres.",
-        "Dos horas y días.",
-        "Salas identificables."
+        "Identifica dibujo y música.",
+        "Transmite Monday 10:00 y Tuesday 11:00 sin cambiar los datos.",
+        "Transmite Room 2 y Room 5 asociados al taller correcto."
       ]
     ],
     "speaking": [
@@ -689,12 +689,12 @@ export const cultureUnits=[
       ]
     ],
     "writing": [
-      "Escribe un mensaje informando del retraso, nueva vía y hora prevista de salida.",
+      "Un compañero no ha entendido el anuncio actualizado del tren de las 08:10. Escríbele un mensaje breve en inglés con el retraso, la nueva vía y la salida prevista. Usa el aviso actualizado, no la vía original.",
       "The 8:10 train is fifteen minutes late. It leaves from platform six at about 8:25.",
       [
-        "Retraso.",
-        "Vía.",
-        "Hora coherente."
+        "Identifica el tren de las 08:10 y los 15 minutos de retraso.",
+        "Transmite la nueva vía 6.",
+        "Indica la salida prevista a las 08:25."
       ]
     ],
     "speaking": [
@@ -1043,12 +1043,12 @@ export const cultureUnits=[
       ]
     ],
     "writing": [
-      "Redacta un recordatorio de la jornada: nueva hora, dos tareas y material.",
+      "Un voluntario nuevo no ha recibido el aviso actualizado de la jornada. Resume en inglés para él la nueva hora y el día, las dos tareas en orden y qué debe traer si puede.",
       "Meet at ten on Sunday. First we'll move the soil into the shed, then prepare the flower beds. Please bring gloves if possible.",
       [
-        "Nueva hora.",
-        "Dos tareas ordenadas.",
-        "Material."
+        "Transmite domingo a las diez.",
+        "Mantiene el orden: llevar tierra al cobertizo y preparar los parterres.",
+        "Indica guantes si es posible, sin inventar una obligación."
       ]
     ],
     "speaking": [

@@ -71,9 +71,23 @@ try{
   if(!await page.evaluate(()=>!!window.axe))await page.addScriptTag({path:axePath});
   const result=await page.evaluate(async()=>{
    const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});
-   return {violations:r.violations.map(v=>({id:v.id,count:v.nodes.length,examples:v.nodes.slice(0,5).map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:r.incomplete.map(v=>({id:v.id,count:v.nodes.length,targets:v.nodes.map(n=>n.target)})),passes:r.passes.length};
+   const solidPairs=[];
+   function rgb(s){const m=/^rgb\(\s*(\d+),\s*(\d+),\s*(\d+)\s*\)$/.exec(s);return m?m.slice(1).map(Number):null;}
+   function luminance(c){return c.map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;}).reduce((n,x,i)=>n+x*[.2126,.7152,.0722][i],0);}
+   // Independently measure explicit opaque color pairs. This is not a screenshot or human contrast test.
+   for(const selector of ['.row-number','#verb-results .example > div:first-child','textarea','.atlas-banner > span b','.atlas-banner > span small','.chapter > span']){
+    const pairs=[...document.querySelectorAll(selector)].filter(el=>el.getClientRects().length).map(el=>{
+     const s=getComputedStyle(el),fg=rgb(s.color),bg=rgb(s.backgroundColor);
+     if(!fg||!bg||s.backgroundImage!=='none'||s.opacity!=='1')return null;
+     const a=luminance(fg),b=luminance(bg);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+    });
+    if(pairs.length)solidPairs.push({selector,count:pairs.length,unresolved:pairs.filter(x=>x===null).length,min:Math.min(...pairs.filter(x=>x!==null))});
+   }
+   return {violations:r.violations.map(v=>({id:v.id,count:v.nodes.length,examples:v.nodes.slice(0,5).map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:r.incomplete.map(v=>({id:v.id,count:v.nodes.length,targets:v.nodes.map(n=>n.target)})),solidPairs,passes:r.passes.length};
   });
-  console.log('PHASE04 AXE '+JSON.stringify({route,...result}));return {route,...result};
+  console.log('PHASE04 AXE '+JSON.stringify({route,...result}));
+  for(const p of result.solidPairs){assert.equal(p.unresolved,0,route+' '+p.selector);assert.ok(p.min>=4.5,route+' '+JSON.stringify(p));}
+  return {route,...result};
  }
  const audits=[];
  for(const [route,selector] of routes){
@@ -85,7 +99,13 @@ try{
  await visit('inicio','.hero');
  await page.locator('#profile').focus();await page.keyboard.press('Enter');
  assert.equal(await page.locator('#modal').getAttribute('aria-labelledby'),'dialog-title');
- for(let i=0;i<8;i++){await page.keyboard.press('Tab');assert.ok(await page.evaluate(()=>document.querySelector('#modal').contains(document.activeElement)));}
+ for(let i=0;i<8;i++){
+  await page.keyboard.press('Tab');
+  const focus=await page.evaluate(()=>({inside:document.querySelector('#modal').contains(document.activeElement),body:document.activeElement===document.body}));
+  // Native modal may cycle through browser chrome (body active); never an underlying page control.
+  assert.ok(focus.inside||focus.body,JSON.stringify(focus));
+  if(focus.body){await page.keyboard.press('Tab');assert.ok(await page.evaluate(()=>document.querySelector('#modal').contains(document.activeElement)));}
+ }
  await page.keyboard.press('Escape');
  assert.equal(await page.evaluate(()=>document.activeElement.id),'profile');
  await page.keyboard.press('Enter');audits.push(await scan('profile-dialog'));

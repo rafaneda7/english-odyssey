@@ -1,3 +1,4 @@
+import {additionalGrammarCourses} from './grammar-extension.mjs';
 // Shared course source for foundations and grammar, without duplicating lesson data.
 export const grammarCourses=[
   {
@@ -1411,4 +1412,5 @@ export const grammarCourses=[
     ]
   }
 ];
+grammarCourses.push(...additionalGrammarCourses);
 export const grammarTasks=c=>c.tasks.map(([prompt,answer,b,d,why],i)=>({id:c.id+'-g'+(i+1),kind:'choice',prompt,options:[answer,b,d],answers:[answer],hint:'Revisa las reglas y los ejemplos del tema.',why}));

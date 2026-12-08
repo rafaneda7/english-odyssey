@@ -12,7 +12,7 @@ const label=id=>{const r=result(id);return r?'Último resultado '+r.last+' % · 
 const links=list=>'<div class="lab-grid">'+list.map(c=>'<a class="panel lab-tile" href="#gramatica/'+esc(c.id)+'"><b>'+esc(c.title)+'</b><small>'+esc(c.goal)+'</small><small>'+esc(label(c.id))+'</small></a>').join('')+'</div>';
 export function grammarHome(foundations=false){
  const chosen=foundations?grammarCourses.filter(c=>c.stage<=2):grammarCourses;
- wrap(foundations?'English Foundations':'Grammar Academy',panel('Contenido esencial',links(chosen.filter(c=>c.essential)))+(foundations?'':panel('Profundización progresiva',links(chosen.filter(c=>!c.essential))))+panel('Aprende y practica',a('banco/topic-'+(foundations?'foundations':'grammar'),'Biblioteca de práctica')+a('expansion','Alfabeto, deletreo, números y colores (Lote 01)')+a('tiempos','Verb Tenses Masterclass')+a('conjugador','Sentence Builder')+a(foundations?'gramatica':'fundamentos',foundations?'Toda la gramática':'Fundamentos')));
+ wrap(foundations?'English Foundations':'Grammar Academy',panel('Contenido esencial',links(chosen.filter(c=>c.essential).sort((a,b)=>a.stage-b.stage)))+(foundations?'':panel('Profundización progresiva',links(chosen.filter(c=>!c.essential))))+panel('Aprende y practica',a('banco/topic-'+(foundations?'foundations':'grammar'),'Biblioteca de práctica')+a('expansion','Alfabeto, deletreo, números y colores (Lote 01)')+a('tiempos','Verb Tenses Masterclass')+a('conjugador','Sentence Builder')+a(foundations?'gramatica':'fundamentos',foundations?'Toda la gramática':'Fundamentos')));
 }
 export function grammarLesson(id){
  const c=grammarCourses.find(x=>x.id===id);if(!c)return grammarHome();

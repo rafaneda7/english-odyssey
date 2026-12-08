@@ -84,3 +84,6 @@ Six new units spanning approximate Pre-A1 to B2 bands (including B1+ consolidati
 ## Practice Library — integrated communication
 
 18 original modules, three per instructional band (Pre-A1, A1, A2, B1, B1+ consolidation, B2). Each has theory, bilingual models, a short reading, two separate listening passages, grammar/vocabulary practice, a token-order activity and two production tasks. 162 tasks (126 controlled, 36 rubric); alongside the 72 tense-deepening tasks, 234 library tasks. These are authored contexts, not combinatorial variants. Reading/listening transcripts are not disclosed before the response except in the reading passage. TTS depends on the available browser voice; no new audio files. Production self-rubrics do not certify communicative competence. Added regression, save roundtrip and real-browser checks; CI status must be verified for the commit.
+
+## Grammar Academy: foundation and advanced modules
+Nine new dedicated units (two foundation units plus relative clauses, passive, reported speech, verb patterns, phrasal verbs, conditionals and modal deduction). Four sections, four bilingual examples and six original activities per new unit. Total grammar inventory: 23 units, 137 controlled tasks; original topic/task IDs preserved. These are thematic resources, not formal CEFR placement or certification. Independent language review still pending.

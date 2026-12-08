@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {buildActivityRegistry} from '../dist/learning/activity-registry.mjs';
+import {activityEvidence,summarizeMastery} from '../dist/learning/mastery-model.mjs';
+import {recordActivityEvidence} from '../dist/learning/learning-records.mjs';
+const root=new URL('../dist/curriculum/expansion/batch-01/',import.meta.url),registry=await buildActivityRegistry(p=>JSON.parse(readFileSync(new URL(p,root),'utf8')));
+const legacy=registry.entries.find(e=>e.source==='legacy'),auto=registry.entries.find(e=>e.source==='bank'&&e.assessmentMode==='automatic'&&e.pedagogicalReference),self=registry.entries.find(e=>e.source==='bank'&&e.assessmentMode==='self-rubric'&&e.pedagogicalReference);
+const state={completed:{[legacy.moduleId]:100},attempts:{[legacy.moduleId]:{right:4,total:4}},challenges:{[legacy.legacyKey]:2},learning:{curriculumBank:{tasks:{[auto.id]:{attempts:5,correct:4,last:true,mode:'auto',at:10},[self.id]:{attempts:5,correct:5,last:true,mode:'self',at:10}}}}};
+let e=activityEvidence(state,legacy);assert.equal(e.insufficient,true);assert.equal(e.completed,false);assert.equal(e.needsReinforcement,true);assert.equal(e.accuracy,null);
+e=activityEvidence(state,auto);assert.equal(e.estimatedConsolidation,true);assert.equal(e.accuracy,.8);assert.equal(e.completed,true);
+e=activityEvidence(state,self);assert.equal(e.selfMetRate,1);assert.equal(e.accuracy,null);assert.equal(e.estimatedConsolidation,false);
+recordActivityEvidence(state,legacy.id,'legacy',false,20);e=activityEvidence(state,legacy);assert.equal(e.practiced,true);assert.equal(e.completed,false);assert.equal(e.needsReinforcement,true);
+recordActivityEvidence(state,legacy.id,'legacy',true,21);e=activityEvidence(state,legacy);assert.equal(e.completed,true);assert.equal(e.accuracy,.5);assert.equal(e.estimatedConsolidation,false);
+const s=summarizeMastery(registry,state);assert.equal(s.overall.total,2400);assert.equal(s.overall.practiced,3);assert.equal(s.overall.completed,3);assert.equal(s.overall.selfPracticed,1);assert.equal(s.overall.automaticPracticed,2);assert.equal(s.overall.estimatedConsolidation,1);assert.equal(s.overall.insufficient,2397);assert.equal(s.certification,false);
+assert.equal(Object.values(s.bySkill).reduce((n,g)=>n+g.total,0),2400);assert.equal(Object.values(s.byScale).reduce((n,g)=>n+g.total,0),66);
+state.learning.curriculumBank.tasks[auto.id].last=false;assert.equal(activityEvidence(state,auto).estimatedConsolidation,false);
+state.learning.curriculumBank.tasks[auto.id].correct=6;assert.equal(activityEvidence(state,auto).insufficient,true);
+console.log('PASS R2 mastery evidence: separates practice, ever-met, automatic precision, self-rubric, historic difficulty, insufficient and estimated consolidation; 66 reviewed scales');

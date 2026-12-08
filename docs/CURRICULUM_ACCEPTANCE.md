@@ -114,3 +114,38 @@ Run `npm run curriculum:inventory -- --audit` for all candidates. Default CI out
 - Still open: independent bilingual review, complete descriptor mapping, deeper paraphrase/semantic screening, production/interaction assessed by people, real audio and device validation, manual WCAG checks, offline and release acceptance. No human, physical-device, screen-reader or acoustic tests claimed.
 
 Reviewer: ChatGPT assisted audit; no independent human acceptance.
+
+## Audit increment 03 — 8 December 2026
+
+Scope: pedagogical progression and representative CEFR alignment, starting at `265d6fa`. Existing inventory retained; no main changes or release authorization.
+
+### Implemented
+- New recommended itinerary in `dist/academy/cefr-path.mjs`, exposed from the academy and Practice Library (`#banco/itinerario`). Six stages with 36 explicit task-to-scale references, existing module sequence, evidence status from existing records, recommended prior stage (not a lock), checkpoints and existing game/lesson transfer links. B1+ is consolidation. No new activities or save namespace.
+- Adaptive practice defaults to the saved stage instead of mixing every level; the learner can still select any stage.
+- Source-based mediation improved: `culture-workshop-board-w1` (Pre-A1) relays workshop information to Lina; `culture-train-options-w1` (A1) relays the updated train announcement; `culture-community-garden-w1` (A2) relays instructions to a new volunteer. Models and criteria now require accurate transfer to a recipient. Pre-A1 is preliminary written mediation practice; the text-only stimulus is not a full match for the illustrated-text condition of the official descriptor.
+- B1 speaking and both B2 checkpoint production tasks now have separate explicit source texts; A1/A2 checkpoint instructions disclose required information. Revised eight checkpoint items' distractors across A2, B1+ and B2 to reduce obvious answers while keeping correct answer and task ID. Difficulty estimates are editorial, not calibrated psychometrically.
+- Checkpoint result screen shows Reading, Listening, Grammar, Vocabulary, Writing and Speaking results separately for that session. A learner may meet the historical 6/8 controlled plus two self-rubric threshold while missing an entire reception skill; the UI now calls it a global threshold and explicitly marks zero-evidence areas for reinforcement. Existing pass policy and stored results remain unchanged. No separate skill score is persisted in session history by this increment.
+- References: Council of Europe, [CEFR descriptor search](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search), [global scale](https://www.coe.int/en/web/common-European-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale), [CEFR Companion Volume (2020)](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-companion-volume-and-its-language-versions), relaying information pp. 93–95. Mapping is representative, not accreditation; the detailed task IDs, scale labels and paraphrased objectives are in cefr-path.mjs.
+
+### Distribution verified by Node
+Practice Library only: 201 modules, 1823 tasks. Other curriculum sources are included in global 2400 inventory but not assigned a CEFR skill count here.
+
+| Stage | Modules | Reading | Listening | Writing | Speaking | Grammar | Vocabulary | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Pre-A1 | 26 | 31 | 63 | 18 | 28 | 35 | 66 | 241 |
+| A1 | 36 | 31 | 71 | 19 | 31 | 93 | 82 | 327 |
+| A2 | 39 | 31 | 71 | 21 | 31 | 127 | 74 | 355 |
+| B1 | 36 | 31 | 63 | 18 | 31 | 110 | 74 | 327 |
+| B1+ | 31 | 31 | 55 | 20 | 26 | 85 | 66 | 283 |
+| B2 | 33 | 31 | 55 | 19 | 27 | 76 | 82 | 290 |
+| Total | 201 | 186 | 378 | 115 | 174 | 526 | 444 | 1823 |
+
+289 self-rubric tasks in this library (115 writing and 174 speaking); interaction and mediation overlap these primary labels and are not additive. Item counts are not study time or proficiency evidence. Grammar/vocabulary dominate by count (970/1823). Route emphasizes communicative modules and does not add items for numerical balance. Full task-to-descriptor mapping, calibrated difficulty, broader genre coverage, online interaction, authentic partner interaction and human ratings remain pending.
+
+### Regression and evidence
+- Node [48166033330](https://github.com/rafaneda7/english-odyssey/actions/runs/48166033330), commit `e3dfe79`: PASS 36 representative mappings, stage recommendations, mediation and independent checkpoint production stimuli. Global 2400 records / 2400 exact-content signatures, 0 exact duplicates, 0 candidates under existing heuristic, 0 explicit model word-range issues. Browser status to be checked in the same run.
+- Chromium additions cover itinerary and saved-stage default, full Pre-A1 checkpoint with both reading answers wrong while other criteria met, per-skill diagnostic and responsive itinerary routes. Existing regression retained. See CI for execution result.
+- Task IDs, counts, grading modes and original pass threshold retained. Revised stimuli, instructions, models and distractors improve future attempts but old scores remain historical. Repeat modified tasks/checkpoints if updated evidence is needed. No independent bilingual review, acoustic testing, screen reader or physical-device testing claimed.
+- Transfer links point to existing lesson/quest routes only, not a new game integration or proof of transfer. Genuine communicative performance still requires observation and feedback.
+
+Reviewer: ChatGPT assisted editorial and technical audit. Full CEFR acceptance checklist remains open.

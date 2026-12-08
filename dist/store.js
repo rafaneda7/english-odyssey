@@ -238,7 +238,10 @@ export function importSave(data, raw) {
       label:blocked && current === lastRaw ? incompatibleLabel : 'Partida anterior a la importación',
       raw:current
     };
-    archive([pending, previous, {label:'Archivo importado original', raw:source}]);
+    // Preserve unsaved in-memory progress as well as the current persisted copy.
+    const live=JSON.stringify(payload(state));
+    const unsaved=!blocked&&live!==lastRaw&&live!==current?{label:'Avance en memoria anterior a la importación',raw:live}:null;
+    archive([pending, previous, unsaved, {label:'Archivo importado original', raw:source}]);
     localStorage.setItem(KEY, serialized);
   } catch {
     throw Error('No se pudo guardar la copia o completar la importación. Se conserva la partida que tenías abierta.');

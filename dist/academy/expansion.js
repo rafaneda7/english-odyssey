@@ -1,3 +1,4 @@
+import {loadBatchJson as json} from './batch-data.mjs';
 import {questIds,questPlace,questSession,questTasks,questPolicy,questDone} from './village-quest-model.mjs';
 import {main,esc,crumb,bar,toast} from '../common.js';
 import {state,save} from '../store.js';
@@ -22,12 +23,6 @@ const a=(route,label)=>'<a class="btn outline" href="#'+esc(route)+'">'+esc(labe
 const p=(title,body)=>'<section class="panel"><h2>'+esc(title)+'</h2>'+body+'</section>';
 const ul=items=>'<ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
 const wrap=(title,html,eyebrow='English Foundations · Lote 01')=>{main().innerHTML='<div class="page-wrap thematic-academy">'+crumb(title,'Academia','academia')+'<div class="page-heading"><div class="eyebrow">'+esc(eyebrow)+'</div><h1>'+esc(title)+'</h1></div>'+html+'</div>';main().querySelector('.thematic-academy')?.addEventListener('play',e=>{if(e.target instanceof HTMLAudioElement)main().querySelectorAll('audio').forEach(el=>{if(el!==e.target)el.pause();});},true);};
-const cache=new Map();
-async function json(path){
- if(!/^(?:catalog|vocabulary)\.json$|^levels\/pre-a1\/u0[1-3]\/(?:assessment|eo-pre-a1-u0[1-3]-l0[1-3])\.json$/.test(path))throw Error('Ruta curricular no válida');
- if(!cache.has(path)){const pending=fetch(ROOT+path).then(r=>{if(!r.ok)throw Error('No se pudo cargar '+path);return r.json();});cache.set(path,pending);pending.catch(()=>{if(cache.get(path)===pending)cache.delete(path);});}
- return cache.get(path);
-}
 let nonce=0;
 function pauseMedia(){clearSpeakingRecorder();main()?.querySelectorAll('audio').forEach(el=>{el.pause();});}
 export function leaveExpansion(){nonce++;pauseMedia();}

@@ -1,5 +1,5 @@
 // Explicit offline asset list. Version derived from content by npm run offline:version.
-self.EO_OFFLINE_VERSION = "sha256-e53664a9632e534b1d3fc4d1";
+self.EO_OFFLINE_VERSION = "sha256-6a2816b385d8fe3244f8e0f0";
 self.EO_OFFLINE_ASSETS = [
   "academy.css",
   "academy.js",
@@ -22,6 +22,7 @@ self.EO_OFFLINE_ASSETS = [
   "academy/bank-tense-data.mjs",
   "academy/bank-tense-workshop-data.mjs",
   "academy/bank.js",
+  "academy/batch-data.mjs",
   "academy/cefr-coverage.mjs",
   "academy/cefr-path.mjs",
   "academy/conjugation.mjs",
@@ -478,6 +479,7 @@ self.EO_OFFLINE_ASSETS = [
   "expeditions.js",
   "index.html",
   "labs.js",
+  "learning/activity-registry.mjs",
   "main.js",
   "offline.js",
   "sound.js",
@@ -509,6 +511,7 @@ self.EO_OFFLINE_HASHES = [
   "21c33cce1f6285baad9e2eabc5ac5fc8df7194d032a39ec7b98cee2a798c046e",
   "477675f692505630dcc20742ae2af7ba35c99083cd7ec95d15750ef70fa36c04",
   "1c1485e9e0bb2dcacc31a25a83593aaee822e5c824abca934baaf6d770e8007e",
+  "16100cd4d0328b1503cc309451b4f93a591aa1866e831030bedba08d941dd30b",
   "23b6e256e616ae961aab505d3a5bebb6cabe3201b90e10aa76faa24bf09574c0",
   "b9182eac29309903b30bf89f3b9a9e11a74e35163443e4e8dde64697083a0f9a",
   "6bc2b2c489ac94cb98e61c151234322d11ab9c78f4cf50ac1ca22baf14dbab45",
@@ -516,7 +519,7 @@ self.EO_OFFLINE_HASHES = [
   "eeaf87ef843efcd7c15900ca71397265c16a51bc24436e58c3f46a257d5190fa",
   "c276a81ff99fe9365d81dfa30a27d74ea4b92d856d409a607c69eb4f18655728",
   "139f6913710e62e1b1cd72f8aa5a7a3dbacfaab26e8985745cb26b5e2c17d091",
-  "3e42ed36fb13149ccf5b9e2205a9b46d814554dbba0315854907d113799db744",
+  "bc0bd062f07e112b0e25e5c34da3a5162dd51b8cadcd71cbca0c2d8bbd1c1757",
   "4136a7334827bc828beea1bcac66e2d4d9089afc0e6081dc63e861611165f152",
   "69919a5492fb5d5f3769441accb278adf9bcba024db4fe3ec16f54d3803dc9ce",
   "d6c3e3c62b6e8b7c5826ba96365e79d3018e15ed3b098f5fa7260ed606c0070e",
@@ -965,6 +968,7 @@ self.EO_OFFLINE_HASHES = [
   "172d687c82c58e756352df7700cc904f72d2f41f75fca53138b7138e7908b78f",
   "a20c8315555e5fdbd823b3a1880c399b2aa21f2a3f2278d688b55cec0c8a9b7e",
   "d3f289f06b979b565699041b46d365e961964d70bef23f36d1ac481d141c7d7b",
+  "922e8337ae1bbe1b2b3d00ca7f491b6a4fea77bf601d00dff559bcccff2d3958",
   "61dca1a7869adfa6bb29ada3f29a51d03dd7280cca56e2fadb7dc0fe091b16ae",
   "51e85433f5a469d7dd7028ac177a1b9ecb0b8f6cd31fc85ebb23c1e3e49564ee",
   "0a9453ce2b7372b771ae6460fd15a27332118cb2f0b660876c683f4f99cf570c",

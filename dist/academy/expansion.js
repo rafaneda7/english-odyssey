@@ -141,11 +141,14 @@ function vocabulary(words){
  const render=()=>{const q=document.querySelector('#batch-search').value.toLocaleLowerCase();document.querySelector('#batch-words').innerHTML=unique.filter(w=>[w.en,w.es,w.pos,w.gb,w.us].some(s=>typeof s==='string'&&s.toLocaleLowerCase().includes(q))).map(w=>'<article class="panel dict-entry"><small>'+esc(w.pos)+'</small><h3 lang="en">'+esc(wordFor(w))+'</h3><b>'+esc(w.es)+'</b>'+variants(w)+'<p>'+esc(w.example)+' — '+esc(w.exampleEs)+'</p>'+audioButton(wordFor(w))+'<button class="btn outline" data-word="'+esc(w.id)+'">'+(rec('words',w.id)?'En tu repaso':'Añadir al repaso')+'</button></article>').join('')||'<p>No se han encontrado expresiones.</p>';};
  document.querySelector('#batch-search').oninput=render;document.querySelector('#batch-words').onclick=e=>{const b=e.target.closest('[data-word]');if(!b||!unique.some(w=>w.id===b.dataset.word)||rec('words',b.dataset.word))return;try{write('words',b.dataset.word,{box:0,due:0});b.textContent='En tu repaso';}catch(err){toast(err.message);}};render();
 }
-function review(words){
- const queue=words.filter(w=>{const x=rec('words',w.id);return x&&Number.isFinite(x.due)&&x.due<=Date.now();});let i=0;
- const draw=()=>{const w=queue[i];if(!w){wrap('Repaso del lote',p('Repaso terminado','<p>No quedan tarjetas pendientes en esta sesión.</p>'+a('expansion/vocabulario','Vocabulario')));return;}
- wrap('Repaso del lote',p('Recuperación activa','<p>'+(i+1)+' / '+queue.length+'</p><h3>¿Cómo dirías «'+esc(w.es)+'»?</h3><button class="btn primary" id="batch-reveal">Revelar</button><div id="batch-back"></div>'));
- document.querySelector('#batch-reveal').onclick=e=>{e.currentTarget.disabled=true;document.querySelector('#batch-back').innerHTML='<h3 lang="en">'+esc(wordFor(w))+'</h3><p>'+esc(w.example)+'</p>'+audioButton(wordFor(w))+'<button class="btn outline" id="batch-hard">Me costó</button><button class="btn primary" id="batch-easy">La recordé</button>';let answered=false;for(const k of ['hard','easy'])document.querySelector('#batch-'+k).onclick=()=>{if(answered)return;answered=true;try{write('words',w.id,nextReview(rec('words',w.id),k==='easy'));i++;draw();}catch(err){toast(err.message);}};};};draw();
+export function runCurriculumReview(words){return review(words,'curriculumBank','diccionario');}
+function review(words,scope=ns,back='expansion/vocabulario'){
+ const title=scope===ns?'Repaso del lote':'Repaso de vocabulario ampliado';
+ const show=html=>wrap(title,html,scope===ns?'English Foundations · Lote 01':'Vocabulary Academy');
+ const queue=words.filter(w=>{const x=rec('words',w.id,scope);return x&&Number.isFinite(x.due)&&x.due<=Date.now();});let i=0;
+ const draw=()=>{const w=queue[i];if(!w){show(p('Repaso terminado','<p>No quedan tarjetas pendientes en esta sesión.</p>'+a(back,'Vocabulario')));return;}
+ show(p('Recuperación activa','<p>'+(i+1)+' / '+queue.length+'</p><h3>¿Cómo dirías «'+esc(w.es)+'»?</h3><button class="btn primary" id="batch-reveal">Revelar</button><div id="batch-back"></div>'));
+ document.querySelector('#batch-reveal').onclick=e=>{e.currentTarget.disabled=true;document.querySelector('#batch-back').innerHTML='<h3 lang="en">'+esc(wordFor(w))+'</h3><p>'+esc(w.example)+'</p>'+audioButton(wordFor(w))+'<button class="btn outline" id="batch-hard">Me costó</button><button class="btn primary" id="batch-easy">La recordé</button>';let answered=false;for(const k of ['hard','easy'])document.querySelector('#batch-'+k).onclick=()=>{if(answered)return;answered=true;try{write('words',w.id,nextReview(rec('words',w.id,scope),k==='easy'),scope);i++;draw();}catch(err){toast(err.message);}};};};draw();
 }
 export function expansionProgress(){
  const sessions=Object.entries(asObject(read().sessions));

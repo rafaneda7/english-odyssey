@@ -1,5 +1,7 @@
 import {tenseUnitsRaw} from './bank-tense-data.mjs';
 import {skillUnitsRaw} from './bank-skills-data.mjs';
+import {lexicalPacks} from './bank-lexicon-data.mjs';
+import {lexicalId,bankLexicon} from './bank-lexicon.mjs';
 export const levelsBank=['Pre-A1','A1','A2','B1','B1+','B2'];
 export const skillsBank=[['grammar','Gramática'],['vocabulary','Vocabulario'],['reading','Reading'],['listening','Listening'],['writing','Writing'],['speaking','Speaking']];
 const base=(id,skill,kind,prompt,answers,why,extra={})=>({id,skill,kind,prompt,answers,why,feedback:why,hint:'Vuelve a los modelos de la unidad y localiza la pista relevante.',grading:'normalized_exact',options:[],...extra});
@@ -20,7 +22,11 @@ function skillUnit([key,level,title,goal,theory,examples,passage,reading,listeni
  base(id+'-o1','grammar','order',prompt,[tokens],why,{grading:'token_sequence',tokens:shuffled}),
  production(id+'-p1','writing',writing),production(id+'-p2','speaking',speaking)]};
 }
-export const bankUnits=[...tenseUnitsRaw.map(tenseUnit),...skillUnitsRaw.map(skillUnit)];
+function lexicalUnit([key,level,title,goal,rows]){
+ const id='lex-'+key,cards=bankLexicon.filter(w=>w.lessonId===id);
+ return {id,level,title,goal,theory:['Estudia las expresiones dentro de frases completas, no como traducciones aisladas.','Recupera la expresión inglesa a partir de la frase y su significado; añade al repaso las que te cuesten.'],examples:cards.map(w=>[w.example,w.exampleEs]),topics:['vocabulary',...(level==='Pre-A1'?['foundations']:[])],tasks:rows.map(([en,es,cloze,b,c,exampleEs,why],i)=>choice(lexicalId(key,i)+'-practice','vocabulary','choice',['Completa según la traducción: '+cloze,en,b,c,why],{supportEs:exampleEs}))};
+}
+export const bankUnits=[...tenseUnitsRaw.map(tenseUnit),...skillUnitsRaw.map(skillUnit),...lexicalPacks.map(lexicalUnit)];
 export const bankTasks=bankUnits.flatMap(u=>u.tasks);
 export const byTopic=topic=>bankUnits.filter(u=>u.topics.includes(topic));
 export const bankSession=(id,skill='all')=>id+':'+skill;

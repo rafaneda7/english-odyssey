@@ -91,3 +91,7 @@ Nine new dedicated units (two foundation units plus relative clauses, passive, r
 ## Consolidation of concurrent curriculum increments
 
 Restores all six earlier communicative units from fb37a4d without changing their source rows, IDs or activity ordering. The library now has 36 modules (12 tense deepening, 24 communication) and 306 tasks (72 tense + 72 first six skill units + 162 next eighteen units). Four communication units per band. B2 writing reference texts expanded to meet their specified word ranges. The failed count assertion from the intermediate commit is addressed by preserving both inventories, not by deleting the earlier requirement. Canonical project activity count must include the 18 village quest tasks and 54 appended tense course tasks; do not sum course subtotals twice.
+
+## Vocabulary Academy — contextual lexicon
+
+15 thematic modules with 120 original bilingual cloze tasks and 120 separate cards. Cards are derived from the same authored sentences, not counted as additional activities. The dictionary now indexes 42 historical + 65 Batch 01 + 120 new source records. Exact bilingual pair deduplication remains in place. The same expansion spaced-review renderer is reused with learning.curriculumBank.words, preserving both previous stores. Browser review and save regression tests added. These tasks are controlled translation-supported clozes, not independent comprehension assessment; B1+ is consolidation. Audio is browser TTS, not new recordings.

@@ -19,8 +19,14 @@ export function scoreRubric(task,selected){
  const points=task.rubric.reduce((sum,c,i)=>sum+(indices.has(i)?c.points:0),0);
  return {points,max:task.rubric.reduce((sum,c)=>sum+c.points,0),met:points>=task.passPoints};
 }
-export function passAssessment(policy,result){
- return Boolean(policy&&result.autoTotal===policy.autoTotal&&result.autoCorrect>=policy.autoCorrectMin&&(!policy.manualRequired||(result.manualTotal>0&&result.manualMet===result.manualTotal)));
+export function shuffledChoices(options,random=Math.random){
+ const out=[...options];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;
+}
+export function passAssessment(policy,result,expectedManualTotal){
+ if(!policy||!result)return false;
+ const {autoTotal,autoCorrect,manualTotal,manualMet}=result;
+ if(![autoTotal,autoCorrect,manualTotal,manualMet].every(n=>Number.isSafeInteger(n)&&n>=0)||autoCorrect>autoTotal||manualMet>manualTotal)return false;
+ return autoTotal===policy.autoTotal&&autoCorrect>=policy.autoCorrectMin&&(expectedManualTotal===undefined||manualTotal===expectedManualTotal)&&(!policy.manualRequired||(manualTotal>0&&manualMet===manualTotal));
 }
 export function nextTaskRecord(old,ok,manual,now=Date.now()){
  const valid=n=>Number.isSafeInteger(n)&&n>=0?n:0;

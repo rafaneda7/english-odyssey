@@ -4,7 +4,9 @@ Aprende inglés explorando un mundo de fantasía. En la primera aldea conocerás
 
 **[Jugar en el navegador](https://english-odyssey-the-lost-words.niftyholly8.chatgpt.site/)** · [Documentación](docs/README.md) · [Historial de cambios](docs/CHANGELOG.md)
 
-La academia y la aventura comparten el progreso. La edición v1.0.0 incluye 14 lecciones, 56 actividades y 6 evaluaciones. Los niveles A1–B2 ofrecen unidades de muestra.
+La academia y la aventura comparten el progreso. La edición histórica v1.0.0 incluye 14 lecciones, 56 actividades y 6 evaluaciones. El enlace anterior corresponde a esa entrega documentada; su estado actual de publicación no se ha verificado en esta auditoría.
+
+**Rama de desarrollo — candidato rc.1 (sin publicar):** 2.400 actividades inventariadas, 201 módulos de Practice Library (1.823 tareas), itinerario Pre-A1–B2, 394 audios y modo offline voluntario. B1+ es consolidación. No equivale a una certificación MCER ni a seis campañas JRPG completas. Consulta el [candidato y sus criterios de aceptación](docs/RELEASE_CANDIDATE.md) y el [registro de auditoría](docs/CURRICULUM_ACCEPTANCE.md).
 
 ## Ejecutar en local
 

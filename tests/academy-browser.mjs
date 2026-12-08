@@ -60,6 +60,11 @@ try{
  await page.getByText('Insignia conseguida: Runas del alfabeto').waitFor();
  assert.equal((await stored()).learning.curriculumBatch01.sessions['village-side-eo-pre-a1-u01-l02'].passed,true);
  assert.equal((await stored()).quest,old.quest);
+ await route('aventura','#field');
+ await page.getByText('1 / 6 insignias de aprendizaje').waitFor();
+ await page.reload();await page.getByText('1 / 6 insignias de aprendizaje').waitFor();
+ await page.locator('a[href="#expansion/misiones"]').click();
+ await page.getByText('Insignia conseguida: Runas del alfabeto').waitFor();
  await route('everyday/cafe/reading','#everyday-start');
  await page.locator('#everyday-start').click();
  for(const answer of ['£4','At 11 a.m.']){

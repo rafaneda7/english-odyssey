@@ -9,7 +9,6 @@ export function questTasks(id){
  if(kind==='speaking')Object.assign(t,{grading:'human_or_self_rubric',rubric:extra.map(criterion=>({criterion,points:1})),passPoints:extra.length,acceptedAlternatives:[]});
  if(kind==='listen')Object.assign(t,{audio:extra,...(normal?{audioFiles:{normal,slow}}:{})});
  if(answer==='sixteen')t.answers.push('16');
- if(answer==='This is a ticket.')t.answers.push("This's a ticket.");
  if(answer==='That is a coin.')t.answers.push("That's a coin.");
  return t;
  });

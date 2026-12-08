@@ -47,6 +47,19 @@ try{
  const card=page.locator('#entries article').filter({has:page.locator('h3',{hasText:/^alphabet$/})});
  await card.locator('[data-vocab]').click();
  assert.ok((await stored()).learning.curriculumBatch01.words['eo-pre-a1-u01-l02-v02']);
+ await route('expansion/misiones/lina','.thematic-academy');
+ await page.getByRole('heading',{name:'Las runas del registro'}).waitFor();
+ await route('expansion/eo-pre-a1-u01-l02/mision','#batch-form');
+ await page.locator('#batch-form label').filter({has:page.locator('input[value="M"]')}).click();
+ await page.locator('#batch-form button[type=submit]').click();await page.locator('#batch-next').click();
+ await page.locator('#batch-answer').fill('N');
+ await page.locator('#batch-form button[type=submit]').click();await page.locator('#batch-next').click();
+ await page.locator('#attempted').check();await page.locator('#batch-form button[type=submit]').click();
+ for(const checkbox of await page.locator('#rubric-form input[type=checkbox]').all())await checkbox.check();
+ await page.locator('#rubric-form button[type=submit]').click();await page.locator('#batch-next').click();
+ await page.getByText('Insignia conseguida: Runas del alfabeto').waitFor();
+ assert.equal((await stored()).learning.curriculumBatch01.sessions['village-side-eo-pre-a1-u01-l02'].passed,true);
+ assert.equal((await stored()).quest,old.quest);
  await route('everyday/cafe/reading','#everyday-start');
  await page.locator('#everyday-start').click();
  for(const answer of ['£4','At 11 a.m.']){

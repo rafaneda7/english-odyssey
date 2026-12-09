@@ -73,6 +73,8 @@ for row in jsonl("R34_INCIDENTAL_CANDIDATES.jsonl"):
 from collections import Counter
 by_id = {r["id"]: r for r in rows}
 excluded = "production-personal-card-p7"
+observed = "dialogue-hotel-issue-s1"
+excluded_ids = {excluded, observed}
 review = jsonl("R36_COMMUNICATIVE_REVIEW.jsonl")
 original = [r for r in review if r["originalPopulation"]]
 assert len(original) == 59 and Counter(r["previous"]["mode"] for r in original) == {"interaction": 48, "mediation": 11}
@@ -95,7 +97,7 @@ for r, c in zip(rows, data):
         assert r["id"] in review_ids
     assert r["automation"]["automaticGuidedSelection"] is False
     assert r["automation"]["automaticRecovery"] is False
-    if r["id"] != excluded:
+    if r["id"] not in excluded_ids:
         assert r["automation"]["restriction"] is None
 for id in ("dialogue-evidence-briefing-s1","dialogue-committee-debate-s1","dialogue-research-interview-s1","dialogue-shift-briefing-s2","culture-music-review-w1"):
     assert by_id[id]["communicativeMode"]["mode"] == "production"
@@ -113,7 +115,7 @@ for r in relations:
     assert r["targetIsAssessment"] == by_id[r["targetId"]]["assessment"]["isAssessment"]
     assert r["provenance"] and r["justification"] and r["relationType"] in ("specific-recovery","thematic-preparation","pending-relation")
     assert r["eligibleForAutomaticRecovery"] is False
-    if r["targetIsAssessment"] or excluded in (r["originId"],r["targetId"]):
+    if r["targetIsAssessment"] or excluded_ids.intersection((r["originId"],r["targetId"])):
         assert r["validationStatus"] == "excluded"
     by_origin.setdefault(r["originId"], []).append(r)
 for r in rows:
@@ -121,7 +123,7 @@ for r in rows:
     assert rec["ids"] == rec["automaticIds"] == []
     for key, state in (("preparationIds","suggestion-only"),("specificManualIds","targeted-editorial-justification"),("pendingIds","pending-validation")):
         assert rec[key] == [x["targetId"] for x in by_origin.get(r["id"],[]) if x["validationStatus"] == state]
-        assert all(not by_id[id]["assessment"]["isAssessment"] and id != excluded for id in rec[key])
+        assert all(not by_id[id]["assessment"]["isAssessment"] and id not in excluded_ids for id in rec[key])
 for id in ("eo-pre-a1-u01-l02-e01","ev-appointments-listen-1","ev-work-writing-production"):
     assert not by_id[id]["reconciliation"]["recovery"]["specificManualIds"]
 assert by_id["past-simple-practice-2"]["reconciliation"]["recovery"]["specificManualIds"] == ["past-simple-practice-3"]
@@ -131,21 +133,25 @@ assert contract["schemaVersion"] == "R3.6-1" and not contract["automaticGuidedSe
 restriction = by_id[excluded]["automation"]["restriction"]
 assert restriction["exceptionId"] == "PM-R3-EX-003" and restriction["status"] == "open-temporary-exception"
 assert restriction["manualDirectAccess"] and all(restriction[key] is False for key in ("reliableComplianceEvidence","eligibleForMastery","eligibleForObjectiveProgress","eligibleForAutomaticSelection","eligibleForAutomaticRecovery"))
-assert contract["exclusions"] == [{"id": excluded, **restriction}]
-assert by_id[excluded]["automation"]["objectiveEvidence"] == "excluded-unreliable-compliance-evidence"
+new_restriction = by_id[observed]["automation"]["restriction"]
+assert new_restriction["exceptionId"] is None and new_restriction["finding"] == "R36-OBS-001"
+assert new_restriction["status"] == "new-inherited-conflict-pending-QA-PM-not-an-exception"
+assert new_restriction["manualDirectAccess"] and all(new_restriction[key] is False for key in ("reliableComplianceEvidence","eligibleForMastery","eligibleForObjectiveProgress","eligibleForAutomaticSelection","eligibleForAutomaticRecovery"))
+assert contract["exclusions"] == [{"id": excluded, **restriction}, {"id": observed, **new_restriction}]
+assert all(by_id[id]["automation"]["objectiveEvidence"] == "excluded-unreliable-compliance-evidence" for id in excluded_ids)
 themes = load("R3_THEMATIC_PLAN.json")["themes"]
 for t in themes:
     assert t["catalogueOnly"] and not t["automaticGuidedIds"] and not t["recoveryIds"] and not t["automaticRecoveryIds"] and not t["recover"]
-    assert all(not by_id[id]["assessment"]["isAssessment"] and id != excluded for id in t["preparationIds"])
-    assert excluded not in t["taskIds"] + t["controlledIds"] + t["selfRubricIds"] + t["evidence"]["representativeReferences"] + [id for a in t["practiceByMode"].values() for id in a]
+    assert all(not by_id[id]["assessment"]["isAssessment"] and id not in excluded_ids for id in t["preparationIds"])
+    assert not excluded_ids.intersection(t["taskIds"] + t["controlledIds"] + t["selfRubricIds"] + t["evidence"]["representativeReferences"] + [id for a in t["practiceByMode"].values() for id in a])
     assert set(t["catalogueTaskIds"]) == set(t["taskIds"] + t["manualOnlyIds"])
     assert set(t["taskIds"]) == {id for a in t["practiceByMode"].values() for id in a}
     for mode, ids_for_mode in t["practiceByMode"].items():
         assert all(by_id[id]["communicativeMode"]["mode"] == mode for id in ids_for_mode)
-    assert t["manualOnlyIds"] == [id for id in t["catalogueTaskIds"] if id == excluded]
+    assert t["manualOnlyIds"] == [id for id in t["catalogueTaskIds"] if id in excluded_ids]
 for m in load("R3_MODULE_MAP.json"):
     assert m["catalogueOnly"] and not m["automaticGuidedIds"]
-    assert m["manualOnlyIds"] == [id for id in m["taskIds"] if id == excluded]
+    assert m["manualOnlyIds"] == [id for id in m["taskIds"] if id in excluded_ids]
 for link in graph["suggestedLinks"]:
     assert not link["automaticRecoveryIds"] and "recover" not in link
 p = load("R3_CORRECTION_PROPOSALS.json")

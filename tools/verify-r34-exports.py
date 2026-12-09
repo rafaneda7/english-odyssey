@@ -84,6 +84,7 @@ for item in review:
     assert item["proposed"] == row["communicativeMode"]
     assert item["reason"] and item["status"] and item["reference"] == row["reference"]
     assert item["limit"] and item["proposed"]["basis"] == "R3.6-item-specific-source-inspection"
+    assert item["models"], item["id"]
     if item["rubric"] is not None:
         assert [x["criterion"] for x in item["rubric"]] == row["evidence"]["rubric"]
 for r, c in zip(rows, data):
@@ -99,6 +100,9 @@ for r, c in zip(rows, data):
 for id in ("dialogue-evidence-briefing-s1","dialogue-committee-debate-s1","dialogue-research-interview-s1","dialogue-shift-briefing-s2","culture-music-review-w1"):
     assert by_id[id]["communicativeMode"]["mode"] == "production"
 assert dict(Counter(r["communicativeMode"]["mode"] or "pending" for r in rows)) == summary["communicativeModes"]
+assert load("R34_RECONCILIATION.json")["modes"] == summary["communicativeModes"]
+for theme, counts in summary["byTheme"].items():
+    assert dict(Counter(r["communicativeMode"]["mode"] or "pending" for r in rows if (r["theme"]["id"] or "pending") == theme)) == counts
 relations = jsonl("R36_RECOVERY_RELATIONS.jsonl")
 assert len(relations) == len({(r["originId"], r["targetId"]) for r in relations}) == 11600
 formal = [r for r in relations if by_id[r["targetId"]]["assessment"]["isAssessment"]]
@@ -122,6 +126,7 @@ for id in ("eo-pre-a1-u01-l02-e01","ev-appointments-listen-1","ev-work-writing-p
     assert not by_id[id]["reconciliation"]["recovery"]["specificManualIds"]
 assert by_id["past-simple-practice-2"]["reconciliation"]["recovery"]["specificManualIds"] == ["past-simple-practice-3"]
 contract = load("R36_R4_CONTRACT.json")
+assert contract["sourceCommit"] == head
 assert contract["schemaVersion"] == "R3.6-1" and not contract["automaticGuidedSelectionAuthorized"] and not contract["automaticRecoveryAuthorized"]
 restriction = by_id[excluded]["automation"]["restriction"]
 assert restriction["exceptionId"] == "PM-R3-EX-003" and restriction["status"] == "open-temporary-exception"

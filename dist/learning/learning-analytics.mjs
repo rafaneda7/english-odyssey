@@ -7,15 +7,26 @@ import {activityEvidence} from './mastery-model.mjs';
 import {recommendActivities} from './adaptive-engine.mjs';
 import {irregularCardStatus} from './learning-records.mjs';
 import {isCardDue} from './review-scheduler.mjs';
-const totals=()=>({activities:0,practiced:0,completed:0,attempts:0,automaticAttempts:0,automaticCorrect:0,selfAttempts:0,selfMet:0,automaticPracticed:0,selfPracticed:0,reinforcement:0,consolidated:0,insufficient:0,incompatible:0});
+const totals=()=>({activities:0,practiced:0,completed:0,attempts:0n,automaticAttempts:0n,automaticCorrect:0n,selfAttempts:0n,selfMet:0n,automaticPracticed:0,selfPracticed:0,reinforcement:0,consolidated:0,insufficient:0,incompatible:0});
 function add(g,e){
  g.activities++;if(e.recordStatus==='incompatible')g.incompatible++;if(e.insufficient)g.insufficient++;if(e.needsReinforcement)g.reinforcement++;if(e.estimatedConsolidation)g.consolidated++;
  if(!e.record)return;
- g.practiced++;if(e.completed)g.completed++;g.attempts+=e.record.attempts;
- if(e.mode==='self-rubric'){g.selfPracticed++;g.selfAttempts+=e.record.attempts;g.selfMet+=e.record.correct;}
- else{g.automaticPracticed++;g.automaticAttempts+=e.record.attempts;g.automaticCorrect+=e.record.correct;}
+ g.practiced++;if(e.completed)g.completed++;g.attempts+=BigInt(e.record.attempts);
+ if(e.mode==='self-rubric'){g.selfPracticed++;g.selfAttempts+=BigInt(e.record.attempts);g.selfMet+=BigInt(e.record.correct);}
+ else{g.automaticPracticed++;g.automaticAttempts+=BigInt(e.record.attempts);g.automaticCorrect+=BigInt(e.record.correct);}
 }
-const rates=g=>({...g,precision:g.automaticAttempts?g.automaticCorrect/g.automaticAttempts:null,selfMetRate:g.selfAttempts?g.selfMet/g.selfAttempts:null});
+// Exact internal sums. Ordinary counts stay numbers; unsafe counts are decimal strings.
+const MAX=BigInt(Number.MAX_SAFE_INTEGER);
+const countKeys=['attempts','automaticAttempts','automaticCorrect','selfAttempts','selfMet'];
+function rates(g){
+ const overflowFields=countKeys.filter(k=>g[k]>MAX);
+ const precisionUnavailable=g.automaticAttempts>MAX||g.automaticCorrect>MAX;
+ const selfMetRateUnavailable=g.selfAttempts>MAX||g.selfMet>MAX;
+ const counts=Object.fromEntries(countKeys.map(k=>[k,g[k]>MAX?g[k].toString():Number(g[k])]));
+ return {...g,...counts,overflowFields,precisionUnavailable,selfMetRateUnavailable,
+  precision:!precisionUnavailable&&g.automaticAttempts>0n?Number(g.automaticCorrect)/Number(g.automaticAttempts):null,
+  selfMetRate:!selfMetRateUnavailable&&g.selfAttempts>0n?Number(g.selfMet)/Number(g.selfAttempts):null};
+}
 export function learningAnalytics(registry,state,now=Date.now()){
  const overall=totals(),groups={bySource:new Map(),bySkill:new Map(),byCompetency:new Map(),byScale:new Map()};
  const put=(map,key,e)=>{if(!map.has(key))map.set(key,totals());add(map.get(key),e);};

@@ -231,7 +231,7 @@ if(output){
  emit('R34_PREREQUISITES.json',reconciled.graph);
  emit('R34_RECONCILIATION.json',{sourceCommit,...reconciled.summary});
  jsonl('R36_COMMUNICATIVE_REVIEW.jsonl',communicativeReviews);
- emit('R36_R4_CONTRACT.json',reconciled.contract);
+ emit('R36_R4_CONTRACT.json',{sourceCommit,...reconciled.contract});
  jsonl('R36_RECOVERY_RELATIONS.jsonl',reconciled.recoveryRelations);
 }
 console.log('R3 COVERAGE '+JSON.stringify(summary));

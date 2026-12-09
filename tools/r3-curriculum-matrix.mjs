@@ -221,6 +221,8 @@ if(output){
  emit('R34_IRREGULAR.json',reconciled.irregular);
  emit('R34_AUDIO.json',{files:reconciled.audioFiles,tasks:reconciled.taskAudio,batchTextMatches:reconciled.batchTextMatches});
  jsonl('R34_INCIDENTAL_CANDIDATES.jsonl',reconciled.incidentalCandidates);
+ emit('R34_FOCUSED_INCIDENTAL.json',reconciled.focusedTerms);
+ emit('R34_PREREQUISITES.json',reconciled.graph);
  emit('R34_RECONCILIATION.json',{sourceCommit,...reconciled.summary});
 }
 console.log('R3 COVERAGE '+JSON.stringify(summary));

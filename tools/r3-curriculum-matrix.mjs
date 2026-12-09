@@ -219,7 +219,8 @@ if(output){
  emit('R34_TENSE_PLAN.json',{forms:reconciled.tensePlan,sessions:reconciled.sessions});
  emit('R34_EXPRESSIONS.json',{dictionaryReferences:reconciled.expressions,sceneReferences:reconciled.everyday});
  emit('R34_IRREGULAR.json',reconciled.irregular);
- emit('R34_AUDIO.json',{files:reconciled.audioFiles,tasks:reconciled.taskAudio});
+ emit('R34_AUDIO.json',{files:reconciled.audioFiles,tasks:reconciled.taskAudio,batchTextMatches:reconciled.batchTextMatches});
+ jsonl('R34_INCIDENTAL_CANDIDATES.jsonl',reconciled.incidentalCandidates);
  emit('R34_RECONCILIATION.json',{sourceCommit,...reconciled.summary});
 }
 console.log('R3 COVERAGE '+JSON.stringify(summary));

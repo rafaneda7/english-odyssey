@@ -43,7 +43,7 @@ assert.deepEqual(allPaths,mp3,'MP3 inventory/index mismatch');
 for(const a of batchRefs)assert.equal(hash(read(batchRoot+a.path)),a.sha256,'Batch MP3 hash '+a.path);
 const offline={self:{}};runInNewContext(read('dist/offline-assets.js').toString(),offline);
 // R4.0 adds exactly one dormant adapter; retain the exact approved fingerprint check.
-assert.equal(offline.self.EO_OFFLINE_VERSION,'sha256-2e1495464308d293093bbc6b');
+assert.equal(offline.self.EO_OFFLINE_VERSION,'sha256-58c75e25d1c6d9dd9a09f859');
 const offlineHashes=new Map(Array.from(offline.self.EO_OFFLINE_ASSETS,(p,i)=>['dist/'+p,offline.self.EO_OFFLINE_HASHES[i]]));
 const audioFiles=mp3.map(path=>{const bytes=read(path),sha256=hash(bytes);assert.equal(sha256,offlineHashes.get(path),path);return {path,bytes:bytes.length,sha256,references:mainRefs.filter(x=>x.path===path),batchReference:batchRefs.find(x=>batchRoot+x.path===path)??null,acousticReview:'pending'};});
 const audioByPath=new Map(audioFiles.map(x=>[x.path,x]));

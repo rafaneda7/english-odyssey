@@ -95,3 +95,87 @@ for(const [label,input] of cases){
  assert.deepEqual(result.previewEvidence(state,mixed),[],label);assert.deepEqual(result.previewRecovery(),[],label);assert.equal(result.advance(),false,label);
 }
 console.log('PASS R4.0 entry gate source tests '+JSON.stringify({nine:excludedIds.length,self:manual.length,validPreview:candidates.length,negativeContracts:cases.length,manualRegistryAndAssessor:true,mixedEvidence:true,historyUnchanged:true,automationEnabled:false}));
+
+// R4.0.1: deep isolation and real persistence, lifecycle integrity, exact producer profile.
+const fixture=structuredClone(state);
+fixture.completed={'first-hello':100};
+fixture.learning.curriculumBank.tasks[good.id].foreign={nested:{keep:7},array:[{keep:'historical'}]};
+const fixtureBefore=JSON.stringify(fixture);
+const detached=gate.previewEvidence(fixture,[good.id])[0];
+const original=fixture.learning.curriculumBank.tasks[good.id];
+function assertDetached(a,b){
+ if(a!==null&&typeof a==='object'){
+  assert.notEqual(a,b);for(const k of Object.keys(a))assertDetached(a[k],b[k]);
+ }
+}
+assert.deepEqual(detached.record,original);assertDetached(original,detached.record);
+detached.id='edited';detached.record.attempts=4;detached.record.foreign.nested.keep=8;detached.record.foreign.array[0].keep='edited';detached.record.foreign.array.push('extra');detached.record.extra=true;
+assert.equal(JSON.stringify(fixture),fixtureBefore);assert.deepEqual(gate.previewEvidence(fixture,mixed)[0].record,original);
+assert.equal(Object.isFrozen(original),false);assert.equal(Object.isFrozen(original.foreign),false);
+const recommendations=gate.previewRecommendations(fixture,options);
+const recommendationCopy=structuredClone(recommendations);
+recommendations[0].prerequisites.push({id:'invalid',met:false});recommendations[0].id='changed';
+assert.deepEqual(gate.previewRecommendations(fixture,options),recommendationCopy);
+const disk=new Map();
+globalThis.localStorage={getItem:k=>disk.get(k)??null,setItem:(k,v)=>disk.set(k,v),removeItem:k=>disk.delete(k)};
+globalThis.window={addEventListener(){}};
+const store=await import('../dist/store.js');
+store.importSave(fixture);
+const savedBefore=store.exportSave(),savedText=JSON.stringify(savedBefore),xpBefore=store.xp();
+const fromStore=gate.previewEvidence(store.state,mixed)[0];
+assertDetached(store.state.learning.curriculumBank.tasks[good.id],fromStore.record);
+fromStore.record.attempts=4;fromStore.record.foreign.nested.keep=0;fromStore.record.foreign.array.push('mutated');fromStore.id='mutated';
+assert.equal(JSON.stringify(store.exportSave()),savedText);assert.equal(store.xp(),xpBefore);
+assert.equal(store.save(),true);
+assert.equal(JSON.stringify(JSON.parse(disk.get('englishOdyssey.save.v1'))),savedText);
+const restoredStore=await import('../dist/store.js?r401-reload');
+assert.deepEqual(restoredStore.exportSave(),savedBefore);assert.equal(restoredStore.xp(),xpBefore);
+assert.deepEqual(gate.previewEvidence(restoredStore.state,mixed),gate.previewEvidence(store.state,mixed));
+assert.equal(Object.isFrozen(store.state.learning.curriculumBank.tasks[good.id]),false);
+const target=registry.get(good.id),rubricTask=registry.get(excludedIds[0]).task;
+const alterations=[
+ ['prompt',()=>{const v=target.task.prompt;target.task.prompt='temporary';return()=>{target.task.prompt=v}}],
+ ['answer',()=>{const v=target.task.answers[0];target.task.answers[0]='temporary';return()=>{target.task.answers[0]=v}}],
+ ['rubric outside requested scope',()=>{const v=rubricTask.rubric[0].points;rubricTask.rubric[0].points=v+1;return()=>{rubricTask.rubric[0].points=v}}],
+ ['nested task metadata',()=>{target.task.r401Fixture={nested:['temporary']};return()=>{delete target.task.r401Fixture}}]
+];
+for(const [label,alter] of alterations){
+ const g=await openEntryGate(args);assert.equal(g.ready,true,label);
+ const restore=alter();try{
+  assert.deepEqual(g.previewRecommendations(empty,options,[good.id]),[],label);
+  assert.deepEqual(g.previewEvidence(fixture,mixed),[],label);
+  assert.equal(g.ready,false,label);assert.match(g.reason,/canonical identity changed/);
+ }finally{restore()}
+ assert.equal(g.ready,false,label+' sticky invalidation');assert.deepEqual(g.previewRecommendations(empty,options),[]);
+}
+let replacement=null;
+const wrapped={...registry,get:id=>id===good.id&&replacement?replacement:registry.get(id)};
+const referenceGate=await openEntryGate({...args,registry:wrapped});assert.equal(referenceGate.ready,true);
+replacement={...target,reference:{...target.reference,path:'changed'}};
+assert.deepEqual(referenceGate.previewEvidence(fixture,mixed),[]);assert.equal(referenceGate.ready,false);assert.match(referenceGate.reason,/identity changed/);replacement=null;assert.equal(referenceGate.ready,false);
+const opening=openEntryGate(args);const originalPrompt=target.task.prompt;target.task.prompt='changed during digest await';
+try{const result=await opening;assert.equal(result.ready,false);assert.match(result.reason,/identity changed/);}finally{target.task.prompt=originalPrompt}
+assert.equal((await openEntryGate(args)).ready,true);
+const reduced=new Map([...files].filter(([p])=>['R3_ACTIVITY_MATRIX.jsonl','R36_R4_CONTRACT.json','R36_RECOVERY_RELATIONS.jsonl'].includes(p)));
+const reducedManifest=JSON.parse(manifestBytes);reducedManifest.files=reducedManifest.files.filter(x=>reduced.has(x.path));
+const reducedBytes=Buffer.from(JSON.stringify(reducedManifest));
+const wrongProfile=new Map(files);wrongProfile.set('unexpected.json',wrongProfile.get('R34_AUDIO.json'));wrongProfile.delete('R34_AUDIO.json');
+const wrongManifest=JSON.parse(manifestBytes);wrongManifest.files=wrongManifest.files.map(x=>x.path==='R34_AUDIO.json'?{...x,path:'unexpected.json'}:x);
+const wrongBytes=Buffer.from(JSON.stringify(wrongManifest));
+const extraCases=[
+ ['reduced exact digest',{...args,files:reduced,manifestBytes:reducedBytes,expectedManifestSha256:hash(reducedBytes)}],
+ ['wrong filename same count',{...args,files:wrongProfile,manifestBytes:wrongBytes,expectedManifestSha256:hash(wrongBytes)}],
+ ['extra duplicate',changeRows('R36_RECOVERY_RELATIONS.jsonl',a=>a.push(a[0]))],
+ ['duplicate same cardinality',changeRows('R36_RECOVERY_RELATIONS.jsonl',a=>{a[1]=a[0]})],
+ ['self-reference',changeRows('R36_RECOVERY_RELATIONS.jsonl',a=>{a[0].targetId=a[0].originId})],
+ ['invalid reference',changeRows('R36_RECOVERY_RELATIONS.jsonl',a=>{a[0].targetId='unknown'})],
+ ['invalid provenance',changeRows('R36_RECOVERY_RELATIONS.jsonl',a=>{a[0].provenance=[]})],
+ ['invalid relation type',changeRows('R36_RECOVERY_RELATIONS.jsonl',a=>{a[0].relationType='unknown'})],
+ ['wrong formal flag',changeRows('R36_RECOVERY_RELATIONS.jsonl',a=>{a.find(x=>x.targetIsAssessment).targetIsAssessment=false})],
+ ['formal status promotion',changeRows('R36_RECOVERY_RELATIONS.jsonl',a=>{a.find(x=>x.targetIsAssessment).validationStatus='suggestion-only'})]
+];
+for(const [label,input] of extraCases){
+ const g=await openEntryGate(input);assert.equal(g.ready,false,label);assert.equal(g.manualAccessUnaffected,true);assert.deepEqual(g.previewRecommendations(fixture,options),[]);assert.deepEqual(g.previewEvidence(fixture,mixed),[]);assert.deepEqual(g.previewRecovery(),[]);assert.equal(g.advance(),false);
+}
+assert.equal(gate.automationEnabled,false);assert.deepEqual(gate.select(),[]);assert.equal(gate.advance(),false);assert.deepEqual(gate.previewRecovery(),[]);
+console.log('PASS R4.0.1 hardening '+JSON.stringify({deepIsolation:true,storeSaveReload:true,identityAlterations:alterations.length+2,stickyInvalidation:true,asyncOpening:true,negativeProfiles:extraCases.length,automationEnabled:false}));

@@ -1,5 +1,5 @@
 // Explicit offline asset list. Version derived from content by npm run offline:version.
-self.EO_OFFLINE_VERSION = "sha256-2e1495464308d293093bbc6b";
+self.EO_OFFLINE_VERSION = "sha256-58c75e25d1c6d9dd9a09f859";
 self.EO_OFFLINE_ASSETS = [
   "academy.css",
   "academy.js",
@@ -990,5 +990,5 @@ self.EO_OFFLINE_HASHES = [
   "56c098b54bf4b56ea8bf80620a46765e386fcd60ecf93beb76208d2e999ea06c",
   "d0fb0300ca1eb300a3b36f26901497b1a46d59181aa87738806620f8a9e5d5e6",
   "2c3b7bf8bf81a4806bd8469e2508d646bb589844ee0b17e4b7a6acb8f96a5a7c",
-  "572c40b9aef959ede7479b5186a40df2cabf3f2dfbf502c6838171bd9e0d9886"
+  "b6e966a1effad6731d3c1a98e5930020c1a9c73f7f6ae15caf2e929d10c55d10"
 ];

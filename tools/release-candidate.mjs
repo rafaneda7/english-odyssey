@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
-import {readFileSync,writeFileSync,mkdirSync,copyFileSync,readdirSync,lstatSync,existsSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,readdirSync,lstatSync,existsSync} from 'node:fs';
 import {resolve,dirname,join,relative,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {runInNewContext} from 'node:vm';
 import {execFileSync} from 'node:child_process';
+import {buildGuidedDelivery,stagedOfflineManifest} from './r41-delivery.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const sha=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
 const [action,output='candidate']=process.argv.slice(2);
@@ -16,8 +17,8 @@ const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const read=p=>readFileSync(p);
 const manifest={self:{}};
 runInNewContext(read(join(runtime,'offline-assets.js')).toString('utf8'),manifest);
-const {EO_OFFLINE_VERSION:version,EO_OFFLINE_ASSETS:paths,EO_OFFLINE_HASHES:hashes}=manifest.self;
-assert.equal(paths.length,494,'Approved R2 runtime assets plus dormant R4.0 entry gate');
+const {EO_OFFLINE_VERSION:sourceVersion,EO_OFFLINE_ASSETS:paths,EO_OFFLINE_HASHES:hashes}=manifest.self;
+assert.equal(paths.length,498,'494 accepted resources plus four R4.1 UI and bootstrap resources');
 assert.ok(paths.includes('learning/r4-entry-gate.mjs'),'R4.0 guard must be packaged');
 assert.equal(paths.length,hashes.length);
 const assets=Array.from(paths);
@@ -35,14 +36,25 @@ for(const p of allowed.keys()){
  assert.ok(!/(^|\/)(?:qa-[^/]+|\.git|node_modules|rescate)(\/|$)/.test(p),p);
 }
 for(const [i,p] of assets.entries())assert.equal(hash(read(join(runtime,p))),hashes[i],p);
-const files=Array.from(allowed,([path,source])=>{
+// Verify every tracked input before applying deterministic, release-only transformations.
+const content=new Map();
+for(const [path,source] of allowed){
  const info=lstatSync(source);assert.ok(info.isFile()&&!info.isSymbolicLink(),source);
  const bytes=read(source);
- // Only committed bytes may enter the candidate; avoid accidentally packaging local edits.
  assert.deepEqual(bytes,execFileSync('git',['show',sha+':'+relative(root,source).split(sep).join('/')],{cwd:root,maxBuffer:32*1024*1024}),path+' differs from committed source');
- return {path,bytes:bytes.length,sha256:hash(bytes)};
-}).sort((a,b)=>a.path.localeCompare(b.path,'en'));
-const metadata={candidate:'r2-dev',status:'technical-candidate-not-authorized-for-publication',sourceCommit:sha,offlineVersion:version,saveSchema:1,activities:2400,offlineAssets:assets.length,siteFiles:payload.length,files};
+ content.set(path,bytes);
+}
+assert.equal(execFileSync('git',['status','--porcelain','--untracked-files=no'],{cwd:root,encoding:'utf8'}).trim(),'','Build from a clean checkout');
+if(process.env.GITHUB_SHA)assert.equal(sha,process.env.GITHUB_SHA,'CI checkout mismatch');
+const delivery=buildGuidedDelivery(root,sha,content.get('site/index.html').toString('utf8'),content.get('site/learning/guided-bootstrap.mjs').toString('utf8'));
+content.set('site/index.html',delivery.html);
+content.set('site/learning/guided-bootstrap.mjs',delivery.bootstrap);
+for(const [path,bytes] of delivery.files)content.set('site/'+path,bytes);
+const stagedPaths=[...assets,...delivery.files.keys()];
+const offline=stagedOfflineManifest(stagedPaths,p=>content.get('site/'+p),content.get('site/sw.js'));
+content.set('site/offline-assets.js',offline.bytes);
+const files=Array.from(content,([path,bytes])=>({path,bytes:bytes.length,sha256:hash(bytes)})).sort((a,b)=>a.path.localeCompare(b.path,'en'));
+const metadata={candidate:'r2-dev',status:'technical-candidate-not-authorized-for-publication',sourceCommit:sha,guidance:delivery.identity,sourceOfflineVersion:sourceVersion,offlineVersion:offline.version,saveSchema:1,activities:2400,offlineAssets:stagedPaths.length,siteFiles:stagedPaths.length+2,files};
 const json=JSON.stringify(metadata,null,2)+'\n';
 function walk(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(entry=>{
  const p=join(dir,entry.name);assert.ok(!entry.isSymbolicLink(),p);
@@ -51,10 +63,10 @@ function walk(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(entry=>{
 });}
 if(action==='stage'){
  assert.ok(!existsSync(target),'Candidate directory already exists; choose an empty dedicated workspace');
- for(const [p,source] of allowed){const dest=join(target,p);mkdirSync(dirname(dest),{recursive:true});copyFileSync(source,dest);}
+ for(const [p,bytes] of content){const dest=join(target,p);mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,bytes);}
  writeFileSync(join(target,'RELEASE_MANIFEST.json'),json);
 }
 assert.equal(read(join(target,'RELEASE_MANIFEST.json')).toString('utf8'),json);
-assert.deepEqual(walk(target).sort(),[...allowed.keys(),'RELEASE_MANIFEST.json'].sort(),'Missing or unexpected candidate file');
+assert.deepEqual(walk(target).sort(),[...content.keys(),'RELEASE_MANIFEST.json'].sort(),'Missing or unexpected candidate file');
 for(const f of files){const bytes=read(join(target,f.path));assert.equal(bytes.length,f.bytes,f.path);assert.equal(hash(bytes),f.sha256,f.path);}
-console.log('PASS release candidate '+JSON.stringify({commit:sha,candidate:metadata.candidate,offlineVersion:version,siteFiles:payload.length,noticeFiles:notices.length,bytes:files.reduce((n,f)=>n+f.bytes,0),manifestSha256:hash(Buffer.from(json))}));
+console.log('PASS release candidate '+JSON.stringify({commit:sha,candidate:metadata.candidate,offlineVersion:offline.version,siteFiles:metadata.siteFiles,noticeFiles:notices.length,bytes:files.reduce((n,f)=>n+f.bytes,0),manifestSha256:hash(Buffer.from(json))}));

@@ -18,6 +18,7 @@ jobs:
           node-version: '22'
       - run: npm test
       - run: npm run curriculum:r3 -- r3-output
+      - run: python3 tools/verify-r34-exports.py r3-output
       - uses: actions/upload-artifact@v4
         with:
           name: english-odyssey-r3-curriculum-${{ github.sha }}

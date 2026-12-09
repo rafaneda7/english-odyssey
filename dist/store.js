@@ -213,7 +213,7 @@ export function saveIssue(){
  const messages=issue?[issue]:[];
  if(irregularMapStatus(state)==='incompatible')messages.push('Hay un registro de verbos irregulares incompatible conservado sin modificar. Exporta tu partida o recupera una copia anterior.');
  if(hasIncompatibleEvidence(state)||hasIncompatibleSessions(state)||hasCanonicalIncompatibleEvidence(state,knownEvidence.values()))messages.push('Hay evidencias o sesiones incompatibles conservadas sin modificar. Exporta tu partida o recupera una copia anterior; las evidencias incompatibles no se incluyen en el cálculo unificado.');
- else if(!catalogComplete&&hasEvidenceToCheck(state))messages.push(catalogUnavailable?'Comprobación canónica de evidencias no disponible. Los datos se conservan; vuelve a abrir la biblioteca o Mi progreso.':'Comprobación canónica de evidencias pendiente hasta cargar el catálogo. Los datos se conservan.');
+ if(!catalogComplete&&hasEvidenceToCheck(state))messages.push(catalogUnavailable?'Comprobación canónica de evidencias no disponible. Los datos se conservan; vuelve a abrir la biblioteca o Mi progreso.':'Comprobación canónica de evidencias pendiente hasta cargar el catálogo. Los datos se conservan.');
  return messages.join(' ');
 }
 export function showSaveIssue(){

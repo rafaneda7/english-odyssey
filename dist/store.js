@@ -1,4 +1,4 @@
-import {hasIncompatibleEvidence,hasIncompatibleSessions} from './learning/learning-records.mjs';
+import {hasIncompatibleEvidence,hasIncompatibleSessions,hasEvidenceToCheck,hasCanonicalIncompatibleEvidence,legacyActivityId} from './learning/learning-records.mjs';
 import {nextLegacyReview} from './learning/review-scheduler.mjs';
 import { lessons, levels } from './curriculum.js';
 import { toast } from './common.js';
@@ -193,7 +193,28 @@ function read() {
 
 export let state = read();
 export const exportSave = () => copy(payload(state));
-export const saveIssue = () => issue || (hasIncompatibleEvidence(state)||hasIncompatibleSessions(state)?'Hay evidencias o sesiones incompatibles conservadas sin modificar. Exporta tu partida o recupera una copia anterior; las evidencias incompatibles no se incluyen en el cálculo unificado.':'');
+// Ephemeral catalog only: no extra storage and no eager bank import.
+const knownEvidence=new Map(lessons.flatMap(l=>l.tasks.map((_,i)=>{const id=legacyActivityId(l.id,i);return [id,{id,source:'legacy',assessmentMode:'automatic'}];})));
+let catalogComplete=false,catalogUnavailable=false,catalogRequest;
+export function registerEvidenceCatalog(entries,complete=false){
+ for(const entry of entries)knownEvidence.set(entry.id,entry);
+ if(complete){catalogComplete=true;catalogUnavailable=false;}
+ showSaveIssue();
+}
+export async function checkCanonicalEvidence(){
+ if(catalogComplete||!hasEvidenceToCheck(state))return;
+ if(!catalogRequest){
+  catalogUnavailable=false;
+  catalogRequest=import('./learning/activity-registry.mjs').then(m=>m.loadActivityRegistry()).then(r=>registerEvidenceCatalog(r.entries,true)).catch(()=>{catalogUnavailable=true;showSaveIssue();}).finally(()=>{catalogRequest=undefined;});
+ }
+ showSaveIssue();return catalogRequest;
+}
+export function saveIssue(){
+ const messages=issue?[issue]:[];
+ if(hasIncompatibleEvidence(state)||hasIncompatibleSessions(state)||hasCanonicalIncompatibleEvidence(state,knownEvidence.values()))messages.push('Hay evidencias o sesiones incompatibles conservadas sin modificar. Exporta tu partida o recupera una copia anterior; las evidencias incompatibles no se incluyen en el cálculo unificado.');
+ else if(!catalogComplete&&hasEvidenceToCheck(state))messages.push(catalogUnavailable?'Comprobación canónica de evidencias no disponible. Los datos se conservan; vuelve a abrir la biblioteca o Mi progreso.':'Comprobación canónica de evidencias pendiente hasta cargar el catálogo. Los datos se conservan.');
+ return messages.join(' ');
+}
 export function showSaveIssue(){
   if(typeof document==='undefined')return;
   const box=document.querySelector('#save-alert'),label=document.querySelector('#save-alert-text');

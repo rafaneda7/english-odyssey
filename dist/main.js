@@ -9,7 +9,7 @@ import {grammarHome,grammarLesson,grammarProgress} from './academy/grammar.js';
 import {expansion,leaveExpansion,expansionProgress} from './academy/expansion.js';
 import {tenseHome,tenseLesson,pillars,conjugationLab,tenseProgress} from './academy/tenses.js';
 import {icon,main,esc,go,toast,bar,openModal,crumb} from './common.js';
-import {state,save,xp,importSave,dueCards,exportSave,backupCopies,saveIssue,restore,showSaveIssue} from './store.js';
+import {state,save,xp,importSave,dueCards,exportSave,backupCopies,saveIssue,restore,showSaveIssue,checkCanonicalEvidence} from './store.js';
 import {academy,lesson,exam,listening,review,dictionary,skillSummary} from './academy.js';
 import {lab,leaveLab} from './labs.js';
 import {world,quests,leaveWorld} from './world.js';
@@ -73,7 +73,7 @@ function progress(bankProgress){const all=Object.keys(state.completed).length,at
      const raw=await file.text();if(!input.isConnected)return;const data=JSON.parse(raw),preview=restore(data);
      const d=openModal('<h2>Restaurar partida</h2><p>Vas a abrir la partida de '+esc(preview.name||'Viajero')+' con '+Object.keys(preview.completed).length+' lecciones superadas. Se conservará una copia del progreso actual.</p><button class="btn primary" id="confirm-load">Restaurar esta copia</button><p class="inline-feedback" role="status"></p>');
      d.querySelector('#confirm-load').onclick=()=>{
-       try {importSave(data,raw);d.close();render(false);toast('Partida restaurada.');}
+       try {importSave(data,raw);d.close();render(false);void checkCanonicalEvidence();toast('Partida restaurada.');}
        catch(error){d.querySelector('.inline-feedback').textContent=error.message||'No se pudo restaurar la partida.';}
      };
    } catch(error) {
@@ -84,7 +84,7 @@ function progress(bankProgress){const all=Object.keys(state.completed).length,at
 let renderGeneration=0;
 function lazyLibrary(token,callback){
  main().innerHTML='<div class="page-wrap"><h1>Biblioteca de práctica</h1><p role="status">Cargando contenido…</p></div>';
- import('./academy/bank.js').then(module=>{if(token===renderGeneration)callback(module);}).catch(()=>{if(token===renderGeneration)main().innerHTML='<div class="page-wrap"><h1>Contenido no disponible</h1><p role="alert">No se pudo cargar la biblioteca. Comprueba la conexión o el paquete offline.</p><a class="btn outline" href="#inicio">Volver al inicio</a></div>';});
+ import('./academy/bank.js').then(module=>{if(token===renderGeneration){callback(module);void checkCanonicalEvidence();}}).catch(()=>{if(token===renderGeneration){void checkCanonicalEvidence();main().innerHTML='<div class="page-wrap"><h1>Contenido no disponible</h1><p role="alert">No se pudo cargar la biblioteca. Comprueba la conexión o el paquete offline.</p><a class="btn outline" href="#inicio">Volver al inicio</a></div>';}});
 }
 function render(scroll=true){
  const token=++renderGeneration;

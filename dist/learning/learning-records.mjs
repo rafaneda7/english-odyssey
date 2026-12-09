@@ -97,3 +97,12 @@ export function mergeReviewRecord(old,next){
  if(old!==undefined&&(!object(old)||!Number.isInteger(old.box)||old.box<0||old.box>6||!Number.isFinite(old.due)||old.due<0))throw Error('Ficha incompatible; no se sobrescribió. Exporta tu partida o recupera una copia anterior.');
  return {...old,...next};
 }
+
+// Structural validation is immediate. Catalog validation is deliberately lazy.
+export function hasEvidenceToCheck(state){
+ return [['unifiedEvidence','tasks'],['curriculumBatch01','tasks'],['curriculumBank','tasks'],['everyday','rubrics']].some(([scope,area])=>{const map=own(own(state?.learning,scope),area);return object(map)&&Object.keys(map).length>0;});
+}
+export function hasCanonicalIncompatibleEvidence(state,entries){
+ for(const entry of entries)if(activityRecordStatus(state,entry).status==='incompatible')return true;
+ return false;
+}

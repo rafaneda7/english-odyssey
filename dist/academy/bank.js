@@ -1,11 +1,12 @@
 import {main,esc,crumb} from '../common.js';
-import {state} from '../store.js';
+import {state,registerEvidenceCatalog} from '../store.js';
 import {audioButton} from '../sound.js';
 import {runCurriculumPractice,runCurriculumReview,runCurriculumAssessment} from './expansion.js';
 import {bankLexicon} from './bank-lexicon.mjs';
 import {cefrPath,evidenceLabels,stageEvidence,recommendStage,checkpointDiagnostic} from './cefr-path.mjs';
 import {bankEvidenceView,recoveryCandidates,recoveryPlan,evidenceSummary} from './bank-adaptive.mjs';
 import {bankUnits,bankTasks,levelsBank,skillsBank,byTopic,bankSession,bankSelection,bankStats} from './bank-model.mjs';
+registerEvidenceCatalog(bankTasks.map(t=>({id:t.id,source:'bank',assessmentMode:t.grading==='human_or_self_rubric'?'self-rubric':'automatic'})));
 const a=(route,label)=>'<a class="btn outline" href="#'+esc(route)+'">'+esc(label)+'</a>';
 const p=(title,body)=>'<section class="panel"><h2>'+esc(title)+'</h2>'+body+'</section>';
 const evidenceView=()=>bankEvidenceView(state,bankUnits);

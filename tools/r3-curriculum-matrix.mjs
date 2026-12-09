@@ -13,7 +13,7 @@ import {bankUnits} from '../dist/academy/bank-model.mjs';
 import {bankLexicon} from '../dist/academy/bank-lexicon.mjs';
 import {mergeVocabulary} from '../dist/academy/vocabulary-model.mjs';
 import {irregularVerbs} from '../dist/academy/irregular-verbs.mjs';
-import {thematicModules,grammarLinks,tenseIds,proposals} from '../docs/r3/editorial-overlay.mjs';
+import {thematicModules,grammarLinks,tenseIds,proposals,targetedSkillReview} from '../docs/r3/editorial-overlay.mjs';
 const baseline='ad5ad59f6ad7027c37c002d8bbd43046c11e66de';
 const root=new URL('../dist/curriculum/expansion/batch-01/',import.meta.url);
 const json=p=>JSON.parse(readFileSync(new URL(p,root),'utf8'));
@@ -74,9 +74,12 @@ function topic(e,m){
  if(e.isAssessment)return {id:'integrated',basis:'mixed-assessment'};
  return {id:null,basis:'pending-module-review'};
 }
+assert.equal(Object.keys(targetedSkillReview).length,57);
+assert.deepEqual(Object.keys(targetedSkillReview).sort(),registry.entries.filter(e=>!e.skill).map(e=>e.id).sort());
 const skillMap={reading:'reading',listening:'listening',writing:'writing',speaking:'speaking',grammar:'grammar',vocabulary:'vocabulary',language_recognition:'language-support',lexical_recognition:'vocabulary',language_structure:'grammar',controlled_writing:'controlled-written-form',spoken_production:'speaking',written_production:'writing',interaction:'interaction',mediation:'mediation',oral_interaction:'interaction',written_interaction:'interaction'};
 function skill(e){
  // A typed answer is not necessarily written production; a multiple choice is not automatically reading.
+ if(!e.skill&&targetedSkillReview[e.id])return {value:targetedSkillReview[e.id].skill,basis:'targeted-assisted-source-inspection'};
  if(e.skill&&skillMap[e.skill])return {value:skillMap[e.skill],basis:'declared-or-canonical'};
  if(e.kind==='speaking'&&e.assessmentMode==='self-rubric')return {value:'speaking',basis:'inferred-from-explicit-oral-task'};
  if(e.kind==='write')return {value:'controlled-written-form',basis:'inferred-response-format'};
@@ -121,12 +124,13 @@ const rows=registry.entries.map(e=>{
  const selectedVocabulary=vocabulary.length?vocabulary:themes.get(theme.id)?.lexicon??[];
  const prompt=t.prompt;
  const support=mode.mode==='language-support';
- const objectiveBase=ref?.description??(support?'Practicar el conocimiento o la respuesta controlada que solicita la consigna.':mode.mode==='reception'?'Identificar la información solicitada a partir del estímulo.':mode.mode==='production'?'Producir la respuesta solicitada y contrastarla con sus criterios.':mode.mode==='interaction'?'Responder al turno o situación simulada según la consigna.':mode.mode==='mediation'?'Transmitir o reformular información según la consigna.':null);
- const objective=ref?objectiveBase:objectiveBase?objectiveBase+(contextGoal?' Contexto curricular: '+contextGoal:''):'Pendiente: no inferir competencia a partir del formato.';
+ const targeted=targetedSkillReview[e.id];
+ const objectiveBase=ref?.description??targeted?.objective??(support?'Practicar el conocimiento o la respuesta controlada que solicita la consigna.':mode.mode==='reception'?'Identificar la información solicitada a partir del estímulo.':mode.mode==='production'?'Producir la respuesta solicitada y contrastarla con sus criterios.':mode.mode==='interaction'?'Responder al turno o situación simulada según la consigna.':mode.mode==='mediation'?'Transmitir o reformular información según la consigna.':null);
+ const objective=ref||targeted?objectiveBase:objectiveBase?objectiveBase+(contextGoal?' Contexto curricular: '+contextGoal:''):'Pendiente: no inferir competencia a partir del formato.';
  const notes=[];
  if(!e.level)notes.push('Sin nivel MCER declarado: conservar null; dificultad editorial no calibrada.');
- if(!e.skill)notes.push('Sin destreza canónica: clasificación de formato, no competencia comunicativa certificada.');
- const directNA=support&&['grammar','vocabulary','language-support','controlled-written-form'].includes(s.value)&&!!e.skill;
+ if(!e.skill)notes.push('Sin destreza canónica: revisión asistida del ítem y su formato; etiqueta externa, no competencia certificada.');
+ const directNA=support&&['grammar','vocabulary','language-support','controlled-written-form'].includes(s.value)&&(!!e.skill||!!targeted);
  if(!ref)notes.push(directNA?'Descriptor comunicativo directo no aplicable por sí solo; puede apoyar una tarea comunicativa.':'Pendiente de correspondencia individual con descriptor.');
  if(!grammar.length)notes.push('Gramática específica pendiente o no aplicable; no inferir por nivel.');
  if(!selectedVocabulary.length)notes.push('Léxico específico pendiente o no aplicable.');
@@ -134,7 +138,7 @@ const rows=registry.entries.map(e=>{
  if(propsByTask.has(e.id))notes.push('Propuesta congelada '+propsByTask.get(e.id)+'; no aplicada.');
  if(theme.basis==='pending-module-review')notes.push('Tema individual pendiente.');
  return {id:e.id,source:e.source,moduleId:e.moduleId,moduleTitle:m.title??m.name??e.moduleId,reference:e.reference,legacyKey:e.legacyKey,taskSha256:hash(t),
-  objective:{text:objective,scope:ref?'existing-reviewed-example':objectiveBase?'derived-response-objective':'pending',moduleGoal:contextGoal,prompt},
+  objective:{text:objective,scope:ref?'existing-reviewed-example':targeted?'targeted-assisted-source-inspection':objectiveBase?'derived-response-objective':'pending',moduleGoal:contextGoal,prompt},
   theme,skill:{canonical:e.skill,...s},communicativeMode:mode,
   cefr:{declaredLevel:e.level,referenceLevel:ref?.level??null,scale:ref?.scale??null,description:ref?.description??null,evidenceMode:ref?.mode??null,status:ref?'representative-reviewed':directNA?'not-applicable-direct-descriptor':'pending-descriptor-review'},
   grammar:{moduleIds:grammar,basis:grammar.length?'suggested-module-preparation':'pending-or-not-applicable'},
@@ -142,12 +146,13 @@ const rows=registry.entries.map(e=>{
   prerequisites:{declared:e.prerequisites,editorialThemes:themes.get(theme.id)?.requires??[],status:e.prerequisites?'source-declared-plus-nonblocking-recommendations':'nonblocking-editorial-only'},
   assessment:{mode:e.assessmentMode,grading:e.grading,kind:e.kind,isAssessment:e.isAssessment},difficulty:d,
   evidence:{prompt,passage:typeof t.passage==='string',audio:!!(t.audio||t.audioFiles),audioFiles:t.audioFiles??null,options:Array.isArray(t.options)?t.options.length:0,rubric:Array.isArray(t.rubric)?t.rubric.map(r=>r.criterion):null,feedback:typeof(t.feedback??t.why)==='string',learnerEvidence:'not-collected'},
-  review:{structural:'checked',editorial:ref?'representative-reference':'module-or-format-classification-not-individual-review',linguistic:'pending-independent-bilingual-review',notes,proposalId:propsByTask.get(e.id)??null}};
+  review:{structural:'checked',editorial:ref?'representative-reference':targeted?'targeted-skill-inspection':'module-or-format-classification-not-individual-review',linguistic:'pending-independent-bilingual-review',notes,proposalId:propsByTask.get(e.id)??null}};
 });
 assert.equal(rows.length,2400);assert.equal(new Set(rows.map(r=>r.id)).size,2400);
 assert.deepEqual(rows.map(r=>r.id).sort(),registry.entries.map(e=>e.id).sort());
 assert.equal(rows.filter(r=>!r.cefr.declaredLevel).length,389);
 assert.equal(rows.filter(r=>!r.skill.canonical).length,57);
+assert.equal(rows.filter(r=>r.review.editorial==='targeted-skill-inspection').length,57);
 assert.equal(rows.filter(r=>r.cefr.status==='representative-reviewed').length,66);
 assert.equal(rows.filter(r=>r.assessment.mode==='self-rubric').length,327);
 for(const r of rows){
@@ -161,7 +166,7 @@ const count=(xs,key)=>{const out={};for(const x of xs){const k=key(x)??'pending'
 const summary={baseline,sourceCounts:registry.counts,activities:rows.length,historicalExams:24,hashes:actualHashes,
  declaredLevels:count(rows,r=>r.cefr.declaredLevel),canonicalSkills:count(rows,r=>r.skill.canonical),classifiedSkills:count(rows,r=>r.skill.value),themes:count(rows,r=>r.theme.id),communicativeModes:count(rows,r=>r.communicativeMode.mode),
  cefrStatus:count(rows,r=>r.cefr.status),assessmentModes:count(rows,r=>r.assessment.mode),difficulty:count(rows,r=>r.difficulty.band),
- missingLevelBySource:count(rows.filter(r=>!r.cefr.declaredLevel),r=>r.source),missingSkillBySource:count(rows.filter(r=>!r.skill.canonical),r=>r.source),
+ missingLevelBySource:count(rows.filter(r=>!r.cefr.declaredLevel),r=>r.source),missingSkillBySource:count(rows.filter(r=>!r.skill.canonical),r=>r.source),targetedSkillReview:count(rows.filter(r=>!r.skill.canonical),r=>r.skill.value),lexicon:{combined:dictionary.length,bank:bankLexicon.length,legacy:42,batch:65,irregular:irregularVerbs.length},
  pendingThemeModules:[...new Set(rows.filter(r=>r.theme.id===null).map(r=>r.moduleId))],
  byTheme:Object.fromEntries([...new Set(rows.map(r=>r.theme.id??'pending'))].map(theme=>[theme,count(rows.filter(r=>(r.theme.id??'pending')===theme),r=>r.communicativeMode.mode)])),
  proposals:proposals.map(p=>({id:p.id,taskId:p.taskId,status:'pending-specific-approval'}))};

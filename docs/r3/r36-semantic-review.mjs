@@ -93,18 +93,18 @@ const additional={
  'production-daily-messages-p6':['interaction','simulated-turn','Ask opening hours and confirm Saturday opening.'],
  'production-travel-problems-p5':['interaction','explicit-turn','Respond to wrong room offer by requesting change and asking cost.'],
  'production-travel-problems-p8':['interaction','explicit-turn','Repair failed understanding by reformulating supplied route.'],
- 'production-social-stories-p5':['interaction','partner-or-recording-conditional','Ask experience question and conditional follow-up; no actual partner evidence.'],
+ 'production-social-stories-p5':['interaction','conditional-follow-up','Ask experience question and conditional follow-up; no actual partner evidence or recording required by the source.'],
  'production-community-solutions-p6':['interaction','explicit-turn','Acknowledge stated neighbour disagreement and ask open question.'],
  'production-negotiation-brief-p1':['interaction','explicit-turn','Respond to client asking shorter deadline; written negotiation practice only.'],
  'production-negotiation-brief-p5':['interaction','simulated-turn','Negotiate price while retaining agreed quality.'],
- 'production-negotiation-brief-p6':['mediation','simulated-facilitation','Reformulate two positions and seek temporary compromise; no observed collaboration.'],
+ 'production-negotiation-brief-p6':['mediation','simulated-facilitation','Reformulate two positions and seek temporary compromise; model supplies detail absent from prompt, no independently supplied positions or observed collaboration.'],
  'production-team-handover-p3':['mediation','prompt-perspectives','Relay three supplied meeting outcomes; no original meeting transcript.'],
  'production-negotiation-brief-p2':['mediation','prompt-perspectives','Summarize two given budget perspectives; no original extended source.'],
  'production-evidence-summary-p1':['mediation','prompt-perspectives','Summarize supplied counts and changed timetable without inferring causation.'],
  'production-evidence-summary-p6':['mediation','prompt-perspectives','Reformulate supplied causal claim with caution.'],
  'production-argument-lab-p7':['interaction','explicit-turn','Respond to specified objection about consulting users.'],
  'production-formal-resolution-p5':['interaction','simulated-turn','Address disagreement and request document review before decision.'],
- 'production-formal-resolution-p7':['mediation','simulated-facilitation','Summarize negotiation and check shared understanding; source detail limited.'],
+ 'production-formal-resolution-p7':['mediation','simulated-facilitation','Summarize negotiation and check shared understanding; no independent source record of the negotiation, so fidelity is not independently assessed.'],
  'production-formal-resolution-p8':['interaction','explicit-turn','Respond to stated accusation while avoiding unsupported cause.'],
  'culture-workshop-board-s1':['interaction','simulated-turn','Ask music room and confirm room five.'],
  'culture-film-programme-s1':['interaction','simulated-turn','Request two tickets and ask about adjacent seats.'],
@@ -132,8 +132,10 @@ export function reviewModes(registry,rows){
   if(r.id==='culture-music-review-w1')complementary.push({type:'personal-response-to-creative-text',provenance:'existing CEFR scale; not automatic primary mediation'});
   const limit=e.assessmentMode==='self-rubric'?'self-rubric only; no independently observed interaction or performance':'controlled response only';
   r.communicativeMode={mode,subtype,basis:'R3.6-item-specific-source-inspection',limit,complementaryReferences:complementary,validationStatus:'assisted-editorial-review-pending-independent-QA'};
+  r.review={...r.review,semanticReview:'R3.6-item-specific-source-inspection',notes:[...r.review.notes,'Primary modality reviewed against prompt/model/rubric; not an observed learner outcome.']};
+  if(r.id===restrictedId)r.review.notes.push('PM-R3-EX-003: exclude from automated guided selection, recovery and evidence of compliance/mastery/objective progress; direct manual access remains.');
   r.objective={...r.objective,text:'Demanda observable de la consigna: '+t.prompt,scope:'R3.6-explicit-prompt-not-certified-competence'};
-  records.push({id:r.id,originalPopulation:!!decisions[r.id],previous:prior,proposed:r.communicativeMode,prompt:t.prompt,reference:e.reference,rubric:t.rubric??null,models:t.answers??null,sourceStimulus:t.passage??t.audio??null,reason,limit,status:'assisted-editorial-review-pending-QA',restriction:restriction(r.id)});
+  records.push({id:r.id,originalPopulation:!!decisions[r.id],previous:prior,proposed:r.communicativeMode,prompt:t.prompt,reference:e.reference,rubric:t.rubric??null,models:t.answers??(typeof t.model==='string'?[t.model]:null),sourceStimulus:t.passage??t.audio??null,reason,limit,status:'assisted-editorial-review-pending-QA',restriction:restriction(r.id)});
  }
  if(records.filter(r=>r.originalPopulation).length!==59)throw Error('59 reviews required');
  if(records.length!==Object.keys(decisions).length+Object.keys(additional).length)throw Error('Missing reviewed ID');

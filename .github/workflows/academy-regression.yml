@@ -17,6 +17,13 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
+      - run: npm run curriculum:r3 -- r3-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: english-odyssey-r3-curriculum-${{ github.sha }}
+          path: r3-output/
+          if-no-files-found: error
+          retention-days: 30
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 12

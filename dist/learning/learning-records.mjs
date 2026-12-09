@@ -106,3 +106,25 @@ export function hasCanonicalIncompatibleEvidence(state,entries){
  for(const entry of entries)if(activityRecordStatus(state,entry).status==='incompatible')return true;
  return false;
 }
+
+// Historical review-only verb cards remain legitimate. Presence is never inferred from truthiness.
+export function irregularMapStatus(state){
+ const map=own(state?.learning,'irregularVerbs');
+ return map===undefined?'absent':object(map)?'valid':'incompatible';
+}
+export function irregularCardStatus(state,id){
+ if(irregularMapStatus(state)==='incompatible')return {status:'incompatible',record:null};
+ const record=own(own(state?.learning,'irregularVerbs'),id);
+ if(record===undefined)return {status:'absent',record:null};
+ const hasAttempts=object(record)&&['attempts','correct','last','mode','at'].some(k=>Object.hasOwn(record,k));
+ if(!object(record)||!Number.isInteger(record.box)||record.box<0||record.box>6||!Number.isFinite(record.due)||record.due<0||hasAttempts&&!validTaskRecord(record,'auto'))return {status:'incompatible',record:null};
+ return {status:'valid',record};
+}
+export function updateIrregularCard(state,id,ok,next,now=Date.now()){
+ const {status,record}=irregularCardStatus(state,id);
+ if(status==='incompatible')throw Error('Registro de verbos incompatible; no se guardó el intento. Exporta tu partida o recupera una copia anterior.');
+ const card=mergeReviewRecord(record??undefined,next);
+ const item={...card,...mergeTaskRecord(record&&Object.hasOwn(record,'attempts')?record:undefined,ok,false,now),box:card.box,due:card.due};
+ state.learning??={};state.learning.irregularVerbs={...state.learning.irregularVerbs,[id]:item};
+ return item;
+}

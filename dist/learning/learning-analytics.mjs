@@ -5,6 +5,7 @@ import {loadBatchJson} from '../academy/batch-data.mjs';
 import {loadActivityRegistry} from './activity-registry.mjs';
 import {activityEvidence} from './mastery-model.mjs';
 import {recommendActivities} from './adaptive-engine.mjs';
+import {irregularCardStatus} from './learning-records.mjs';
 import {isCardDue} from './review-scheduler.mjs';
 const totals=()=>({activities:0,practiced:0,completed:0,attempts:0,automaticAttempts:0,automaticCorrect:0,selfAttempts:0,selfMet:0,automaticPracticed:0,selfPracticed:0,reinforcement:0,consolidated:0,insufficient:0,incompatible:0});
 function add(g,e){
@@ -24,12 +25,19 @@ export function learningAnalytics(registry,state,now=Date.now()){
 }
 export function reviewAnalytics(state,batchWords,now=Date.now()){
  const decks={legacy:[lessons.flatMap(l=>l.words.map((_,i)=>l.id+'@'+i)),state?.review],batch01:[batchWords.map(w=>w.id),state?.learning?.curriculumBatch01?.words],bank:[bankLexicon.map(w=>w.id),state?.learning?.curriculumBank?.words],irregular:[irregularVerbs.map(v=>v.id),state?.learning?.irregularVerbs]};
- const due={},fresh={};
+ const due={},fresh={};let irregularIncompatible=0;
  for(const [scope,[ids,records]] of Object.entries(decks)){
-  const unique=[...new Set(ids)];due[scope]=unique.filter(id=>isCardDue(records?.[id],now)).length;
+  const unique=[...new Set(ids)];
+  if(scope==='irregular'){
+   const cards=unique.map(id=>irregularCardStatus(state,id));
+   due[scope]=cards.filter(c=>c.status==='valid'&&isCardDue(c.record,now)).length;
+   fresh[scope]=cards.filter(c=>c.status==='absent').length;
+   irregularIncompatible=cards.filter(c=>c.status==='incompatible').length;continue;
+  }
+  due[scope]=unique.filter(id=>isCardDue(records?.[id],now)).length;
   fresh[scope]=unique.filter(id=>!Object.hasOwn(records??{},id)).length;
  }
- return {byStore:due,pendingCards:Object.values(due).reduce((a,b)=>a+b,0),newByStore:fresh,newCards:Object.values(fresh).reduce((a,b)=>a+b,0)};
+ return {byStore:due,pendingCards:Object.values(due).reduce((a,b)=>a+b,0),newByStore:fresh,newCards:Object.values(fresh).reduce((a,b)=>a+b,0),irregularIncompatible};
 }
 export async function loadLearningAnalytics(state,now=Date.now()){
  const [registry,words]=await Promise.all([loadActivityRegistry(),loadBatchJson('vocabulary.json')]);

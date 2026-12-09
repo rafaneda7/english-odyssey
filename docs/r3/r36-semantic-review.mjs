@@ -116,14 +116,17 @@ const additional={
  'production-personal-card-p7':['interaction','simulated-turn','Request name and say goodbye; rubric additionally requires thanks, PM exception excludes automation.']
 };
 export const restrictedId='production-personal-card-p7';
-export function restriction(id){return id===restrictedId?{exceptionId:'PM-R3-EX-003',finding:'R35-QA-003',status:'open-temporary-exception',reason:'Prompt does not request thanks, but all three rubric criteria are necessary.',manualDirectAccess:true,reliableComplianceEvidence:false,eligibleForMastery:false,eligibleForObjectiveProgress:false,eligibleForAutomaticSelection:false,eligibleForAutomaticRecovery:false,implementation:'R4 must enforce and test before automated routes; runtime R2 unchanged',deadline:'separate authorized correction before student pilot/R5 closure/publication'}:null;}
+export const observedConflictId='dialogue-hotel-issue-s1';
+export const excludedIds=[restrictedId,observedConflictId];
+export const isExcluded=id=>excludedIds.includes(id);
+export function restriction(id){return id===restrictedId?{exceptionId:'PM-R3-EX-003',finding:'R35-QA-003',status:'open-temporary-exception',reason:'Prompt does not request thanks, but all three rubric criteria are necessary.',manualDirectAccess:true,reliableComplianceEvidence:false,eligibleForMastery:false,eligibleForObjectiveProgress:false,eligibleForAutomaticSelection:false,eligibleForAutomaticRecovery:false,implementation:'R4 must enforce and test before automated routes; runtime R2 unchanged',deadline:'separate authorized correction before student pilot/R5 closure/publication'}:id===observedConflictId?{exceptionId:null,finding:'R36-OBS-001',status:'new-inherited-conflict-pending-QA-PM-not-an-exception',reason:'Prompt asks report faulty key and request check; rubric requires room number. Literal criteria [0,2] score 2/3 and fail.',manualDirectAccess:true,reliableComplianceEvidence:false,eligibleForMastery:false,eligibleForObjectiveProgress:false,eligibleForAutomaticSelection:false,eligibleForAutomaticRecovery:false,implementation:'Conservative metadata quarantine pending QA/PM decision; no runtime filter or approved exception',deadline:'QA severity and PM decision required before relying on this item in R4'}:null;}
 export function reviewModes(registry,rows){
  const oldIds=rows.filter(r=>['interaction','mediation'].includes(r.communicativeMode.mode)).map(r=>r.id).sort();
  if(JSON.stringify(oldIds)!==JSON.stringify(Object.keys(decisions).sort()))throw Error('R3.4 reviewed population mismatch');
  const records=[];
  for(const r of rows){
   const e=registry.get(r.id),prior=r.communicativeMode,choice=decisions[r.id]??additional[r.id];
-  r.automation={restriction:restriction(r.id),catalogueOnly:true,automaticGuidedSelection:false,automaticRecovery:false,objectiveEvidence:r.id===restrictedId?'excluded-unreliable-compliance-evidence':'requires-valid-R2-evidence-and-R4-policy'};
+  r.automation={restriction:restriction(r.id),catalogueOnly:true,automaticGuidedSelection:false,automaticRecovery:false,objectiveEvidence:isExcluded(r.id)?'excluded-unreliable-compliance-evidence':'requires-valid-R2-evidence-and-R4-policy'};
   if(!choice)continue;
   const [mode,subtype,reason]=choice,t=e.task,ref=e.pedagogicalReference;
   const complementary=[];
@@ -133,7 +136,7 @@ export function reviewModes(registry,rows){
   const limit=e.assessmentMode==='self-rubric'?'self-rubric only; no independently observed interaction or performance':'controlled response only';
   r.communicativeMode={mode,subtype,basis:'R3.6-item-specific-source-inspection',limit,complementaryReferences:complementary,validationStatus:'assisted-editorial-review-pending-independent-QA'};
   r.review={...r.review,semanticReview:'R3.6-item-specific-source-inspection',notes:[...r.review.notes,'Primary modality reviewed against prompt/model/rubric; not an observed learner outcome.']};
-  if(r.id===restrictedId)r.review.notes.push('PM-R3-EX-003: exclude from automated guided selection, recovery and evidence of compliance/mastery/objective progress; direct manual access remains.');
+  if(isExcluded(r.id))r.review.notes.push('Excluded from automated guided selection, recovery and evidence of compliance/mastery/objective progress; direct manual access remains. '+restriction(r.id).finding+'; '+restriction(r.id).status);
   r.objective={...r.objective,text:'Demanda observable de la consigna: '+t.prompt,scope:'R3.6-explicit-prompt-not-certified-competence'};
   records.push({id:r.id,originalPopulation:!!decisions[r.id],previous:prior,proposed:r.communicativeMode,prompt:t.prompt,reference:e.reference,rubric:t.rubric??null,models:t.answers??(typeof t.model==='string'?[t.model]:null),sourceStimulus:t.passage??t.audio??null,reason,limit,status:'assisted-editorial-review-pending-QA',restriction:restriction(r.id)});
  }

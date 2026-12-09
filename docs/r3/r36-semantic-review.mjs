@@ -117,16 +117,15 @@ const additional={
 };
 export const restrictedId='production-personal-card-p7';
 export const observedConflictId='dialogue-hotel-issue-s1';
-export const excludedIds=[restrictedId,observedConflictId];
-export const isExcluded=id=>excludedIds.includes(id);
-export function restriction(id){return id===restrictedId?{exceptionId:'PM-R3-EX-003',finding:'R35-QA-003',status:'open-temporary-exception',reason:'Prompt does not request thanks, but all three rubric criteria are necessary.',manualDirectAccess:true,reliableComplianceEvidence:false,eligibleForMastery:false,eligibleForObjectiveProgress:false,eligibleForAutomaticSelection:false,eligibleForAutomaticRecovery:false,implementation:'R4 must enforce and test before automated routes; runtime R2 unchanged',deadline:'separate authorized correction before student pilot/R5 closure/publication'}:id===observedConflictId?{exceptionId:null,finding:'R36-OBS-001',status:'new-inherited-conflict-pending-QA-PM-not-an-exception',reason:'Prompt asks report faulty key and request check; rubric requires room number. Literal criteria [0,2] score 2/3 and fail.',manualDirectAccess:true,reliableComplianceEvidence:false,eligibleForMastery:false,eligibleForObjectiveProgress:false,eligibleForAutomaticSelection:false,eligibleForAutomaticRecovery:false,implementation:'Conservative metadata quarantine pending QA/PM decision; no runtime filter or approved exception',deadline:'QA severity and PM decision required before relying on this item in R4'}:null;}
+export {excludedIds,isExcluded,restrictionFor as restriction} from '../../tools/r4/entry-gate.mjs';
+import {isExcluded,restrictionFor as restriction} from '../../tools/r4/entry-gate.mjs';
 export function reviewModes(registry,rows){
  const oldIds=rows.filter(r=>['interaction','mediation'].includes(r.communicativeMode.mode)).map(r=>r.id).sort();
  if(JSON.stringify(oldIds)!==JSON.stringify(Object.keys(decisions).sort()))throw Error('R3.4 reviewed population mismatch');
  const records=[];
  for(const r of rows){
   const e=registry.get(r.id),prior=r.communicativeMode,choice=decisions[r.id]??additional[r.id];
-  r.automation={restriction:restriction(r.id),catalogueOnly:true,automaticGuidedSelection:false,automaticRecovery:false,objectiveEvidence:isExcluded(r.id)?'excluded-unreliable-compliance-evidence':'requires-valid-R2-evidence-and-R4-policy'};
+  r.automation={restriction:restriction(r.id),catalogueOnly:true,automaticGuidedSelection:false,automaticRecovery:false,objectiveEvidence:isExcluded(r.id)?'excluded-unreliable-compliance-evidence':e.assessmentMode==='self-rubric'?'manual-only-unadjudicated-self-rubric':'requires-valid-R2-evidence-and-R4-policy'};
   if(!choice)continue;
   const [mode,subtype,reason]=choice,t=e.task,ref=e.pedagogicalReference;
   const complementary=[];

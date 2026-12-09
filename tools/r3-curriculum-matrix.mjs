@@ -176,8 +176,10 @@ for(const r of rows){
  for(const id of r.grammar.moduleIds)assert.ok(moduleIds.has(id),r.id+' '+id);
  for(const id of [...(r.prerequisites.declared??[]),...r.prerequisites.editorialLanguageModules])assert.ok(moduleIds.has(id),r.id+' prereq '+id);
 }
+const {eligibilityFor}=await import('./r4/entry-gate.mjs');
 const {reviewModes}=await import('../docs/r3/r36-semantic-review.mjs');
 const communicativeReviews=reviewModes(registry,rows);
+for(const r of rows)r.automation.eligibility=eligibilityFor(r,registry.get(r.id));
 for(const id of ['production-personal-card-p7','dialogue-hotel-issue-s1']){const t=registry.get(id).task;assert.deepEqual(assessActivity(t,[0,2],'self-rubric'),{mode:'self-rubric',points:2,max:3,met:false});assert.deepEqual(assessActivity(t,[0,1,2],'self-rubric'),{mode:'self-rubric',points:3,max:3,met:true});assert.equal(rows.find(r=>r.id===id).automation.restriction.reliableComplianceEvidence,false);}
 console.log('PASS R3.6 inherited rubric conflicts reproduced: literal [0,2] 2/3 fails, all criteria 3/3 passes; objects unchanged');
 assert.ok(rows.filter(r=>['interaction','mediation'].includes(r.communicativeMode.mode)).every(r=>r.communicativeMode.basis==='R3.6-item-specific-source-inspection'));
@@ -217,7 +219,7 @@ if(output){
  const exported=readFileSync(join(dir,'R3_ACTIVITY_MATRIX.jsonl'),'utf8').trimEnd().split('\n').map(line=>JSON.parse(line));
  assert.deepEqual(exported,rows,'Matrix serialization must preserve all fields');
  const moduleMap=[...new Set(rows.map(r=>r.source+':'+r.moduleId))].map(key=>{
-  const list=rows.filter(r=>r.source+':'+r.moduleId===key),first=list[0];return {source:first.source,moduleId:first.moduleId,title:first.moduleTitle,goal:first.objective.moduleGoal,taskIds:list.map(r=>r.id),catalogueOnly:true,automaticGuidedIds:[],manualOnlyIds:list.filter(r=>r.automation.restriction).map(r=>r.id),themes:count(list,r=>r.theme.id),modes:count(list,r=>r.communicativeMode.mode)};
+  const list=rows.filter(r=>r.source+':'+r.moduleId===key),first=list[0];return {source:first.source,moduleId:first.moduleId,title:first.moduleTitle,goal:first.objective.moduleGoal,taskIds:list.map(r=>r.id),catalogueOnly:true,automaticGuidedIds:[],manualOnlyIds:list.filter(r=>r.automation.restriction||r.assessment.mode==='self-rubric').map(r=>r.id),themes:count(list,r=>r.theme.id),modes:count(list,r=>r.communicativeMode.mode)};
  });
  assert.equal(moduleMap.flatMap(m=>m.taskIds).length,2400);
  write('R3_MODULE_MAP.json',JSON.stringify(moduleMap,null,2)+'\n');

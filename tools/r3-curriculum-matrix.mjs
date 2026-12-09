@@ -68,12 +68,12 @@ function topic(e,m){
  }
  const tense=e.task.tense??m.tense??(/^(deep|workshop)-(.+)$/.exec(e.moduleId)?.[2]);
  if(tenseIds.includes(tense))return {id:tenseTheme(tense),basis:'editorial-tense-context',tense};
- if(e.source==='grammar'||/^(contrast|application)-/.test(e.moduleId))return {id:'language-support',basis:'cross-cutting-grammar'};
+ if(e.source==='grammar'||e.moduleId==='lex-phrasal-precision'||/^(contrast|application)-/.test(e.moduleId))return {id:'language-support',basis:'cross-cutting-grammar'};
  if(e.moduleId.startsWith('pronunciation-'))return {id:'phonology',basis:'cross-cutting-phonology'};
  if(e.isAssessment)return {id:'integrated',basis:'mixed-assessment'};
  return {id:null,basis:'pending-module-review'};
 }
-const skillMap={reading:'reading',listening:'listening',writing:'writing',speaking:'speaking',grammar:'grammar',vocabulary:'vocabulary',language_recognition:'language-support',controlled_writing:'controlled-written-form',spoken_production:'speaking',written_production:'writing',interaction:'interaction',mediation:'mediation',oral_interaction:'interaction',written_interaction:'interaction'};
+const skillMap={reading:'reading',listening:'listening',writing:'writing',speaking:'speaking',grammar:'grammar',vocabulary:'vocabulary',language_recognition:'language-support',lexical_recognition:'vocabulary',language_structure:'grammar',controlled_writing:'controlled-written-form',spoken_production:'speaking',written_production:'writing',interaction:'interaction',mediation:'mediation',oral_interaction:'interaction',written_interaction:'interaction'};
 function skill(e){
  // A typed answer is not necessarily written production; a multiple choice is not automatically reading.
  if(e.skill&&skillMap[e.skill])return {value:skillMap[e.skill],basis:'declared-or-canonical'};
@@ -113,28 +113,31 @@ for(const p of proposals){
 const rows=registry.entries.map(e=>{
  const t=e.task,m=modules.get(e.source+':'+e.moduleId);assert.ok(m,'Missing module '+e.source+':'+e.moduleId);
  const theme=topic(e,m),s=skill(e),ref=e.pedagogicalReference,mode=modes(e,s),d=difficulty(e,m),manual=e.assessmentMode==='self-rubric';
- const contextGoal=m.goal??m.title??null;
+ const contextGoal=m.goal??null;
  const grammar=e.source==='grammar'?[e.moduleId]:theme.tense?[theme.tense]:e.source==='tenses'?[e.moduleId]:e.moduleId.startsWith('contrast-')||e.moduleId.startsWith('application-')?[e.moduleId]:grammarLinks[theme.id]??[];
- const vocabulary=m.words?.map(w=>w.en).filter(Boolean)??(e.moduleId.startsWith('lex-')?bankLexicon.filter(w=>w.lessonId===e.moduleId).map(w=>w.en):[]);
+ const lexicalTarget=e.moduleId.startsWith('lex-')&&typeof t.answers?.[0]==='string'?[t.answers[0]]:null;
+ const vocabulary=lexicalTarget??m.words?.map(w=>w.en).filter(Boolean)??m.phrases?.map(p=>p[0]).filter(Boolean)??[];
  const selectedVocabulary=vocabulary.length?vocabulary:themes.get(theme.id)?.lexicon??[];
  const prompt=t.prompt;
  const support=mode.mode==='language-support';
- const objective=ref?.description??(support?'Practicar el conocimiento o la respuesta controlada que solicita la consigna.':mode.mode==='reception'?'Identificar la información solicitada a partir del estímulo.':mode.mode==='production'?'Producir la respuesta solicitada y contrastarla con sus criterios.':mode.mode==='interaction'?'Responder al turno o situación simulada según la consigna.':mode.mode==='mediation'?'Transmitir o reformular información según la consigna.':null);
+ const objectiveBase=ref?.description??(support?'Practicar el conocimiento o la respuesta controlada que solicita la consigna.':mode.mode==='reception'?'Identificar la información solicitada a partir del estímulo.':mode.mode==='production'?'Producir la respuesta solicitada y contrastarla con sus criterios.':mode.mode==='interaction'?'Responder al turno o situación simulada según la consigna.':mode.mode==='mediation'?'Transmitir o reformular información según la consigna.':null);
+ const objective=ref?objectiveBase:objectiveBase?objectiveBase+(contextGoal?' Contexto curricular: '+contextGoal:''):'Pendiente: no inferir competencia a partir del formato.';
  const notes=[];
  if(!e.level)notes.push('Sin nivel MCER declarado: conservar null; dificultad editorial no calibrada.');
  if(!e.skill)notes.push('Sin destreza canónica: clasificación de formato, no competencia comunicativa certificada.');
- if(!ref)notes.push(support?'Sin descriptor directo aplicable a esta práctica de apoyo.':'Pendiente de correspondencia individual con descriptor.');
+ const directNA=support&&['grammar','vocabulary','language-support','controlled-written-form'].includes(s.value)&&!!e.skill;
+ if(!ref)notes.push(directNA?'Descriptor comunicativo directo no aplicable por sí solo; puede apoyar una tarea comunicativa.':'Pendiente de correspondencia individual con descriptor.');
  if(!grammar.length)notes.push('Gramática específica pendiente o no aplicable; no inferir por nivel.');
  if(!selectedVocabulary.length)notes.push('Léxico específico pendiente o no aplicable.');
  if(manual)notes.push('Modelo y rúbrica disponibles; no hay valoración independiente.');
  if(propsByTask.has(e.id))notes.push('Propuesta congelada '+propsByTask.get(e.id)+'; no aplicada.');
  if(theme.basis==='pending-module-review')notes.push('Tema individual pendiente.');
  return {id:e.id,source:e.source,moduleId:e.moduleId,moduleTitle:m.title??m.name??e.moduleId,reference:e.reference,legacyKey:e.legacyKey,taskSha256:hash(t),
-  objective:{text:objective,scope:ref?'existing-reviewed-example':objective?'derived-response-objective':'pending',moduleGoal:contextGoal,prompt},
+  objective:{text:objective,scope:ref?'existing-reviewed-example':objectiveBase?'derived-response-objective':'pending',moduleGoal:contextGoal,prompt},
   theme,skill:{canonical:e.skill,...s},communicativeMode:mode,
-  cefr:{declaredLevel:e.level,referenceLevel:ref?.level??null,scale:ref?.scale??null,description:ref?.description??null,evidenceMode:ref?.mode??null,status:ref?'representative-reviewed':support?'not-applicable-direct-descriptor':'pending-descriptor-review'},
+  cefr:{declaredLevel:e.level,referenceLevel:ref?.level??null,scale:ref?.scale??null,description:ref?.description??null,evidenceMode:ref?.mode??null,status:ref?'representative-reviewed':directNA?'not-applicable-direct-descriptor':'pending-descriptor-review'},
   grammar:{moduleIds:grammar,basis:grammar.length?'suggested-module-preparation':'pending-or-not-applicable'},
-  vocabulary:{items:selectedVocabulary,basis:vocabulary.length?'source-module-lexicon':selectedVocabulary.length?'suggested-theme-domain':'pending-or-not-applicable'},
+  vocabulary:{items:selectedVocabulary,basis:lexicalTarget?'explicit-lexical-answer':vocabulary.length?'source-module-lexicon':selectedVocabulary.length?'suggested-theme-domain':'pending-or-not-applicable'},
   prerequisites:{declared:e.prerequisites,editorialThemes:themes.get(theme.id)?.requires??[],status:e.prerequisites?'source-declared-plus-nonblocking-recommendations':'nonblocking-editorial-only'},
   assessment:{mode:e.assessmentMode,grading:e.grading,kind:e.kind,isAssessment:e.isAssessment},difficulty:d,
   evidence:{prompt,passage:typeof t.passage==='string',audio:!!(t.audio||t.audioFiles),audioFiles:t.audioFiles??null,options:Array.isArray(t.options)?t.options.length:0,rubric:Array.isArray(t.rubric)?t.rubric.map(r=>r.criterion):null,feedback:typeof(t.feedback??t.why)==='string',learnerEvidence:'not-collected'},
@@ -168,10 +171,11 @@ if(output){
  const sourceCommit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
  const write=(name,data)=>writeFileSync(join(dir,name),data);
  write('R3_ACTIVITY_MATRIX.jsonl',rows.map(r=>JSON.stringify(r)).join('\n')+'\n');
- const columns=['id','source','moduleId','moduleTitle','reference','legacyKey','taskSha256','objective','theme','skill','communicativeMode','cefr','grammar','vocabulary','prerequisites','assessment','difficulty','evidence','review'];
+ const columns=['id','source','moduleId','moduleTitle','reference.path','reference.collection','reference.index','legacyKey','taskSha256','objective.text','objective.scope','objective.moduleGoal','objective.prompt','theme.id','theme.basis','skill.canonical','skill.value','skill.basis','communicativeMode.mode','communicativeMode.limit','cefr.declaredLevel','cefr.referenceLevel','cefr.scale','cefr.status','grammar.moduleIds','grammar.basis','vocabulary.items','vocabulary.basis','prerequisites.declared','prerequisites.editorialThemes','prerequisites.status','assessment.mode','assessment.grading','assessment.kind','assessment.isAssessment','difficulty.band','difficulty.basis','evidence.passage','evidence.audio','evidence.rubric','evidence.feedback','evidence.learnerEvidence','review.structural','review.editorial','review.linguistic','review.notes','review.proposalId'];
+ const cell=(r,c)=>c.split('.').reduce((o,k)=>o?.[k],r);
  // CSV quotes every field and neutralizes spreadsheet formula prefixes in textual cells.
  const csv=v=>{let s=v==null?'':typeof v==='string'?v:JSON.stringify(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
- write('R3_ACTIVITY_MATRIX.csv',[columns.map(csv).join(','),...rows.map(r=>columns.map(c=>csv(r[c])).join(','))].join('\n')+'\n');
+ write('R3_ACTIVITY_MATRIX.csv',[columns.map(csv).join(','),...rows.map(r=>columns.map(c=>csv(cell(r,c))).join(','))].join('\n')+'\n');
  write('R3_COVERAGE_SUMMARY.json',JSON.stringify({...summary,sourceCommit},null,2)+'\n');
  write('R3_UNBANDED.jsonl',rows.filter(r=>!r.cefr.declaredLevel||!r.skill.canonical).map(r=>JSON.stringify(r)).join('\n')+'\n');
  write('R3_CORRECTION_PROPOSALS.json',JSON.stringify(proposals,null,2)+'\n');

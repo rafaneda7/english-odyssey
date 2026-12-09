@@ -1,8 +1,8 @@
 # Retomar desde otra sesión
 
-## Candidato actual — R1 remediation rc.2
+## Referencia histórica — R1 remediation rc.2
 
-Para continuar el candidato, consulta [PR #1](https://github.com/rafaneda7/english-odyssey/pull/1), usa `feature/basic-english-academy` y sigue [RELEASE_CANDIDATE.md](RELEASE_CANDIDATE.md). Completa la aceptación independiente R1 del HEAD y el artefacto rc.2 antes de avanzar a R2. No amplíes contenido ni publiques etiquetas, no fusiones el PR y no modifiques `main` sin autorización. Mantén las partidas v1 y los 2.400 IDs. La preparación de la distribución no equivale a aprobación de lanzamiento.
+Para continuar el candidato, consulta [PR #1](https://github.com/rafaneda7/english-odyssey/pull/1), usa `feature/basic-english-academy` y sigue [RELEASE_CANDIDATE.md](RELEASE_CANDIDATE.md). R1 obtuvo CONDITIONAL GO técnico por PM-R1-20261209; R2 fue autorizado expresamente por el propietario. El artefacto rc.2 sigue siendo la referencia histórica; los cambios posteriores se empaquetan como r2-dev. No amplíes contenido ni publiques etiquetas, no fusiones el PR y no modifiques `main` sin autorización. Mantén las partidas v1 y los 2.400 IDs. La preparación de la distribución no equivale a aprobación de lanzamiento.
 
 ## Instrucciones históricas de recuperación y primera subida
 
@@ -21,3 +21,8 @@ Las instrucciones siguientes documentan la preparación inicial del repositorio,
 ## R1 — próxima aceptación independiente
 
 Consulta [RELEASE_CANDIDATE.md](RELEASE_CANDIDATE.md) y [PR #1](https://github.com/rafaneda7/english-odyssey/pull/1). Comprueba la CI de HEAD, descarga el artefacto exacto, repite la corrupción de caché, verifica el hash congelado de IDs y las partidas. No declarar superadas las pruebas humanas, acústicas o físicas pendientes.
+
+
+## Próxima puerta — aceptación independiente R2
+
+Consultar [R2_LEARNING_ENGINE.md](R2_LEARNING_ENGINE.md), PR #1 y CI del HEAD exacto. QA 09 debe repetir la auditoría de IDs, equivalencia, integraciones, partidas v1, recuperación, offline, accesibilidad y rendimiento, y emitir dictamen independiente. PM debe aceptar formalmente antes de cerrar R2. No iniciar R3/R4 ni publicar; #2–#4 siguen separados.

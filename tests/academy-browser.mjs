@@ -369,6 +369,44 @@ try{
  console.log('PASS offline export/import roundtrip, invalid JSON preservation and missing resource repair');
  console.log('PASS mobile keyboard menu, reduced motion travel, opt-in offline reload, curriculum, audio range, game and local save/export');
  await context.close();
+ // R2: isolated real UI submission from all eight frozen activity families.
+ const r2=await browser.newContext({viewport:{width:320,height:640}}),r2Page=await r2.newPage(),r2Errors=[];
+ r2Page.on('pageerror',e=>r2Errors.push(e.message));
+ await r2.addInitScript(()=>{if(!localStorage.getItem('englishOdyssey.save.v1'))localStorage.setItem('englishOdyssey.save.v1',JSON.stringify({version:1,name:'R2 QA',level:'A1',locale:'gb',quest:0,completed:{'first-hello':100},learning:{foreign:{keep:1}}}));});
+ const cases=[
+  ['legacy','leccion/first-hello','#begin','Good morning!','inventory-legacy-first-hello-0'],
+  ['batch01','expansion/eo-pre-a1-u01-l02/practica',null,'g','eo-pre-a1-u01-l02-a01'],
+  ['grammar','gramatica/alphabet-phonics','#grammar-practice','El acento principal','alphabet-phonics-g1'],
+  ['tenses','tiempo/present-simple','#tense-practice','works','present-simple-practice-1'],
+  ['tenseLabs','tense-labs/identifier/present-simple','#tense-lab-start','Present Simple','tl-identifier-001'],
+  ['everyday','everyday/cafe/reading','#everyday-start','£4','ev-cafe-read-1'],
+  ['bank','banco/deep-present-simple/grammar',null,'belongs','deep-present-simple-g1'],
+  ['sideQuests','expansion/eo-pre-a1-u01-l02/mision',null,'M','village-side-eo-pre-a1-u01-l02-1']
+ ];
+ for(const [source,hash,start,answer,id] of cases){
+  await r2Page.goto(base+'index.html#'+hash);
+  if(start)await r2Page.locator(start).click();
+  const form=start?'#answer':'#batch-form';
+  await r2Page.locator(form+' input[type=radio]').first().waitFor();
+  await r2Page.locator(form+' input[type=radio]').evaluateAll((els,answer)=>{const el=els.find(x=>x.value===answer);if(!el)throw Error('Missing option '+answer);el.click();},answer);
+  await r2Page.locator(form+' button[type=submit]').click();
+  await r2Page.locator((start?'#feedback':'#batch-feedback')+' .good').waitFor();
+  const result=await r2Page.evaluate(async id=>{const {loadActivityRegistry}=await import('./learning/activity-registry.mjs');const {readActivityRecord}=await import('./learning/learning-records.mjs');const {state}=await import('./store.js');const entry=(await loadActivityRegistry()).get(id);return {source:entry.source,record:readActivityRecord(state,entry)};},id);
+  assert.equal(result.source,source);assert.equal(result.record.attempts,1);assert.equal(result.record.last,true);
+  console.log('PASS R2 actual runtime '+source+' '+id);
+ }
+ await r2Page.goto(base+'index.html#progreso');await r2Page.locator('#learning-summary-load').click();
+ await r2Page.locator('#learning-summary-result b').filter({hasText:'8 / 2400'}).waitFor();
+ assert.equal(await r2Page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ await r2Page.locator('#offline-prepare').click();
+ await r2Page.locator('#offline-status').filter({hasText:'Paquete offline preparado:'}).waitFor({timeout:90000});
+ await r2Page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ await r2.setOffline(true);await r2Page.reload();await r2Page.locator('#learning-summary-load').click();
+ await r2Page.locator('#learning-summary-result b').filter({hasText:'8 / 2400'}).waitFor();
+ const persisted=await r2Page.evaluate(()=>JSON.parse(localStorage.getItem('englishOdyssey.save.v1')));
+ assert.equal(persisted.version,1);assert.deepEqual(persisted.learning.foreign,{keep:1});assert.equal(persisted.completed['first-hello'],100);
+ assert.deepEqual(r2Errors,[]);
+ await r2.close();console.log('PASS R2 all eight runtime adapters, canonical item records, mobile analytics, offline reload and v1 historical fields');
  // Existing disposable browser regression fixture; same app, isolated save keys.
  const legacy=await browser.newPage({viewport:{width:1440,height:960}});
  await legacy.goto(base+'qa-browser.html');

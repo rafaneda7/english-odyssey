@@ -239,3 +239,8 @@ Baseline: `b1cb47c285950d104997a942bfb638959f73d495`, [rc.1 CI 48176465620](http
 - R1-OPS-004: keep existing action versions until compatibility of replacements is established; Node runtime for application tests remains 22. No controls weakened.
 
 **Acceptance:** rc.2 is a technical candidate under remediation, not approved. Exact final HEAD, CI, manifest and ZIP SHA-256 must be checked together in Actions before independent R1 re-acceptance. Human linguistic/pedagogical, acoustic, accessibility/manual, physical device, deployment and rights gates remain open. No Work, merge, tag or public deployment. Do not start R2 until independent QA accepts R1.
+
+
+## R2 — infraestructura, no ampliación curricular
+
+R2 conserva el inventario congelado de 2.400 actividades y las 24 preguntas históricas excluidas. Las 66 referencias revisadas no constituyen una validación MCER global. El nuevo modelo separa evidencia automática, autoevaluación e insuficiencia de datos; no acredita niveles. Ver [R2_LEARNING_ENGINE.md](R2_LEARNING_ENGINE.md). Pendientes QA independiente, aceptación PM y todas las comprobaciones humanas, acústicas y físicas no realizadas.

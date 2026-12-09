@@ -141,7 +141,7 @@ export async function runR28E2E(browser,base){
  }
  // Everyday independent written rubric, no session threshold or XP beyond its own criterion record.
  for(const ok of [false,true]){
-  await page.goto(base+'index.html#everyday/cafe/write-production');await page.locator('#everyday-text').fill('R28-PRIVATE-TEXT-not-persisted');
+  await page.goto(base+'index.html#everyday/cafe/write-production');await page.reload();await page.locator('#everyday-text').fill('R28-PRIVATE-TEXT-not-persisted');
   await page.locator('#everyday-attempt button').click();
   if(ok)for(const box of await page.locator('#everyday-score input[type=checkbox]').all())await box.check();
   await page.locator('#everyday-score button').click();await page.locator('#everyday-rubric .'+(ok?'good':'retry')).waitFor();

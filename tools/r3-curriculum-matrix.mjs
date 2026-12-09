@@ -18,6 +18,7 @@ const baseline='ad5ad59f6ad7027c37c002d8bbd43046c11e66de';
 const root=new URL('../dist/curriculum/expansion/batch-01/',import.meta.url);
 const json=p=>JSON.parse(readFileSync(new URL(p,root),'utf8'));
 const plan=JSON.parse(readFileSync(new URL('../docs/r3/THEMATIC_PLAN.json',import.meta.url),'utf8'));
+const language=JSON.parse(readFileSync(new URL('../docs/r3/LANGUAGE_PREREQUISITES.json',import.meta.url),'utf8'));
 const registry=await buildActivityRegistry(json);
 const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 const sort=(a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0;
@@ -58,6 +59,15 @@ for(const [theme,ids] of Object.entries(thematicModules))for(const id of ids){
  assert.ok(!themeIndex.has(id),'Duplicate theme '+id);themeIndex.set(id,theme);
 }
 assert.equal(grammarCourses.length,23);assert.equal(courses.length,12);
+assert.deepEqual(language.grammar.map(x=>x.id).sort(),grammarCourses.map(x=>x.id).sort());
+assert.deepEqual(language.tenses.map(x=>x.id).sort(),courses.map(x=>x.id).sort());
+assert.deepEqual(language.tenses.filter(x=>x.priority==='core').map(x=>x.id).sort(),['future-simple','past-simple','present-simple']);
+const languageIndex=new Map([...language.grammar,...language.tenses].map(x=>[x.id,x]));
+function visitDependency(id,visiting=new Set(),done=new Set()){
+ assert.ok(languageIndex.has(id),'Unknown language prerequisite '+id);assert.ok(!visiting.has(id),'Cyclic language prerequisite '+id);
+ if(done.has(id))return;visiting.add(id);for(const dep of languageIndex.get(id).requires)visitDependency(dep,visiting,done);visiting.delete(id);done.add(id);
+}
+for(const id of languageIndex.keys())visitDependency(id);
 assert.deepEqual([...courses.map(c=>c.id)].sort(),[...tenseIds].sort());
 assert.equal(bankLexicon.length,384);const dictionary=mergeVocabulary(lessons,json('vocabulary.json'),bankLexicon);assert.equal(dictionary.length,491);assert.equal(dictionary.flatMap(g=>g.entries).length,491);assert.equal(irregularVerbs.length,110);
 const tenseTheme=id=>id?.startsWith('past-')||id?.startsWith('present-perfect')?'past':id?.startsWith('future-')?'future':id?.startsWith('present-')?'routines':null;
@@ -121,7 +131,9 @@ const rows=registry.entries.map(e=>{
  const grammar=e.source==='grammar'?[e.moduleId]:theme.tense?[theme.tense]:e.source==='tenses'?[e.moduleId]:e.moduleId.startsWith('contrast-')||e.moduleId.startsWith('application-')?[e.moduleId]:grammarLinks[theme.id]??[];
  const lexicalTarget=e.moduleId.startsWith('lex-')&&typeof t.answers?.[0]==='string'?[t.answers[0]]:null;
  const vocabulary=lexicalTarget??m.words?.map(w=>w.en).filter(Boolean)??m.phrases?.map(p=>p[0]).filter(Boolean)??[];
- const selectedVocabulary=vocabulary.length?vocabulary:themes.get(theme.id)?.lexicon??[];
+ const selectedVocabulary=vocabulary.length?vocabulary:themes.get(theme.id)?.lexicon??(theme.id==='culture'?['ocio','horarios','precios','normas de participación']:[]);
+ const modulePrerequisites=[...new Set(grammar.flatMap(id=>languageIndex.get(id)?.requires??[]))];
+ const explicitLanguage=languageIndex.has(e.moduleId)||!!theme.tense;
  const prompt=t.prompt;
  const support=mode.mode==='language-support';
  const targeted=targetedSkillReview[e.id];
@@ -132,8 +144,8 @@ const rows=registry.entries.map(e=>{
  if(!e.skill)notes.push('Sin destreza canónica: revisión asistida del ítem y su formato; etiqueta externa, no competencia certificada.');
  const directNA=support&&['grammar','vocabulary','language-support','controlled-written-form'].includes(s.value)&&(!!e.skill||!!targeted);
  if(!ref)notes.push(directNA?'Descriptor comunicativo directo no aplicable por sí solo; puede apoyar una tarea comunicativa.':'Pendiente de correspondencia individual con descriptor.');
- if(!grammar.length)notes.push('Gramática específica pendiente o no aplicable; no inferir por nivel.');
- if(!selectedVocabulary.length)notes.push('Léxico específico pendiente o no aplicable.');
+ if(!grammar.length)notes.push(theme.id==='phonology'?'Gramática no aplicable como objetivo principal de contraste fonológico.':'Gramática específica pendiente; no inferir por nivel.');
+ if(!selectedVocabulary.length)notes.push('Léxico específico pendiente de selección por tarea.');
  if(manual)notes.push('Modelo y rúbrica disponibles; no hay valoración independiente.');
  if(propsByTask.has(e.id))notes.push('Propuesta congelada '+propsByTask.get(e.id)+'; no aplicada.');
  if(theme.basis==='pending-module-review')notes.push('Tema individual pendiente.');
@@ -141,9 +153,9 @@ const rows=registry.entries.map(e=>{
   objective:{text:objective,scope:ref?'existing-reviewed-example':targeted?'targeted-assisted-source-inspection':objectiveBase?'derived-response-objective':'pending',moduleGoal:contextGoal,prompt},
   theme,skill:{canonical:e.skill,...s},communicativeMode:mode,
   cefr:{declaredLevel:e.level,referenceLevel:ref?.level??null,scale:ref?.scale??null,description:ref?.description??null,evidenceMode:ref?.mode??null,status:ref?'representative-reviewed':directNA?'not-applicable-direct-descriptor':'pending-descriptor-review'},
-  grammar:{moduleIds:grammar,basis:grammar.length?'suggested-module-preparation':'pending-or-not-applicable'},
-  vocabulary:{items:selectedVocabulary,basis:lexicalTarget?'explicit-lexical-answer':vocabulary.length?'source-module-lexicon':selectedVocabulary.length?'suggested-theme-domain':'pending-or-not-applicable'},
-  prerequisites:{declared:e.prerequisites,editorialThemes:themes.get(theme.id)?.requires??[],status:e.prerequisites?'source-declared-plus-nonblocking-recommendations':'nonblocking-editorial-only'},
+  grammar:{moduleIds:grammar,basis:explicitLanguage?'source-language-module':grammar.length?'suggested-module-preparation':theme.id==='phonology'?'not-applicable-as-primary-target':'pending-task-review'},
+  vocabulary:{items:selectedVocabulary,basis:lexicalTarget?'explicit-lexical-answer':vocabulary.length?'source-module-lexicon':selectedVocabulary.length?'suggested-theme-domain':'pending-task-review'},
+  prerequisites:{declared:e.prerequisites,editorialThemes:themes.get(theme.id)?.requires??[],editorialLanguageModules:modulePrerequisites,status:e.prerequisites?'source-declared-plus-nonblocking-recommendations':modulePrerequisites.length||themes.has(theme.id)?'nonblocking-editorial-only':'pending-task-specific-dependencies'},
   assessment:{mode:e.assessmentMode,grading:e.grading,kind:e.kind,isAssessment:e.isAssessment},difficulty:d,
   evidence:{prompt,passage:typeof t.passage==='string',audio:!!(t.audio||t.audioFiles),audioFiles:t.audioFiles??null,options:Array.isArray(t.options)?t.options.length:0,rubric:Array.isArray(t.rubric)?t.rubric.map(r=>r.criterion):null,feedback:typeof(t.feedback??t.why)==='string',learnerEvidence:'not-collected'},
   review:{structural:'checked',editorial:ref?'representative-reference':targeted?'targeted-skill-inspection':'module-or-format-classification-not-individual-review',linguistic:'pending-independent-bilingual-review',notes,proposalId:propsByTask.get(e.id)??null}};
@@ -160,7 +172,7 @@ for(const r of rows){
  assert.ok(r.cefr.scale===null||r.cefr.status==='representative-reviewed');
  assert.ok(r.theme.id!==null||r.theme.basis==='pending-module-review');
  for(const id of r.grammar.moduleIds)assert.ok(moduleIds.has(id),r.id+' '+id);
- for(const id of r.prerequisites.declared??[])assert.ok(moduleIds.has(id),r.id+' prereq '+id);
+ for(const id of [...(r.prerequisites.declared??[]),...r.prerequisites.editorialLanguageModules])assert.ok(moduleIds.has(id),r.id+' prereq '+id);
 }
 const count=(xs,key)=>{const out={};for(const x of xs){const k=key(x)??'pending';out[k]=(out[k]??0)+1;}return out;};
 const summary={baseline,sourceCounts:registry.counts,activities:rows.length,historicalExams:24,hashes:actualHashes,
@@ -177,7 +189,7 @@ if(output){
  const sourceCommit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
  const write=(name,data)=>writeFileSync(join(dir,name),data);
  write('R3_ACTIVITY_MATRIX.jsonl',rows.map(r=>JSON.stringify(r)).join('\n')+'\n');
- const columns=['id','source','moduleId','moduleTitle','reference.path','reference.collection','reference.index','legacyKey','taskSha256','objective.text','objective.scope','objective.moduleGoal','objective.prompt','theme.id','theme.basis','skill.canonical','skill.value','skill.basis','communicativeMode.mode','communicativeMode.limit','cefr.declaredLevel','cefr.referenceLevel','cefr.scale','cefr.status','grammar.moduleIds','grammar.basis','vocabulary.items','vocabulary.basis','prerequisites.declared','prerequisites.editorialThemes','prerequisites.status','assessment.mode','assessment.grading','assessment.kind','assessment.isAssessment','difficulty.band','difficulty.basis','evidence.passage','evidence.audio','evidence.rubric','evidence.feedback','evidence.learnerEvidence','review.structural','review.editorial','review.linguistic','review.notes','review.proposalId'];
+ const columns=['id','source','moduleId','moduleTitle','reference.path','reference.collection','reference.index','legacyKey','taskSha256','objective.text','objective.scope','objective.moduleGoal','objective.prompt','theme.id','theme.basis','skill.canonical','skill.value','skill.basis','communicativeMode.mode','communicativeMode.limit','cefr.declaredLevel','cefr.referenceLevel','cefr.scale','cefr.status','grammar.moduleIds','grammar.basis','vocabulary.items','vocabulary.basis','prerequisites.declared','prerequisites.editorialThemes','prerequisites.editorialLanguageModules','prerequisites.status','assessment.mode','assessment.grading','assessment.kind','assessment.isAssessment','difficulty.band','difficulty.basis','evidence.passage','evidence.audio','evidence.rubric','evidence.feedback','evidence.learnerEvidence','review.structural','review.editorial','review.linguistic','review.notes','review.proposalId'];
  const cell=(r,c)=>c.split('.').reduce((o,k)=>o?.[k],r);
  // CSV quotes every field and neutralizes spreadsheet formula prefixes in textual cells.
  const csv=v=>{let s=v==null?'':typeof v==='string'?v:JSON.stringify(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
@@ -186,6 +198,14 @@ if(output){
  write('R3_UNBANDED.jsonl',rows.filter(r=>!r.cefr.declaredLevel||!r.skill.canonical).map(r=>JSON.stringify(r)).join('\n')+'\n');
  write('R3_CORRECTION_PROPOSALS.json',JSON.stringify(proposals,null,2)+'\n');
  write('R3_THEMATIC_PLAN.json',JSON.stringify(plan,null,2)+'\n');
+ write('R3_LANGUAGE_PREREQUISITES.json',JSON.stringify(language,null,2)+'\n');
+ const exported=readFileSync(join(dir,'R3_ACTIVITY_MATRIX.jsonl'),'utf8').trimEnd().split('\n').map(line=>JSON.parse(line));
+ assert.deepEqual(exported,rows,'Matrix serialization must preserve all fields');
+ const moduleMap=[...new Set(rows.map(r=>r.source+':'+r.moduleId))].map(key=>{
+  const list=rows.filter(r=>r.source+':'+r.moduleId===key),first=list[0];return {source:first.source,moduleId:first.moduleId,title:first.moduleTitle,goal:first.objective.moduleGoal,taskIds:list.map(r=>r.id),themes:count(list,r=>r.theme.id),modes:count(list,r=>r.communicativeMode.mode)};
+ });
+ assert.equal(moduleMap.flatMap(m=>m.taskIds).length,2400);
+ write('R3_MODULE_MAP.json',JSON.stringify(moduleMap,null,2)+'\n');
 }
 console.log('R3 COVERAGE '+JSON.stringify(summary));
 console.log('PASS R3 read-only matrix: 2400 IDs, 8 families, 24 separate exams, five accepted hashes, 10 acyclic themes, 66 representative references, 389 unbanded, 57 without canonical skill');

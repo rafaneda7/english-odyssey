@@ -183,21 +183,27 @@ const summary={baseline,sourceCounts:registry.counts,activities:rows.length,hist
  byTheme:Object.fromEntries([...new Set(rows.map(r=>r.theme.id??'pending'))].map(theme=>[theme,count(rows.filter(r=>(r.theme.id??'pending')===theme),r=>r.communicativeMode.mode)])),
  proposals:proposals.map(p=>({id:p.id,taskId:p.taskId,status:'pending-specific-approval'}))};
 assert.equal(hash(registry.entries.map(e=>[e.id,e.task]).sort(sort)),actualHashes.objects,'Read-only overlay mutated frozen objects');
+const {reconcile}=await import('./r3-reconcile.mjs');
+const reconciled=reconcile({registry,rows,dictionary,plan,language,proposals});
+assert.equal(hash(registry.entries.map(e=>[e.id,e.task]).sort(sort)),actualHashes.objects,'R3.4 mutated frozen objects');
+assert.deepEqual(summary.cefrStatus,{'pending-descriptor-review':938,'not-applicable-direct-descriptor':1396,'representative-reviewed':66});
+assert.deepEqual(summary.assessmentModes,{automatic:2073,'self-rubric':327});
+console.log('R3.4 RECONCILIATION '+JSON.stringify(reconciled.summary));
 const output=process.argv[2];
 if(output){
  const dir=resolve(output);mkdirSync(dir,{recursive:true});
  const sourceCommit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
  const write=(name,data)=>writeFileSync(join(dir,name),data);
  write('R3_ACTIVITY_MATRIX.jsonl',rows.map(r=>JSON.stringify(r)).join('\n')+'\n');
- const columns=['id','source','moduleId','moduleTitle','reference.path','reference.collection','reference.index','legacyKey','taskSha256','objective.text','objective.scope','objective.moduleGoal','objective.prompt','theme.id','theme.basis','skill.canonical','skill.value','skill.basis','communicativeMode.mode','communicativeMode.limit','cefr.declaredLevel','cefr.referenceLevel','cefr.scale','cefr.status','grammar.moduleIds','grammar.basis','vocabulary.items','vocabulary.basis','prerequisites.declared','prerequisites.editorialThemes','prerequisites.editorialLanguageModules','prerequisites.status','assessment.mode','assessment.grading','assessment.kind','assessment.isAssessment','difficulty.band','difficulty.basis','evidence.passage','evidence.audio','evidence.rubric','evidence.feedback','evidence.learnerEvidence','review.structural','review.editorial','review.linguistic','review.notes','review.proposalId'];
+ const columns=['id','source','moduleId','moduleTitle','reference.path','reference.collection','reference.index','legacyKey','taskSha256','objective.text','objective.scope','objective.moduleGoal','objective.prompt','theme.id','theme.basis','skill.canonical','skill.value','skill.basis','communicativeMode.mode','communicativeMode.limit','cefr.declaredLevel','cefr.referenceLevel','cefr.scale','cefr.status','grammar.moduleIds','grammar.basis','vocabulary.items','vocabulary.basis','prerequisites.declared','prerequisites.editorialThemes','prerequisites.editorialLanguageModules','prerequisites.status','assessment.mode','assessment.grading','assessment.kind','assessment.isAssessment','difficulty.band','difficulty.basis','evidence.passage','evidence.audio','evidence.rubric','evidence.feedback','evidence.learnerEvidence','review.structural','review.editorial','review.linguistic','review.notes','review.proposalId','reconciliation.grammar','reconciliation.vocabulary','reconciliation.secondaryThemes','reconciliation.complementarySkills','reconciliation.situation','reconciliation.pronunciation','reconciliation.recovery','reconciliation.review'];
  const cell=(r,c)=>c.split('.').reduce((o,k)=>o?.[k],r);
  // CSV quotes every field and neutralizes spreadsheet formula prefixes in textual cells.
  const csv=v=>{let s=v==null?'':typeof v==='string'?v:JSON.stringify(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
  write('R3_ACTIVITY_MATRIX.csv',[columns.map(csv).join(','),...rows.map(r=>columns.map(c=>csv(cell(r,c))).join(','))].join('\n')+'\n');
- write('R3_COVERAGE_SUMMARY.json',JSON.stringify({...summary,sourceCommit},null,2)+'\n');
+ write('R3_COVERAGE_SUMMARY.json',JSON.stringify({...summary,sourceCommit,reconciliation:reconciled.summary},null,2)+'\n');
  write('R3_UNBANDED.jsonl',rows.filter(r=>!r.cefr.declaredLevel||!r.skill.canonical).map(r=>JSON.stringify(r)).join('\n')+'\n');
- write('R3_CORRECTION_PROPOSALS.json',JSON.stringify(proposals,null,2)+'\n');
- write('R3_THEMATIC_PLAN.json',JSON.stringify(plan,null,2)+'\n');
+ write('R3_CORRECTION_PROPOSALS.json',JSON.stringify(reconciled.allProposals,null,2)+'\n');
+ write('R3_THEMATIC_PLAN.json',JSON.stringify({...plan,themes:reconciled.integratedThemes},null,2)+'\n');
  write('R3_LANGUAGE_PREREQUISITES.json',JSON.stringify(language,null,2)+'\n');
  const exported=readFileSync(join(dir,'R3_ACTIVITY_MATRIX.jsonl'),'utf8').trimEnd().split('\n').map(line=>JSON.parse(line));
  assert.deepEqual(exported,rows,'Matrix serialization must preserve all fields');
@@ -206,6 +212,15 @@ if(output){
  });
  assert.equal(moduleMap.flatMap(m=>m.taskIds).length,2400);
  write('R3_MODULE_MAP.json',JSON.stringify(moduleMap,null,2)+'\n');
+ const emit=(name,data)=>write(name,JSON.stringify(data,null,2)+'\n');
+ const jsonl=(name,data)=>{write(name,data.map(x=>JSON.stringify(x)).join('\n')+'\n');assert.deepEqual(readFileSync(join(dir,name),'utf8').trimEnd().split('\n').map(JSON.parse),data);};
+ jsonl('R34_GRAMMAR_VOCABULARY.jsonl',reconciled.grammarVocabulary);
+ jsonl('R34_LEXICAL_COVERAGE.jsonl',reconciled.lexicalCoverage);
+ emit('R34_TENSE_PLAN.json',{forms:reconciled.tensePlan,sessions:reconciled.sessions});
+ emit('R34_EXPRESSIONS.json',{dictionaryReferences:reconciled.expressions,sceneReferences:reconciled.everyday});
+ emit('R34_IRREGULAR.json',reconciled.irregular);
+ emit('R34_AUDIO.json',{files:reconciled.audioFiles,tasks:reconciled.taskAudio});
+ emit('R34_RECONCILIATION.json',{sourceCommit,...reconciled.summary});
 }
 console.log('R3 COVERAGE '+JSON.stringify(summary));
 console.log('PASS R3 read-only matrix: 2400 IDs, 8 families, 24 separate exams, five accepted hashes, 10 acyclic themes, 66 representative references, 389 unbanded, 57 without canonical skill');

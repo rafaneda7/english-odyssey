@@ -97,8 +97,8 @@ export function reconcile({registry,rows,dictionary,plan,language,proposals}){
  }
  const rejected=[];
  const valid=(ids,label)=>ids.filter(id=>{if(byId.has(id))return true;rejected.push({id,source:label,action:'excluded from executable references; review shorthand'});return false;});
- const sessions=sessionRows.map(([n,goal,anchors,transfer])=>({number:+n,goal,originalAnchors:anchors,originalTransfer:transfer,practiceIds:valid(expand(anchors),'session '+n),transferIds:valid(expand(transfer),'session '+n+' transfer'),nonblocking:true}));
- assert.equal(sessions.length,9);assert.ok(sessions.every(s=>s.practiceIds.length));
+ const sessions=sessionRows.map(([n,goal,anchors,transfer])=>({number:+n,goal,originalAnchors:anchors,originalTransfer:transfer,practiceIds:valid(expand(anchors),'session '+n),transferIds:valid(+n===9?['deep-present-simple-p1','deep-past-simple-p1','deep-future-simple-p1']:expand(transfer),'session '+n+' transfer'),transferBasis:+n===9?'R3.4 resolved R3.2 repeat-deep instruction to three existing core models':'R3.2 explicit transfer anchors',nonblocking:true}));
+ assert.equal(sessions.length,9);assert.ok(sessions.every(s=>s.practiceIds.length&&s.transferIds.length));
  const grammById=new Map(grammarAudit.map(x=>[x.id,x]));
  const targetEvidence=new Map();
  const addTarget=(id,grammar,why)=>{assert.ok(byId.has(id),id);targetEvidence.set(id,{grammar,why});};

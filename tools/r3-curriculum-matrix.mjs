@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {join,resolve} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {buildActivityRegistry,sourceCounts} from '../dist/learning/activity-registry.mjs';
+import {assessActivity} from '../dist/learning/assessment-engine.mjs';
 import {lessons,levels} from '../dist/curriculum.js';
 import {courses} from '../dist/academy/tense-courses.mjs';
 import {grammarCourses} from '../dist/academy/grammar-courses.mjs';
@@ -177,6 +178,8 @@ for(const r of rows){
 }
 const {reviewModes}=await import('../docs/r3/r36-semantic-review.mjs');
 const communicativeReviews=reviewModes(registry,rows);
+for(const id of ['production-personal-card-p7','dialogue-hotel-issue-s1']){const t=registry.get(id).task;assert.deepEqual(assessActivity(t,[0,2],'self-rubric'),{mode:'self-rubric',points:2,max:3,met:false});assert.deepEqual(assessActivity(t,[0,1,2],'self-rubric'),{mode:'self-rubric',points:3,max:3,met:true});assert.equal(rows.find(r=>r.id===id).automation.restriction.reliableComplianceEvidence,false);}
+console.log('PASS R3.6 inherited rubric conflicts reproduced: literal [0,2] 2/3 fails, all criteria 3/3 passes; objects unchanged');
 assert.ok(rows.filter(r=>['interaction','mediation'].includes(r.communicativeMode.mode)).every(r=>r.communicativeMode.basis==='R3.6-item-specific-source-inspection'));
 for(const id of ['dialogue-evidence-briefing-s1','dialogue-committee-debate-s1','dialogue-research-interview-s1','dialogue-shift-briefing-s2','culture-music-review-w1'])assert.equal(rows.find(r=>r.id===id).communicativeMode.mode,'production',id);
 const count=(xs,key)=>{const out={};for(const x of xs){const k=key(x)??'pending';out[k]=(out[k]??0)+1;}return out;};

@@ -1,0 +1,33 @@
+import {lessons} from '../curriculum.js';
+import {bankLexicon} from '../academy/bank-lexicon.mjs';
+import {irregularVerbs} from '../academy/irregular-verbs.mjs';
+import {loadBatchJson} from '../academy/batch-data.mjs';
+import {loadActivityRegistry} from './activity-registry.mjs';
+import {activityEvidence} from './mastery-model.mjs';
+import {recommendActivities} from './adaptive-engine.mjs';
+import {isCardDue} from './review-scheduler.mjs';
+const totals=()=>({activities:0,practiced:0,completed:0,attempts:0,automaticAttempts:0,automaticCorrect:0,selfAttempts:0,selfMet:0,automaticPracticed:0,selfPracticed:0,reinforcement:0,consolidated:0,insufficient:0});
+function add(g,e){
+ g.activities++;if(e.insufficient)g.insufficient++;if(e.needsReinforcement)g.reinforcement++;if(e.estimatedConsolidation)g.consolidated++;
+ if(!e.record)return;
+ g.practiced++;if(e.completed)g.completed++;g.attempts+=e.record.attempts;
+ if(e.mode==='self-rubric'){g.selfPracticed++;g.selfAttempts+=e.record.attempts;g.selfMet+=e.record.correct;}
+ else{g.automaticPracticed++;g.automaticAttempts+=e.record.attempts;g.automaticCorrect+=e.record.correct;}
+}
+const rates=g=>({...g,precision:g.automaticAttempts?g.automaticCorrect/g.automaticAttempts:null,selfMetRate:g.selfAttempts?g.selfMet/g.selfAttempts:null});
+export function learningAnalytics(registry,state,now=Date.now()){
+ const overall=totals(),groups={bySource:new Map(),bySkill:new Map(),byCompetency:new Map(),byScale:new Map()};
+ const put=(map,key,e)=>{if(!map.has(key))map.set(key,totals());add(map.get(key),e);};
+ for(const entry of registry.entries){const e=activityEvidence(state,entry);add(overall,e);put(groups.bySource,e.source,e);put(groups.bySkill,e.skill??'unclassified',e);if(typeof e.competency==='string'&&e.competency)put(groups.byCompetency,e.competency,e);if(e.scale)put(groups.byScale,e.scale,e);}
+ const all= recommendActivities(registry,state,{level:'all',now,limit:0});
+ return {overall:rates(overall),...Object.fromEntries(Object.entries(groups).map(([k,map])=>[k,Object.fromEntries([...map].map(([key,v])=>[key,rates(v)]))])),pendingActivities:all.counts.review,reinforcementActivities:all.counts.retry,recommendations:recommendActivities(registry,state,{now}),historicalAggregatesExcluded:true,certification:false};
+}
+export function reviewAnalytics(state,batchWords,now=Date.now()){
+ const count=(ids,records)=>[...new Set(ids)].filter(id=>isCardDue(records?.[id],now)).length;
+ const byStore={legacy:count(lessons.flatMap(l=>l.words.map((_,i)=>l.id+'@'+i)),state?.review),batch01:count(batchWords.map(w=>w.id),state?.learning?.curriculumBatch01?.words),bank:count(bankLexicon.map(w=>w.id),state?.learning?.curriculumBank?.words),irregular:count(irregularVerbs.map(v=>v.id),state?.learning?.irregularVerbs)};
+ return {byStore,pendingCards:Object.values(byStore).reduce((a,b)=>a+b,0)};
+}
+export async function loadLearningAnalytics(state,now=Date.now()){
+ const [registry,words]=await Promise.all([loadActivityRegistry(),loadBatchJson('vocabulary.json')]);
+ return {...learningAnalytics(registry,state,now),reviews:reviewAnalytics(state,words,now)};
+}

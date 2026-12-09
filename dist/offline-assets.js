@@ -1,5 +1,5 @@
 // Explicit offline asset list. Version derived from content by npm run offline:version.
-self.EO_OFFLINE_VERSION = "sha256-508cc2485509d09135b890c3";
+self.EO_OFFLINE_VERSION = "sha256-350965bc671492df48d125f2";
 self.EO_OFFLINE_ASSETS = [
   "academy.css",
   "academy.js",
@@ -482,6 +482,7 @@ self.EO_OFFLINE_ASSETS = [
   "learning/activity-registry.mjs",
   "learning/adaptive-engine.mjs",
   "learning/assessment-engine.mjs",
+  "learning/learning-analytics.mjs",
   "learning/learning-records.mjs",
   "learning/mastery-model.mjs",
   "learning/review-scheduler.mjs",
@@ -976,10 +977,11 @@ self.EO_OFFLINE_HASHES = [
   "4042ed209196873ec63804670bc136111fcd7ca146c3d386eed00d48523b1e9b",
   "43778bd2ac6bf5f95cbc44f1fa2bf0259c74cdb5c8c904ee59ff41ad63201069",
   "fa4fc1f0cdf8db92dff7e766bcc0db57b4c3951a391419b6ec8b90a685de88c9",
+  "83ce87b591442438bc6af7e860c5f8150852a6a36981823aeb4d877f03ee9129",
   "037785bf82b2e9cb376b997af96193d9c46b61e48bb9cfff97526cce65bc2627",
   "95d3a313c5f02b955655040a813d27530a1c2e26cf191857a0c020c20d07e7ff",
   "4507f9e5527c5195e3197193cc91121b00ecd600d009038f085cb1fba3b877c0",
-  "61dca1a7869adfa6bb29ada3f29a51d03dd7280cca56e2fadb7dc0fe091b16ae",
+  "7385f5bb832181cb0483a682a32e2fc2147531b6805f20eca759455ce689fe88",
   "51e85433f5a469d7dd7028ac177a1b9ecb0b8f6cd31fc85ebb23c1e3e49564ee",
   "0a9453ce2b7372b771ae6460fd15a27332118cb2f0b660876c683f4f99cf570c",
   "e8ee5a5132da6891281b8afc95fe3de976d92b5a6d2a270936d3b5589de1d472",

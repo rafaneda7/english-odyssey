@@ -17,7 +17,7 @@ const read=p=>readFileSync(p);
 const manifest={self:{}};
 runInNewContext(read(join(runtime,'offline-assets.js')).toString('utf8'),manifest);
 const {EO_OFFLINE_VERSION:version,EO_OFFLINE_ASSETS:paths,EO_OFFLINE_HASHES:hashes}=manifest.self;
-assert.equal(paths.length,492,'Approved R2 runtime asset count');
+assert.equal(paths.length,493,'Approved R2 runtime asset count');
 assert.equal(paths.length,hashes.length);
 const assets=Array.from(paths);
 const payload=[...assets,'offline-assets.js','sw.js'].sort();

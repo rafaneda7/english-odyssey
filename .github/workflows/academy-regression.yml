@@ -9,6 +9,8 @@ permissions:
   contents: read
 jobs:
   regression:
+    outputs:
+      curriculum: ${{ steps.identity.outputs.digest }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -25,6 +27,11 @@ jobs:
           npm run curriculum:r3 -- r3-output-b
           python3 tools/verify-r34-exports.py r3-output-b
           python3 tools/compare-r36-exports.py r3-output-a r3-output-b
+      - id: identity
+        run: |
+          digest=$(sha256sum r3-output-a/R34_EXPORT_MANIFEST.json | cut -d ' ' -f1)
+          node tests/r41-contract-regressions.mjs dist r3-output-a "$GITHUB_SHA" "$digest"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: english-odyssey-r3-curriculum-${{ github.sha }}
@@ -32,16 +39,30 @@ jobs:
           if-no-files-found: error
           retention-days: 30
   browser:
+    outputs:
+      runtime: ${{ steps.tested.outputs.digest }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm install --no-save --package-lock=false playwright@1.65.0 axe-core@4.10.3
       - run: npx playwright install --with-deps chromium
       - run: node tools/release-candidate.mjs stage candidate
+      - run: node tests/r41-browser.mjs
+        env:
+          EO_DIST: candidate/site
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: english-odyssey-r41-browser-evidence-${{ github.sha }}
+          path: r41-evidence/
+          if-no-files-found: warn
+          retention-days: 30
       - run: node tools/qa-preview.mjs install candidate/site
       - run: node tests/academy-browser.mjs
         env:
@@ -53,7 +74,12 @@ jobs:
         run: |
           if [ -d candidate/site ]; then node tools/qa-preview.mjs clean candidate/site; fi
       - run: node tools/release-candidate.mjs verify candidate
+      - id: tested
+        run: echo "digest=$(sha256sum candidate/RELEASE_MANIFEST.json | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
   candidate:
+    env:
+      R41_APPROVED_MANIFEST_SHA256: ${{ needs.regression.outputs.curriculum }}
+      R41_BROWSER_RUNTIME_SHA256: ${{ needs.browser.outputs.runtime }}
     needs: [regression, browser]
     if: github.event_name == 'push' && github.ref == 'refs/heads/feature/basic-english-academy'
     runs-on: ubuntu-latest
@@ -65,6 +91,7 @@ jobs:
           node-version: '22'
       - run: node tools/release-candidate.mjs stage candidate
       - run: node tools/release-candidate.mjs verify candidate
+      - run: test "$(sha256sum candidate/RELEASE_MANIFEST.json | cut -d ' ' -f1)" = "$R41_BROWSER_RUNTIME_SHA256"
       - run: python3 tools/package-candidate.py candidate release-output
       - run: |
           cd release-output

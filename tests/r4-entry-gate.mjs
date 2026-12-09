@@ -2,12 +2,11 @@ import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
-import {runInNewContext} from 'node:vm';
 import {buildActivityRegistry} from '../dist/learning/activity-registry.mjs';
 import {recommendActivities} from '../dist/learning/adaptive-engine.mjs';
 import {activityEvidence} from '../dist/learning/mastery-model.mjs';
 import {assessActivity} from '../dist/learning/assessment-engine.mjs';
-import {openEntryGate,excludedIds} from '../tools/r4/entry-gate.mjs';
+import {openEntryGate,excludedIds} from '../dist/learning/r4-entry-gate.mjs';
 const [root,expectedCommit,expectedManifestSha256]=process.argv.slice(2);
 assert.ok(root&&expectedCommit&&expectedManifestSha256);
 const json=p=>JSON.parse(readFileSync(new URL('../dist/curriculum/expansion/batch-01/'+p,import.meta.url),'utf8'));
@@ -96,12 +95,3 @@ for(const [label,input] of cases){
  assert.deepEqual(result.previewEvidence(state,mixed),[],label);assert.deepEqual(result.previewRecovery(),[],label);assert.equal(result.advance(),false,label);
 }
 console.log('PASS R4.0 entry gate source tests '+JSON.stringify({nine:excludedIds.length,self:manual.length,validPreview:candidates.length,negativeContracts:cases.length,manualRegistryAndAssessor:true,mixedEvidence:true,historyUnchanged:true,automationEnabled:false}));
-// Calculate the prospective offline fingerprint for packaging the identical dormant module.
-// Read all original bytes in CI; never guess a digest in a connector-only environment.
-const dist=new URL('../dist/',import.meta.url),sandbox={self:{}};
-runInNewContext(readFileSync(new URL('offline-assets.js',dist),'utf8'),sandbox);
-const h=createHash('sha256'),sep=String.fromCharCode(92)+'0';
-for(const path of sandbox.self.EO_OFFLINE_ASSETS)h.update(path+sep).update(readFileSync(new URL(path,dist))).update(sep);
-const adapter=readFileSync(new URL('../tools/r4/entry-gate.mjs',import.meta.url)),path='learning/r4-entry-gate.mjs';
-h.update(path+sep).update(adapter).update(sep).update('sw.js'+sep).update(readFileSync(new URL('sw.js',dist)));
-console.log('R4.0 PROSPECTIVE OFFLINE '+JSON.stringify({path,sha256:hash(adapter),fingerprint:'sha256-'+h.digest('hex').slice(0,24)}));

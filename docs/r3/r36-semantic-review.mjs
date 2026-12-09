@@ -117,8 +117,8 @@ const additional={
 };
 export const restrictedId='production-personal-card-p7';
 export const observedConflictId='dialogue-hotel-issue-s1';
-export {excludedIds,isExcluded,restrictionFor as restriction} from '../../tools/r4/entry-gate.mjs';
-import {isExcluded,restrictionFor as restriction} from '../../tools/r4/entry-gate.mjs';
+export {excludedIds,isExcluded,restrictionFor as restriction} from '../../dist/learning/r4-entry-gate.mjs';
+import {isExcluded,restrictionFor as restriction} from '../../dist/learning/r4-entry-gate.mjs';
 export function reviewModes(registry,rows){
  const oldIds=rows.filter(r=>['interaction','mediation'].includes(r.communicativeMode.mode)).map(r=>r.id).sort();
  if(JSON.stringify(oldIds)!==JSON.stringify(Object.keys(decisions).sort()))throw Error('R3.4 reviewed population mismatch');

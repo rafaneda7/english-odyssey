@@ -1,3 +1,4 @@
+import {runR4Browser} from './r4-browser.mjs';
 import {runR29Browser} from './r29-browser.mjs';
 import {runR28E2E} from './r28-e2e.mjs';
 import assert from 'node:assert/strict';
@@ -411,6 +412,7 @@ try{
  await r2.close();console.log('PASS R2 all eight runtime adapters, canonical item records, mobile analytics, offline reload and v1 historical fields');
  await runR28E2E(browser,base);
  await runR29Browser(browser,base);
+ await runR4Browser(browser,base);
  // Existing disposable browser regression fixture; same app, isolated save keys.
  const legacy=await browser.newPage({viewport:{width:1440,height:960}});
  await legacy.goto(base+'qa-browser.html');

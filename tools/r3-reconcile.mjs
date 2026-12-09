@@ -9,7 +9,7 @@ import {courses} from '../dist/academy/tense-courses.mjs';
 import {scenes} from '../dist/academy/everyday-data.mjs';
 import {irregularVerbs} from '../dist/academy/irregular-verbs.mjs';
 import {restrictedId,restriction,excludedIds,isExcluded} from '../docs/r3/r36-semantic-review.mjs';
-import {schemaVersion,normativeDecision,selfRubricPolicy} from './r4/entry-gate.mjs';
+import {schemaVersion,normativeDecision,selfRubricPolicy} from '../dist/learning/r4-entry-gate.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=p=>readFileSync(join(root,p));
 const json=p=>JSON.parse(read(p));

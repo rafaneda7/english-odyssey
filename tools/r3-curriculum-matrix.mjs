@@ -176,7 +176,7 @@ for(const r of rows){
  for(const id of r.grammar.moduleIds)assert.ok(moduleIds.has(id),r.id+' '+id);
  for(const id of [...(r.prerequisites.declared??[]),...r.prerequisites.editorialLanguageModules])assert.ok(moduleIds.has(id),r.id+' prereq '+id);
 }
-const {eligibilityFor}=await import('./r4/entry-gate.mjs');
+const {eligibilityFor}=await import('../dist/learning/r4-entry-gate.mjs');
 const {reviewModes}=await import('../docs/r3/r36-semantic-review.mjs');
 const communicativeReviews=reviewModes(registry,rows);
 for(const r of rows)r.automation.eligibility=eligibilityFor(r,registry.get(r.id));

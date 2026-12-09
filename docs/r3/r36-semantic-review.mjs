@@ -117,13 +117,13 @@ const additional={
 };
 export const restrictedId='production-personal-card-p7';
 export function restriction(id){return id===restrictedId?{exceptionId:'PM-R3-EX-003',finding:'R35-QA-003',status:'open-temporary-exception',reason:'Prompt does not request thanks, but all three rubric criteria are necessary.',manualDirectAccess:true,reliableComplianceEvidence:false,eligibleForMastery:false,eligibleForObjectiveProgress:false,eligibleForAutomaticSelection:false,eligibleForAutomaticRecovery:false,implementation:'R4 must enforce and test before automated routes; runtime R2 unchanged',deadline:'separate authorized correction before student pilot/R5 closure/publication'}:null;}
-export function reviewModes(registry,rows,oldModes){
+export function reviewModes(registry,rows){
  const oldIds=rows.filter(r=>['interaction','mediation'].includes(r.communicativeMode.mode)).map(r=>r.id).sort();
  if(JSON.stringify(oldIds)!==JSON.stringify(Object.keys(decisions).sort()))throw Error('R3.4 reviewed population mismatch');
  const records=[];
  for(const r of rows){
   const e=registry.get(r.id),prior=r.communicativeMode,choice=decisions[r.id]??additional[r.id];
-  r.automation={restriction:restriction(r.id),catalogueOnly:true,automaticGuidedSelection:false,automaticRecovery:false,objectiveEvidence:'requires-valid-R2-evidence-and-R4-policy'};
+  r.automation={restriction:restriction(r.id),catalogueOnly:true,automaticGuidedSelection:false,automaticRecovery:false,objectiveEvidence:r.id===restrictedId?'excluded-unreliable-compliance-evidence':'requires-valid-R2-evidence-and-R4-policy'};
   if(!choice)continue;
   const [mode,subtype,reason]=choice,t=e.task,ref=e.pedagogicalReference;
   const complementary=[];

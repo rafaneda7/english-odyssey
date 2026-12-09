@@ -30,3 +30,6 @@ Consultar [R2_LEARNING_ENGINE.md](R2_LEARNING_ENGINE.md), PR #1 y CI del HEAD ex
 
 ## R2.8 — next independent acceptance
 The original R2 candidate received NO-GO. Consult PM-R2-20261209 and QA-R2-20261209 in PR #1, [R2_8_REMEDIATION.md](R2_8_REMEDIATION.md), the R2.8-DEV delivery comment and exact new candidate CI/manifest. QA 09 must reproduce both P2 fixes and the expanded E2E matrix, review both P3 treatments and issue a new independent verdict. PM 01 alone can formally close R2; R3/R4 remain blocked.
+
+## R2.9 — targeted independent reacceptance
+QA-R2.8/PM-R2.8 identified residual DEF-006 P2 and UX-007/PERSIST-008/AN-009 P3. See [R2_9_REMEDIATION.md](R2_9_REMEDIATION.md) and R2.9-DEV PR comment. Verify exact SHA/CI/artifact and affected regressions, issue independent QA verdict, then PM decides. No R3/R4 until formal closure and new authorization. R1 risks #2–#4 remain separate.

@@ -248,3 +248,6 @@ R2 conserva el inventario congelado de 2.400 actividades y las 24 preguntas hist
 
 ## R2.8 — acceptance hardening
 No curriculum changes. The two verified original candidate ZIPs and the remediated local runtime have identical 2400 authored/generated task objects and 24 historical exam objects; original freeze hashes retained, plus whole-object and exam tests. R2-DEF-001/002 remediated in development, broader E2E suite added, P3 labels/notice clarified. Exact CI and artifact verification in the PR delivery comment. No independent acceptance, language certification, physical/audio/human validation or release.
+
+## R2.9 evidence consistency
+No curricular objects or historical exam changes; R2.8 frozen hashes, distractor fix, E2E and historical regression gates retained. Additional canonical-bank/warnings/irregular/overflow gates and 326 written comparisons; results in R2.9-DEV. No CEFR certification or human/physical/acoustic validation. Independent QA and PM acceptance pending.

@@ -1,3 +1,4 @@
+import {runR28E2E} from './r28-e2e.mjs';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFile,stat} from 'node:fs/promises';
@@ -407,6 +408,7 @@ try{
  assert.equal(persisted.version,1);assert.deepEqual(persisted.learning.foreign,{keep:1});assert.equal(persisted.completed['first-hello'],100);
  assert.deepEqual(r2Errors,[]);
  await r2.close();console.log('PASS R2 all eight runtime adapters, canonical item records, mobile analytics, offline reload and v1 historical fields');
+ await runR28E2E(browser,base);
  // Existing disposable browser regression fixture; same app, isolated save keys.
  const legacy=await browser.newPage({viewport:{width:1440,height:960}});
  await legacy.goto(base+'qa-browser.html');

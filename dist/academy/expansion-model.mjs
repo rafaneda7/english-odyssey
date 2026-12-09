@@ -33,8 +33,4 @@ export function nextTaskRecord(old,ok,manual,now=Date.now()){
  const attempts=valid(old?.attempts),correct=Math.min(valid(old?.correct),attempts);
  return {attempts:Math.min(Number.MAX_SAFE_INTEGER,attempts+1),correct:Math.min(Number.MAX_SAFE_INTEGER,correct+(ok?1:0)),last:!!ok,mode:manual?'self':'auto',at:now};
 }
-export function nextReview(old,remembered,now=Date.now()){
- const box=Number.isInteger(old?.box)&&old.box>=0&&old.box<=6?old.box:0;
- const newBox=remembered?Math.min(box+1,6):0;
- return {box:newBox,due:now+[1,3,7,14,30,60,60][newBox]*86400000};
-}
+export {nextRichReview as nextReview} from '../learning/review-scheduler.mjs';

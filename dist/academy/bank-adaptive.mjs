@@ -1,15 +1,9 @@
 // Retrieval recommendations, not a model of CEFR mastery. Reuse original task IDs.
-const DAY=86400000;
-function validAttempt(r){return r&&Number.isSafeInteger(r.attempts)&&r.attempts>0&&typeof r.last==='boolean';}
+import {validAttempt,taskReviewStatus} from '../learning/review-scheduler.mjs';
 export function recoveryCandidates(units,records={},level='all',skill='all',now=Date.now()){
  const candidates=units.filter(u=>!u.assessment&&(level==='all'||u.level===level)).flatMap(u=>u.tasks.filter(t=>skill==='all'||t.skill===skill).map(t=>({task:t,unit:u})));
  return candidates.map(c=>{
-  const r=records?.[c.task.id],attempted=validAttempt(r),at=Number.isFinite(r?.at)?Math.min(r.at,now):0;
-  // Failed tasks due after a day; successful tasks after three days, increasing with correct attempts.
-  const interval=attempted&&r.last===true?Math.min(14,3+Math.max(0,Number.isSafeInteger(r.correct)?r.correct-1:0)*2):1;
-  const due=at+interval*DAY;
-  const status=!attempted?'new':r.last===false?'retry':due<=now?'review':'recent';
-  return {...c,status,due,at};
+  return {...c,...taskReviewStatus(records?.[c.task.id],now)};
  }).filter(c=>c.status!=='recent');
 }
 export function recoveryPlan(units,records,level='all',skill='all',mode='mixed',limit=12,now=Date.now()){

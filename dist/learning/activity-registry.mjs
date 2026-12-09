@@ -28,7 +28,7 @@ export async function buildActivityRegistry(readJson=loadBatchJson){
   const entry=Object.freeze({id,source,moduleId,level:levelOf(meta.level??task.level),learningStage:meta.stage??null,
    skill:meta.skill??skillOf(task),competency:task.competency??null,kind:task.kind??meta.kind??null,
    assessmentMode:manual?'self-rubric':'automatic',grading:task.grading??'legacy-normalized',
-   legacyKey:meta.legacyKey??null,prerequisites:freezeList(meta.prerequisites),
+   isAssessment:meta.isAssessment===true,legacyKey:meta.legacyKey??null,prerequisites:freezeList(meta.prerequisites),
    pedagogicalReference:evidence?Object.freeze({...evidence}):null,moduleCompetencies:freezeList(meta.competencies),
    reference:Object.freeze({path:meta.path,collection:meta.collection??'tasks',moduleId,index:position}),task});
   index.set(id,entry);counts[source]++;
@@ -43,14 +43,14 @@ export async function buildActivityRegistry(readJson=loadBatchJson){
   batchLessons.set(c.id,data);
   const meta={level:data.level,stage:c.stage,prerequisites:data.prerequisites,competencies:data.cefr?.competencies,path:'curriculum/expansion/batch-01/'+c.path};
   data.tasks.forEach((t,i)=>add(t,'batch01',data.id,i,meta));
-  data.assessment.tasks.forEach((t,i)=>add(t,'batch01',data.assessment.id,i,{...meta,collection:'assessment.tasks'}));
+  data.assessment.tasks.forEach((t,i)=>add(t,'batch01',data.assessment.id,i,{...meta,collection:'assessment.tasks',isAssessment:true}));
  }
- for(const c of catalog.assessments){const data=await readJson(c.path);if(data.id!==c.id)throw Error('Batch assessment ID mismatch: '+c.id);data.tasks.forEach((t,i)=>add(t,'batch01',data.id,i,{level:data.level,prerequisites:data.prerequisites,path:'curriculum/expansion/batch-01/'+c.path}));}
+ for(const c of catalog.assessments){const data=await readJson(c.path);if(data.id!==c.id)throw Error('Batch assessment ID mismatch: '+c.id);data.tasks.forEach((t,i)=>add(t,'batch01',data.id,i,{level:data.level,isAssessment:true,prerequisites:data.prerequisites,path:'curriculum/expansion/batch-01/'+c.path}));}
  for(const c of grammarCourses)grammarTasks(c).forEach((t,i)=>add(t,'grammar',c.id,i,{stage:c.stage,skill:'grammar',path:'academy/grammar-courses.mjs'}));
  for(const c of courses)practiceFor(c).forEach((t,i)=>add(t,'tenses',c.id,i,{skill:'grammar',path:'academy/tense-courses.mjs'}));
  for(const [mode,tasks] of Object.entries(labTasks))tasks.forEach((t,i)=>add(t,'tenseLabs',mode,i,{skill:'grammar',path:'academy/tense-lab-model.mjs'}));
  for(const scene of scenes){for(const [skill] of skills)controlledTasks(scene,skill).forEach((t,i)=>add(t,'everyday',scene.id,i,{skill,path:'academy/everyday-model.mjs',collection:skill}));for(const skill of ['writing','speaking'])add(productionTask(scene,skill),'everyday',scene.id,0,{skill,kind:skill,path:'academy/everyday-model.mjs',collection:skill+'-production'});}
- for(const u of bankUnits)u.tasks.forEach((t,i)=>add(t,'bank',u.id,i,{level:u.level,path:'academy/bank-model.mjs'}));
+ for(const u of bankUnits)u.tasks.forEach((t,i)=>add(t,'bank',u.id,i,{level:u.level,isAssessment:!!u.assessment,path:'academy/bank-model.mjs'}));
  for(const id of questIds){const l=batchLessons.get(id);questTasks(id).forEach((t,i)=>add(t,'sideQuests',id,i,{level:l?.level,path:'academy/village-quest-model.mjs'}));}
  for(const [source,count] of Object.entries(sourceCounts))if(counts[source]!==count)throw Error('Incomplete activity family: '+source);
  const entries=Object.freeze([...index.values()]);

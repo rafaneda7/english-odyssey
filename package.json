@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "test:rescue": "node rescate/comprobaciones/verificar-rescate.cjs",
-    "test": "node rescate/comprobaciones/verificar-rescate.cjs && node tests/curriculum.mjs && node tests/release-state.mjs && node tests/thematic.mjs && node tests/tenses.mjs && node tests/expansion.mjs && node tests/grammar.mjs && node tests/irregular.mjs && node tests/academy-save.mjs && node tests/tense-labs.mjs && node tests/everyday.mjs && node tests/vocabulary.mjs && node tests/village-quests.mjs && node tests/bank.mjs && node tools/curriculum-inventory.mjs && node tests/offline-assets.mjs && node tests/r1-vm.mjs && node tests/r2-characterization.mjs && node tests/r2-registry.mjs && node tests/r2-assessment.mjs && node tests/r2-persistence.mjs && node tests/r2-mastery.mjs",
+    "test": "node rescate/comprobaciones/verificar-rescate.cjs && node tests/curriculum.mjs && node tests/release-state.mjs && node tests/thematic.mjs && node tests/tenses.mjs && node tests/expansion.mjs && node tests/grammar.mjs && node tests/irregular.mjs && node tests/academy-save.mjs && node tests/tense-labs.mjs && node tests/everyday.mjs && node tests/vocabulary.mjs && node tests/village-quests.mjs && node tests/bank.mjs && node tools/curriculum-inventory.mjs && node tests/offline-assets.mjs && node tests/r1-vm.mjs && node tests/r2-characterization.mjs && node tests/r2-registry.mjs && node tests/r2-assessment.mjs && node tests/r2-persistence.mjs && node tests/r2-mastery.mjs && node tests/r2-adaptive.mjs",
     "curriculum:inventory": "node tools/curriculum-inventory.mjs",
     "offline:version": "node tests/offline-assets.mjs --write"
   },

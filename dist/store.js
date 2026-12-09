@@ -1,3 +1,4 @@
+import {nextLegacyReview} from './learning/review-scheduler.mjs';
 import { lessons, levels } from './curriculum.js';
 import { toast } from './common.js';
 
@@ -295,8 +296,7 @@ export function dueCards() {
 export function markCard(key, correct) {
   if (!reviewIds.has(key)) return;
   const current = state.review[key] ?? {box:0};
-  const box = correct ? Math.min(6, current.box + 1) : 0;
-  state.review[key] = {box, due:Date.now() + (correct ? [0,1,3,7,14,30,60][box] * 86400000 : 600000)};
+  state.review[key] = {...current,...nextLegacyReview(current,correct)};
   save();
 }
 

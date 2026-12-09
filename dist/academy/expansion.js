@@ -6,7 +6,7 @@ import {lessons as legacyLessons} from '../curriculum.js';
 import {audioButton} from '../sound.js';
 import {mountSpeakingRecorder,clearSpeakingRecorder} from './speaking-recorder.js';
 import {passAssessment,nextReview,shuffledChoices} from './expansion-model.mjs';
-import {writeScopedRecord,mergeTaskRecord} from '../learning/learning-records.mjs';
+import {writeScopedRecord,mergeTaskRecord,mergeRichSession,mergeReviewRecord} from '../learning/learning-records.mjs';
 import {assessActivity} from '../learning/assessment-engine.mjs';
 const ROOT='./curriculum/expansion/batch-01/';
 const ns='curriculumBatch01';
@@ -81,7 +81,7 @@ function run(tasks,title,sessionId,back,policy=null,quest=null,scope=ns){
   const passed=policy?passAssessment(policy,totals,tasks.filter(t=>t.grading==='human_or_self_rubric').length):false;
   const previous=getRecord('sessions',sessionId);
   let notice='',saved=false;
-  try{setRecord('sessions',sessionId,{...totals,...(checkpoint?{skillResults}:{}),passed:passed||previous?.passed===true,lastPassed:passed,runs:Math.min(Number.MAX_SAFE_INTEGER,(Number.isSafeInteger(previous?.runs)&&previous.runs>=0?previous.runs:0)+1),at:Date.now()});saved=true;}catch(e){notice='<p role="alert">'+esc(e.message)+'</p>';}
+  try{setRecord('sessions',sessionId,mergeRichSession(previous,totals,passed,checkpoint?skillResults:undefined));saved=true;}catch(e){notice='<p role="alert">'+esc(e.message)+'</p>';}
   const names={reading:'Reading',listening:'Listening',grammar:'Gramática',vocabulary:'Vocabulario',writing:'Writing',speaking:'Speaking'};
   const diagnostic=checkpoint?'<section aria-labelledby="checkpoint-diagnostic"><h3 id="checkpoint-diagnostic">Resultado por destreza en esta sesión</h3><ul>'+Object.entries(skillResults).map(([skill,r])=>'<li>'+esc(names[skill]||skill)+': '+r.met+'/'+r.total+(r.manual?' · autoevaluación':' · controladas')+(r.met===0?' · requiere refuerzo':'')+'</li>').join('')+'</ul><p>El umbral global no compensa la falta de evidencia en una destreza. Repasa las áreas con dificultades antes de avanzar; no es una acreditación MCER.</p>'+a('banco/itinerario','Volver al itinerario recomendado')+'</section>':'';
   show(title,p('Resultados','<p>Respuestas controladas: '+totals.autoCorrect+' / '+totals.autoTotal+'</p><p>Criterios de producción autoevaluados: '+totals.manualMet+' / '+totals.manualTotal+' tareas completas.</p>'+(policy?'<p><b>'+(passed?(checkpoint?'Umbral global alcanzado':'Autoevaluación superada'):'Necesitas reforzar algunos criterios')+'</b></p><p>El resultado manual es declarado por el estudiante, no una calificación fonética o semántica automática.</p>':'<p>Práctica finalizada; no equivale a dominio certificado.</p>')+(quest?'<p>'+esc(passed&&saved?'Insignia conseguida: '+quest.reward.label:'Puedes repetir el encargo. '+quest.failureRecovery)+'</p>'+a('aventura','Volver a la plaza'):'')+diagnostic+notice+a(back,'Volver')+'<button class="btn primary" id="batch-again">Repetir</button>'));
@@ -151,7 +151,7 @@ function review(words,scope=ns,back='expansion/vocabulario'){
  const queue=words.filter(w=>{const x=rec('words',w.id,scope);return x&&Number.isFinite(x.due)&&x.due<=Date.now();});let i=0;
  const draw=()=>{const w=queue[i];if(!w){show(p('Repaso terminado','<p>No quedan tarjetas pendientes en esta sesión.</p>'+a(back,'Vocabulario')));return;}
  show(p('Recuperación activa','<p>'+(i+1)+' / '+queue.length+'</p><h3>¿Cómo dirías «'+esc(w.es)+'»?</h3><button class="btn primary" id="batch-reveal">Revelar</button><div id="batch-back"></div>'));
- document.querySelector('#batch-reveal').onclick=e=>{e.currentTarget.disabled=true;document.querySelector('#batch-back').innerHTML='<h3 lang="en">'+esc(wordFor(w))+'</h3><p>'+esc(w.example)+'</p>'+audioButton(wordFor(w))+'<button class="btn outline" id="batch-hard">Me costó</button><button class="btn primary" id="batch-easy">La recordé</button>';let answered=false;for(const k of ['hard','easy'])document.querySelector('#batch-'+k).onclick=()=>{if(answered)return;answered=true;try{write('words',w.id,nextReview(rec('words',w.id,scope),k==='easy'),scope);i++;draw();}catch(err){toast(err.message);}};};};draw();
+ document.querySelector('#batch-reveal').onclick=e=>{e.currentTarget.disabled=true;document.querySelector('#batch-back').innerHTML='<h3 lang="en">'+esc(wordFor(w))+'</h3><p>'+esc(w.example)+'</p>'+audioButton(wordFor(w))+'<button class="btn outline" id="batch-hard">Me costó</button><button class="btn primary" id="batch-easy">La recordé</button>';let answered=false;for(const k of ['hard','easy'])document.querySelector('#batch-'+k).onclick=()=>{if(answered)return;answered=true;try{write('words',w.id,mergeReviewRecord(rec('words',w.id,scope),nextReview(rec('words',w.id,scope),k==='easy')),scope);i++;draw();}catch(err){toast(err.message);}};};};draw();
 }
 export function expansionProgress(){
  const sessions=Object.entries(asObject(read().sessions));

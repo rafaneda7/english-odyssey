@@ -9,7 +9,7 @@ const c={id:'valid',source:'bank',assessmentMode:'automatic',level:'Pre-A1'};
 const invalid={source:'legacy',attempts:3,correct:3,last:false,mode:'auto',at:1698272000000,foreign:{keep:[1,2]}};
 const valid={attempts:2,correct:1,last:false,mode:'auto',at:100};
 const badSelf={...invalid,mode:'self'};
-const fixture={version:1,level:'Pre-A1',learning:{unifiedEvidence:{tasks:{[a.id]:invalid}},curriculumBank:{tasks:{self:badSelf,valid}}}};
+const fixture={version:1,level:'Pre-A1',learning:{challenges:{},unifiedEvidence:{tasks:{[a.id]:invalid}},curriculumBank:{tasks:{self:badSelf,valid}}}};
 const disk=new Map();let quota=false;
 globalThis.localStorage={getItem:k=>disk.get(k)??null,setItem:(k,v)=>{if(quota)throw Error('quota');disk.set(k,v);}};
 const store=await import('../dist/store.js');

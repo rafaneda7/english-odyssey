@@ -1,4 +1,4 @@
-import {hasIncompatibleEvidence} from './learning/learning-records.mjs';
+import {hasIncompatibleEvidence,hasIncompatibleSessions} from './learning/learning-records.mjs';
 import {nextLegacyReview} from './learning/review-scheduler.mjs';
 import { lessons, levels } from './curriculum.js';
 import { toast } from './common.js';
@@ -52,7 +52,7 @@ function restoreDuel(value) {
 
 function readScore(value) {
   const total = count(value.total);
-  return {right:Math.min(count(value.right), total), total};
+  return {...value,right:Math.min(count(value.right), total), total};
 }
 
 export function restore(raw) {
@@ -81,7 +81,7 @@ export function restore(raw) {
   }
   for (const [id, value] of Object.entries(raw.review ?? {})) {
     if (reviewIds.has(id) && isRecord(value) && Number.isFinite(value.due)) {
-      s.review[id] = {due:Math.max(0, value.due), box:count(value.box, 6)};
+      s.review[id] = {...value,due:Math.max(0, value.due), box:count(value.box, 6)};
     }
   }
   for (const [id, score] of Object.entries(raw.skills ?? {})) {
@@ -193,7 +193,7 @@ function read() {
 
 export let state = read();
 export const exportSave = () => copy(payload(state));
-export const saveIssue = () => issue || (hasIncompatibleEvidence(state)?'Hay evidencias incompatibles conservadas sin modificar. Exporta tu partida o recupera una copia anterior; no se incluyen en el cálculo unificado.':'');
+export const saveIssue = () => issue || (hasIncompatibleEvidence(state)||hasIncompatibleSessions(state)?'Hay evidencias o sesiones incompatibles conservadas sin modificar. Exporta tu partida o recupera una copia anterior; las evidencias incompatibles no se incluyen en el cálculo unificado.':'');
 export function showSaveIssue(){
   if(typeof document==='undefined')return;
   const box=document.querySelector('#save-alert'),label=document.querySelector('#save-alert-text');

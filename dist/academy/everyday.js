@@ -4,7 +4,7 @@ import {exercise} from '../academy.js';
 import {audioButton} from '../sound.js';
 import {scenes} from './everyday-data.mjs';
 import {skills,controlledTasks,productionTask,evaluateProduction} from './everyday-model.mjs';
-import {readTenseResult,nextTenseResult} from './tense-progress.mjs';
+import {readTenseResult,updateAggregateSession} from './tense-progress.mjs';
 import {writeScopedRecord,mergeTaskRecord} from '../learning/learning-records.mjs';
 const a=(route,label)=>'<a class="btn outline" href="#'+esc(route)+'">'+esc(label)+'</a>';
 const p=(title,body)=>'<section class="panel"><h2>'+esc(title)+'</h2>'+body+'</section>';
@@ -29,7 +29,7 @@ export function everyday(id='',mode=''){
  if(current){
   const tasks=controlledTasks(scene,mode),task=productionTask(scene,mode);
   wrap(scene.title+' · '+current[1],p('Objetivo','<p>'+esc(scene.goal)+'</p>'+(tasks.length?'<p>'+tasks.length+' preguntas controladas · '+esc(summary(scene,mode))+'</p><button class="btn primary" id="everyday-start">Empezar práctica</button>':'')+(task?a('everyday/'+scene.id+'/'+(mode==='writing'?'write-production':'speak-production'),'Producción abierta con rúbrica'):'')+a('everyday/'+scene.id,'Modelo y expresiones')+(mode==='speaking'?a('taller/oral/A1','Taller oral existente con grabación opcional'):'')+(mode==='listening'?'<p>Escucha a velocidad normal o lenta. Si no hay voz disponible, no interpretes una prueba fallida como falta de comprensión.</p>':'')));
-  if(tasks.length)document.querySelector('#everyday-start').onclick=()=>exercise(tasks,{activitySource:'everyday',label:scene.title+' · '+current[1],back:'everyday/'+scene.id+'/'+mode,practice:true,onFinish:(n,total)=>{const r=nextTenseResult(session(scene,mode),n,total);persist('sessions',scene.id+':'+mode,r);return r.last;},next:()=> 'everyday/'+scene.id+'/'+mode});
+  if(tasks.length)document.querySelector('#everyday-start').onclick=()=>exercise(tasks,{activitySource:'everyday',label:scene.title+' · '+current[1],back:'everyday/'+scene.id+'/'+mode,practice:true,onFinish:(n,total)=>{try{updateAggregateSession(state,'everyday',scene.id+':'+mode,n,total,'sessions');save();}catch(error){toast(error.message);}return Math.round(n*100/total);},next:()=> 'everyday/'+scene.id+'/'+mode});
   return;
  }
  wrap(scene.title,p('Situación','<p>'+esc(scene.context)+'</p><p>'+esc(scene.goal)+'</p>')+p('Diálogo modelo',bilingual(scene.dialogue))+p('Expresiones útiles',bilingual(scene.phrases))+p('Practica las cuatro competencias',skills.map(([k,label])=>a('everyday/'+scene.id+'/'+k,label)).join('')+a('everyday','Todas las escenas')));

@@ -13,8 +13,8 @@ function loadWords(){if(!pending){pending=fetch('./curriculum/expansion/batch-01
 function schedule(e){
  if(e.source==='legacy'){const lesson=lessons.find(l=>l.id===e.lessonId);if(!lesson)return false;addReview(lesson,e.index);return save();}
  const scope=e.source==='bank'?'curriculumBank':'curriculumBatch01',prev=state.learning?.[scope];
- if((prev!=null&&!object(prev))||(prev?.words!=null&&!object(prev.words))){toast('Registro de vocabulario incompatible: no se sobrescribió.');return false;}
- if(prev?.words?.[e.id])return true;
+ if((prev!==undefined&&!object(prev))||(prev?.words!==undefined&&!object(prev.words))){toast('Registro de vocabulario incompatible: no se sobrescribió.');return false;}
+ if(prev?.words&&Object.hasOwn(prev.words,e.id)){const r=prev.words[e.id];if(!object(r)||!Number.isFinite(r.due)||r.due<0||!Number.isInteger(r.box)||r.box<0||r.box>6){toast('Ficha incompatible: no se sobrescribió.');return false;}return true;}
  state.learning??={};state.learning[scope]={...prev,words:{...prev?.words,[e.id]:{box:0,due:0}}};return save();
 }
 export function unifiedDictionary(){

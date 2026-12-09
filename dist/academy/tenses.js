@@ -1,8 +1,8 @@
-import {main,esc,crumb} from '../common.js';
+import {main,esc,crumb,toast} from '../common.js';
 import {audioButton} from '../sound.js';
 import {exercise} from '../academy.js';
 import {state,save} from '../store.js';
-import {readTenseResult,nextTenseResult} from './tense-progress.mjs';
+import {readTenseResult,updateAggregateSession} from './tense-progress.mjs';
 import {courses,practiceFor} from './tense-courses.mjs';
 import {pillarDepth} from './tense-lab-data.mjs';
 import {aspectDepth} from './aspect-depth.mjs';
@@ -29,7 +29,7 @@ const frame=id.startsWith('present')?'Presente':id.startsWith('past')?'Pasado':'
 const timeline='<div class="tense-timeline" role="group" aria-label="Referencia temporal">'+['Pasado','Presente','Futuro'].map(x=>'<span '+(x===frame?'aria-current="true"':'')+'>'+x+'</span>').join('')+'</div><p>Referencia: '+frame+'. '+esc(c.definition)+'</p>';
 wrap(c.name,p('Concepto y usos','<p>'+esc(c.definition)+'</p>'+ul(c.uses)+'<h3>Cuándo elegir otra estructura</h3><p>'+esc(c.avoid)+'</p>'+timeline)+p('Formación y reglas','<p>'+esc(c.rules)+'</p>'+table(['Sujeto','Afirmativa','Negativa','Pregunta'],subjects.map(s=>[s,...modes.map(k=>conjugate(id,s,'work',k))]))+'<p><b>Marcadores:</b> '+esc(c.markers)+'</p><p><b>Pronunciación:</b> '+esc(c.pronunciation)+'</p>'+audioButton(conjugate(id,'she','work','affirmative','at the inn',times[id])) )+
 p('Ejemplos y respuestas cortas',bilingual(c.examples))+p('Errores de hispanohablantes',c.errors.map(([bad,good,why])=>'<article class="example"><div><small>Incorrecto: '+esc(bad)+'</small><strong lang="en">'+esc(good)+'</strong><p>'+esc(why)+'</p></div></article>').join(''))+p('Comparación y diálogo','<p>'+esc(c.contrast)+'</p>'+bilingual(c.dialogue))+(courseDepth[id]?p('Profundiza y aplica',courseDepth[id].map(([heading,body])=>'<article><h3>'+esc(heading)+'</h3><p>'+esc(body)+'</p></article>').join('')):'')+p('Profundización curricular',a('banco/deep-'+id,'Estudio aplicado y nueva práctica')+a('banco/workshop-'+id,'Taller de transformación y contraste'))+p('Laboratorios especializados',tenseLabLinks(id))+p('Comprueba tu comprensión','<p>'+esc(resultLabel(c.id))+'</p><p>Resuelve '+c.tasks.length+' preguntas con explicación. La puntuación es práctica, no certificación de dominio.</p><button id="tense-practice" class="btn primary">Empezar práctica</button>'+a('conjugador','Probar otras oraciones')+a('irregulares','Ver verbos irregulares')+a('pilares','Comparar los tres pilares')));
-document.querySelector('#tense-practice').onclick=()=>exercise(practiceFor(c),{activitySource:'tenses',label:c.name,back:'tiempo/'+id,practice:true,onFinish:(n,total)=>{state.learning??={};const old=state.learning.tenseCourses;if(!old||typeof old!=='object'||Array.isArray(old))state.learning.tenseCourses={};const r=nextTenseResult(state.learning.tenseCourses[id],n,total);state.learning.tenseCourses[id]=r;save();return r.last;},next:()=> 'tiempo/'+id});
+document.querySelector('#tense-practice').onclick=()=>exercise(practiceFor(c),{activitySource:'tenses',label:c.name,back:'tiempo/'+id,practice:true,onFinish:(n,total)=>{try{updateAggregateSession(state,'tenseCourses',id,n,total);save();}catch(error){toast(error.message);}return Math.round(n*100/total);},next:()=> 'tiempo/'+id});
 }
 export function pillars(){const opts=verbs.map(v=>'<option value="'+esc(v[0])+'">'+esc(v[0]+' · '+v[5])+'</option>').join('');
 wrap('The Three Pillars of Time',p('Los tres pilares del tiempo','<p>Compara una misma estructura. Do/does/did llevan la concordancia o el pasado; will permanece igual; be es una excepción en los simples presente y pasado.</p><label for="pillar-verb">Verbo</label><select id="pillar-verb">'+opts+'</select><label for="pillar-subject">Sujeto</label><select id="pillar-subject">'+subjects.map(s=>'<option>'+esc(s)+'</option>').join('')+'</select><div id="pillar-results"></div>')+p('Cursos',courses.slice(0,3).map(c=>a('tiempo/'+c.id,c.name)).join('')));

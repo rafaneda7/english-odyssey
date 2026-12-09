@@ -3,7 +3,7 @@ import {exercise} from '../academy.js';
 import {state,save} from '../store.js';
 import {courses} from './tense-courses.mjs';
 import {labModes,tasksFor,labKey} from './tense-lab-model.mjs';
-import {readTenseResult,nextTenseResult} from './tense-progress.mjs';
+import {readTenseResult,updateAggregateSession} from './tense-progress.mjs';
 const a=(route,label)=>'<a class="btn outline" href="#'+esc(route)+'">'+esc(label)+'</a>';
 const panel=(title,body)=>'<section class="panel"><h2>'+esc(title)+'</h2>'+body+'</section>';
 const record=(mode,tense='')=>readTenseResult(state.learning?.tenseLabs?.[labKey(mode,tense)]);
@@ -18,8 +18,6 @@ export function tenseLabs(mode='',tense=''){
  document.querySelector('#tense-lab-filter').onchange=e=>{location.hash='tense-labs/'+mode+(e.target.value?'/'+e.target.value:'');};
  const route='tense-labs/'+mode+(chosen?'/'+chosen:'');
  document.querySelector('#tense-lab-start').onclick=()=>exercise(tasks,{activitySource:'tenseLabs',label:current[1],back:route,practice:true,onFinish:(right,total)=>{
- const pct=Math.round(right*100/total),old=state.learning?.tenseLabs;
- if(old!=null&&(typeof old!=='object'||Array.isArray(old))){toast('Registro de laboratorios incompatible. No se sobrescribió.');return pct;}
- state.learning??={};const key=labKey(mode,chosen);state.learning.tenseLabs={...old,[key]:nextTenseResult(old?.[key],right,total)};save();return pct;},next:()=>route});
+ const pct=Math.round(right*100/total);try{updateAggregateSession(state,'tenseLabs',labKey(mode,chosen),right,total);save();}catch(error){toast(error.message);}return pct;},next:()=>route});
 }
 export function tenseLabsProgress(){return panel('Laboratorios de tiempos verbales','<p>Resultados de sesiones completas; los filtros tienen registros independientes. No certifican dominio.</p>'+labModes.map(([id,title])=>'<p><a href="#tense-labs/'+id+'">'+esc(title)+'</a> · '+esc(status(id))+'</p>').join('')+a('tense-labs','Practicar'));}

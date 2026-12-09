@@ -68,6 +68,86 @@ assert len(load("R34_IRREGULAR.json")) == 110
 assert all(x["activityId"] in ids_set for x in load("R34_FOCUSED_INCIDENTAL.json"))
 for row in jsonl("R34_INCIDENTAL_CANDIDATES.jsonl"):
     assert all(x in ids_set for x in row["activityIds"])
+# R3.6: independent structural verification of semantic decisions, projections and policy.
+from collections import Counter
+by_id = {r["id"]: r for r in rows}
+excluded = "production-personal-card-p7"
+review = jsonl("R36_COMMUNICATIVE_REVIEW.jsonl")
+original = [r for r in review if r["originalPopulation"]]
+assert len(original) == 59 and Counter(r["previous"]["mode"] for r in original) == {"interaction": 48, "mediation": 11}
+assert len(review) == len({r["id"] for r in review})
+review_ids = {r["id"] for r in review}
+for item in review:
+    row = by_id[item["id"]]
+    assert item["prompt"] == row["objective"]["prompt"]
+    assert item["proposed"] == row["communicativeMode"]
+    assert item["reason"] and item["status"] and item["reference"] == row["reference"]
+    assert item["limit"] and item["proposed"]["basis"] == "R3.6-item-specific-source-inspection"
+    if item["rubric"] is not None:
+        assert [x["criterion"] for x in item["rubric"]] == row["evidence"]["rubric"]
+for r, c in zip(rows, data):
+    assert json.loads(c["automation"]) == r["automation"]
+    assert json.loads(c["reconciliation.recovery"]) == r["reconciliation"]["recovery"]
+    assert c["communicativeMode.mode"] == (r["communicativeMode"]["mode"] or "")
+    if r["communicativeMode"]["mode"] in ("interaction", "mediation"):
+        assert r["id"] in review_ids
+    assert r["automation"]["automaticGuidedSelection"] is False
+    assert r["automation"]["automaticRecovery"] is False
+    if r["id"] != excluded:
+        assert r["automation"]["restriction"] is None
+for id in ("dialogue-evidence-briefing-s1","dialogue-committee-debate-s1","dialogue-research-interview-s1","dialogue-shift-briefing-s2","culture-music-review-w1"):
+    assert by_id[id]["communicativeMode"]["mode"] == "production"
+assert dict(Counter(r["communicativeMode"]["mode"] or "pending" for r in rows)) == summary["communicativeModes"]
+relations = jsonl("R36_RECOVERY_RELATIONS.jsonl")
+assert len(relations) == len({(r["originId"], r["targetId"]) for r in relations}) == 11600
+formal = [r for r in relations if by_id[r["targetId"]]["assessment"]["isAssessment"]]
+assert (len(formal), len({r["originId"] for r in formal}), len({r["targetId"] for r in formal})) == (228,114,45)
+by_origin = {}
+for r in relations:
+    assert r["originId"] in ids_set and r["targetId"] in ids_set and r["originId"] != r["targetId"]
+    assert r["targetIsAssessment"] == by_id[r["targetId"]]["assessment"]["isAssessment"]
+    assert r["provenance"] and r["justification"] and r["relationType"] in ("specific-recovery","thematic-preparation","pending-relation")
+    assert r["eligibleForAutomaticRecovery"] is False
+    if r["targetIsAssessment"] or excluded in (r["originId"],r["targetId"]):
+        assert r["validationStatus"] == "excluded"
+    by_origin.setdefault(r["originId"], []).append(r)
+for r in rows:
+    rec = r["reconciliation"]["recovery"]
+    assert rec["ids"] == rec["automaticIds"] == []
+    for key, state in (("preparationIds","suggestion-only"),("specificManualIds","targeted-editorial-justification"),("pendingIds","pending-validation")):
+        assert rec[key] == [x["targetId"] for x in by_origin.get(r["id"],[]) if x["validationStatus"] == state]
+        assert all(not by_id[id]["assessment"]["isAssessment"] and id != excluded for id in rec[key])
+for id in ("eo-pre-a1-u01-l02-e01","ev-appointments-listen-1","ev-work-writing-production"):
+    assert not by_id[id]["reconciliation"]["recovery"]["specificManualIds"]
+assert by_id["past-simple-practice-2"]["reconciliation"]["recovery"]["specificManualIds"] == ["past-simple-practice-3"]
+contract = load("R36_R4_CONTRACT.json")
+assert contract["schemaVersion"] == "R3.6-1" and not contract["automaticGuidedSelectionAuthorized"] and not contract["automaticRecoveryAuthorized"]
+restriction = by_id[excluded]["automation"]["restriction"]
+assert restriction["exceptionId"] == "PM-R3-EX-003" and restriction["status"] == "open-temporary-exception"
+assert restriction["manualDirectAccess"] and all(restriction[key] is False for key in ("reliableComplianceEvidence","eligibleForMastery","eligibleForObjectiveProgress","eligibleForAutomaticSelection","eligibleForAutomaticRecovery"))
+assert contract["exclusions"] == [{"id": excluded, **restriction}]
+assert by_id[excluded]["automation"]["objectiveEvidence"] == "excluded-unreliable-compliance-evidence"
+themes = load("R3_THEMATIC_PLAN.json")["themes"]
+for t in themes:
+    assert t["catalogueOnly"] and not t["automaticGuidedIds"] and not t["recoveryIds"] and not t["automaticRecoveryIds"] and not t["recover"]
+    assert all(not by_id[id]["assessment"]["isAssessment"] and id != excluded for id in t["preparationIds"])
+    assert excluded not in t["taskIds"] + t["controlledIds"] + t["selfRubricIds"] + t["evidence"]["representativeReferences"] + [id for a in t["practiceByMode"].values() for id in a]
+    assert set(t["catalogueTaskIds"]) == set(t["taskIds"] + t["manualOnlyIds"])
+    assert set(t["taskIds"]) == {id for a in t["practiceByMode"].values() for id in a}
+    for mode, ids_for_mode in t["practiceByMode"].items():
+        assert all(by_id[id]["communicativeMode"]["mode"] == mode for id in ids_for_mode)
+    assert t["manualOnlyIds"] == [id for id in t["catalogueTaskIds"] if id == excluded]
+for m in load("R3_MODULE_MAP.json"):
+    assert m["catalogueOnly"] and not m["automaticGuidedIds"]
+    assert m["manualOnlyIds"] == [id for id in m["taskIds"] if id == excluded]
+for link in graph["suggestedLinks"]:
+    assert not link["automaticRecoveryIds"] and "recover" not in link
+p = load("R3_CORRECTION_PROPOSALS.json")
+assert Counter(x["severity"] for x in p) == {"P2":1,"P3":3,"editorial":13}
+assert all(not x["contentChangeAuthorized"] and not x["appliedToFrozenContent"] and x["decisionStatus"] and x["decisionSource"] for x in p)
+assert next(x for x in p if x["id"] == "R3-PROP-001")["exception"] == restriction
+print("PASS R3.6 semantic exports", json.dumps({"originalReviews":59,"additionalReviews":len(review)-59,"modes":summary["communicativeModes"],"historicalRecoveryLinks":len(relations),"formalExcluded":len(formal),"automaticRecoveryLinks":0,"proposalSeverity":{"P2":1,"P3":3,"editorial":13}}))
+
 manifest = root / "R34_EXPORT_MANIFEST.json"
 assert not manifest.exists()
 files = [{"path":p.name,"bytes":p.stat().st_size,"sha256":sha(p)} for p in sorted(root.iterdir()) if p.is_file()]

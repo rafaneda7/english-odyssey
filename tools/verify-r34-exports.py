@@ -35,6 +35,7 @@ cross = jsonl("R34_GRAMMAR_VOCABULARY.jsonl")
 assert [r["id"] for r in cross] == ids
 for a, b in zip(rows, cross):
     assert a["reconciliation"]["grammar"] == b["grammar"] and a["reconciliation"]["vocabulary"] == b["vocabulary"]
+    assert b["catalogueOnly"] and a["automation"] == b["automation"]
 lex = jsonl("R34_LEXICAL_COVERAGE.jsonl")
 assert len(lex) == len({r["id"] for r in lex}) == 491
 lex_ids = {r["id"] for r in lex}

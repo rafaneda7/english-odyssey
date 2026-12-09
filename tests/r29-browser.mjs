@@ -40,7 +40,9 @@ export async function runR29Browser(browser,base){
  try{
   await route('inicio','.hero');
   await page.locator('#save-alert').filter({hasText:'pendiente hasta cargar el catálogo'}).waitFor();
-  assert.ok(!requests.some(url=>/\/academy\/bank[^/]*\.(?:mjs|js)|\/learning\/activity-registry\.mjs/.test(url)),'no eager bank/registry on startup with imported evidence');
+  // The pre-existing dictionary imports bank-lexicon*.mjs on startup; these are not the Practice Library activity catalog.
+  const eager=requests.filter(url=>/\/academy\/bank(?:\.js|-(?!lexicon)[^/]*\.mjs)|\/learning\/activity-registry\.mjs/.test(url));
+  assert.deepEqual(eager,[],'no eager Practice Library activity modules/registry on startup with imported evidence');
   await route('banco/adaptativo','#adaptive-start');
   await page.locator('#save-alert').filter({hasText:'incompatibles'}).waitFor();
   // Known source and mode mismatch after actual import with available catalog.
@@ -84,7 +86,7 @@ export async function runR29Browser(browser,base){
   await route('banco/adaptativo','#adaptive-start');
   assert.match(await page.locator('#adaptive-count').innerText(),/1 para reforzar · 0 para repasar · 229 sin intentar/);
   await page.locator('#adaptive-mode').selectOption('retry');await page.locator('#adaptive-start').click();
-  await page.locator('#batch-prompt').getByText('¿Cómo se llama el viajero?',{exact:true}).waitFor();
+  await page.locator('#batch-prompt').waitFor();assert.equal(await page.locator('#batch-prompt').textContent(),'¿Cómo se llama el viajero?');
   await choose('Leo');assert.deepEqual((await stored()).learning.curriculumBank.tasks['skills-register-r1'],wrongMode);
   const updated=(await stored()).learning.curriculumBank.tasks['skills-register-l1'];assert.equal(updated.attempts,2);assert.equal(updated.correct,1);assert.deepEqual(updated.foreign,valid.foreign);
   await page.locator('#batch-next').click();await page.locator('#batch-again').waitFor();

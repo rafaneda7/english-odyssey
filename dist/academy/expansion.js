@@ -6,7 +6,7 @@ import {lessons as legacyLessons} from '../curriculum.js';
 import {audioButton} from '../sound.js';
 import {mountSpeakingRecorder,clearSpeakingRecorder} from './speaking-recorder.js';
 import {passAssessment,nextReview,shuffledChoices} from './expansion-model.mjs';
-import {writeScopedRecord,mergeTaskRecord,mergeRichSession,mergeReviewRecord} from '../learning/learning-records.mjs';
+import {activityRecordStatus,writeScopedRecord,mergeTaskRecord,mergeRichSession,mergeReviewRecord} from '../learning/learning-records.mjs';
 import {assessActivity} from '../learning/assessment-engine.mjs';
 const ROOT='./curriculum/expansion/batch-01/';
 const ns='curriculumBatch01';
@@ -72,7 +72,7 @@ export function runCurriculumAssessment(tasks,title,sessionId,back,policy){retur
 function run(tasks,title,sessionId,back,policy=null,quest=null,scope=ns){
  const show=(title,html)=>wrap(title,html,scope===ns?'English Foundations · Lote 01':'English Curriculum · Practice Library');
  const getRecord=(area,id)=>rec(area,id,scope),setRecord=(area,id,value)=>write(area,id,value,scope);
- let index=0,done=false,totals={autoCorrect:0,autoTotal:0,manualMet:0,manualTotal:0};
+ let index=0,done=false,incompatibleEvidence=false,totals={autoCorrect:0,autoTotal:0,manualMet:0,manualTotal:0};
  const checkpoint=scope==='curriculumBank'&&sessionId.startsWith('checkpoint-')&&!!policy,skillResults={};
  if(!tasks.length){show(title,'<p>No hay actividades.</p>'+a(back,'Volver'));return;}
  const advance=()=>{index++;if(index===tasks.length)finish();else draw();};
@@ -81,7 +81,7 @@ function run(tasks,title,sessionId,back,policy=null,quest=null,scope=ns){
   const passed=policy?passAssessment(policy,totals,tasks.filter(t=>t.grading==='human_or_self_rubric').length):false;
   const previous=getRecord('sessions',sessionId);
   let notice='',saved=false;
-  try{setRecord('sessions',sessionId,mergeRichSession(previous,totals,passed,checkpoint?skillResults:undefined));saved=true;}catch(e){notice='<p role="alert">'+esc(e.message)+'</p>';}
+  try{if(incompatibleEvidence)throw Error('No se guardó la sesión: contiene evidencias incompatibles. Conserva tu partida o recupera una copia anterior.');setRecord('sessions',sessionId,mergeRichSession(previous,totals,passed,checkpoint?skillResults:undefined));saved=true;}catch(e){notice='<p role="alert">'+esc(e.message)+'</p>';}
   const names={reading:'Reading',listening:'Listening',grammar:'Gramática',vocabulary:'Vocabulario',writing:'Writing',speaking:'Speaking'};
   const diagnostic=checkpoint?'<section aria-labelledby="checkpoint-diagnostic"><h3 id="checkpoint-diagnostic">Resultado por destreza en esta sesión</h3><ul>'+Object.entries(skillResults).map(([skill,r])=>'<li>'+esc(names[skill]||skill)+': '+r.met+'/'+r.total+(r.manual?' · autoevaluación':' · controladas')+(r.met===0?' · requiere refuerzo':'')+'</li>').join('')+'</ul><p>El umbral global no compensa la falta de evidencia en una destreza. Repasa las áreas con dificultades antes de avanzar; no es una acreditación MCER.</p>'+a('banco/itinerario','Volver al itinerario recomendado')+'</section>':'';
   show(title,p('Resultados','<p>Respuestas controladas: '+totals.autoCorrect+' / '+totals.autoTotal+'</p><p>Criterios de producción autoevaluados: '+totals.manualMet+' / '+totals.manualTotal+' tareas completas.</p>'+(policy?'<p><b>'+(passed?(checkpoint?'Umbral global alcanzado':'Autoevaluación superada'):'Necesitas reforzar algunos criterios')+'</b></p><p>El resultado manual es declarado por el estudiante, no una calificación fonética o semántica automática.</p>':'<p>Práctica finalizada; no equivale a dominio certificado.</p>')+(quest?'<p>'+esc(passed&&saved?'Insignia conseguida: '+quest.reward.label:'Puedes repetir el encargo. '+quest.failureRecovery)+'</p>'+a('aventura','Volver a la plaza'):'')+diagnostic+notice+a(back,'Volver')+'<button class="btn primary" id="batch-again">Repetir</button>'));
@@ -110,7 +110,7 @@ function run(tasks,title,sessionId,back,policy=null,quest=null,scope=ns){
   const record=(ok,manualMode)=>{
    if(manualMode){totals.manualTotal++;if(ok)totals.manualMet++;}else{totals.autoTotal++;if(ok)totals.autoCorrect++;}
    if(checkpoint){const s=skillResults[t.skill]??={total:0,met:0,manual:manualMode};s.total++;if(ok)s.met++;}
-   let warning='';try{setRecord('tasks',t.id,mergeTaskRecord(getRecord('tasks',t.id),ok,manualMode));}catch(e){warning='<p role="alert">'+esc(e.message)+'</p>';}
+   let warning='';try{if(scope==='curriculumBank'&&activityRecordStatus(state,{id:t.id,source:'bank',assessmentMode:manualMode?'self-rubric':'automatic'}).status==='incompatible'){incompatibleEvidence=true;throw Error('Evidencia incompatible; no se guardó el intento. Exporta tu partida o recupera una copia anterior.');}setRecord('tasks',t.id,mergeTaskRecord(getRecord('tasks',t.id),ok,manualMode));}catch(e){warning='<p role="alert">'+esc(e.message)+'</p>';}
    return warning;
   };
   const showNext=html=>{feedback.innerHTML=html+'<button class="btn primary" id="batch-next">'+(index===tasks.length-1?'Ver resultado':'Continuar')+'</button>';const b=document.querySelector('#batch-next'),summary=feedback.querySelector('.feedback strong');if(summary){summary.tabIndex=-1;summary.focus();}else b.focus();b.onclick=()=>{if(b.disabled)return;b.disabled=true;advance();};};

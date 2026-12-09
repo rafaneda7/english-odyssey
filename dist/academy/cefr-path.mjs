@@ -44,12 +44,12 @@ export const cefrPath=[
  ['mediation','capstone-citadel-w1','Processing text in writing','Sintetizar dos fuentes para un consejo.']],transfer:['leccion/citadel-council','Aplicar recomendaciones en la Ciudadela']}
 ];
 export const evidenceLabels={reading:'Reading',listening:'Listening',writing:'Writing',speaking:'Speaking',interaction:'Interacción guiada',mediation:'Mediación'};
-export function stageEvidence(stage,units,records={}){
+export function stageEvidence(stage,units,records={},classify){
  const byId=new Map(units.flatMap(u=>u.tasks.map(t=>[t.id,{task:t,unit:u}])));
  return stage.evidence.map(([skill,id,scale,description])=>{
   const entry=byId.get(id);if(!entry)throw Error('Missing evidence '+id);
   const r=records?.[id],attempted=Number.isSafeInteger(r?.attempts)&&r.attempts>0&&typeof r.last==='boolean',manual=entry.task.grading==='human_or_self_rubric';
-  return {skill,id,scale,description,unitId:entry.unit.id,taskSkill:entry.task.skill,manual,status:!attempted?'new':r.last?(manual?'self':'correct'):'retry'};
+  return {skill,id,scale,description,unitId:entry.unit.id,taskSkill:entry.task.skill,manual,status:classify?.(entry.task)==='incompatible'?'incompatible':!attempted?'new':r.last?(manual?'self':'correct'):'retry'};
  });
 }
 const attempted=r=>Number.isSafeInteger(r?.attempts)&&r.attempts>0&&typeof r.last==='boolean';
@@ -69,15 +69,18 @@ export function checkpointDiagnostic(session,unit){
  if(controlled.reduce((n,r)=>n+r.met,0)!==session.autoCorrect||controlled.reduce((n,r)=>n+r.total,0)!==session.autoTotal||manual.reduce((n,r)=>n+r.met,0)!==session.manualMet||manual.reduce((n,r)=>n+r.total,0)!==session.manualTotal)return null;
  return result;
 }
-export function recommendStage(stage,units,records={},sessions={}){
+export function recommendStage(stage,units,records={},sessions={},classify){
  const byId=new Map(units.map(u=>[u.id,u]));
  // Practice recommendations only: existing activities stay open.
  for(const id of stage.modules){
   const u=byId.get(id);if(!u)throw Error('Missing module '+id);
-  if(u.tasks.some(t=>attempted(records?.[t.id])&&records[t.id].last===false))return {id,reason:'review'};
-  if(u.tasks.some(t=>!attempted(records?.[t.id])))return {id,reason:'practice'};
+  if(u.tasks.some(t=>classify?.(t)!=='incompatible'&&attempted(records?.[t.id])&&records[t.id].last===false))return {id,reason:'review'};
+  if(u.tasks.some(t=>classify?.(t)!=='incompatible'&&!attempted(records?.[t.id])))return {id,reason:'practice'};
  }
- const id='checkpoint-'+stage.level,session=sessions?.[id+':all'],diagnostic=checkpointDiagnostic(session,byId.get(id));
+ const id='checkpoint-'+stage.level;
+ // A missing projection is not a successful attempt. Do not infer stage readiness from excluded evidence.
+ if(classify&&[...stage.modules,id].some(key=>byId.get(key)?.tasks.some(t=>classify(t)==='incompatible')))return {id:null,reason:'incompatible'};
+ const session=sessions?.[id+':all'],diagnostic=checkpointDiagnostic(session,byId.get(id));
  if(diagnostic){
   const weak=Object.entries(diagnostic).find(([,r])=>r.met===0);
   if(weak){const [skill]=weak;const target=stage.modules.find(id=>byId.get(id).tasks.some(t=>t.skill===skill));if(target)return {id:target,skill,reason:'checkpoint-review'};}

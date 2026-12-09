@@ -11,6 +11,7 @@ import {labModes} from '../dist/academy/tense-lab-model.mjs';
 import {scenes} from '../dist/academy/everyday-data.mjs';
 import {bankUnits} from '../dist/academy/bank-model.mjs';
 import {bankLexicon} from '../dist/academy/bank-lexicon.mjs';
+import {mergeVocabulary} from '../dist/academy/vocabulary-model.mjs';
 import {irregularVerbs} from '../dist/academy/irregular-verbs.mjs';
 import {thematicModules,grammarLinks,tenseIds,proposals} from '../docs/r3/editorial-overlay.mjs';
 const baseline='ad5ad59f6ad7027c37c002d8bbd43046c11e66de';
@@ -58,7 +59,7 @@ for(const [theme,ids] of Object.entries(thematicModules))for(const id of ids){
 }
 assert.equal(grammarCourses.length,23);assert.equal(courses.length,12);
 assert.deepEqual([...courses.map(c=>c.id)].sort(),[...tenseIds].sort());
-assert.equal(bankLexicon.length,491);assert.equal(irregularVerbs.length,110);
+assert.equal(bankLexicon.length,384);const dictionary=mergeVocabulary(lessons,json('vocabulary.json'),bankLexicon);assert.equal(dictionary.length,491);assert.equal(dictionary.flatMap(g=>g.entries).length,491);assert.equal(irregularVerbs.length,110);
 const tenseTheme=id=>id?.startsWith('past-')||id?.startsWith('present-perfect')?'past':id?.startsWith('future-')?'future':id?.startsWith('present-')?'routines':null;
 function topic(e,m){
  if(themeIndex.has(e.moduleId))return {id:themeIndex.get(e.moduleId),basis:'editorial-module-map'};

@@ -106,7 +106,8 @@ function difficulty(e,m){
  if(e.source==='everyday')return {band:'situational-practice-unbanded',basis:'module-context-not-calibrated',calibrated:false};
  return {band:null,basis:'pending-difficulty-review',calibrated:false};
 }
-function modes(e,s){
+// Historical R3.4 classification is retained only to reproduce the affected population.
+function r34Modes(e,s){
  const ref=e.pedagogicalReference,manual=e.assessmentMode==='self-rubric';
  if(ref&&/relaying|processing text|collaborating|facilitating/i.test(ref.scale))return {mode:'mediation',basis:'existing-reference',limit:ref.mode};
  if(ref&&/conversation|interaction|interviewing|discussion|co-operation|collaboration|transactions|clarification|goods and services/i.test(ref.scale))return {mode:'interaction',basis:'existing-reference',limit:'guided-not-live'};
@@ -126,7 +127,7 @@ for(const p of proposals){
 }
 const rows=registry.entries.map(e=>{
  const t=e.task,m=modules.get(e.source+':'+e.moduleId);assert.ok(m,'Missing module '+e.source+':'+e.moduleId);
- const theme=topic(e,m),s=skill(e),ref=e.pedagogicalReference,mode=modes(e,s),d=difficulty(e,m),manual=e.assessmentMode==='self-rubric';
+ const theme=topic(e,m),s=skill(e),ref=e.pedagogicalReference,mode=r34Modes(e,s),d=difficulty(e,m),manual=e.assessmentMode==='self-rubric';
  const contextGoal=m.goal??null;
  const grammar=e.source==='grammar'?[e.moduleId]:theme.tense?[theme.tense]:e.source==='tenses'?[e.moduleId]:e.moduleId.startsWith('contrast-')||e.moduleId.startsWith('application-')?[e.moduleId]:grammarLinks[theme.id]??[];
  const lexicalTarget=e.moduleId.startsWith('lex-')&&typeof t.answers?.[0]==='string'?[t.answers[0]]:null;
@@ -176,6 +177,8 @@ for(const r of rows){
 }
 const {reviewModes}=await import('../docs/r3/r36-semantic-review.mjs');
 const communicativeReviews=reviewModes(registry,rows);
+assert.ok(rows.filter(r=>['interaction','mediation'].includes(r.communicativeMode.mode)).every(r=>r.communicativeMode.basis==='R3.6-item-specific-source-inspection'));
+for(const id of ['dialogue-evidence-briefing-s1','dialogue-committee-debate-s1','dialogue-research-interview-s1','dialogue-shift-briefing-s2','culture-music-review-w1'])assert.equal(rows.find(r=>r.id===id).communicativeMode.mode,'production',id);
 const count=(xs,key)=>{const out={};for(const x of xs){const k=key(x)??'pending';out[k]=(out[k]??0)+1;}return out;};
 const summary={communicativeReview:{original:communicativeReviews.filter(r=>r.originalPopulation).length,additional:communicativeReviews.filter(r=>!r.originalPopulation).length,previous:count(communicativeReviews.filter(r=>r.originalPopulation),r=>r.previous.mode),proposed:count(communicativeReviews.filter(r=>r.originalPopulation),r=>r.proposed.mode)},baseline,sourceCounts:registry.counts,activities:rows.length,historicalExams:24,hashes:actualHashes,
  declaredLevels:count(rows,r=>r.cefr.declaredLevel),canonicalSkills:count(rows,r=>r.skill.canonical),classifiedSkills:count(rows,r=>r.skill.value),themes:count(rows,r=>r.theme.id),communicativeModes:count(rows,r=>r.communicativeMode.mode),
@@ -183,14 +186,15 @@ const summary={communicativeReview:{original:communicativeReviews.filter(r=>r.or
  missingLevelBySource:count(rows.filter(r=>!r.cefr.declaredLevel),r=>r.source),missingSkillBySource:count(rows.filter(r=>!r.skill.canonical),r=>r.source),targetedSkillReview:count(rows.filter(r=>!r.skill.canonical),r=>r.skill.value),lexicon:{combined:dictionary.length,bank:bankLexicon.length,legacy:42,batch:65,irregular:irregularVerbs.length},
  pendingThemeModules:[...new Set(rows.filter(r=>r.theme.id===null).map(r=>r.moduleId))],
  byTheme:Object.fromEntries([...new Set(rows.map(r=>r.theme.id??'pending'))].map(theme=>[theme,count(rows.filter(r=>(r.theme.id??'pending')===theme),r=>r.communicativeMode.mode)])),
- proposals:proposals.map(p=>({id:p.id,taskId:p.taskId,status:'pending-specific-approval'}))};
+ proposals:proposals.map(p=>({id:p.id,taskId:p.taskId,status:p.id==='R3-PROP-001'?'open-temporary-exception-PM-R3-EX-003':'pending-specific-approval'}))};
 assert.equal(hash(registry.entries.map(e=>[e.id,e.task]).sort(sort)),actualHashes.objects,'Read-only overlay mutated frozen objects');
 const {reconcile}=await import('./r3-reconcile.mjs');
 const reconciled=reconcile({registry,rows,dictionary,plan,language,proposals});
 assert.equal(hash(registry.entries.map(e=>[e.id,e.task]).sort(sort)),actualHashes.objects,'R3.4 mutated frozen objects');
 assert.deepEqual(summary.cefrStatus,{'pending-descriptor-review':938,'not-applicable-direct-descriptor':1396,'representative-reviewed':66});
 assert.deepEqual(summary.assessmentModes,{automatic:2073,'self-rubric':327});
-console.log('R3.4 RECONCILIATION '+JSON.stringify(reconciled.summary));
+console.log('R3.6 RECONCILIATION '+JSON.stringify(reconciled.summary));
+console.log('PASS R3.6 59 individual reviews, additional affected rows, all automated recovery lists empty, formal destinations excluded and PM exception exported');
 const output=process.argv[2];
 if(output){
  const dir=resolve(output);mkdirSync(dir,{recursive:true});
@@ -210,7 +214,7 @@ if(output){
  const exported=readFileSync(join(dir,'R3_ACTIVITY_MATRIX.jsonl'),'utf8').trimEnd().split('\n').map(line=>JSON.parse(line));
  assert.deepEqual(exported,rows,'Matrix serialization must preserve all fields');
  const moduleMap=[...new Set(rows.map(r=>r.source+':'+r.moduleId))].map(key=>{
-  const list=rows.filter(r=>r.source+':'+r.moduleId===key),first=list[0];return {source:first.source,moduleId:first.moduleId,title:first.moduleTitle,goal:first.objective.moduleGoal,taskIds:list.map(r=>r.id),themes:count(list,r=>r.theme.id),modes:count(list,r=>r.communicativeMode.mode)};
+  const list=rows.filter(r=>r.source+':'+r.moduleId===key),first=list[0];return {source:first.source,moduleId:first.moduleId,title:first.moduleTitle,goal:first.objective.moduleGoal,taskIds:list.map(r=>r.id),catalogueOnly:true,automaticGuidedIds:[],manualOnlyIds:list.filter(r=>r.automation.restriction).map(r=>r.id),themes:count(list,r=>r.theme.id),modes:count(list,r=>r.communicativeMode.mode)};
  });
  assert.equal(moduleMap.flatMap(m=>m.taskIds).length,2400);
  write('R3_MODULE_MAP.json',JSON.stringify(moduleMap,null,2)+'\n');

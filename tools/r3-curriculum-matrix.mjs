@@ -174,8 +174,10 @@ for(const r of rows){
  for(const id of r.grammar.moduleIds)assert.ok(moduleIds.has(id),r.id+' '+id);
  for(const id of [...(r.prerequisites.declared??[]),...r.prerequisites.editorialLanguageModules])assert.ok(moduleIds.has(id),r.id+' prereq '+id);
 }
+const {reviewModes}=await import('../docs/r3/r36-semantic-review.mjs');
+const communicativeReviews=reviewModes(registry,rows);
 const count=(xs,key)=>{const out={};for(const x of xs){const k=key(x)??'pending';out[k]=(out[k]??0)+1;}return out;};
-const summary={baseline,sourceCounts:registry.counts,activities:rows.length,historicalExams:24,hashes:actualHashes,
+const summary={communicativeReview:{original:communicativeReviews.filter(r=>r.originalPopulation).length,additional:communicativeReviews.filter(r=>!r.originalPopulation).length,previous:count(communicativeReviews.filter(r=>r.originalPopulation),r=>r.previous.mode),proposed:count(communicativeReviews.filter(r=>r.originalPopulation),r=>r.proposed.mode)},baseline,sourceCounts:registry.counts,activities:rows.length,historicalExams:24,hashes:actualHashes,
  declaredLevels:count(rows,r=>r.cefr.declaredLevel),canonicalSkills:count(rows,r=>r.skill.canonical),classifiedSkills:count(rows,r=>r.skill.value),themes:count(rows,r=>r.theme.id),communicativeModes:count(rows,r=>r.communicativeMode.mode),
  cefrStatus:count(rows,r=>r.cefr.status),assessmentModes:count(rows,r=>r.assessment.mode),difficulty:count(rows,r=>r.difficulty.band),
  missingLevelBySource:count(rows.filter(r=>!r.cefr.declaredLevel),r=>r.source),missingSkillBySource:count(rows.filter(r=>!r.skill.canonical),r=>r.source),targetedSkillReview:count(rows.filter(r=>!r.skill.canonical),r=>r.skill.value),lexicon:{combined:dictionary.length,bank:bankLexicon.length,legacy:42,batch:65,irregular:irregularVerbs.length},
@@ -195,7 +197,7 @@ if(output){
  const sourceCommit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
  const write=(name,data)=>writeFileSync(join(dir,name),data);
  write('R3_ACTIVITY_MATRIX.jsonl',rows.map(r=>JSON.stringify(r)).join('\n')+'\n');
- const columns=['id','source','moduleId','moduleTitle','reference.path','reference.collection','reference.index','legacyKey','taskSha256','objective.text','objective.scope','objective.moduleGoal','objective.prompt','theme.id','theme.basis','skill.canonical','skill.value','skill.basis','communicativeMode.mode','communicativeMode.limit','cefr.declaredLevel','cefr.referenceLevel','cefr.scale','cefr.status','grammar.moduleIds','grammar.basis','vocabulary.items','vocabulary.basis','prerequisites.declared','prerequisites.editorialThemes','prerequisites.editorialLanguageModules','prerequisites.status','assessment.mode','assessment.grading','assessment.kind','assessment.isAssessment','difficulty.band','difficulty.basis','evidence.passage','evidence.audio','evidence.rubric','evidence.feedback','evidence.learnerEvidence','review.structural','review.editorial','review.linguistic','review.notes','review.proposalId','reconciliation.grammar','reconciliation.vocabulary','reconciliation.secondaryThemes','reconciliation.complementarySkills','reconciliation.situation','reconciliation.pronunciation','reconciliation.recovery','reconciliation.review'];
+ const columns=['id','source','moduleId','moduleTitle','reference.path','reference.collection','reference.index','legacyKey','taskSha256','objective.text','objective.scope','objective.moduleGoal','objective.prompt','theme.id','theme.basis','skill.canonical','skill.value','skill.basis','communicativeMode.mode','communicativeMode.limit','communicativeMode.subtype','communicativeMode.complementaryReferences','automation','cefr.declaredLevel','cefr.referenceLevel','cefr.scale','cefr.status','grammar.moduleIds','grammar.basis','vocabulary.items','vocabulary.basis','prerequisites.declared','prerequisites.editorialThemes','prerequisites.editorialLanguageModules','prerequisites.status','assessment.mode','assessment.grading','assessment.kind','assessment.isAssessment','difficulty.band','difficulty.basis','evidence.passage','evidence.audio','evidence.rubric','evidence.feedback','evidence.learnerEvidence','review.structural','review.editorial','review.linguistic','review.notes','review.proposalId','reconciliation.grammar','reconciliation.vocabulary','reconciliation.secondaryThemes','reconciliation.complementarySkills','reconciliation.situation','reconciliation.pronunciation','reconciliation.recovery','reconciliation.review'];
  const cell=(r,c)=>c.split('.').reduce((o,k)=>o?.[k],r);
  // CSV quotes every field and neutralizes spreadsheet formula prefixes in textual cells.
  const csv=v=>{let s=v==null?'':typeof v==='string'?v:JSON.stringify(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
@@ -224,6 +226,9 @@ if(output){
  emit('R34_FOCUSED_INCIDENTAL.json',reconciled.focusedTerms);
  emit('R34_PREREQUISITES.json',reconciled.graph);
  emit('R34_RECONCILIATION.json',{sourceCommit,...reconciled.summary});
+ jsonl('R36_COMMUNICATIVE_REVIEW.jsonl',communicativeReviews);
+ emit('R36_R4_CONTRACT.json',reconciled.contract);
+ jsonl('R36_RECOVERY_RELATIONS.jsonl',reconciled.recoveryRelations);
 }
 console.log('R3 COVERAGE '+JSON.stringify(summary));
 console.log('PASS R3 read-only matrix: 2400 IDs, 8 families, 24 separate exams, five accepted hashes, 10 acyclic themes, 66 representative references, 389 unbanded, 57 without canonical skill');

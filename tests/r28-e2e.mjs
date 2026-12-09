@@ -13,6 +13,8 @@ const cases=[
  {source:'batch01',route:'expansion/eo-pre-a1-u01-l02/comprobar',scope:'curriculumBatch01',key:'eo-pre-a1-u01-l02-check',entries:entries('batch01','eo-pre-a1-u01-l02-check'),policy:3},
  {source:'batch01',route:'expansion/eo-pre-a1-u01-l03/practica',scope:'curriculumBatch01',key:'eo-pre-a1-u01-l03-practice',entries:entries('batch01','eo-pre-a1-u01-l03')},
  {source:'grammar',route:'gramatica/alphabet-phonics',start:'#grammar-practice',scope:'grammarTopics',key:'alphabet-phonics',entries:entries('grammar','alphabet-phonics')},
+ {source:'grammar',route:'gramatica/nouns-plurals',start:'#grammar-practice',scope:'grammarTopics',key:'nouns-plurals',entries:entries('grammar','nouns-plurals')},
+ {source:'grammar',route:'gramatica/writing-basics',start:'#grammar-practice',scope:'grammarTopics',key:'writing-basics',entries:entries('grammar','writing-basics')},
  {source:'tenses',route:'tiempo/present-simple',start:'#tense-practice',scope:'tenseCourses',key:'present-simple',entries:entries('tenses','present-simple')},
  {source:'tenseLabs',route:'tense-labs/identifier/present-simple',start:'#tense-lab-start',scope:'tenseLabs',key:'identifier:present-simple',entries:entries('tenseLabs','identifier',e=>e.task.tense==='present-simple')},
  {source:'tenseLabs',route:'tense-labs/mistakes/future-continuous',start:'#tense-lab-start',scope:'tenseLabs',key:'mistakes:future-continuous',entries:entries('tenseLabs','mistakes',e=>e.task.tense==='future-continuous')},
@@ -112,7 +114,7 @@ export async function runR28E2E(browser,base){
      await page.locator(rich?'#batch-answer':'#written').fill(answer);
      await page.locator(form+' button[type=submit]').click();
     }
-    await page.locator(feedback+' .'+(ok?'good':'retry')).waitFor();
+    try{await page.locator(feedback+' .'+(ok?'good':'retry')).waitFor({timeout:10000});}catch(error){console.error('R2.8 feedback mismatch',e.id,ok,await page.locator(feedback).innerText());throw error;}
     if(!manual)assert.ok((await page.locator(feedback).textContent()).includes(t.why),e.id+' explanation');
     checkRecord(e,await stored(),ok);submissions++;
     await page.locator(next).click();

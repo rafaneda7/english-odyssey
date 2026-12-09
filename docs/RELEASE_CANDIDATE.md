@@ -4,7 +4,7 @@
 
 ## Current R2.8 distribution
 
-493 offline resources; 495 site files, 5 notices plus RELEASE_MANIFEST.json. The offline fingerprint is `sha256-f2d86c5105ff6c412090652f`. The generated manifest identifies the exact commit, inventory and hashes; use the corresponding Actions run and R2.8-DEV PR comment for actual conclusions, artifact IDs, expiry and ZIP hashes. The technical label remains r2-dev; no release or deployment is authorized. The prior r2-dev HEAD was ce6759690b4d9ad58094aa54632ca39dbdf5684c (CI 48192642263; artifact 16230549721); it remains historical and is not the remediation candidate. Original rc.2 is the historical R1 baseline. Save v1 and 2,400 activities/24 separate exams are retained. R1 issues #2–#4 remain outside R2.8. No CEFR certification or human/physical testing is claimed.
+493 offline resources; 495 site files, 5 notices plus RELEASE_MANIFEST.json. The offline fingerprint is `sha256-772e840c16a54d82fbafb9ae`. The generated manifest identifies the exact commit, inventory and hashes; use the corresponding Actions run and R2.8-DEV PR comment for actual conclusions, artifact IDs, expiry and ZIP hashes. The technical label remains r2-dev; no release or deployment is authorized. The prior r2-dev HEAD was ce6759690b4d9ad58094aa54632ca39dbdf5684c (CI 48192642263; artifact 16230549721); it remains historical and is not the remediation candidate. Original rc.2 is the historical R1 baseline. Save v1 and 2,400 activities/24 separate exams are retained. R1 issues #2–#4 remain outside R2.8. No CEFR certification or human/physical testing is claimed.
 
 ## Scope and known boundaries
 

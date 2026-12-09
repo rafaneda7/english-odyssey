@@ -162,10 +162,12 @@ export function exercise(tasks, opt) {
     form.onsubmit = event => {
       event.preventDefault();
       if (answered) return;
-      const answer = String(new FormData(form).get('choice') ?? '').trim();
+      const raw = String(new FormData(form).get('choice') ?? '');
+      const answer = hasOptions ? raw : raw.trim();
       if (!answer) return;
       answered = true;
-      const ok = assessActivity(task,answer,'legacy-normalized').met;
+      // A selected authored option is an exact choice, not a free-text response.
+      const ok = assessActivity(task,answer,hasOptions?'legacy-exact':'legacy-normalized').met;
       if (ok) correct++;
       else mistakes.push(task);
       recordAnswer(task, ok, task.kind, opt.activitySource);

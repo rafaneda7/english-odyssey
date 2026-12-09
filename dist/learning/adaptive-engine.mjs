@@ -8,7 +8,9 @@ export function recommendActivities(registry,state,{level=state?.level??'all',sk
  const candidates=[];
  for(const entry of registry.entries){
   if(entry.isAssessment||skill!=='all'&&entry.skill!==skill||level!=='all'&&entry.level!==level&&!(includeUnknown&&entry.level===null))continue;
-  const evidence=activityEvidence(state,entry),review=taskReviewStatus(evidence.record,now),status=evidence.historicalError?'retry':review.status;
+  const evidence=activityEvidence(state,entry);
+  if(evidence.recordStatus==='incompatible'&&!evidence.historicalError)continue;
+  const review=taskReviewStatus(evidence.record,now),status=evidence.historicalError?'retry':review.status;
   if(status==='recent')continue;
   const requirements=prerequisites(state,entry);
   candidates.push({id:entry.id,source:entry.source,moduleId:entry.moduleId,level:entry.level,skill:entry.skill,status,reason:evidence.historicalError?'historical-error':status==='retry'?'last-attempt-incorrect':status==='review'?'scheduled-review':'insufficient-item-evidence',due:evidence.record?review.due:null,at:evidence.record?review.at:null,prerequisites:requirements});

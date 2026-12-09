@@ -6,9 +6,9 @@ import {loadActivityRegistry} from './activity-registry.mjs';
 import {activityEvidence} from './mastery-model.mjs';
 import {recommendActivities} from './adaptive-engine.mjs';
 import {isCardDue} from './review-scheduler.mjs';
-const totals=()=>({activities:0,practiced:0,completed:0,attempts:0,automaticAttempts:0,automaticCorrect:0,selfAttempts:0,selfMet:0,automaticPracticed:0,selfPracticed:0,reinforcement:0,consolidated:0,insufficient:0});
+const totals=()=>({activities:0,practiced:0,completed:0,attempts:0,automaticAttempts:0,automaticCorrect:0,selfAttempts:0,selfMet:0,automaticPracticed:0,selfPracticed:0,reinforcement:0,consolidated:0,insufficient:0,incompatible:0});
 function add(g,e){
- g.activities++;if(e.insufficient)g.insufficient++;if(e.needsReinforcement)g.reinforcement++;if(e.estimatedConsolidation)g.consolidated++;
+ g.activities++;if(e.recordStatus==='incompatible')g.incompatible++;if(e.insufficient)g.insufficient++;if(e.needsReinforcement)g.reinforcement++;if(e.estimatedConsolidation)g.consolidated++;
  if(!e.record)return;
  g.practiced++;if(e.completed)g.completed++;g.attempts+=e.record.attempts;
  if(e.mode==='self-rubric'){g.selfPracticed++;g.selfAttempts+=e.record.attempts;g.selfMet+=e.record.correct;}

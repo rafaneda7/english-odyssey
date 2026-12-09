@@ -1,3 +1,4 @@
+import {hasIncompatibleEvidence} from './learning/learning-records.mjs';
 import {nextLegacyReview} from './learning/review-scheduler.mjs';
 import { lessons, levels } from './curriculum.js';
 import { toast } from './common.js';
@@ -192,11 +193,11 @@ function read() {
 
 export let state = read();
 export const exportSave = () => copy(payload(state));
-export const saveIssue = () => issue;
+export const saveIssue = () => issue || (hasIncompatibleEvidence(state)?'Hay evidencias incompatibles conservadas sin modificar. Exporta tu partida o recupera una copia anterior; no se incluyen en el cálculo unificado.':'');
 export function showSaveIssue(){
   if(typeof document==='undefined')return;
   const box=document.querySelector('#save-alert'),label=document.querySelector('#save-alert-text');
-  if(box&&label){label.textContent=issue;box.hidden=!issue;}
+  if(box&&label){const message=saveIssue();label.textContent=message;box.hidden=!message;}
 }
 
 export function backupCopies() {

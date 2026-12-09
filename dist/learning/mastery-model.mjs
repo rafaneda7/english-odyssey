@@ -1,5 +1,5 @@
 // Evidence of practice, not a calibrated or accredited language level.
-import {readActivityRecord} from './learning-records.mjs';
+import {activityRecordStatus} from './learning-records.mjs';
 export const consolidationRule=Object.freeze({minAttempts:3,minAccuracy:.8});
 function historicalDifficulty(state,entry){
  if(!entry.legacyKey)return false;
@@ -7,7 +7,7 @@ function historicalDifficulty(state,entry){
  return Number.isSafeInteger(n)&&n>0;
 }
 export function activityEvidence(state,entry){
- const record=readActivityRecord(state,entry),self=entry.assessmentMode==='self-rubric';
+ const {record,status:recordStatus}=activityRecordStatus(state,entry),self=entry.assessmentMode==='self-rubric';
  const practiced=!!record,completed=practiced&&record.correct>0;
  const accuracy=record&&!self?record.correct/record.attempts:null;
  const selfMetRate=record&&self?record.correct/record.attempts:null;
@@ -16,7 +16,7 @@ export function activityEvidence(state,entry){
  const estimatedConsolidation=!!record&&!self&&record.last&&record.attempts>=consolidationRule.minAttempts&&accuracy>=consolidationRule.minAccuracy;
  const status=!record?'insufficient':needsReinforcement?'reinforcement':estimatedConsolidation?'estimated-consolidation':self?'self-reported':'practiced';
  return {id:entry.id,source:entry.source,skill:entry.skill,competency:entry.competency??null,scale:entry.pedagogicalReference?.scale??null,
-  mode:entry.assessmentMode,record,practiced,completed,accuracy,selfMetRate,historicalError,needsReinforcement,estimatedConsolidation,insufficient:!record,status};
+  mode:entry.assessmentMode,record,recordStatus,practiced,completed,accuracy,selfMetRate,historicalError,needsReinforcement,estimatedConsolidation,insufficient:!record,status};
 }
 const group=()=>({total:0,practiced:0,completed:0,automaticPracticed:0,selfPracticed:0,automaticCompleted:0,selfCompleted:0,reinforcement:0,estimatedConsolidation:0,insufficient:0});
 function add(g,e){

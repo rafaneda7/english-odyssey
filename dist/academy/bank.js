@@ -1,3 +1,4 @@
+import {validTaskRecord} from '../learning/learning-records.mjs';
 import {main,esc,crumb} from '../common.js';
 import {state} from '../store.js';
 import {audioButton} from '../sound.js';
@@ -8,7 +9,9 @@ import {recoveryCandidates,recoveryPlan,evidenceSummary} from './bank-adaptive.m
 import {bankUnits,bankTasks,levelsBank,skillsBank,byTopic,bankSession,bankSelection,bankStats} from './bank-model.mjs';
 const a=(route,label)=>'<a class="btn outline" href="#'+esc(route)+'">'+esc(label)+'</a>';
 const p=(title,body)=>'<section class="panel"><h2>'+esc(title)+'</h2>'+body+'</section>';
-const records=()=>state.learning?.curriculumBank?.tasks||{};
+const rawRecords=()=>state.learning?.curriculumBank?.tasks||{};
+const records=()=>Object.fromEntries(bankTasks.filter(t=>validTaskRecord(rawRecords()[t.id],t.grading==='human_or_self_rubric'?'self':'auto')).map(t=>[t.id,rawRecords()[t.id]]));
+const eligibleUnits=()=>bankUnits.map(u=>({...u,tasks:u.tasks.filter(t=>!Object.hasOwn(rawRecords(),t.id)||validTaskRecord(rawRecords()[t.id],t.grading==='human_or_self_rubric'?'self':'auto'))}));
 const sessions=()=>state.learning?.curriculumBank?.sessions||{};
 const skillNames=Object.fromEntries(skillsBank);
 const diagnosticSummary=(session,unit)=>{const d=checkpointDiagnostic(session,unit);return d?'<ul>'+Object.entries(d).map(([skill,r])=>'<li>'+esc(skillNames[skill]||skill)+': '+r.met+'/'+r.total+(r.manual?' · autoevaluación':' · controladas')+(r.met===0?' · requiere refuerzo':'')+'</li>').join('')+'</ul>':session?'<p>La partida conserva el resultado global; no dispone del diagnóstico por destreza de esa sesión. Repite la comprobación para obtenerlo.</p>':'';};
@@ -46,8 +49,8 @@ function adaptiveHome(){
  if(levelsBank.includes(state.level))level.value=state.level;
  else level.value='Pre-A1';
  function draw(){
-  const candidates=recoveryCandidates(bankUnits,records(),level.value,skill.value),counts=Object.fromEntries(['retry','review','new'].map(k=>[k,candidates.filter(x=>x.status===k).length]));
-  plan=recoveryPlan(bankUnits,records(),level.value,skill.value,mode.value,12);
+  const candidates=recoveryCandidates(eligibleUnits(),records(),level.value,skill.value),counts=Object.fromEntries(['retry','review','new'].map(k=>[k,candidates.filter(x=>x.status===k).length]));
+  plan=recoveryPlan(eligibleUnits(),records(),level.value,skill.value,mode.value,12);
   document.querySelector('#adaptive-count').textContent=counts.retry+' para reforzar · '+counts.review+' para repasar · '+counts.new+' sin intentar. Sesión: '+plan.length+' actividades.';
   start.disabled=!plan.length;
   const evidence=evidenceSummary(bankUnits,records(),level.value);

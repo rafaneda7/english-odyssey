@@ -17,12 +17,18 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
-      - run: npm run curriculum:r3 -- r3-output
-      - run: python3 tools/verify-r34-exports.py r3-output
+      - run: |
+          test ! -e r3-output-a
+          test ! -e r3-output-b
+          npm run curriculum:r3 -- r3-output-a
+          python3 tools/verify-r34-exports.py r3-output-a
+          npm run curriculum:r3 -- r3-output-b
+          python3 tools/verify-r34-exports.py r3-output-b
+          python3 tools/compare-r36-exports.py r3-output-a r3-output-b
       - uses: actions/upload-artifact@v4
         with:
           name: english-odyssey-r3-curriculum-${{ github.sha }}
-          path: r3-output/
+          path: r3-output-a/
           if-no-files-found: error
           retention-days: 30
   browser:

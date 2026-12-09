@@ -26,3 +26,7 @@ Consulta [RELEASE_CANDIDATE.md](RELEASE_CANDIDATE.md) y [PR #1](https://github.c
 ## Próxima puerta — aceptación independiente R2
 
 Consultar [R2_LEARNING_ENGINE.md](R2_LEARNING_ENGINE.md), PR #1 y CI del HEAD exacto. QA 09 debe repetir la auditoría de IDs, equivalencia, integraciones, partidas v1, recuperación, offline, accesibilidad y rendimiento, y emitir dictamen independiente. PM debe aceptar formalmente antes de cerrar R2. No iniciar R3/R4 ni publicar; #2–#4 siguen separados.
+
+
+## R2.8 — next independent acceptance
+The original R2 candidate received NO-GO. Consult PM-R2-20261209 and QA-R2-20261209 in PR #1, [R2_8_REMEDIATION.md](R2_8_REMEDIATION.md), the R2.8-DEV delivery comment and exact new candidate CI/manifest. QA 09 must reproduce both P2 fixes and the expanded E2E matrix, review both P3 treatments and issue a new independent verdict. PM 01 alone can formally close R2; R3/R4 remain blocked.

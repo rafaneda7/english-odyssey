@@ -23,9 +23,13 @@ export function learningAnalytics(registry,state,now=Date.now()){
  return {overall:rates(overall),...Object.fromEntries(Object.entries(groups).map(([k,map])=>[k,Object.fromEntries([...map].map(([key,v])=>[key,rates(v)]))])),pendingActivities:all.counts.review,reinforcementActivities:all.counts.retry,recommendations:recommendActivities(registry,state,{now}),historicalAggregatesExcluded:true,certification:false};
 }
 export function reviewAnalytics(state,batchWords,now=Date.now()){
- const count=(ids,records)=>[...new Set(ids)].filter(id=>isCardDue(records?.[id],now)).length;
- const byStore={legacy:count(lessons.flatMap(l=>l.words.map((_,i)=>l.id+'@'+i)),state?.review),batch01:count(batchWords.map(w=>w.id),state?.learning?.curriculumBatch01?.words),bank:count(bankLexicon.map(w=>w.id),state?.learning?.curriculumBank?.words),irregular:count(irregularVerbs.map(v=>v.id),state?.learning?.irregularVerbs)};
- return {byStore,pendingCards:Object.values(byStore).reduce((a,b)=>a+b,0)};
+ const decks={legacy:[lessons.flatMap(l=>l.words.map((_,i)=>l.id+'@'+i)),state?.review],batch01:[batchWords.map(w=>w.id),state?.learning?.curriculumBatch01?.words],bank:[bankLexicon.map(w=>w.id),state?.learning?.curriculumBank?.words],irregular:[irregularVerbs.map(v=>v.id),state?.learning?.irregularVerbs]};
+ const due={},fresh={};
+ for(const [scope,[ids,records]] of Object.entries(decks)){
+  const unique=[...new Set(ids)];due[scope]=unique.filter(id=>isCardDue(records?.[id],now)).length;
+  fresh[scope]=unique.filter(id=>!Object.hasOwn(records??{},id)).length;
+ }
+ return {byStore:due,pendingCards:Object.values(due).reduce((a,b)=>a+b,0),newByStore:fresh,newCards:Object.values(fresh).reduce((a,b)=>a+b,0)};
 }
 export async function loadLearningAnalytics(state,now=Date.now()){
  const [registry,words]=await Promise.all([loadActivityRegistry(),loadBatchJson('vocabulary.json')]);

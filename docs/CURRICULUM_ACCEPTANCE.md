@@ -244,3 +244,7 @@ Baseline: `b1cb47c285950d104997a942bfb638959f73d495`, [rc.1 CI 48176465620](http
 ## R2 — infraestructura, no ampliación curricular
 
 R2 conserva el inventario congelado de 2.400 actividades y las 24 preguntas históricas excluidas. Las 66 referencias revisadas no constituyen una validación MCER global. El nuevo modelo separa evidencia automática, autoevaluación e insuficiencia de datos; no acredita niveles. Ver [R2_LEARNING_ENGINE.md](R2_LEARNING_ENGINE.md). Pendientes QA independiente, aceptación PM y todas las comprobaciones humanas, acústicas y físicas no realizadas.
+
+
+## R2.8 — acceptance hardening
+No curriculum changes. The two verified original candidate ZIPs and the remediated local runtime have identical 2400 authored/generated task objects and 24 historical exam objects; original freeze hashes retained, plus whole-object and exam tests. R2-DEF-001/002 remediated in development, broader E2E suite added, P3 labels/notice clarified. Exact CI and artifact verification in the PR delivery comment. No independent acceptance, language certification, physical/audio/human validation or release.

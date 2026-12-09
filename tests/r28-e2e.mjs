@@ -161,7 +161,28 @@ export async function runR28E2E(browser,base){
  await page.locator('#confirm-load').click();await page.locator('#export').waitFor();
  assert.deepEqual(await stored(),{...exported,name:'R2.8 restored'});
  await page.reload();await page.locator('#export').waitFor();assert.deepEqual(await stored(),{...exported,name:'R2.8 restored'});
- assert.equal(await xp(),50);assert.deepEqual(errors,[]);
+ assert.equal(await xp(),50);
+ // Actual UI: a failed formal evaluation is a reinforcement need, not a recommendation.
+ const invalid={source:'legacy',attempts:3,correct:3,last:false,mode:'auto',at:1698272000000,foreign};
+ const uxFixture={version:1,name:'R2.8 invalid evidence',level:'Pre-A1',learning:{challenges:{},unifiedEvidence:{tasks:{'inventory-legacy-first-hello-0':invalid}},curriculumBank:{tasks:{'checkpoint-Pre-A1-r1':{attempts:1,correct:0,last:false,mode:'auto',at:10}}}}};
+ await page.locator('#import-file').setInputFiles({name:'r28-incompatible.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(uxFixture))});
+ await page.locator('#confirm-load').click();await page.locator('#save-alert').filter({hasText:'incompatibles'}).waitFor();
+ await page.locator('#learning-summary-load').click();
+ const summary=page.locator('#learning-summary-result');
+ await summary.getByText('Necesidades de refuerzo totales: 1', {exact:false}).waitFor();
+ assert.match(await summary.innerText(),/Actividades de refuerzo elegibles: 0/);
+ assert.match(await summary.innerText(),/110 verbos nuevos/);
+ assert.match(await summary.innerText(),/Repasos de fichas programados vencidos: 0/);
+ assert.match(await summary.innerText(),/1 registros incompatibles excluidos/);
+ assert.match(await summary.innerText(),/Recomendaciones seleccionadas: 12/);
+ await page.goto(base+'index.html#leccion/first-hello');await page.locator('#begin').click();
+ await page.locator('#answer input[type=radio][value="Good morning!"]').evaluate(el=>el.click());await page.locator('#answer button[type=submit]').click();await page.locator('#feedback .good').waitFor();
+ assert.deepEqual((await stored()).learning.unifiedEvidence.tasks['inventory-legacy-first-hello-0'],invalid);
+ await page.reload();await page.locator('#save-alert').filter({hasText:'incompatibles'}).waitFor();
+ await page.goto(base+'index.html#progreso');await page.locator('#export').waitFor();
+ const badDl=page.waitForEvent('download');await page.locator('#export').click();const badExport=JSON.parse(await readFile(await (await badDl).path(),'utf8'));
+ assert.deepEqual(badExport.learning.unifiedEvidence.tasks['inventory-legacy-first-hello-0'],invalid);
+ assert.deepEqual(errors,[]);
  console.log('PASS R2.8 E2E MATRIX '+JSON.stringify({families:sources.size,routes:cases.length+1,completedSessions,submissions,unique:allEntries.length,alternatives,modes:[...usedModes],exportImport:true,metadata:true,xp:50}));
  }finally{await context.close();}
 }

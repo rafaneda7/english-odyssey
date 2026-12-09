@@ -11,7 +11,8 @@ export function writeScopedRecord(state,scope,area,id,value){
  if(old!==undefined&&!object(old))throw Error('Registro curricular incompatible; restaura una copia anterior.');
  if(own(old,area)!==undefined&&!object(old[area]))throw Error('Registro curricular incompatible en '+area);
  state.learning??={};
- state.learning[scope]={...old,[area]:{...old?.[area],[id]:value}};
+ const previous=own(own(old,area),id);
+ state.learning[scope]={...old,[area]:{...old?.[area],[id]:area==='words'?mergeReviewRecord(previous,value):value}};
 }
 export function mergeTaskRecord(old,ok,manual,now=Date.now()){
  if(typeof ok!=='boolean'||typeof manual!=='boolean'||!validTimestamp(now))throw Error('Evidencia incompatible.');

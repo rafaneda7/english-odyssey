@@ -11,7 +11,7 @@ const records=()=>valid(state.learning?.irregularVerbs)?state.learning.irregular
 const due=v=>!Number.isFinite(records()[v.id]?.due)||records()[v.id].due<=Date.now();
 const form=v=>v.id==='be'?'was / were':v.past.join(' / ');
 function wrap(title,body){main().innerHTML='<div class="page-wrap thematic-academy">'+crumb(title,'Tiempos verbales','tiempos')+'<div class="page-heading"><div class="eyebrow">Irregular Verb Lab</div><h1>'+esc(title)+'</h1></div>'+body+'</div>';}
-export function irregularProgress(){const known=irregularVerbs.filter(v=>records()[v.id]).length;return panel('Verbos irregulares','<p>'+known+' / '+irregularVerbs.length+' fichas practicadas · '+irregularVerbs.filter(due).length+' nuevas o pendientes.</p>'+a('irregulares','Biblioteca')+a('irregulares/repaso','Repasar'));}
+export function irregularProgress(){const known=irregularVerbs.filter(v=>records()[v.id]).length,newCards=irregularVerbs.filter(v=>!Object.hasOwn(records(),v.id)).length,pending=irregularVerbs.filter(v=>Number.isFinite(records()[v.id]?.due)&&due(v)).length;return panel('Verbos irregulares','<p>'+known+' / '+irregularVerbs.length+' fichas con registro · '+newCards+' nuevas sin programación · '+pending+' repasos programados vencidos. '+irregularVerbs.filter(due).length+' disponibles en la cola (incluye fichas sin fecha válida).</p>'+a('irregulares','Biblioteca')+a('irregulares/repaso','Repasar'));}
 export function irregularHome(mode='',id=''){
  const selected=mode==='practica'?irregularVerbs.find(v=>v.id===id):null;
  if(mode==='repaso'||selected){let queue=selected?[selected]:irregularVerbs.filter(due).slice(0,20);let index=0,correct=0;

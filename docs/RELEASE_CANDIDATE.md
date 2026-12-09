@@ -1,6 +1,10 @@
-# English Odyssey — Release candidate rc.2
+# English Odyssey — technical development candidate r2-dev (R2.8)
 
-**Status: R1 remediation candidate; independent re-acceptance and exact HEAD CI required, not a published release.** This candidate identifier is a packaging label, not a Git tag or a change to the historic in-app v1.0.0 label. The exact source commit and resource hashes are recorded in the generated RELEASE_MANIFEST.json. The public site's deployment status is not inferred from this branch.
+**Status: R2.8 remediation candidate, not independently accepted and not a published release.** QA-R2-20261209 and PM-R2-20261209 rejected the original r2-dev candidate for definitive acceptance. This increment addresses their P2/P3 findings; the exact candidate must pass CI and independent QA, then PM must decide. This candidate identifier is a packaging label, not a Git tag or a change to the historic in-app v1.0.0 label. The exact source commit and resource hashes are recorded in the generated RELEASE_MANIFEST.json. The public site's deployment status is not inferred from this branch.
+
+## Current R2.8 distribution
+
+493 offline resources; 495 site files, 5 notices plus RELEASE_MANIFEST.json. The offline fingerprint is `sha256-f2d86c5105ff6c412090652f`. The generated manifest identifies the exact commit, inventory and hashes; use the corresponding Actions run and R2.8-DEV PR comment for actual conclusions, artifact IDs, expiry and ZIP hashes. The technical label remains r2-dev; no release or deployment is authorized. The prior r2-dev HEAD was ce6759690b4d9ad58094aa54632ca39dbdf5684c (CI 48192642263; artifact 16230549721); it remains historical and is not the remediation candidate. Original rc.2 is the historical R1 baseline. Save v1 and 2,400 activities/24 separate exams are retained. R1 issues #2–#4 remain outside R2.8. No CEFR certification or human/physical testing is claimed.
 
 ## Scope and known boundaries
 
@@ -49,7 +53,7 @@ The staging tool refuses an existing output directory and checks committed bytes
 **Go/no-go:** eligible for technical review if exact candidate CI and artifact integrity pass; **no-go for unconditional public release** until the independent and deployment gates are satisfied or a limited pilot is explicitly authorized by the owner with limitations disclosed.
 
 
-## R1 remediation — rc.2 (2026-12-09)
+## Historical record — R1 remediation rc.2 (2026-12-09)
 
 Baseline: `b1cb47c285950d104997a942bfb638959f73d495`, [rc.1 CI 48176465620](https://github.com/rafaneda7/english-odyssey/actions/runs/48176465620) and artifact 16226001091. R1 found a P1 in previously cached bytes and two P2 coverage gaps. rc.1 is not eligible for public release.
 
@@ -58,4 +62,4 @@ Baseline: `b1cb47c285950d104997a942bfb638959f73d495`, [rc.1 CI 48176465620](http
 - R1-QA-003: `bd670eed824a05cee1f1c263a379dbc0956cbf7e` adds real Chromium Cache Storage corruption, online/offline and old/new version checks, save comparison and a generous hot-cache timing bound while retaining previous scenarios. `305e7246ad1a61b33481ced1ab3b5a689751b87c` adds Node VM regression to npm test; focused local Node 22 test PASS with 485 assets and exactly 20 reads/hashes, no network fetch for 20 valid hot-cache requests (16 ms including audio range check, not a physical-device benchmark). [Browser CI](https://github.com/rafaneda7/english-odyssey/actions/runs/48185246596), [VM CI](https://github.com/rafaneda7/english-odyssey/actions/runs/48185463791). Check actual conclusions, not merely links.
 - R1-OPS-004: keep existing action versions until compatibility of replacements is established; Node runtime for application tests remains 22. No controls weakened.
 
-**Acceptance:** rc.2 is a technical candidate under remediation, not approved. Exact final HEAD, CI, manifest and ZIP SHA-256 must be checked together in Actions before independent R1 re-acceptance. Human linguistic/pedagogical, acoustic, accessibility/manual, physical device, deployment and rights gates remain open. No Work, merge, tag or public deployment. Do not start R2 until independent QA accepts R1.
+**Historical acceptance text for rc.2 (superseded by PM-R1-20261209):** rc.2 was a technical candidate under remediation, not approved. Exact final HEAD, CI, manifest and ZIP SHA-256 must be checked together in Actions before independent R1 re-acceptance. Human linguistic/pedagogical, acoustic, accessibility/manual, physical device, deployment and rights gates remain open. No Work, merge, tag or public deployment. PM subsequently accepted R1 with CONDITIONAL GO and residual issues #2–#4; the owner authorized R2, then R2.8. The historical tests and numbers above refer to rc.2 only.

@@ -4,6 +4,9 @@ import { createServer } from "node:http";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { resolve, dirname, join, extname, sep } from "node:path";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { chromium } from "playwright";
 const sites = {
   candidate: resolve(process.env.EO_DIST || "candidate/site"),
@@ -11,6 +14,26 @@ const sites = {
     process.env.EO_R41_BASELINE || "../odyssey-frozen/candidate/site",
   ),
 };
+// Compare with the exact accepted R4.2 package, retaining the R4.1 regression.
+// The existing browser job has a full checkout; rebuild in a temporary detached worktree.
+const baseline42Commit="7cefb308abed4abd83b0b75ab1522186dd5d1350";
+let baseline42Worktree;
+function cleanupBaseline42(){
+  if(!baseline42Worktree)return;
+  execFileSync("git",["worktree","remove","--force",baseline42Worktree]);
+  rmSync(baseline42Worktree,{recursive:true,force:true});
+  baseline42Worktree=undefined;
+}
+if(process.env.EO_R42_BASELINE) sites.baseline42=resolve(process.env.EO_R42_BASELINE);
+else {
+  baseline42Worktree=mkdtempSync(join(process.env.RUNNER_TEMP||tmpdir(),"eo-r42-baseline-"));
+  execFileSync("git",["worktree","add","--detach",baseline42Worktree,baseline42Commit],{stdio:"inherit"});
+  try {
+    const env={...process.env};delete env.GITHUB_SHA;delete env.R41_APPROVED_MANIFEST_SHA256;delete env.R41_BROWSER_RUNTIME_SHA256;
+    execFileSync(process.execPath,[join(baseline42Worktree,"tools/release-candidate.mjs"),"stage","candidate"],{cwd:baseline42Worktree,env,stdio:"inherit"});
+    sites.baseline42=join(baseline42Worktree,"candidate/site");
+  } catch(e){cleanupBaseline42();throw e;}
+}
 const out = resolve(process.env.EO_EVIDENCE || "r42-evidence");
 const release = await readFile(
   join(dirname(sites.candidate), "RELEASE_MANIFEST.json"),
@@ -23,6 +46,9 @@ assert.equal(
   sha(accepted),
   "844edf9958146d0a753c135e8519d5cf0b04fa2a24b10d620b05fd457e5d5c7b",
 );
+const directBaseline = await readFile(join(dirname(sites.baseline42),"RELEASE_MANIFEST.json"));
+assert.equal(sha(directBaseline),"c77488128c23d4d142a07634bbe07f4b9ff73eb54aea296ded635f2934b5a825");
+assert.equal(JSON.parse(directBaseline).sourceCommit,baseline42Commit);
 const evidence = {
   head: JSON.parse(release).sourceCommit,
   baseline: JSON.parse(accepted).sourceCommit,
@@ -32,6 +58,7 @@ const evidence = {
   axe: [],
   layout: [],
   samples: [],
+  r43Comparison: {baseline:baseline42Commit, baselineManifest:sha(directBaseline), preparation:"all (same unrestricted task pool in both versions)", samples: []},
 };
 await mkdir(out, { recursive: true });
 const types = {
@@ -48,7 +75,7 @@ const types = {
 const server = createServer(async (req, res) => {
   try {
     const path = new URL(req.url, "http://localhost").pathname;
-    const m = /^\/(candidate|baseline)\/(.*)$/.exec(path);
+    const m = /^\/(candidate|baseline|baseline42)\/(.*)$/.exec(path);
     const base = sites[m[1]],
       file = resolve(base, decodeURIComponent(m[2] || "index.html"));
     assert.ok(file.startsWith(base + sep));
@@ -973,15 +1000,21 @@ const timed = async (fn) => {
   await fn();
   return round(performance.now() - start);
 };
-async function risk() {
+async function risk(direct=false) {
+  const reference=direct?"baseline42":"baseline";
   for (const limited of [false, true])
     for (let n = 0; n < 3; n++)
       for (const site of n % 2
-        ? ["candidate", "baseline"]
-        : ["baseline", "candidate"]) {
+        ? ["candidate", reference]
+        : [reference, "candidate"]) {
         const c = await browser.newContext({
           viewport: { width: 390, height: 844 },
           serviceWorkers: "block",
+        });
+        if(direct)await c.addInitScript(()=>{
+          const k="englishOdyssey.guidance.ui.v1";
+          if(localStorage.getItem(k)===null)localStorage.setItem(k,JSON.stringify({version:1,goals:[],draft:null,confirmed:false,theme:"",preparation:"all"}));
+          Date.now=()=>1780000000000;
         });
         const p = await c.newPage();
         p.setDefaultTimeout(75000);
@@ -1042,8 +1075,18 @@ async function risk() {
               transfer,
               startup,
             };
-            if (site === "candidate") {
-              await go(p, "mi-ruta/tema/identity", "#guide-session");
+            if (site === "candidate" || site === "baseline42") {
+              sample.previewMs=await timed(()=>go(p, "mi-ruta/tema/identity", "#guide-session",site));
+              if(direct) {
+                sample.preview=await p.locator("[data-guide-preview]").evaluateAll(nodes=>nodes.map(x=>x.dataset.guidePreview));
+                sample.rankMs=await p.evaluate(async()=>{
+                  const view=await (await import("./learning/guided-bootstrap.mjs")).getGuidance(new AbortController().signal);
+                  const {state}=await import("./store.js");
+                  const durations=[];
+                  for(let i=0;i<10;i++){const t=performance.now();view.preview("identity",state,"all","all",1780000000000);durations.push(performance.now()-t);}
+                  return durations;
+                });
+              }
               sample.sessionOpenMs = await timed(async () => {
                 await click(p, "#guide-session");
                 await wait(p, "#r42-start");
@@ -1055,6 +1098,7 @@ async function risk() {
               const id = await $(p, practice).getAttribute(
                 "data-session-activity",
               );
+              sample.activity=id;
               await fill(p, id, false);
               sample.submitToFeedbackMs = await timed(async () => {
                 await submit(p);
@@ -1073,17 +1117,31 @@ async function risk() {
               );
               await click(p, "#r42-abandon");
               await wait(p, "#guide-session");
+              if(direct && site==="candidate"){
+                sample.switchToInitialMs=await timed(()=>p.locator("#guide-preparation").selectOption("initial"));
+                assert.equal(await p.locator("#guide-preparation").inputValue(),"initial");
+                sample.switchToAllMs=await timed(()=>p.locator("#guide-preparation").selectOption("all"));
+              }
             }
-            evidence.samples.push(sample);
-            console.log("R42 PERF " + JSON.stringify(sample));
+            (direct?evidence.r43Comparison.samples:evidence.samples).push(sample);
+            console.log((direct?"R43 DIRECT PERF ":"R42 PERF ") + JSON.stringify(sample));
           }
         } finally {
           await c.close();
         }
       }
-  ok(
-    "three fresh comparisons per build/network, cold and warm, distinct gate/session/item/assessment/feedback/heap measurements",
-  );
+  if(direct){
+    const samples=evidence.r43Comparison.samples;
+    assert.equal(samples.length,24);
+    for(const network of ["normal","limited"])for(const temperature of ["cold","warm"])for(const n of [1,2,3]){
+      const old=samples.find(x=>x.site==="baseline42"&&x.profile===network&&x.temperature===temperature&&x.n===n);
+      const current=samples.find(x=>x.site==="candidate"&&x.profile===network&&x.temperature===temperature&&x.n===n);
+      assert.ok(old&&current);
+      assert.deepEqual(current.preview,old.preview,"same frozen unrestricted preview");
+      assert.equal(current.activity,old.activity,"same frozen unrestricted first task");
+    }
+    ok("R4.3 direct R4.2 comparison: 24 samples, same-run network/viewport/clock and equivalent unrestricted tasks; profile switch measurements");
+  }else ok("three fresh comparisons per build/network, cold and warm, distinct gate/session/item/assessment/feedback/heap measurements");
 }
 async function personalization() {
   const {c,p}=await tab(390,'candidate',true);
@@ -1129,8 +1187,123 @@ async function personalization() {
     ok('R4.3 initial past empty, explicit exploration, shared prefix, authenticated profile and non-replay, reset, reload and responsive');
   }finally{await c.close();}
 }
+
+async function personalizedLifecycle(){
+  const prefKey="englishOdyssey.guidance.ui.v1";
+  const setProfile=(p,profile)=>p.evaluate(async value=>{
+    const {remember}=await import("./learning/guided-preferences.mjs");
+    remember({preparation:value});
+  },profile);
+  const raw=p=>p.evaluate(k=>localStorage.getItem(k),key);
+  const paused=async p=>{await wait(p,"#r42-recheck");assert.equal(await p.locator(form).count(),0);};
+  // Draft, authenticated preparation, asynchronous signing, feedback and pending.
+  for(const phase of ["draft","prepare","sign-await","feedback","pending-before","pending-after","verify-await"]){
+    const {c,p}=await tab(390,"candidate",true);
+    try{
+      const before=await save(p);
+      if(["draft","prepare","sign-await"].includes(phase)){
+        await go(p,"mi-ruta/tema/identity","#guide-session");await click(p,"#guide-session");await wait(p,"#r42-start");
+        if(phase==="prepare"){
+          await click(p,"#r42-pause");await wait(p,"#guide-session");
+          const original=await raw(p);assert.equal(JSON.parse(original).data.phase,"prepare");
+          await p.locator("#guide-preparation").selectOption("initial");
+          await go(p,"mi-ruta/sesion/continuar","#r42-recheck");await paused(p);assert.equal(await raw(p),original);
+        }else{
+          if(phase==="draft")await setProfile(p,"initial");
+          else await p.evaluate(k=>{
+            const orig=SubtleCrypto.prototype.sign;
+            SubtleCrypto.prototype.sign=async function(...args){
+              const value=await orig.apply(this,args);
+              const data=JSON.parse(new TextDecoder().decode(args[2]));
+              if(data.phase==="item"){
+                const prefs=JSON.parse(localStorage.getItem(k));prefs.preparation="initial";localStorage.setItem(k,JSON.stringify(prefs));
+                SubtleCrypto.prototype.sign=orig;
+              }
+              return value;
+            };
+          },prefKey);
+          await click(p,"#r42-start");await paused(p);assert.equal(await raw(p),null);
+        }
+        assert.deepEqual(await save(p),before,phase);
+      }else{
+        const id=await openItem(p);
+        const initialJournal=await raw(p);
+        const source=await p.evaluate(async id=>(await (await import("./learning/activity-registry.mjs")).loadActivityRegistry()).get(id).source,id);
+        await fill(p,id,false);
+        if(phase==="pending-before"||phase==="pending-after"){
+          await p.evaluate(({phase,key,saveKey,prefKey})=>{
+            const orig=Storage.prototype.setItem;
+            Storage.prototype.setItem=function(k,v){
+              const result=orig.call(this,k,v);
+              if((phase==="pending-before"&&k===key&&JSON.parse(v).data.phase==="pending")||(phase==="pending-after"&&k===saveKey)){
+                const prefs=JSON.parse(this.getItem(prefKey));prefs.preparation="initial";orig.call(this,prefKey,JSON.stringify(prefs));
+                Storage.prototype.setItem=orig;
+              }
+              return result;
+            };
+          },{phase,key,saveKey,prefKey});
+        }else if(phase==="verify-await"){
+          await p.evaluate(k=>{
+            const orig=SubtleCrypto.prototype.verify;
+            SubtleCrypto.prototype.verify=async function(...args){
+              const result=await orig.apply(this,args);
+              const prefs=JSON.parse(localStorage.getItem(k));prefs.preparation="initial";localStorage.setItem(k,JSON.stringify(prefs));
+              SubtleCrypto.prototype.verify=orig;return result;
+            };
+          },prefKey);
+        }
+        await submit(p);
+        if(phase==="feedback"){
+          await wait(p,feedback);
+          const answered=await save(p),journal=await raw(p);
+          assert.equal(record(answered,source,id).attempts,1);
+          await setProfile(p,"initial");await click(p,"#advance,#batch-next");await paused(p);
+          assert.deepEqual(await save(p),answered);assert.equal(await raw(p),journal);
+        }else{
+          await paused(p);
+          if(phase==="pending-after"){
+            const answered=await save(p);assert.equal(record(answered,source,id).attempts,1);
+            assert.equal(JSON.parse(await raw(p)).data.phase,"pending");
+            await setProfile(p,"all");await p.reload();await paused(p);assert.deepEqual(await save(p),answered);
+          }else{
+            assert.deepEqual(await save(p),before,phase);
+            if(phase==="pending-before"){
+              assert.equal(JSON.parse(await raw(p)).data.phase,"pending");
+              await setProfile(p,"all");await p.reload();await paused(p);assert.deepEqual(await save(p),before);
+            }else assert.equal(await raw(p),initialJournal);
+          }
+        }
+      }
+      ok("R4.3 profile lifecycle "+phase);
+    }finally{await c.close();}
+  }
+  // An authentic old checkpoint and an authentic v2 with a wrong ceiling are
+  // developer fixtures signed using the test origin's own nonexportable key.
+  // This is not a claim of protection against a compromised origin.
+  const {c,p}=await tab(390,"candidate",true);
+  try{
+    await openItem(p,"past");const before=await save(p),original=await raw(p);
+    for(const mode of ["v1","ceiling","policy"]){
+      await p.evaluate(async ({key,original,mode,prefKey})=>{
+        const j=JSON.parse(original),d=j.data;
+        if(mode==="v1"){d.version=1;delete d.profile;delete d.policy;}
+        if(mode==="ceiling"){d.profile="initial";const prefs=JSON.parse(localStorage.getItem(prefKey));prefs.preparation="initial";localStorage.setItem(prefKey,JSON.stringify(prefs));}
+        if(mode==="policy"){d.policy="R4.2";const prefs=JSON.parse(localStorage.getItem(prefKey));prefs.preparation="all";localStorage.setItem(prefKey,JSON.stringify(prefs));}
+        const db=await new Promise((resolve,reject)=>{const req=indexedDB.open(key,1);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+        const localKey=await new Promise((resolve,reject)=>{const req=db.transaction("presentation").objectStore("presentation").get("integrity");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+        db.close();if(!localKey||localKey.extractable)throw Error("Expected local nonextractable key");
+        const bytes=new TextEncoder().encode(JSON.stringify(d));
+        j.mac=Array.from(new Uint8Array(await crypto.subtle.sign("HMAC",localKey,bytes)),x=>x.toString(16).padStart(2,"0")).join("");
+        localStorage.setItem(key,JSON.stringify(j));
+      },{key,original,mode,prefKey});
+      await p.reload();await paused(p);assert.deepEqual(await save(p),before,mode);
+    }
+    ok("R4.3 authentic old-schema, wrong editorial ceiling and policy fixtures rejected without replay");
+  }finally{await c.close();}
+}
 try {
   await personalization();
+  await personalizedLifecycle();
   await parity();
   await lifecycle();
   await journalFaults();
@@ -1141,6 +1314,7 @@ try {
   await offline();
   await unavailableOffline();
   await risk();
+  await risk(true);
   assert.deepEqual(errors, [], "unhandled learner-page errors");
   evidence.complete = true;
 } catch (error) {
@@ -1153,4 +1327,5 @@ try {
   );
   await browser.close();
   await new Promise((r) => server.close(r));
+  cleanupBaseline42();
 }

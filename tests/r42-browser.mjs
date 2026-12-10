@@ -1429,6 +1429,11 @@ async function preparationSynchronization(){
       await p.locator('#guide-skill').selectOption('grammar');await coherent(p,'initial');
       await p.evaluate(()=>window.restorePrefRead());await click(p,'#guide-preparation-reset');await coherent(p,'initial');
       await p.reload();await wait(p,selector);await coherent(p,'initial');
+      await go(p,'mi-ruta/objetivos',selector);await change(p,'all');
+      await p.evaluate(k=>{const original=Storage.prototype.getItem;window.restorePrefRead=()=>{Storage.prototype.getItem=original;};Storage.prototype.getItem=function(key){if(key===k)throw new DOMException('Denied','SecurityError');return original.call(this,key);};},prefKey);
+      await p.locator('input[name="goal"][value="daily"]').check();
+      assert.equal(await p.locator(selector).inputValue(),'initial');assert.match(await p.locator(label).innerText(),/Fundamentos/);assert.match(await p.locator('#guide-storage').innerText(),/no ha podido guardarlas/);
+      await p.evaluate(()=>window.restorePrefRead());await click(p,'#guide-preparation-reset');
       assert.deepEqual(await save(p),before);
       await go(p,'academia','.thematic-academy');assert.deepEqual(await save(p),before);
       ok('R4.3.1 invalid storage, preference-only quota and denied reads, memory-only explicit choice, reset/reload and manual access');

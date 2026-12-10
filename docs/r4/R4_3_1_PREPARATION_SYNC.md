@@ -12,3 +12,6 @@ Node 22.16 on real exact rejected runtime with DOM/storage/transport simulated: 
 
 ## Freeze gate
 Pending exact CI/artefact checks, matrix R431-AC-001–020 and official DEV delivery. No acceptance or R4.4. RISK-001 remains open; RISK-002 requires QA/PM, human difficulty review R5. No main/merge/publish/pilot/Work. Do not transfer earlier hashes to new HEAD. 
+
+## Focal follow-up before freeze
+After first commit 556125f6282fa57c23c0ba66bf24aa069b0bdadb, a simulated goal-edit denied-read reproduced the same stale control (all displayed, actual initial). Replaced storage-note-only refresh after remember({draft}) with the existing coherent refresh. Reproduced RED and GREEN with actual view/preferences callbacks. Added a deterministic test and corresponding Chromium goal-edit case. Updated reconstructed offline source fingerprint to sha256-6b7358685c7173e8f93038b4 (501 resources / 8,023,214 bytes). First CI is not evidence for the later HEAD; final CI and new artifacts required. No changes outside authorized UI/test/docs/manifest scope.

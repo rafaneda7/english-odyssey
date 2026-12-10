@@ -77,7 +77,7 @@ function choose(prefs, signal) {
     draft = draft.filter(id => id !== box.value);
     if (box.checked) draft.push(box.value);
     remember({draft});
-    document.querySelector('#guide-storage').textContent = temporaryPreferences() ? storageMessage : '';
+    control.refresh(preferences());
   };
   form.onsubmit = event => {event.preventDefault(); if(!control?.live())return; remember({draft}); go('mi-ruta/vista');};
 }

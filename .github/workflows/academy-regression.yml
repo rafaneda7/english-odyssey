@@ -31,6 +31,7 @@ jobs:
         run: |
           digest=$(sha256sum r3-output-a/R34_EXPORT_MANIFEST.json | cut -d ' ' -f1)
           node tests/r41-contract-regressions.mjs dist r3-output-a "$GITHUB_SHA" "$digest"
+          node tests/r42-contract.mjs dist r3-output-a "$GITHUB_SHA" "$digest"
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
@@ -53,14 +54,31 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.65.0 axe-core@4.10.3
       - run: npx playwright install --with-deps chromium
       - run: node tools/release-candidate.mjs stage candidate
+      - name: Rebuild the accepted R4.1 distribution for same-run comparisons
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/r41-baseline" e21624154a8d3a7191d78eec16486444ca144bc9
+          env -u GITHUB_SHA node "$RUNNER_TEMP/r41-baseline/tools/release-candidate.mjs" stage candidate
+      - name: Reproduce R4.1 consumer cases and R4.2 coverage
+        run: |
+          mkdir -p r42-evidence
+          npm run curriculum:r3 -- r42-browser-curriculum
+          python3 tools/verify-r34-exports.py r42-browser-curriculum
+          node tests/r41-consumer-regressions.mjs candidate/site r42-browser-curriculum "$RUNNER_TEMP/r41-baseline/candidate/site/learning/delivery/e21624154a8d3a7191d78eec16486444ca144bc9/R34_EXPORT_MANIFEST.json"
+          digest=$(sha256sum r42-browser-curriculum/R34_EXPORT_MANIFEST.json | cut -d ' ' -f1)
+          node tests/r42-contract.mjs candidate/site r42-browser-curriculum "$GITHUB_SHA" "$digest" r42-evidence/r42-coverage.json
       - run: node tests/r41-browser.mjs
+        env:
+          EO_DIST: candidate/site
+          EO_EVIDENCE: r42-evidence/r41
+      - name: Exercise packaged guided sessions and measure both candidates
+        run: EO_R41_BASELINE="$RUNNER_TEMP/r41-baseline/candidate/site" node tests/r42-browser.mjs
         env:
           EO_DIST: candidate/site
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: english-odyssey-r41-browser-evidence-${{ github.sha }}
-          path: r41-evidence/
+          name: english-odyssey-r42-browser-evidence-${{ github.sha }}
+          path: r42-evidence/
           if-no-files-found: warn
           retention-days: 30
       - run: node tools/qa-preview.mjs install candidate/site

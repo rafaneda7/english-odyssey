@@ -10,6 +10,10 @@ const reasonLabels = {new:'Para descubrir', retry:'Para volver a intentar', revi
 const phaseLabels = ['Fundamentos', 'Vida cotidiana', 'Situaciones prácticas', 'Pasado y futuro', 'Comunicación avanzada'];
 const storageMessage = 'Tus preferencias estarán disponibles durante esta visita. El navegador no ha podido guardarlas para otro día.';
 const storageNote = () => `<p class="guide-notice" id="guide-storage" role="status">${temporaryPreferences() ? storageMessage : ''}</p>`;
+function resumeSessionLink() {
+  try { return localStorage.getItem('englishOdyssey.guidance.session.v1') ? link('mi-ruta/sesion/continuar','Retomar mi sesión') : ''; }
+  catch { return ''; }
+}
 const chosenGoals = ids => ids.map(id => goals.find(g => g.id === id)).filter(Boolean);
 const heading = (title, text) => `<header class="guide-heading"><h1>${esc(title)}</h1><p>${esc(text)}</p></header>`;
 const frame = (label, body) => { main().innerHTML = `<div class="page-wrap guided">${crumb(label)}${body}</div>`; };
@@ -47,7 +51,7 @@ function pathView(cards, prefs, confirming) {
     return `<section class="guide-phase"><h2>${esc(label)}</h2><div class="guide-grid">${group.map(card => `<article class="panel guide-card"><h3><a href="#${esc(scopeRoute(card.id))}">${esc(card.title)}</a></h3><p>${esc(card.goal)}</p>${focusIds.has(card.id)?'<small>Relacionado con tus objetivos</small>':''}</article>`).join('')}</div></section>`;
   }).join('');
   frame('Mi ruta', heading(confirming?'Vista previa de mi ruta':'Mi ruta de inglés', selected.length ? 'Tus objetivos: '+selected.map(g => g.title).join(' · ')+'.' : 'Empieza por las presentaciones o explora el tema que necesites hoy.')+
-    `<section class="guide-start"><div><h2>Primer paso · ${esc(first.title)}</h2><p>${esc(first.goal)}</p><div class="actions">${button}${link('mi-ruta/objetivos','Editar objetivos')}${confirming?link(firstRoute,'Ver el tema'):''}</div></div><img src="./art/book.webp" alt="" width="132" height="104"></section>${storageNote()}
+    `<section class="guide-start"><div><h2>Primer paso · ${esc(first.title)}</h2><p>${esc(first.goal)}</p><div class="actions">${button}${resumeSessionLink()}${link('mi-ruta/objetivos','Editar objetivos')}${confirming?link(firstRoute,'Ver el tema'):''}</div></div><img src="./art/book.webp" alt="" width="132" height="104"></section>${storageNote()}
     <p class="guide-intro">Cada tema incluye teoría, ejemplos y una vista previa de la práctica. Puedes recorrer los temas en cualquier orden.</p>${groups}
     <section class="panel guide-other"><h2>Seguir profundizando</h2><p>Explora las otras formas verbales, los talleres y los recursos de Pre-A1 a B2. B1+ es una etapa interna de consolidación.</p><div class="actions">${link('tiempos','Todos los tiempos verbales')}${link('banco/itinerario','Itinerario por competencias')}${link('everyday','Situaciones cotidianas')}</div></section>
     <div class="actions">${link(confirming?'mi-ruta/objetivos':'inicio','Volver')}${link('academia',confirming?'Saltar y explorar academias':'Explorar academias')}</div>`);
@@ -61,12 +65,13 @@ function detail(view, card, prefs, signal, fallback) {
   const focus = selected.find(g => g.theme === card.id && g.skill)?.skill ?? 'all';
   frame(card.title, heading(card.title, card.goal) + `<div class="actions">${link('mi-ruta/plan','Ver todos los temas')}${link('mi-ruta/objetivos','Editar objetivos')}</div>${storageNote()}
     <div class="guide-detail"><section class="panel"><h2>Qué aprenderé</h2><p>${esc(card.words.join(' · '))}</p><h3>Teoría y ejemplos</h3>${card.study.map(manualResource).join('')}<h3>Gramática relacionada</h3>${card.grammar.slice(0,4).map(manualResource).join('')}</section>
-    <section class="panel"><h2>Práctica recomendada</h2><p>Mira una consigna antes de decidir si quieres abrir su material.</p><label for="guide-skill">Destreza</label><select id="guide-skill">${Object.entries(skills).map(([v,l])=>`<option value="${v}" ${v===focus?'selected':''}>${esc(l)}</option>`).join('')}</select><div id="guide-previews" aria-live="polite"></div></section></div>
+    <section class="panel"><h2>Práctica recomendada</h2><p>Mira una consigna antes de decidir si quieres abrir su material.</p><label for="guide-skill">Destreza</label><select id="guide-skill">${Object.entries(skills).map(([v,l])=>`<option value="${v}" ${v===focus?'selected':''}>${esc(l)}</option>`).join('')}</select><div class="actions"><a id="guide-session" class="btn primary" href="#mi-ruta/sesion/${esc(card.id)}">Comenzar sesión</a>${resumeSessionLink()}</div><div id="guide-previews" aria-live="polite"></div></section></div>
     <div class="actions">${link(prefs.confirmed?'mi-ruta/plan':'mi-ruta/vista','Volver a mi ruta')}${link('academia','Explorar academias')}${link('progreso','Consultar mi progreso')}</div>`);
   const picker = document.querySelector('#guide-skill');
   const renderPractice = () => {
     if (signal.aborted) return;
     try {
+      document.querySelector('#guide-session').href = '#mi-ruta/sesion/'+card.id+'~'+picker.value;
       const result = view.preview(card.id, state, picker.value);
       const practice = result.recommendations.map(item => `<li data-guide-preview="${esc(item.id)}"><small>${esc(reasonLabels[item.reason])}</small><p>${esc(item.prompt)}</p>${manualResource({...item,title:'Abrir material · '+item.title})}</li>`).join('');
       const evidence = result.practiced ? `En tu historial hay ${result.practiced} ${result.practiced === 1 ? 'actividad' : 'actividades'} de este tema con al menos un acierto registrado.` : 'Todavía no hay aciertos individuales compatibles para mostrar en este tema.';
@@ -84,7 +89,7 @@ export async function showGuidance(step, themeId, {signal, resumeLesson}, retry=
   if (!step && !prefs.confirmed) {
     const historic = Boolean(state.name || Object.keys(state.completed).length || Object.keys(state.attempts).length);
     frame('Continuar aprendiendo', heading('Continuar aprendiendo', historic ? 'Puedes seguir tu itinerario anterior o preparar una ruta por objetivos.' : 'Elige un punto de partida para tu próxima visita.') +
-      `<section class="panel guide-other"><h2>${historic ? esc(resumeLesson.title) : 'Mis objetivos'}</h2><div class="actions">${historic ? link('leccion/'+resumeLesson.id,'Continuar mi lección','primary') : ''}${link('mi-ruta/objetivos',prefs.draft?'Retomar mis objetivos':'Preparar mi ruta',historic?'outline':'primary')}${link('mi-ruta/plan','Ver todos los temas')}</div></section>${manual()}`);
+      `<section class="panel guide-other"><h2>${historic ? esc(resumeLesson.title) : 'Mis objetivos'}</h2><div class="actions">${historic ? link('leccion/'+resumeLesson.id,'Continuar mi lección','primary') : ''}${link('mi-ruta/objetivos',prefs.draft?'Retomar mis objetivos':'Preparar mi ruta',historic?'outline':'primary')}${link('mi-ruta/plan','Ver todos los temas')}${resumeSessionLink()}</div></section>${manual()}`);
     return;
   }
   const fallback = () => {
@@ -98,6 +103,7 @@ export async function showGuidance(step, themeId, {signal, resumeLesson}, retry=
     if (signal.aborted) return;
     const view = await getGuidance(signal, retry);
     if (signal.aborted) return;
+    if (step === 'sesion') { await view.openSession(themeId, signal); return; }
     const cards = view.path();
     if (step === 'tema' || !step && prefs.confirmed) {
       const card = cards.find(c=>c.id === (step ? themeId : prefs.theme));

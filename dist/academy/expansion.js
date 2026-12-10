@@ -69,7 +69,11 @@ function showLesson(l){
 }
 export function runCurriculumPractice(tasks,title,sessionId,back){return run(tasks,title,sessionId,back,null,null,'curriculumBank');}
 export function runCurriculumAssessment(tasks,title,sessionId,back,policy){return run(tasks,title,sessionId,back,policy,null,'curriculumBank');}
-function run(tasks,title,sessionId,back,policy=null,quest=null,scope=ns){
+export function runGuidedControlledItem(task, source, title, back, guided) {
+ if (!['batch01','sideQuests','bank'].includes(source) || task.grading==='human_or_self_rubric') throw Error('Actividad no disponible.');
+ return run([task],title,'',back,null,null,source==='bank'?'curriculumBank':ns,guided);
+}
+function run(tasks,title,sessionId,back,policy=null,quest=null,scope=ns,guided=null){
  const show=(title,html)=>wrap(title,html,scope===ns?'English Foundations · Lote 01':'English Curriculum · Practice Library');
  const getRecord=(area,id)=>rec(area,id,scope),setRecord=(area,id,value)=>write(area,id,value,scope);
  let index=0,done=false,incompatibleEvidence=false,totals={autoCorrect:0,autoTotal:0,manualMet:0,manualTotal:0};
@@ -98,7 +102,7 @@ function run(tasks,title,sessionId,back,policy=null,quest=null,scope=ns){
   else {input='<label for="batch-answer">Escribe en inglés</label><input id="batch-answer" lang="en" required autocomplete="off" autocapitalize="off" spellcheck="false">';}
   const listening=t.kind==='listen'?'<div class="batch-audio">'+(t.audioFiles?audio(t.audioFiles.normal,'Velocidad normal')+audio(t.audioFiles.slow,'Velocidad lenta'):audioButton(t.audio)+audioButton(t.audio,true))+'</div>':'';
   const passage=t.passage?'<section class="panel" aria-labelledby="batch-source-heading"><h3 id="batch-source-heading">'+(manual?'Texto de referencia':'Texto de lectura')+'</h3><div lang="en" style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(t.passage)+'</div></section>':'';
-  show(title,'<article class="panel exercise"><div class="line-info"><span>'+esc(t.kind)+'</span><b>'+(index+1)+' / '+tasks.length+'</b></div>'+bar(index,tasks.length)+'<h2 id="batch-prompt" tabindex="-1">'+esc(t.prompt)+'</h2>' +passage+(t.supportEs?'<p>'+esc(t.supportEs)+'</p>':'')+listening+'<form id="batch-form">'+input+(!policy?'<details class="hint"><summary>Ver pista</summary>'+esc(t.hint)+'</details>':'')+'<button class="btn primary" type="submit">'+(manual?'Revisar con rúbrica':'Comprobar respuesta')+'</button></form>'+(manual&&t.kind==='speaking'?'<div id="speaking-recorder"></div>':'')+'<div id="batch-feedback" aria-live="polite"></div></article>');
+  show(title,'<article class="panel exercise"><div class="line-info"><span>'+esc(t.kind)+'</span><b>'+(guided?guided.position:index+1)+' / '+(guided?.total??tasks.length)+'</b></div>'+bar(guided?guided.position-1:index,guided?.total??tasks.length)+'<h2 id="batch-prompt" tabindex="-1">'+esc(t.prompt)+'</h2>' +passage+(t.supportEs?'<p>'+esc(t.supportEs)+'</p>':'')+listening+'<form id="batch-form">'+input+(!policy?'<details class="hint"><summary>Ver pista</summary>'+esc(t.hint)+'</details>':'')+'<button class="btn primary" type="submit">'+(manual?'Revisar con rúbrica':'Comprobar respuesta')+'</button></form>'+(manual&&t.kind==='speaking'?'<div id="speaking-recorder"></div>':'')+'<div id="batch-feedback" aria-live="polite"></div></article>');
   if(manual&&t.kind==='speaking')mountSpeakingRecorder(document.querySelector('#speaking-recorder'));
   document.querySelector('#batch-prompt').focus();const form=document.querySelector('#batch-form'),feedback=document.querySelector('#batch-feedback');
   if(t.grading==='token_sequence'){
@@ -113,7 +117,7 @@ function run(tasks,title,sessionId,back,policy=null,quest=null,scope=ns){
    let warning='';try{if(scope==='curriculumBank'&&activityRecordStatus(state,{id:t.id,source:'bank',assessmentMode:manualMode?'self-rubric':'automatic'}).status==='incompatible'){incompatibleEvidence=true;throw Error('Evidencia incompatible; no se guardó el intento. Exporta tu partida o recupera una copia anterior.');}setRecord('tasks',t.id,mergeTaskRecord(getRecord('tasks',t.id),ok,manualMode));}catch(e){warning='<p role="alert">'+esc(e.message)+'</p>';}
    return warning;
   };
-  const showNext=html=>{feedback.innerHTML=html+'<button class="btn primary" id="batch-next">'+(index===tasks.length-1?'Ver resultado':'Continuar')+'</button>';const b=document.querySelector('#batch-next'),summary=feedback.querySelector('.feedback strong');if(summary){summary.tabIndex=-1;summary.focus();}else b.focus();b.onclick=()=>{if(b.disabled)return;b.disabled=true;advance();};};
+  const showNext=html=>{feedback.innerHTML=html+'<button class="btn primary" id="batch-next">'+(guided?guided.nextLabel:index===tasks.length-1?'Ver resultado':'Continuar')+'</button>';const b=document.querySelector('#batch-next'),summary=feedback.querySelector('.feedback strong');if(summary){summary.tabIndex=-1;summary.focus();}else b.focus();b.onclick=()=>{if(b.disabled)return;b.disabled=true;if(guided)guided.next();else advance();};};
   form.onsubmit=e=>{
    e.preventDefault();if(answered)return;
    let response;
@@ -131,10 +135,20 @@ function run(tasks,title,sessionId,back,policy=null,quest=null,scope=ns){
     const rubric=document.querySelector('#rubric-form');document.querySelector('#rubric-model').focus();let submitted=false;
     rubric.onsubmit=ev=>{ev.preventDefault();if(submitted)return;submitted=true;const r=assessActivity(t,new FormData(rubric).getAll('criterion').map(Number),'self-rubric');const warning=record(r.met,true);showNext('<div class="feedback '+(r.met?'good':'retry')+'"><strong>Autoevaluación: '+r.points+' / '+r.max+'</strong><p>'+esc(t.feedback)+'</p></div>'+warning);};return;
    }
-   const ok=assessActivity(t,response,'controlled').met,warning=record(ok,false),answer=t.answers[0];
+   const evaluateAndRecord=guard=>{
+    const ok=assessActivity(t,response,'controlled').met;
+    guard?.();
+    const warning=record(ok,false);
+    return {ok,persisted:!warning,warning};
+   };
+   if(guided)void guided.submit(evaluateAndRecord,showFeedback);
+   else showFeedback(evaluateAndRecord());
+  };
+  function showFeedback({ok,warning}){
+   const answer=t.answers[0];
    const shown=Array.isArray(answer)?answer.join(' '):typeof answer==='object'?Object.entries(answer).map(([k,v])=>k+' → '+v).join(' · '):answer;
    showNext('<div class="feedback '+(ok?'good':'retry')+'"><strong>'+(ok?'Respuesta correcta':'Repasa este concepto')+'</strong><p>Respuesta: '+esc(shown)+'</p><p>'+esc(t.why)+'</p><p>'+esc(t.feedback)+'</p>'+(t.audio?'<p lang="en">'+esc(t.audio)+'</p>':'')+'</div>'+warning);
-  };
+  }
  }
  draw();
 }

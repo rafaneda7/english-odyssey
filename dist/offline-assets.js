@@ -1,5 +1,5 @@
 // Explicit offline asset list. Version derived from content by npm run offline:version.
-self.EO_OFFLINE_VERSION = "sha256-3f0447e523bd60acc3930078";
+self.EO_OFFLINE_VERSION = "sha256-84981407a89cdffd127b50ea";
 self.EO_OFFLINE_ASSETS = [
   "academy.css",
   "academy.js",
@@ -498,11 +498,14 @@ self.EO_OFFLINE_ASSETS = [
   "learning/guided-bootstrap.mjs",
   "learning/guided-preferences.mjs",
   "learning/guided-view.mjs",
-  "learning/guided.css"
+  "learning/guided.css",
+  "learning/session-curriculum.mjs",
+  "learning/session-checkpoint.mjs",
+  "learning/guided-session.mjs"
 ];
 self.EO_OFFLINE_HASHES = [
   "468432d87a93d14c630a776c95680fad611799e5fdd245986d888b447719792c",
-  "2ab350543392e127f80a72788338a526dbc28dc2de3a7b7412f9784c289e2f99",
+  "14b06beb25c1bbf4d4f3beb380af9c6fec5ebc37d2703bd1a58de7ffe1a157fd",
   "e348ffdc6cc153ea9c671b672e1e81daf16759be446a84b59f7c6e74eb99aaeb",
   "81eead54defd49ac01be750125bc2369e77aec12e599bc1f215ca9d64e7950f4",
   "e98858f6706bb1f412b356d432c92abc44ea09b04150d7d546f27e006d8cfc49",
@@ -530,7 +533,7 @@ self.EO_OFFLINE_HASHES = [
   "06fc114b60b99c27d57473158d10d86e2fd84dbe95c38f9bdfa0696bdc9bdd7f",
   "6f54c7041327bbf4452a7709f47a092e2c7f891384f704cfaa852d2131e372b8",
   "a4646f530f728badb1088942065d193cbfb27290e8027bce0b001118b67c5a83",
-  "596eeea0dea158f41d2b8c22a9c02a21404ddff104cb0fec80d7e8e6da7bf281",
+  "8d682e860fd84ee15a60f7b00ac7941f665ef0d31d4af48ec1155b13003aa18a",
   "4136a7334827bc828beea1bcac66e2d4d9089afc0e6081dc63e861611165f152",
   "69919a5492fb5d5f3769441accb278adf9bcba024db4fe3ec16f54d3803dc9ce",
   "04f37545828a9274189382565872456198b3e0cdbade68abfdc18d5c5182a409",
@@ -995,8 +998,11 @@ self.EO_OFFLINE_HASHES = [
   "d0fb0300ca1eb300a3b36f26901497b1a46d59181aa87738806620f8a9e5d5e6",
   "2c3b7bf8bf81a4806bd8469e2508d646bb589844ee0b17e4b7a6acb8f96a5a7c",
   "b6e966a1effad6731d3c1a98e5930020c1a9c73f7f6ae15caf2e929d10c55d10",
-  "b03c2de09092e249c3d091c0da761739c43a700610df977f39145310c7de7260",
+  "cf03ab8d61aca916a43158897665a6924963a052a31f2b14fe79133df8203b96",
   "970a8cdcd5f45a448c9c8cfae1fcbd78b564986e93ce4bb035cb31ce0ffe4290",
-  "950a5b480e2d59b6e095ece8cadacfb4ca57fddd2407c3b2584d756ae9a6d117",
-  "bcee4ab01a74ccfc84d4d7dd17e947aab8f5b3a3d8174680a01a1f6d280b51e1"
+  "63e2d13eca183c1ad9d41068a5b0126718a28e22d69ef0a68e20368fb6064a13",
+  "5b06d924556cb1f1ec4c6ea72c551e6faae0658ddb368bf533117757b5868d47",
+  "645796a73963bc9720e85f192bffc8237b6cc66c90ba0b96ea0775809ab8aa7a",
+  "a4ddba03ab2ffdd2c2ffdda1c8df90aa156b44ae1b552f3643066b57190119b6",
+  "24946471c11df7bc3f5d60f6c440f85e04e91dfa41c2fd8eff22678739380468"
 ];

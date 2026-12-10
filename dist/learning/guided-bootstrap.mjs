@@ -79,8 +79,19 @@ function composeView(gate, registry, files) {
     grammar:[...t.coreForms.map(id => bySource.get('tenses/'+id)), ...t.grammarEssential.map(id => bySource.get('grammar/'+id))].filter(Boolean).map(resource)
   }));
   const titles = new Map(modules.map(m => [m.source+'/'+m.moduleId, resource(m)]));
-  const ready = () => requireValue(gate.ready && shellPin() === runtimePin);
-  return Object.freeze({
+  let revoked = false;
+  const ready = () => {
+    if (!gate.ready || shellPin() !== runtimePin || active?.view !== result) revoked = true;
+    requireValue(!revoked);
+  };
+  const result = Object.freeze({
+    async openSession(target, signal) {
+      ready();
+      const [{sessionCurriculum}, {openSession}] = await Promise.all([import('./session-curriculum.mjs'), import('./guided-session.mjs')]);
+      signal.throwIfAborted();
+      ready();
+      return openSession(sessionCurriculum({gate, registry, scopes, cards, pin:runtimePin, ready}), target, signal);
+    },
     path() { ready(); return structuredClone(cards); },
     preview(id, state, skill='all') {
       ready();
@@ -94,6 +105,7 @@ function composeView(gate, registry, files) {
       }))};
     }
   });
+  return result;
 }
 
 export async function getGuidance(signal, retry=false) {

@@ -26,3 +26,13 @@
 .guide-notice:empty {display:none;}
 @media (max-width:640px) {.goal-grid,.guide-grid,.guide-detail {grid-template-columns:minmax(0,1fr);} .guide-start img {display:none;} .guided .actions>a,.guided .actions>button {white-space:normal;}}
 @media (forced-colors:active) {.goal-choice:has(:checked),.guided :focus-visible {border-color:Highlight;outline-color:Highlight;}}
+
+.r42 .panel,.r42-controls {margin-block:1rem;}
+.r42 details {border-block-start:1px solid #c1c6b7;padding-block:.4rem;}
+.r42 summary {cursor:pointer;color:#235841;font-weight:700;min-height:44px;padding:.65rem .15rem;}
+.r42 ol {padding-inline-start:1.55rem;}
+.r42 li {padding-block:.3rem;}
+.r42-counts {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem 1rem;max-width:38rem;}
+.r42-counts dd {font-variant-numeric:tabular-nums;font-weight:700;margin:0;}
+.r42-controls .actions {display:flex;flex-wrap:wrap;gap:.6rem;}
+.r42-controls .btn {min-height:44px;}

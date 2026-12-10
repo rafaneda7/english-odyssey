@@ -84,7 +84,9 @@ export function recordAnswer(task, correct, kind = task.kind, activitySource) {
     if(key){const i=key.lastIndexOf('@');recordActivityEvidence(state,legacyActivityId(key.slice(0,i),Number(key.slice(i+1))),'legacy',correct);}
     else if(activitySource&&task.id)recordActivityEvidence(state,task.id,activitySource,correct);
   } catch(error) {warning=error.message;}
-  if(save()&&warning)toast(warning);
+  const saved = save();
+  if(saved&&warning)toast(warning);
+  return {persisted:saved && !warning, warning};
 }
 
 export function skillSummary() {
@@ -149,8 +151,8 @@ export function exercise(tasks, opt) {
         esc(answer)+'</span><i aria-hidden="true">'+String.fromCharCode(65+i)+'</i></label>').join('')+'</div>'
       : '<label for="written">Tu respuesta en inglés</label><input id="written" name="choice" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" required maxlength="350" placeholder="Escribe aquí…">';
     wrap(crumb(opt.label, label, opt.back) + '<article class="exercise panel"><div class="line-info">' +
-      '<span class="eyebrow">' + esc(opt.label) + '</span><b>' + (index+1) + ' / ' + tasks.length +
-      '</b></div>' + bar(index,tasks.length) + '<div class="panel-label">' + icon(iconName) +
+      '<span class="eyebrow">' + esc(opt.label) + '</span><b>' + (opt.guided ? opt.guided.position : index+1) + ' / ' + (opt.guided?.total ?? tasks.length) +
+      '</b></div>' + bar(opt.guided ? opt.guided.position-1 : index,opt.guided?.total ?? tasks.length) + '<div class="panel-label">' + icon(iconName) +
       esc(skillNames[task.kind]) + '</div><h2 id="exercise-prompt" tabindex="-1">' + esc(task.prompt) + '</h2>' +
       (task.audio ? '<div class="audio-row">' + audioButton(task.audio) + audioButton(task.audio,true) + '</div>' : '') +
       '<form id="answer">' + input + (!opt.exam ? '<details class="hint"><summary>Ver pista</summary>' + esc(task.hint) + '</details>' : '') +
@@ -167,28 +169,39 @@ export function exercise(tasks, opt) {
       if (!answer) return;
       answered = true;
       // A selected authored option is an exact choice, not a free-text response.
-      const ok = assessActivity(task,answer,hasOptions?'legacy-exact':'legacy-normalized').met;
-      if (ok) correct++;
-      else mistakes.push(task);
-      recordAnswer(task, ok, task.kind, opt.activitySource);
       form.querySelectorAll('input,button').forEach(control => control.disabled = true);
+      const evaluateAndRecord = (guard) => {
+        const ok = assessActivity(task,answer,hasOptions?'legacy-exact':'legacy-normalized').met;
+        guard?.();
+        if (ok) correct++;
+        else mistakes.push(task);
+        return {ok, ...recordAnswer(task, ok, task.kind, opt.activitySource)};
+      };
+      if (opt.guided) {
+        void opt.guided.submit(evaluateAndRecord, showFeedback);
+      } else {
+        showFeedback(evaluateAndRecord());
+      }
+    };
+    function showFeedback({ok}) {
       const feedback = document.querySelector('#feedback');
       feedback.innerHTML = '<div class="feedback ' + (ok ? 'good' : 'retry') + '"><strong>' +
         icon(ok ? 'check' : 'feather',18) + (ok ? 'Respuesta correcta' : 'Repasa esta expresión') +
         '</strong><p>' + (!ok ? '<b>' + esc(task.answers[0]) + '</b> · ' : '') + esc(task.why) + '</p>' +
         (task.audio ? '<p lang="en">' + esc(task.audio) + '</p>' : '') +
         '</div><button class="btn primary" id="advance">' +
-        (index===tasks.length-1 ? 'Ver resultado' : 'Continuar') + '</button>';
+        (opt.guided ? opt.guided.nextLabel : index===tasks.length-1 ? 'Ver resultado' : 'Continuar') + '</button>';
       const next = document.querySelector('#advance');
       next.focus();
       next.onclick = () => {
         if (next.disabled) return;
         next.disabled = true;
+        if (opt.guided) { opt.guided.next(); return; }
         index++;
         if (index < tasks.length) draw();
         else results();
       };
-    };
+    }
   }
 
   function results() {

@@ -628,6 +628,77 @@ async function journalFaults() {
     }
   }
 }
+async function concurrentSubmissions() {
+  const { c, p } = await tab();
+  try {
+    const id = await openItem(p);
+    const other = await c.newPage();
+    other.setDefaultTimeout(11000);
+    await go(other, "mi-ruta/sesion/continuar", "#r42-resume");
+    await click(other, "#r42-resume");
+    await wait(other, practice);
+    assert.equal(
+      await $(other, practice).getAttribute("data-session-activity"),
+      id,
+    );
+    await fill(p, id, false);
+    await fill(other, id, false);
+    await Promise.all([submit(p), submit(other)]);
+    await Promise.all([
+      wait(p, "#r42-save-status,#r42-recheck"),
+      wait(other, "#r42-save-status,#r42-recheck"),
+    ]);
+    const winner = (await p.locator(feedback).count()) ? p : other;
+    const loser = winner === p ? other : p;
+    assert.equal(await loser.locator("#r42-recheck").count(), 1);
+    const source = await winner.evaluate(
+      async (id) =>
+        (
+          await (
+            await import("./learning/activity-registry.mjs")
+          ).loadActivityRegistry()
+        ).get(id).source,
+      id,
+    );
+    assert.equal(record(await save(winner), source, id).attempts, 1);
+    await click(winner, "#r42-abandon");
+    await wait(winner, "#guide-session");
+    assert.equal(await openItem(winner), id);
+    await fill(winner, id, true);
+    await submit(winner);
+    await wait(winner, feedback);
+    const evidence = record(await save(winner), source, id);
+    assert.equal(evidence.attempts, 2);
+    assert.equal(evidence.correct, 1);
+    ok(
+      "two tabs competing for one attempt, then a deliberate new attempt after a wrong answer",
+    );
+  } finally {
+    await c.close();
+  }
+}
+async function unavailableOffline() {
+  const { c, p } = await tab();
+  try {
+    await go(p, "mi-ruta/objetivos", "#guide-goals");
+    const before = await save(p);
+    await c.setOffline(true);
+    await p.evaluate(() => {
+      location.hash = "mi-ruta/sesion/identity~all";
+    });
+    await wait(p, "#guide-retry");
+    await p
+      .getByRole("link", { name: "Explorar academias", exact: true })
+      .click();
+    await wait(p, ".thematic-academy");
+    assert.deepEqual(await save(p), before);
+    ok(
+      "offline before preparation, absent delivery and continued access to the loaded academy",
+    );
+  } finally {
+    await c.close();
+  }
+}
 async function modalities() {
   const { c, p } = await tab();
   try {
@@ -1003,10 +1074,12 @@ try {
   await parity();
   await lifecycle();
   await journalFaults();
+  await concurrentSubmissions();
   await modalities();
   await edgeStates();
   await integrity();
   await offline();
+  await unavailableOffline();
   await risk();
   assert.deepEqual(errors, [], "unhandled learner-page errors");
   evidence.complete = true;

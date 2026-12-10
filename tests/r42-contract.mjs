@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync as read, readdirSync, writeFileSync } from "node:fs";
 import { resolve, join } from "node:path";
-import { pathToFileURL } from "node:url";
+import { pathToFileURL, fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 const [root, dir, commit, digest, dest] = process.argv.slice(2);
 assert.ok(root && dir && commit && digest);
@@ -21,7 +21,9 @@ globalThis.document = {
     return null;
   },
 };
-const { sessionCurriculum } = await imp("learning/session-curriculum.mjs");
+const { sessionCurriculum, preparation } = await imp(
+  "learning/session-curriculum.mjs",
+);
 const { assessActivity } = await imp("learning/assessment-engine.mjs");
 const registry = await buildActivityRegistry((p) =>
   JSON.parse(read(resolve(root, "curriculum/expansion/batch-01", p))),
@@ -44,6 +46,39 @@ const gate = await openEntryGate({
 });
 assert.ok(gate.ready);
 const themes = get("R3_THEMATIC_PLAN.json").themes;
+// Read the same authored preparation that the packaged session shows for each theme.
+globalThis.fetch = async (url) => new Response(read(fileURLToPath(url)));
+const routeBySource = {
+  legacy: "leccion",
+  bank: "banco",
+  tenses: "tiempo",
+  everyday: "everyday",
+  batch01: "expansion",
+};
+const teaching = new Map(
+  get("R3_MODULE_MAP.json")
+    .filter((m) => m.source !== "sideQuests")
+    .map((m) => [m.moduleId, m]),
+);
+for (const theme of themes) {
+  const study = theme.theoryModules.slice(0, 2).map((id) => {
+    const m = teaching.get(id);
+    return { title: m.title, route: routeBySource[m.source] + "/" + id };
+  });
+  const materials = await preparation({ study });
+  assert.ok(materials.length > 0, theme.id);
+  for (const extract of materials) {
+    assert.ok(extract.explanation.trim() && extract.examples.length, theme.id);
+    for (const example of extract.examples)
+      assert.ok(
+        typeof example.en === "string" &&
+          example.en.trim() &&
+          typeof example.es === "string" &&
+          example.es.trim(),
+        theme.id,
+      );
+  }
+}
 const scopes = new Map(themes.map((t) => [t.id, t.catalogueTaskIds]));
 const pin = commit + "." + digest;
 const a = sessionCurriculum({

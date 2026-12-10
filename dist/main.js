@@ -47,13 +47,35 @@ function atlas(){const desc=['Una plaza, cuatro encuentros y una campana que nec
 }
 function progress(bankProgress){const all=Object.keys(state.completed).length,attempts=Object.values(state.attempts),n=attempts.reduce((a,x)=>a+x.total,0),right=attempts.reduce((a,x)=>a+x.right,0);
  const copies=backupCopies();
- main().innerHTML='<div class="page-wrap">'+crumb('Mi progreso')+'<div class="page-heading"><div class="eyebrow">Diario del viajero</div><h1>Mi progreso</h1><p>Revisa tus resultados y lleva tu partida a otro dispositivo.</p></div><div class="stat-cards">'+[['book',all+' / '+lessons.length,'Lecciones superadas'],['target',n?Math.round(right/n*100)+' %':'—','Aciertos en prácticas terminadas'],['flag',state.quest+' / 4','Misiones de la aldea'],['star',xp()+' XP','Experiencia de aventura']].map(([i,num,s])=>'<div class="panel"><span>'+icon(i)+'</span><b>'+num+'</b><small>'+s+'</small></div>').join('')+'</div><section class="panel" id="learning-summary"><h2>Evidencias de aprendizaje unificadas</h2><p>Consulta los intentos individuales de las ocho familias educativas. Los resultados históricos agregados se conservan debajo.</p><button class="btn outline" id="learning-summary-load">Calcular evidencias</button><div id="learning-summary-result" role="status"></div></section>'+skillSummary()+thematicProgress()+grammarProgress()+expansionProgress()+tenseProgress()+irregularProgress()+tenseLabsProgress()+everydayProgress()+bankProgress()+'<div class="two-col"><section class="panel"><h2>Resultados históricos por región</h2>'+levels.map(l=>{const group=lessons.filter(x=>x.level===l.id),done=group.filter(x=>state.completed[x.id]).length;return '<div class="level-progress"><div class="line-info"><a href="#academia/'+l.id+'"><b>'+l.id+'</b> · '+esc(l.region)+'</a><b>'+done+'/'+group.length+'</b></div>'+bar(done,group.length)+'<small>Mejor prueba de unidad · '+(state.exam[l.id]===undefined?'Pendiente':state.exam[l.id]+' %')+'</small></div>';}).join('')+'</section><aside class="stack"><article class="panel"><div class="panel-label">'+icon('bag')+' Mochila</div><h3>Objetos de misión</h3>'+(state.quest?'<ul>'+quests.slice(0,state.quest).map(q=>'<li>'+esc(q.reward)+'</li>').join('')+'</ul>':'<p>Recibirás tu primer objeto al presentarte a Lina.</p>')+'<a class="link" href="#aventura">Ir a la aldea '+icon('chevron',15)+'</a></article><article class="panel"><h3>Repaso espaciado</h3><p>'+dueCards().length+' tarjetas pendientes de '+Object.keys(state.review).length+' guardadas.</p><a class="btn outline" href="#repaso">Abrir repaso</a></article><article class="panel"><h3>Guardar partida</h3><p>Exporta tu avance a un archivo JSON o restaura una copia anterior.</p><div class="actions"><button class="btn dark" id="export">Exportar</button><button class="btn outline" id="import">Importar</button></div><input id="import-file" type="file" accept=".json,application/json" hidden><p id="import-note" role="status">'+esc(saveIssue())+'</p>'+(copies.length?'<details class="hint"><summary>Copias anteriores</summary>'+copies.map((c,i)=>'<button type="button" class="text-btn" data-backup="'+i+'">'+esc(c.label)+'</button>').join('')+'</details>':'')+'</article>'+offlinePanel()+'</aside></div></div>';
- const summaryButton=document.querySelector('#learning-summary-load'),summaryResult=document.querySelector('#learning-summary-result');
- summaryButton.onclick=async()=>{summaryButton.disabled=true;summaryResult.textContent='Calculando evidencias…';try{
-  const {loadLearningAnalytics}=await import('./learning/learning-analytics.mjs');const data=await loadLearningAnalytics(state);if(!summaryResult.isConnected)return;
-  const g=data.overall,pct=(n,unavailable=false)=>unavailable?'No disponible (límite numérico)':n===null?'Sin evidencia':Math.round(n*100)+' %';
-  summaryResult.innerHTML='<p><b>'+g.practiced+' / '+g.activities+'</b> actividades únicas practicadas · '+g.completed+' con algún resultado satisfactorio · '+g.attempts+' intentos registrados.</p><p>Precisión automática: '+pct(g.precision,g.precisionUnavailable)+' ('+g.automaticAttempts+' intentos). Autoevaluación: '+pct(g.selfMetRate,g.selfMetRateUnavailable)+' ('+g.selfAttempts+' intentos).</p>'+(g.overflowFields.length?'<p role="alert">Los recuentos que superan el límite numérico seguro se muestran como enteros decimales exactos. Las tasas afectadas no están disponibles; la partida original no se modifica.</p>':'')+'<p>'+g.insufficient+' con evidencia insuficiente (incluye '+g.incompatible+' registros incompatibles excluidos) · '+g.consolidated+' con consolidación estimada.</p><p>Necesidades de refuerzo totales: '+g.reinforcement+' · Actividades de refuerzo elegibles: '+data.reinforcementActivities+' (sin evaluaciones) · Actividades elegibles de repaso vencido: '+data.pendingActivities+'.</p><p>Fichas nuevas sin programación: '+data.reviews.newCards+' (incluye '+data.reviews.newByStore.irregular+' verbos nuevos disponibles en su cola propia). Repasos de fichas programados vencidos: '+data.reviews.pendingCards+'.</p>'+(data.reviews.irregularIncompatible?'<p role="alert">'+data.reviews.irregularIncompatible+' fichas de verbos incompatibles excluidas; no se cuentan como nuevas ni vencidas.</p>':'')+''+(g.incompatible?'<p role="alert">Hay evidencias incompatibles conservadas; no se han usado para calcular resultados. Exporta tu partida o recupera una copia anterior.</p>':'')+'<h3>Por destreza</h3><ul>'+Object.entries(data.bySkill).map(([k,v])=>'<li>'+esc(k)+': '+v.practiced+' / '+v.activities+' practicadas · precisión '+pct(v.precision,v.precisionUnavailable)+'</li>').join('')+'</ul><h3>Prioridades del nivel seleccionado</h3><p>'+esc(data.recommendations.level)+': '+data.recommendations.counts.retry+' errores, '+data.recommendations.counts.review+' repasos, '+data.recommendations.counts.new+' sin evidencia entre las actividades elegibles. Recomendaciones seleccionadas: '+data.recommendations.recommendations.length+'.</p><p>La consolidación es orientativa; no acredita el MCER. Los intentos históricos agregados no se reconstruyen. Las fichas se cuentan por registro de repaso, no por actividad.</p>';
- }catch{if(summaryResult.isConnected)summaryResult.textContent='No se pudieron cargar las evidencias. Vuelve a intentarlo o prepara los recursos sin conexión.';}finally{if(summaryButton.isConnected)summaryButton.disabled=false;}};
+ const controller=new AbortController();
+ pageController=controller;
+ if(!document.querySelector('#progress-styles')){
+   const sheet=document.createElement('link');
+   sheet.id='progress-styles';
+   sheet.rel='stylesheet';
+   sheet.href='./learning/progress.css';
+   document.head.append(sheet);
+ }
+ main().innerHTML='<div class="page-wrap progress-page">'+crumb('Mi progreso')+
+   '<div class="page-heading progress-title"><h1>Mi progreso</h1><button class="btn outline" id="manage-save">Gestionar partida</button></div>'+
+   '<section id="learning-summary" aria-label="Práctica individual"><p role="status">Consultando tu historial…</p></section>'+
+   '<div id="progress-history"><h2>Academias y aventura</h2><p>Resultados de lecciones, cursos y misiones. La experiencia mide tu avance en la aventura.</p>'+
+   '<div class="stat-cards">'+[['book',all+' / '+lessons.length,'Lecciones superadas'],['target',n?Math.round(right/n*100)+' %':'—','Aciertos en prácticas terminadas'],['flag',state.quest+' / 4','Misiones de la aldea'],['star',xp()+' XP','Experiencia de aventura']].map(([i,num,s])=>'<div class="panel"><span>'+icon(i)+'</span><b>'+num+'</b><small>'+s+'</small></div>').join('')+'</div>'+
+   skillSummary()+thematicProgress()+grammarProgress()+expansionProgress()+tenseProgress()+irregularProgress()+tenseLabsProgress()+everydayProgress()+bankProgress()+
+   '<div class="two-col"><section class="panel"><h2>Resultados históricos por región</h2>'+levels.map(l=>{const group=lessons.filter(x=>x.level===l.id),done=group.filter(x=>state.completed[x.id]).length;return '<div class="level-progress"><div class="line-info"><a href="#academia/'+l.id+'"><b>'+l.id+'</b> · '+esc(l.region)+'</a><b>'+done+'/'+group.length+'</b></div>'+bar(done,group.length)+'<small>Mejor prueba de unidad · '+(state.exam[l.id]===undefined?'Pendiente':state.exam[l.id]+' %')+'</small></div>';}).join('')+'</section><aside class="stack"><article class="panel"><div class="panel-label">'+icon('bag')+' Mochila</div><h3>Objetos de misión</h3>'+(state.quest?'<ul>'+quests.slice(0,state.quest).map(q=>'<li>'+esc(q.reward)+'</li>').join('')+'</ul>':'<p>Recibirás tu primer objeto al presentarte a Lina.</p>')+'<a class="link" href="#aventura">Ir a la aldea '+icon('chevron',15)+'</a></article><article class="panel"><h3>Repaso espaciado</h3><p>'+dueCards().length+' tarjetas pendientes de '+Object.keys(state.review).length+' guardadas.</p><a class="btn outline" href="#repaso">Abrir repaso</a></article></aside></div></div>'+
+   '<div class="two-col progress-files"><article class="panel" id="save-tools" tabindex="-1"><h2>Guardar partida</h2><p>Exporta tu avance a un archivo JSON o restaura una copia anterior.</p><div class="actions"><button class="btn dark" id="export">Exportar</button><button class="btn outline" id="import">Importar</button></div><input id="import-file" type="file" accept=".json,application/json" hidden><p id="import-note" role="status">'+esc(saveIssue())+'</p>'+(copies.length?'<details class="hint"><summary>Copias anteriores</summary>'+copies.map((c,i)=>'<button type="button" class="text-btn" data-backup="'+i+'">'+esc(c.label)+'</button>').join('')+'</details>':'')+'</article>'+offlinePanel()+'</div></div>';
+ const panel=document.querySelector('#learning-summary');
+ document.querySelector('#manage-save').onclick=()=>document.querySelector('#save-tools').focus();
+ function loadPanel(){
+   import('./learning/progress-dashboard.mjs').then(({mountProgress})=>{
+     if(panel.isConnected&&!controller.signal.aborted)mountProgress(panel,controller.signal);
+   }).catch(()=>{
+     if(!panel.isConnected||controller.signal.aborted)return;
+     panel.innerHTML='<p role="alert">No se pudo abrir el resumen. Puedes consultar tus academias o gestionar la partida.</p><button class="btn outline">Reintentar</button>';
+     panel.querySelector('button').onclick=loadPanel;
+   });
+ }
+ loadPanel();
  mountOffline();
  function download(text,filename) {
    const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));
@@ -82,9 +104,9 @@ function progress(bankProgress){const all=Object.keys(state.completed).length,at
  };
 }
 let renderGeneration=0;
-let guidedController;
+let pageController;
 function guidedPage(step,theme){
- const controller=new AbortController();guidedController=controller;
+ const controller=new AbortController();pageController=controller;
  if(!document.querySelector('#guided-styles')){
   const sheet=document.createElement('link');sheet.id='guided-styles';sheet.rel='stylesheet';sheet.href='./learning/guided.css';document.head.append(sheet);
  }
@@ -100,13 +122,13 @@ function lazyLibrary(token,callback){
  import('./academy/bank.js').then(module=>{if(token===renderGeneration){callback(module);void checkCanonicalEvidence();}}).catch(()=>{if(token===renderGeneration){void checkCanonicalEvidence();main().innerHTML='<div class="page-wrap"><h1>Contenido no disponible</h1><p role="alert">No se pudo cargar la biblioteca. Comprueba la conexión o el paquete offline.</p><a class="btn outline" href="#inicio">Volver al inicio</a></div>';}});
 }
 function render(scroll=true){
- const token=++renderGeneration;guidedController?.abort();
+ const token=++renderGeneration;pageController?.abort();
  const [route='inicio',id='',group='']=location.hash.slice(1).split('/');const view=route||'inicio';
  leaveWorld();leaveLab();leaveExpansion();silence();const d=document.querySelector('#modal');if(d.open)d.close();document.querySelector('#mast').classList.remove('expanded');chrome(view);
  const pages={inicio:dashboard,'mi-ruta':()=>guidedPage(id,group),academia:()=>thematicAcademy(id),banco:()=>lazyLibrary(token,m=>m.bankHome(id,group)),everyday:()=>everyday(id,group),expansion:()=>expansion(id,group),fundamentos:()=>grammarHome(true),gramatica:()=>id?grammarLesson(id):grammarHome(),practica:()=>practiceHub(),evaluaciones:()=>practiceHub(true),tiempos:tenseHome,'tense-labs':()=>tenseLabs(id,group),tiempo:()=>tenseLesson(id),pilares:pillars,conjugador:conjugationLab,irregulares:()=>irregularHome(id,group),leccion:()=>lesson(id),prueba:()=>exam(id),escucha:listening,taller:()=>lab(id,group),repaso:review,diccionario:dictionary,atlas,expedicion:()=>expedition(id),progreso:()=>lazyLibrary(token,m=>progress(m.bankProgress)),aventura:()=>{world();if(!state.name){profile(()=>render(false));const modal=document.querySelector('#modal');modal.addEventListener('close',()=>{if(!state.name&&location.hash==='#aventura')go('inicio');},{once:true});}}};
  (pages[view]||dashboard)();showSaveIssue();if(scroll){window.scrollTo({top:0,behavior:'instant'});main().focus({preventScroll:true});}document.title=(navs.find(n=>n[0]===view)?.[1]||({'mi-ruta':'Mi ruta',leccion:'Lección',prueba:'Evaluación',escucha:'Listening Lab',repaso:'Repaso',taller:'Taller de práctica',atlas:'Atlas',expedicion:'Encargo del atlas'})[view]||'Inicio')+' · English Odyssey';
 }
 document.querySelector('.skip').onclick=e=>{e.preventDefault();main().focus();main().scrollIntoView({block:'start',behavior:'instant'});};
-window.addEventListener('hashchange',()=>render());window.addEventListener('pagehide',()=>{leaveWorld();leaveLab();leaveExpansion();silence();});
+window.addEventListener('hashchange',()=>render());window.addEventListener('pagehide',()=>{pageController?.abort();leaveWorld();leaveLab();leaveExpansion();silence();});
 window.addEventListener('pageshow',e=>{if(e.persisted)render(false);});
 render(false);

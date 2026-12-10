@@ -2,7 +2,7 @@ import {loadActivityRegistry} from './activity-registry.mjs';
 import {recommendActivities} from './adaptive-engine.mjs';
 import {activityEvidence} from './mastery-model.mjs';
 import {openEntryGate, schemaVersion} from './r4-entry-gate.mjs';
-import {rankedPreparation, normalizePreparation} from './guided-preferences.mjs';
+import {rankedPreparation, normalizePreparation, preparationAllows} from './guided-preferences.mjs';
 
 const decoder = new TextDecoder('utf-8', {fatal:true});
 const json = bytes => JSON.parse(decoder.decode(bytes));
@@ -80,6 +80,12 @@ function composeView(gate, registry, files) {
     grammar:[...t.coreForms.map(id => bySource.get('tenses/'+id)), ...t.grammarEssential.map(id => bySource.get('grammar/'+id))].filter(Boolean).map(resource)
   }));
   const titles = new Map(modules.map(m => [m.source+'/'+m.moduleId, resource(m)]));
+  // Only this verified view knows the theme membership. Cache IDs, never learner data.
+  let catalogue;
+  const suggestion = item => ({
+    ...titles.get(item.source+'/'+item.moduleId), id:item.id, reason:item.status, reasonCode:item.reason,
+    level:registry.get(item.id).level, prompt:registry.get(item.id).task.prompt
+  });
   let revoked = false;
   const ready = () => {
     if (!gate.ready || shellPin() !== runtimePin || active?.view !== result) revoked = true;
@@ -94,6 +100,33 @@ function composeView(gate, registry, files) {
       return openSession(sessionCurriculum({gate, registry, scopes, cards, pin:runtimePin, ready}), target, signal);
     },
     path() { ready(); return structuredClone(cards); },
+    progress(id, state, skill, profile, now) {
+      ready();
+      requireValue(scopes.has(id) && Number.isSafeInteger(now));
+      if (!catalogue) {
+        const union = [...new Set(themes.flatMap(theme => theme.catalogueTaskIds))];
+        const control = gate.previewRecommendations({}, {level:'all', limit:2400, now});
+        const eligible = new Set(control.map(item => item.id));
+        catalogue = {size:union.length, global:eligible.size, eligible,
+          thematic:union.filter(key => eligible.has(key)).length};
+      }
+      const scope = scopes.get(id);
+      const theme = [...new Set(scope)].filter(key => catalogue.eligible.has(key));
+      const selected = theme.filter(key => {
+        const entry = registry.get(key);
+        return (skill === 'all' || entry.skill === skill) && preparationAllows(profile, entry.level);
+      });
+      const evidence = gate.previewEvidence(state, selected);
+      const ranked = rankedPreparation({gate, registry, scope, state, skill, profile, now});
+      ready();
+      return {
+        id, skill, profile:normalizePreparation(profile), now,
+        mapSize:catalogue.size, global:catalogue.global, thematic:catalogue.thematic,
+        theme:theme.length, selected:selected.length, completed:evidence.length,
+        consolidated:evidence.filter(item => item.estimatedConsolidation).length,
+        available:ranked.length, recommendations:ranked.slice(0,3).map(suggestion)
+      };
+    },
     preview(id, state, skill='all', profile='initial', now=Date.now()) {
       ready();
       const scope = scopes.get(id);
@@ -101,9 +134,7 @@ function composeView(gate, registry, files) {
       const ranked = rankedPreparation({gate,registry,scope,skill,state,profile,now,limit:3});
       const evidence = gate.previewEvidence(state, scope);
       ready();
-      return {profile:normalizePreparation(profile), practiced:evidence.length, recommendations:ranked.map(p => ({
-        ...titles.get(p.source+'/'+p.moduleId), id:p.id, reason:p.status, reasonCode:p.reason, level:registry.get(p.id).level, prompt:registry.get(p.id).task.prompt
-      }))};
+      return {profile:normalizePreparation(profile), practiced:evidence.length, recommendations:ranked.map(suggestion)};
     }
   });
   return result;

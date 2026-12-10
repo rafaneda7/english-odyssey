@@ -1,5 +1,5 @@
 // Explicit offline asset list. Version derived from content by npm run offline:version.
-self.EO_OFFLINE_VERSION = "sha256-6b7358685c7173e8f93038b4";
+self.EO_OFFLINE_VERSION = "sha256-28804aa587c82a14e5c88341";
 self.EO_OFFLINE_ASSETS = [
   "academy.css",
   "academy.js",
@@ -501,7 +501,10 @@ self.EO_OFFLINE_ASSETS = [
   "learning/guided.css",
   "learning/session-curriculum.mjs",
   "learning/session-checkpoint.mjs",
-  "learning/guided-session.mjs"
+  "learning/guided-session.mjs",
+  "learning/progress-dashboard.mjs",
+  "learning/progress-view.mjs",
+  "learning/progress.css"
 ];
 self.EO_OFFLINE_HASHES = [
   "468432d87a93d14c630a776c95680fad611799e5fdd245986d888b447719792c",
@@ -989,7 +992,7 @@ self.EO_OFFLINE_HASHES = [
   "061e90d2d077e0ee91741d4754e6a2c64f6b4f4e679d53f9b0e56d4411b0fe51",
   "a0e72e36c91d2a96ff0687c3125dc9b80ac69802131e70439eb3fceb0ee801fe",
   "4507f9e5527c5195e3197193cc91121b00ecd600d009038f085cb1fba3b877c0",
-  "3a1234cd237aeaf27c64e0fdb016fc1ab54dbf9b4708e3cd7dc92da0672dcd36",
+  "baccbd0f49990e6f65810921f051a57a8ffd2296658093bd473380547d29a45e",
   "51e85433f5a469d7dd7028ac177a1b9ecb0b8f6cd31fc85ebb23c1e3e49564ee",
   "0a9453ce2b7372b771ae6460fd15a27332118cb2f0b660876c683f4f99cf570c",
   "699dae1568dbeb7311ae6aca2c7ae8c337900b372c759ae3730dce70955246e3",
@@ -998,11 +1001,14 @@ self.EO_OFFLINE_HASHES = [
   "d0fb0300ca1eb300a3b36f26901497b1a46d59181aa87738806620f8a9e5d5e6",
   "2c3b7bf8bf81a4806bd8469e2508d646bb589844ee0b17e4b7a6acb8f96a5a7c",
   "b6e966a1effad6731d3c1a98e5930020c1a9c73f7f6ae15caf2e929d10c55d10",
-  "ff538ccf7a89f47a79f17b32366fc41fd9c934c4b49754a46865e915c9487740",
+  "d562262b6d9205eae5dc6b4681b324c8571872d3829eb059f175a913f36ff446",
   "c9269f53033c1d1639da87ba3638a3ba8c0673de2b49c228720ed1de2b2acc24",
   "3af1d07091327cdb9f6643a9a88d34fc95f202109de552eef0761ce97cb386fc",
   "8521c43db5fce2d2069ebb06f907538fdfeac59fbc8c92945a57e58f6970fc02",
   "9b0004df51ca64ae80ab34684b66cf1dab8c456f795bc967194455bff6879b43",
   "725bb64c16801ba7bbabc7ddeae6ebbd6e7968b9340948a0f5a861b9b4af7130",
-  "351738e64810c1f69a61f6599b4f0f8b88dde5944ee61428ea7967cb69fef191"
+  "351738e64810c1f69a61f6599b4f0f8b88dde5944ee61428ea7967cb69fef191",
+  "c046b3ac01edd15ca8825a0925943affcd335db3599418e5d94f554f8cfd8409",
+  "c19029d442b02e4563aeab529f54eec29c1325f760cdd43353226ae80e71b762",
+  "aa044528b6dc790b745a191fe9a217ee9027d9ad47f8ee29dad86d2bde946456"
 ];

@@ -102,7 +102,8 @@ function run(tasks,title,sessionId,back,policy=null,quest=null,scope=ns,guided=n
   else {input='<label for="batch-answer">Escribe en inglés</label><input id="batch-answer" lang="en" required autocomplete="off" autocapitalize="off" spellcheck="false">';}
   const listening=t.kind==='listen'?'<div class="batch-audio">'+(t.audioFiles?audio(t.audioFiles.normal,'Velocidad normal')+audio(t.audioFiles.slow,'Velocidad lenta'):audioButton(t.audio)+audioButton(t.audio,true))+'</div>':'';
   const passage=t.passage?'<section class="panel" aria-labelledby="batch-source-heading"><h3 id="batch-source-heading">'+(manual?'Texto de referencia':'Texto de lectura')+'</h3><div lang="en" style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(t.passage)+'</div></section>':'';
-  show(title,'<article class="panel exercise"><div class="line-info"><span>'+esc(t.kind)+'</span><b>'+(guided?guided.position:index+1)+' / '+(guided?.total??tasks.length)+'</b></div>'+bar(guided?guided.position-1:index,guided?.total??tasks.length)+'<h2 id="batch-prompt" tabindex="-1">'+esc(t.prompt)+'</h2>' +passage+(t.supportEs?'<p>'+esc(t.supportEs)+'</p>':'')+listening+'<form id="batch-form">'+input+(!policy?'<details class="hint"><summary>Ver pista</summary>'+esc(t.hint)+'</details>':'')+'<button class="btn primary" type="submit">'+(manual?'Revisar con rúbrica':'Comprobar respuesta')+'</button></form>'+(manual&&t.kind==='speaking'?'<div id="speaking-recorder"></div>':'')+'<div id="batch-feedback" aria-live="polite"></div></article>');
+  const modeLabel=guided?'Sesión guiada':esc(t.kind);
+  show(title,'<article class="panel exercise"><div class="line-info"><span>'+modeLabel+'</span><b>'+(guided?guided.position:index+1)+' / '+(guided?.total??tasks.length)+'</b></div>'+bar(guided?guided.position-1:index,guided?.total??tasks.length)+'<h2 id="batch-prompt" tabindex="-1">'+esc(t.prompt)+'</h2>' +passage+(t.supportEs?'<p>'+esc(t.supportEs)+'</p>':'')+listening+'<form id="batch-form">'+input+(!policy?'<details class="hint"><summary>Ver pista</summary>'+esc(t.hint)+'</details>':'')+'<button class="btn primary" type="submit">'+(manual?'Revisar con rúbrica':'Comprobar respuesta')+'</button></form>'+(manual&&t.kind==='speaking'?'<div id="speaking-recorder"></div>':'')+'<div id="batch-feedback" aria-live="polite"></div></article>');
   if(manual&&t.kind==='speaking')mountSpeakingRecorder(document.querySelector('#speaking-recorder'));
   document.querySelector('#batch-prompt').focus();const form=document.querySelector('#batch-form'),feedback=document.querySelector('#batch-feedback');
   if(t.grading==='token_sequence'){
@@ -147,7 +148,8 @@ function run(tasks,title,sessionId,back,policy=null,quest=null,scope=ns,guided=n
   function showFeedback({ok,warning}){
    const answer=t.answers[0];
    const shown=Array.isArray(answer)?answer.join(' '):typeof answer==='object'?Object.entries(answer).map(([k,v])=>k+' → '+v).join(' · '):answer;
-   showNext('<div class="feedback '+(ok?'good':'retry')+'"><strong>'+(ok?'Respuesta correcta':'Repasa este concepto')+'</strong><p>Respuesta: '+esc(shown)+'</p><p>'+esc(t.why)+'</p><p>'+esc(t.feedback)+'</p>'+(t.audio?'<p lang="en">'+esc(t.audio)+'</p>':'')+'</div>'+warning);
+   const detail=guided && t.why===t.feedback?'':'<p>'+esc(t.feedback)+'</p>';
+   showNext('<div class="feedback '+(ok?'good':'retry')+'"><strong>'+(ok?'Respuesta correcta':'Repasa este concepto')+'</strong><p>Respuesta: '+esc(shown)+'</p><p>'+esc(t.why)+'</p>'+detail+(t.audio?'<p lang="en">'+esc(t.audio)+'</p>':'')+'</div>'+warning);
   }
  }
  draw();

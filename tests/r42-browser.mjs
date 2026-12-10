@@ -323,6 +323,12 @@ async function parity() {
           await $(g.p, ".feedback strong").innerText(),
         );
         assert.ok((await $(g.p, ".feedback").innerText()).includes(t.why));
+        if (["bank", "sideQuests", "batch01"].includes(source)) {
+          const paragraphs = await g.p.locator("#batch-feedback .feedback p").allTextContents();
+          for (const explanation of new Set([t.why, t.feedback])) {
+            assert.equal(paragraphs.filter((line) => line === explanation).length, 1, id);
+          }
+        }
         const after = await save(g.p),
           r = record(after, source, id);
         assert.equal(r.attempts, 2);
@@ -379,10 +385,15 @@ async function lifecycle() {
     );
     assert.deepEqual(await save(p), first);
     await scan(p, "actividad", 320);
+    assert.equal(await $(p, ".line-info span").innerText(), "Sesión guiada");
     await shot(p, "02-actividad-320");
     await fill(p, id, false);
+    const chosen = p.locator("article[data-session-activity] .answers label:has(:checked)");
+    const background = () => chosen.evaluate((element) => getComputedStyle(element).backgroundColor);
+    const selectedBackground = await background();
     await submit(p, true);
     await wait(p, feedback);
+    assert.notEqual(await background(), selectedBackground);
     const answered = await save(p);
     await scan(p, "feedback", 320);
     await shot(p, "03-feedback-320");

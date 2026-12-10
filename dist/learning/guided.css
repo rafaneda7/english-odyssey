@@ -36,3 +36,7 @@
 .r42-counts dd {font-variant-numeric:tabular-nums;font-weight:700;margin:0;}
 .r42-controls .actions {display:flex;flex-wrap:wrap;gap:.6rem;}
 .r42-controls .btn {min-height:44px;}
+article[data-session-activity]:has(.feedback.retry) .answers label:has(:checked) {
+  background:#f8ead7;
+  border-color:#945416;
+}

@@ -26,3 +26,26 @@ Cada cálculo lee una instantánea de la partida en memoria y una hora de refere
 | Disponibles y próximo paso · IDs | rankedPreparation del consumidor verificado sobre contexto actual, total y tres primeras propuestas. Motivos originales retry, review, new | Excluye recientes, datos incompatibles y saturación. Respeta orden, preparación, ámbito y destreza. Cero disponibles permite consultar la teoría. | Perfiles y mixta, contraste del orden por ID a hora fija. |
 
 Las cinco huellas, las restricciones, la trazabilidad de la congelación y el estado de cada criterio se cotejan en el PR #1 y en el traspaso de este incremento. La validación humana del aprendizaje y la accesibilidad física corresponden a R5.
+## Integración y controles
+
+- `main.js` mantiene los historiales y el flujo de copias, exportación, importación y preparación offline. La sección ocupa la ruta existente `#progreso`. Las dos acciones de cabecera llevan el foco a la gestión de la partida o al botón de consulta. Los estilos de la cabecera solo se ajustan cuando esta página está montada para que los nombres largos no tapen la navegación con zoom.
+- `progress-dashboard.mjs` toma una copia de lectura y comprueba la referencia y el contenido de la partida, la copia persistida, la ruta, la vigencia del panel y la petición después de cada espera. El historial no necesita la distribución guiada. Las opciones de agrupación, tema y destreza viven en el panel. Solo una elección explícita de preparación llama a `remember`. Si la preferencia es ilegible no se reemplaza a ciegas. La cuota puede dejar la elección en memoria. No hay transacción entre pestañas ni entre almacenes. Un conflicto de partida retira los resultados y mantiene acceso a exportación y recarga.
+- `guided-bootstrap.mjs` añade `progress` a la vista ya verificada porque solo allí están los ámbitos comprobados. Conserva como máximo el conjunto de identificadores del control vacío y cifras de catálogo, nunca una partida. La selección cruza la política de selección y la evidencia. Es importante porque una formal automática puede tener evidencia histórica válida. Los datos salen como números, cadenas y nuevas listas de presentación. Cada operación conserva la comprobación de identidad antes y después. El botón vuelve a calcular la selección y cancela su activación si ha cambiado. La sesión original decide si se puede iniciar o reanudar un plan. La consulta no inicia intentos.
+- `progress-view.mjs` da texto y unidades junto a cada barra. Las tasas disponibles se redondean a una décima porcentual, con límites explícitos para cantidades positivas muy pequeñas y próximas a uno. El reloj local indica el momento de cada cálculo. No se derivan rachas, duración, mejora temporal o nivel de inglés.
+
+## Comprobación reproducible
+
+Con Node 22 y las versiones de Playwright y axe del workflow, en un checkout limpio del candidato, ejecutar `npm test` y `node tools/release-candidate.mjs stage candidate`. Preparar en un worktree separado la base `9701171c122b0f7afc679f744957fb058cd46fb8` con el mismo comando de empaquetado de esa revisión. El ensayo comprueba el SHA del manifiesto base antes de usarla.
+
+```sh
+mkdir -p r42-evidence
+node tests/r44-oracle.mjs candidate/site r42-evidence/r44-oracle.json
+EO_R431_BASELINE=../r431-baseline/candidate/site node tests/r44-browser.mjs
+node tools/release-candidate.mjs verify candidate
+```
+
+El oráculo de desarrollo usa el transporte local de archivos y el pin de la distribución. Construye conjuntos desde el plan y la matriz exportados. Recalcula por ID, suma con BigInt y filtra el orden canónico de R2 por separado. No sustituye una revisión independiente. Chromium recorre el paquete en un origen local, con dos documentos reales, barreras controladas de red, contextos separados y partidas sintéticas. Los fallos de cuota, acceso y corrupción se inducen en la prueba. Las capturas y el informe JSON quedan en el artefacto de navegador. Se mantienen las suites anteriores.
+
+En 390 × 844 se alternan las dos revisiones con el mismo reloj fijo, partida de 165 XP y preparación inicial. Se abre el historial, se consulta el tema de identidad y se cambia a lectura. En R4.3.1 se activa el resumen y se navega al tema. En R4.4 el historial se calcula al entrar y la orientación se solicita en la misma página. Se comparan tareas equivalentes y los mismos primeros tres IDs. El historial ya ha cargado el banco cuando se pide la orientación. Los tiempos hasta el DOM y dos cuadros de animación se informan por separado. Se registran solicitudes, transferencias y heap, sin forzar GC. El ensayo de red limitada empieza tras Inicio, a 200.000 B/s de descarga y 150 ms. Cada par frío/caliente usa un contexto nuevo, sin caché HTTP ni service worker. La prueba offline independiente activa el service worker real.
+
+RISK-001 sigue abierto. Un aumento de mediana comparable superior al 20 % requiere investigación. El objetivo de 8 s para la primera apertura limitada o mitigación aceptada corresponde a PM antes del cierre de R4.7. Las mediciones de escritorio, el zoom CSS y axe no acreditan dispositivos físicos ni conformidad WCAG. Las pruebas humanas y la calibración de dificultad siguen pendientes.

@@ -3,6 +3,7 @@ import { readFileSync as read } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { join, resolve } from "node:path";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 // Cases adapted from QA 09 on R4.1. Execution here is a development regression.
 const [root, curr, priorManifest] = process.argv
   .slice(2)
@@ -78,7 +79,7 @@ globalThis.localStorage = {
   setItem: (k, v) => disk.set(k, v),
   removeItem: (k) => disk.delete(k),
 };
-globalThis.window = { addEventListener() {} };
+globalThis.window = new EventTarget();
 const store = await imp("store.js");
 const valid = reg.get("deep-present-simple-g1"),
   valid2 = reg.entries.find(
@@ -413,3 +414,6 @@ console.log(
   inScope.length,
   "of 1983 eligible within scopes; 463 outside (137 grammar, 326 bank), no claim of full automatic thematic coverage",
 );
+
+// Execute in a separate process to isolate browser globals and module singletons.
+execFileSync(process.execPath,[fileURLToPath(new URL("./r431-preparation-view.mjs",import.meta.url)),root],{stdio:"inherit"});

@@ -1301,7 +1301,143 @@ async function personalizedLifecycle(){
     ok("R4.3 authentic old-schema, wrong editorial ceiling and policy fixtures rejected without replay");
   }finally{await c.close();}
 }
+
+async function preparationSynchronization(){
+  const prefKey='englishOdyssey.guidance.ui.v1';
+  const selector='#guide-preparation',label='#guide-preparation-label';
+  const expectedPast=['culture-heritage-display-g1','culture-heritage-display-g2','culture-heritage-display-l1'];
+  const labels={initial:'Fundamentos · Pre-A1/A1',all:'Todos · exploración deliberada','Pre-A1':'Hasta Pre-A1',A2:'Hasta A2'};
+  const deferred=()=>{let resolve;const promise=new Promise(r=>resolve=r);return {promise,resolve};};
+  const waitBarrier=async promise=>{
+    let timer;
+    try{await Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('identity.json barrier not reached')),10000);})]);}
+    finally{clearTimeout(timer);}
+  };
+  const change=(p,value)=>p.locator(selector).selectOption(value);
+  const coherent=async (p,profile,theme='past')=>{
+    await p.waitForFunction(({selector,profile})=>document.querySelector(selector)?.value===profile,{selector,profile});
+    const result=await p.evaluate(async ({profile,theme})=>{
+      const prefs=await import('./learning/guided-preferences.mjs'),st=await import('./store.js');
+      const view=await (await import('./learning/guided-bootstrap.mjs')).getGuidance(new AbortController().signal);
+      const skill=document.querySelector('#guide-skill').value;
+      const expected=view.preview(theme,st.state,skill,profile).recommendations;
+      return {control:document.querySelector('#guide-preparation').value,label:document.querySelector('#guide-preparation-label').textContent,actual:prefs.preferences().preparation,skill,ids:[...document.querySelectorAll('[data-guide-preview]')].map(e=>e.dataset.guidePreview),details:[...document.querySelectorAll('[data-guide-preview] small')].map(e=>e.textContent),expected:expected.map(e=>({id:e.id,level:e.level,reason:e.reason,reasonCode:e.reasonCode})),empty:!!document.querySelector('.guide-empty')};
+    },{profile,theme});
+    assert.equal(result.control,profile);assert.equal(result.actual,profile);assert.ok(result.label.startsWith(labels[profile]));
+    assert.deepEqual(result.ids,result.expected.map(x=>x.id));assert.equal(result.empty,result.ids.length===0);
+    for(const [i,x] of result.expected.entries()){
+      assert.ok(result.details[i].includes(x.level??'sin nivel editorial'));
+      assert.ok(result.details[i].includes({new:'Sin evidencia individual suficiente según el motor',retry:'Oportunidad de refuerzo según tu historial compatible',review:'Repaso previsto por el motor original'}[x.reason]));
+      if(profile==='initial')assert.ok(['Pre-A1','A1'].includes(x.level));
+      if(profile==='Pre-A1')assert.equal(x.level,'Pre-A1');
+    }
+    return result;
+  };
+  evidence.r431={bootstrap:[],events:[]};
+  for(const [from,to] of [['all','initial'],['initial','all']]){
+    const {c,p}=await tab(390,'candidate',true);
+    const entered=deferred(),release=deferred();
+    try{
+      const other=await c.newPage();other.setDefaultTimeout(11000);
+      other.on('pageerror',e=>errors.push(e.message));
+      await go(other,'mi-ruta/objetivos',selector);await change(other,from);
+      const before=await save(p);assert.deepEqual(await save(other),before);
+      await p.route('**/identity.json',async route=>{entered.resolve();await release.promise;await route.continue();});
+      await p.evaluate(()=>{location.hash='mi-ruta/tema/past';});await waitBarrier(entered.promise);
+      assert.equal(await p.locator(selector).count(),0);
+      await change(other,to);
+      assert.equal(await other.locator(selector).inputValue(),to);
+      assert.equal(await p.evaluate(k=>JSON.parse(localStorage.getItem(k)).preparation,prefKey),to);
+      release.resolve();await wait(p,selector);
+      const first=await coherent(p,to);assert.deepEqual(first.ids,to==='all'?expectedPast:[]);
+      assert.deepEqual(await save(p),before);assert.deepEqual(await save(other),before);
+      evidence.r431.bootstrap.push({from,to,...first,sameContext:true,barrier:true,saveUnchanged:true});
+      await shot(p,'r431-bootstrap-'+from+'-to-'+to);
+      await p.unroute('**/identity.json');
+      await p.locator('#guide-skill').focus();
+      await change(other,from);await coherent(p,from);
+      assert.equal(await p.locator('#guide-skill').evaluate(e=>e===document.activeElement),true);
+      await p.locator('#guide-skill').selectOption('listening');await coherent(p,from);
+      await change(other,to);await coherent(p,to);
+      await p.locator('#guide-skill').selectOption('all');await coherent(p,to);
+      // A task-local write simulates the exact gap before a queued cross-tab
+      // storage notification. The click must refresh and require a fresh action.
+      if(to!=='all'){await change(other,'all');await coherent(p,'all');}
+      const blocked=await p.evaluate(k=>{
+        const old=location.hash,d=JSON.parse(localStorage.getItem(k));d.preparation='initial';localStorage.setItem(k,JSON.stringify(d));
+        document.querySelector('#guide-session').click();
+        return {sameRoute:location.hash===old,label:document.querySelector('#guide-preparation-label').textContent};
+      },prefKey);
+      assert.ok(blocked.sameRoute);assert.match(blocked.label,/Revisa la selección/);await coherent(p,'initial');
+      assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),null);
+      // An actual explicit new activation opens the current profile, without
+      // writing attempts or creating a journal just by opening.
+      await change(other,'all');await coherent(p,'all');await click(p,'#guide-session');await wait(p,'#r42-start');
+      assert.match(await p.locator('main').innerText(),/Todos · exploración deliberada/);
+      assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),null);
+      assert.deepEqual(await save(p),before);
+      await go(p,'mi-ruta/tema/past',selector);await coherent(p,'all');
+      await click(p,'#guide-preparation-reset');await coherent(p,'initial');
+      await p.reload();await wait(p,selector);await coherent(p,'initial');
+      await change(other,'all');await coherent(p,'all');
+      await change(other,'Pre-A1');await coherent(p,'Pre-A1');
+      await change(other,'initial');await coherent(p,'initial');
+      assert.deepEqual(await save(p),before);assert.deepEqual(await save(other),before);
+      if(from==='initial'){
+        for(const width of [320,390,768,1280]){
+          await p.setViewportSize({width,height:844});await go(p,'mi-ruta/tema/identity',selector);await coherent(p,'initial','identity');
+          await scan(p,'R4.3.1 sincronización '+width,width);
+        }
+      }
+      evidence.r431.events.push({from,to,external:true,skill:true,focus:true,delayedClick:true,explicitStart:true,resetReload:true,rapidChoices:true,saveUnchanged:true});
+      ok('R4.3.1 two real tabs bootstrap '+from+'→'+to+', after-load sync, skill, focus, stale click, explicit session, reset/reload');
+    }finally{release.resolve();await c.close();}
+  }
+  {
+    const {c,p}=await tab(390,'candidate',true);
+    const entered=deferred(),release=deferred(),finished=deferred();
+    let aborting=false;
+    try{
+      const before=await save(p);
+      await p.route('**/identity.json',async route=>{entered.resolve();await release.promise;try{await route.continue();}catch(e){if(!aborting)throw e;}finally{finished.resolve();}});
+      await p.evaluate(()=>{location.hash='mi-ruta/tema/past';});await waitBarrier(entered.promise);
+      aborting=true;await go(p,'academia','.thematic-academy');
+      release.resolve();await waitBarrier(finished.promise);await p.unroute('**/identity.json');
+      assert.equal(await p.locator(selector).count(),0);
+      const other=await c.newPage();await go(other,'mi-ruta/objetivos',selector);await change(other,'initial');
+      await go(p,'mi-ruta/tema/past',selector);await coherent(p,'initial');
+      await go(p,'mi-ruta/objetivos',selector);await change(other,'all');
+      await p.waitForFunction(()=>document.querySelector('#guide-preparation')?.value==='all');
+      await go(p,'mi-ruta/plan','.guide-phase');await change(other,'A2');await p.waitForFunction(()=>document.querySelector('#guide-preparation')?.value==='A2');
+      await go(p,'mi-ruta/tema/past',selector);await coherent(p,'A2');
+      assert.deepEqual(await save(p),before);ok('R4.3.1 abort while identity held, manual route, later goals/path and theme synchronization');
+    }finally{release.resolve();await c.close();}
+  }
+  {
+    const {c,p}=await tab(390,'candidate',true);
+    try{
+      const other=await c.newPage();await go(other,'mi-ruta/objetivos',selector);await change(other,'all');
+      const before=await save(p);
+      await go(p,'mi-ruta/tema/past',selector);await coherent(p,'all');
+      await other.evaluate(k=>localStorage.setItem(k,'{bad'),prefKey);await coherent(p,'initial');
+      assert.match(await p.locator('#guide-storage').innerText(),/no ha podido guardarlas/);
+      await p.evaluate(k=>{const original=Storage.prototype.setItem;window.restorePrefWrite=()=>{Storage.prototype.setItem=original;};Storage.prototype.setItem=function(key,value){if(key===k)throw new DOMException('Quota','QuotaExceededError');return original.call(this,key,value);};},prefKey);
+      await change(p,'all');await coherent(p,'all');assert.match(await p.locator('#guide-storage').innerText(),/no ha podido guardarlas/);
+      await click(p,'#guide-preparation-reset');await coherent(p,'initial');
+      await p.evaluate(()=>window.restorePrefWrite());await change(p,'all');await coherent(p,'all');
+      await p.evaluate(k=>{const original=Storage.prototype.getItem;window.restorePrefRead=()=>{Storage.prototype.getItem=original;};Storage.prototype.getItem=function(key){if(key===k)throw new DOMException('Denied','SecurityError');return original.call(this,key);};},prefKey);
+      await p.locator('#guide-skill').selectOption('grammar');await coherent(p,'initial');
+      await p.evaluate(()=>window.restorePrefRead());await click(p,'#guide-preparation-reset');await coherent(p,'initial');
+      await p.reload();await wait(p,selector);await coherent(p,'initial');
+      assert.deepEqual(await save(p),before);
+      await go(p,'academia','.thematic-academy');assert.deepEqual(await save(p),before);
+      ok('R4.3.1 invalid storage, preference-only quota and denied reads, memory-only explicit choice, reset/reload and manual access');
+    }finally{await c.close();}
+  }
+}
+
 try {
+  await preparationSynchronization();
   await personalization();
   await personalizedLifecycle();
   await parity();

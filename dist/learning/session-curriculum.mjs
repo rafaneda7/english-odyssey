@@ -1,5 +1,6 @@
 // R4.2 reads through the accepted gate. Canonical tasks never leave the original renderers.
-import { activityRecordStatus, aggregateSources } from "./learning-records.mjs";
+import { aggregateSources } from "./learning-records.mjs";
+import { rankedPreparation, preparationPolicyVersion, normalizePreparation } from "./guided-preferences.mjs";
 import { lessons } from "../curriculum.js";
 import { bankUnits } from "../academy/bank-model.mjs";
 import { courses } from "../academy/tense-courses.mjs";
@@ -13,22 +14,6 @@ const requireValid = (value) => {
   if (!value)
     throw Error("Esta práctica ya no está disponible. Vuelve a tu tema.");
 };
-
-function writable(state, entry) {
-  const { status, record } = activityRecordStatus(state, entry);
-  if (status === "incompatible" || record?.attempts === Number.MAX_SAFE_INTEGER)
-    return false;
-  const stats =
-    aggregateSources.includes(entry.source) && state?.skills?.[entry.task.kind];
-  return (
-    !stats ||
-    (Number.isSafeInteger(stats.total) &&
-      stats.total < Number.MAX_SAFE_INTEGER &&
-      Number.isSafeInteger(stats.right) &&
-      stats.right >= 0 &&
-      stats.right <= stats.total)
-  );
-}
 
 export function sessionCurriculum({
   gate,
@@ -44,25 +29,20 @@ export function sessionCurriculum({
     requireValid(result);
     return structuredClone(result);
   };
-  function ranked(theme, skill, state) {
+  function ranked(theme, skill, state, profile = 'initial', now = Date.now()) {
     ready();
     requireValid(scopes.has(theme) && skills.has(skill));
-    const ranked = gate.previewRecommendations(
-      state,
-      { level: "all", skill, limit: 2400 },
-      scopes.get(theme),
-    );
-    const eligible = ranked.filter((item) =>
-      writable(state, registry.get(item.id)),
-    );
+    const eligible = rankedPreparation({gate,registry,scope:scopes.get(theme),skill,state,profile,now});
     ready();
-    return eligible.map((item) => item.id);
+    return eligible.map(item=>item.id);
   }
   const initialPools = new Map();
   function validate(plan, state, first) {
     ready();
     requireValid(
       plan.candidate === pin &&
+        plan.policy === preparationPolicyVersion &&
+        typeof plan.profile === 'string' && normalizePreparation(plan.profile) === plan.profile &&
         Array.isArray(plan.ids) &&
         plan.ids.length > 0 &&
         plan.ids.length <= 5 &&
@@ -71,12 +51,12 @@ export function sessionCurriculum({
         first >= 0 &&
         first <= plan.ids.length,
     );
-    const key = plan.theme + "/" + plan.skill;
+    const key = plan.theme + "/" + plan.skill + "/" + plan.profile;
     if (!initialPools.has(key))
-      initialPools.set(key, new Set(ranked(plan.theme, plan.skill, {})));
+      initialPools.set(key, new Set(ranked(plan.theme, plan.skill, {}, plan.profile)));
     const all = initialPools.get(key);
     requireValid(plan.ids.every((id) => all.has(id)));
-    const remaining = new Set(ranked(plan.theme, plan.skill, state));
+    const remaining = new Set(ranked(plan.theme, plan.skill, state, plan.profile));
     requireValid(plan.ids.slice(first).every((id) => remaining.has(id)));
   }
   return {
@@ -84,8 +64,8 @@ export function sessionCurriculum({
     card,
     validate,
     ready,
-    plan(theme, skill, state) {
-      return ranked(theme, skill, state).slice(0, 5);
+    plan(theme, skill, state, profile = "initial", now = Date.now()) {
+      return ranked(theme, skill, state, profile, now).slice(0, 5);
     },
     prompts(plan) {
       ready();

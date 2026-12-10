@@ -2,6 +2,7 @@ import { main, esc, crumb, go } from "../common.js";
 import { state, exportSave } from "../store.js";
 import { audioButton } from "../sound.js";
 import { preparation } from "./session-curriculum.mjs";
+import {preferences, preparationPolicyVersion, preparationLabel} from "./guided-preferences.mjs";
 import {
   SessionNotice,
   ensure,
@@ -89,6 +90,9 @@ export async function openSession(authority, target, signal) {
     notes = newVisit();
   const live = () => !signal.aborted && location.hash === route;
   const checkLive = () => ensure(live() && state === owner, changed);
+  const checkProfile = plan => ensure(plan?.policy===preparationPolicyVersion && plan.profile===preferences().preparation,
+    "La preparación elegida ha cambiado. Descarta esta sesión o vuelve a seleccionar la preparación anterior; tus intentos se conservan.");
+  const profileText = plan => '<p class="guide-notice">Preparación aplicada: '+esc(preparationLabel(plan.profile))+' · filtro editorial, no nivel certificado.</p>';
   const themeRoute = () => (card ? "mi-ruta/tema/" + card.id : "mi-ruta/plan");
 
   async function act(action) {
@@ -168,10 +172,12 @@ export async function openSession(authority, target, signal) {
       changed,
     );
     ensure(current.phase !== "pending", interrupted);
+    checkProfile(current);
     const snap = snapshot();
     ensure((await fingerprint(snap)) === current.stamp, changed);
     checkLive();
     ensure(snapshot() === snap && journalRaw() === raw, changed);
+    checkProfile(current);
     authority.validate(current, state, first);
     return snap;
   }
@@ -180,6 +186,7 @@ export async function openSession(authority, target, signal) {
     const stamp = await fingerprint(snap);
     checkpoint = await writeCheckpoint(previous, { ...fields, stamp }, () => {
       checkLive();
+      checkProfile(fields);
       ensure(snapshot() === snap, changed);
     });
     raw = journalRaw();
@@ -196,7 +203,8 @@ export async function openSession(authority, target, signal) {
       checkLive();
       ensure(journalRaw() === raw && raw === null, changed);
       const snap = snapshot();
-      const ids = authority.plan(card.id, draft.skill, state);
+      checkProfile(draft);
+      const ids = authority.plan(card.id, draft.skill, state, draft.profile);
       ensure(
         ids.length && JSON.stringify(ids) === JSON.stringify(draft.ids),
         "Las recomendaciones han cambiado. Revisa tu tema antes de empezar.",
@@ -247,20 +255,21 @@ export async function openSession(authority, target, signal) {
       )
       .join("");
     return (
-      '<section class="panel"><h2>Teoría y ejemplos</h2><p>Consulta la preparación que necesites antes de practicar.</p>' +
+      '<section class="panel"><h2>Teoría y ejemplos</h2><p>Preparación temática opcional, no requisito ni diagnóstico. Consulta los ejemplos que necesites.</p>' +
       items +
       "</section>"
     );
   }
   function intro() {
     const plan = checkpoint || draft;
+    checkProfile(plan);
     const prompts = authority.prompts(plan);
     frame(
       card.title,
       '<p class="guide-intro">' +
         esc(card.goal) +
         "</p>" +
-        study() +
+        profileText(plan) + study() +
         '<section class="panel"><h2>Tu práctica</h2>' +
         (prompts.length
           ? "<p>" +
@@ -269,7 +278,7 @@ export async function openSession(authority, target, signal) {
             prompts.map((p) => "<li>" + esc(p) + "</li>").join("") +
             "</ol>" +
             button("r42-start", "Empezar práctica", "primary")
-          : "<p>No hay actividades disponibles para esta selección. Puedes volver, cambiar de destreza o consultar el material del tema.</p>") +
+          : "<p>No hay actividades disponibles para esta selección. Puedes volver, cambiar de destreza, ajustar conscientemente tu preparación o consultar el material del tema.</p>") +
         "</section>" +
         (prompts.length
           ? exitButtons()
@@ -350,8 +359,9 @@ export async function openSession(authority, target, signal) {
     else item();
   }
   function item() {
-    const cp = checkpoint,
-      entryId = cp.ids[cp.cursor];
+    const cp = checkpoint;
+    checkProfile(cp);
+    const entryId = cp.ids[cp.cursor];
     authority.present(cp, state, {
       position: cp.cursor + 1,
       total: cp.ids.length,
@@ -366,6 +376,7 @@ export async function openSession(authority, target, signal) {
             const guard = () => {
               checkLive();
               ensure(journalRaw() === raw && snapshot() === before, changed);
+              checkProfile(cp);
               authority.validate(cp, state, cp.cursor);
             };
             guard();
@@ -413,7 +424,7 @@ export async function openSession(authority, target, signal) {
     article.insertAdjacentHTML(
       "afterend",
       '<section class="panel r42-controls" aria-label="Controles de sesión">' +
-        exitButtons() +
+        profileText(cp) + exitButtons() +
         link("academia", "Explorar academias") +
         "</section>",
     );
@@ -461,6 +472,7 @@ export async function openSession(authority, target, signal) {
         "La versión de la sesión cambió. Vuelve al tema para preparar una sesión actual.",
       );
       card = authority.card(checkpoint.theme);
+      checkProfile(checkpoint);
       notes = currentNotes();
       ensure(checkpoint.phase !== "pending", interrupted);
       await locked(() =>
@@ -486,7 +498,7 @@ export async function openSession(authority, target, signal) {
           (checkpoint.cursor + 1) +
           " de " +
           checkpoint.ids.length +
-          ".</p>" +
+          ".</p>" + profileText(checkpoint) +
           '<div class="actions">' +
           button("r42-resume", "Reanudar sesión", "primary") +
           button("r42-abandon", "Abandonar sesión") +
@@ -511,10 +523,14 @@ export async function openSession(authority, target, signal) {
       candidate: authority.pin,
       theme: card.id,
       skill: requestedSkill,
-      ids: authority.plan(card.id, requestedSkill, state),
+      policy: preparationPolicyVersion,
+      profile: preferences().preparation,
+      ids: [],
     };
+    draft.ids = authority.plan(card.id, requestedSkill, state, draft.profile);
     materials = await preparation(card);
     checkLive();
+    checkProfile(draft);
     authority.card(requested);
     intro();
   }

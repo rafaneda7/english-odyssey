@@ -149,6 +149,10 @@ const newTab = async (options = {}) => {
     viewport: { width: 1280, height: 840 },
     ...options,
   });
+  // Preserve the accepted pre-R4.3 unrestricted regression in explicit exploration mode.
+  await c.addInitScript(() => {
+    try {const k='englishOdyssey.guidance.ui.v1';if(localStorage.getItem(k)===null)localStorage.setItem(k,JSON.stringify({version:1,goals:[],draft:null,confirmed:false,theme:'',preparation:'all'}));}catch{}
+  });
   const p = await c.newPage();
   p.setDefaultTimeout(25000);
   return [c, p];

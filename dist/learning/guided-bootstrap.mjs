@@ -2,6 +2,7 @@ import {loadActivityRegistry} from './activity-registry.mjs';
 import {recommendActivities} from './adaptive-engine.mjs';
 import {activityEvidence} from './mastery-model.mjs';
 import {openEntryGate, schemaVersion} from './r4-entry-gate.mjs';
+import {rankedPreparation, normalizePreparation} from './guided-preferences.mjs';
 
 const decoder = new TextDecoder('utf-8', {fatal:true});
 const json = bytes => JSON.parse(decoder.decode(bytes));
@@ -93,15 +94,15 @@ function composeView(gate, registry, files) {
       return openSession(sessionCurriculum({gate, registry, scopes, cards, pin:runtimePin, ready}), target, signal);
     },
     path() { ready(); return structuredClone(cards); },
-    preview(id, state, skill='all') {
+    preview(id, state, skill='all', profile='initial', now=Date.now()) {
       ready();
       const scope = scopes.get(id);
       requireValue(scope);
-      const ranked = gate.previewRecommendations(state, {level:'all', skill, limit:3}, scope);
+      const ranked = rankedPreparation({gate,registry,scope,skill,state,profile,now,limit:3});
       const evidence = gate.previewEvidence(state, scope);
       ready();
-      return {practiced:evidence.length, recommendations:ranked.map(p => ({
-        ...titles.get(p.source+'/'+p.moduleId), id:p.id, reason:p.status, prompt:registry.get(p.id).task.prompt
+      return {profile:normalizePreparation(profile), practiced:evidence.length, recommendations:ranked.map(p => ({
+        ...titles.get(p.source+'/'+p.moduleId), id:p.id, reason:p.status, reasonCode:p.reason, level:registry.get(p.id).level, prompt:registry.get(p.id).task.prompt
       }))};
     }
   });

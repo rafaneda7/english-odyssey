@@ -89,6 +89,8 @@ const a = sessionCurriculum({
   pin,
   ready: () => assert.ok(gate.ready),
 });
+const baselinePlan = (theme,skill,state) => a.plan(theme,skill,state,'all');
+const baselineBinding = {policy:'R4.3-1',profile:'all'};
 const control = registry.entries.filter(
   (e) => e.assessmentMode === "automatic" && !e.isAssessment,
 );
@@ -140,19 +142,19 @@ for (const t of themes) {
         control.some((e) => e.id === x.id) &&
         (skill === "all" || x.skill === skill),
     );
-    const result = a.plan(t.id, skill, {});
+    const result = baselinePlan(t.id, skill, {});
     assert.deepEqual(
       result,
       expected.slice(0, 5).map((x) => x.id),
     );
     if (result.length)
-      a.validate({ candidate: pin, theme: t.id, skill, ids: result }, {}, 0);
+      a.validate({ ...baselineBinding, candidate: pin, theme: t.id, skill, ids: result }, {}, 0);
   }
 }
 const theme = "identity",
   skill = "all",
-  ids = a.plan(theme, skill, {}),
-  plan = { candidate: pin, theme, skill, ids };
+  ids = baselinePlan(theme, skill, {}),
+  plan = { ...baselineBinding, candidate: pin, theme, skill, ids };
 const outside = control.find((e) => !catalog.has(e.id));
 for (const bad of [
   [],
@@ -192,7 +194,7 @@ for (const record of [
   },
 ]) {
   const state = { learning: { [scope]: { tasks: { [first.id]: record } } } };
-  assert.ok(!a.plan(theme, skill, state).includes(first.id));
+  assert.ok(!baselinePlan(theme, skill, state).includes(first.id));
   assert.throws(() => a.validate(plan, state, 0));
 }
 const bySkill = supported.filter(
@@ -221,11 +223,11 @@ for (const e of bySkill) {
         : "unifiedEvidence";
   data.learning[ns].tasks[e.id] = { ...recent(), source: e.source };
 }
-assert.deepEqual(a.plan(theme, "listening", data), []);
+assert.deepEqual(baselinePlan(theme, "listening", data), []);
 for (const e of bySkill.slice(0, 2)) {
   for (const group of Object.values(data.learning)) delete group.tasks[e.id];
 }
-assert.equal(a.plan(theme, "listening", data).length, 2);
+assert.equal(baselinePlan(theme, "listening", data).length, 2);
 const matrix = getRows("R3_ACTIVITY_MATRIX.jsonl");
 for (const e of supported) {
   const policy = ["bank", "batch01", "sideQuests"].includes(e.source)

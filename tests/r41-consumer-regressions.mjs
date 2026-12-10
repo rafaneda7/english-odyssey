@@ -127,7 +127,7 @@ let n = 0,
   sources = new Set();
 for (const t of themes)
   for (const skill of ["all", "grammar", "listening", "reading"]) {
-    let got = view.preview(t.id, store.state, skill);
+    let got = view.preview(t.id, store.state, skill, 'all');
     const ids = new Set(t.catalogueTaskIds);
     let expected = recommendActivities(reg, store.state, {
       level: "all",
@@ -318,7 +318,7 @@ for (const [source, base] of Object.entries(prefix)) {
         ? "curriculumBatch01"
         : "unifiedEvidence";
   const state = { version: 1, learning: { [ns]: { tasks: { [e.id]: r } } } };
-  const recs = view.preview(t.id, state).recommendations;
+  const recs = view.preview(t.id, state, 'all', 'all').recommendations;
   assert.equal(recs[0].id, e.id, source);
   assert.equal(recs[0].prompt, e.task.prompt);
   assert.equal(recs[0].route, base + "/" + encodeURIComponent(e.moduleId));
@@ -362,7 +362,7 @@ globalThis.localStorage = {
   setItem: (k, v) => disk.set(k, v),
   removeItem: (k) => disk.delete(k),
 };
-prefs.remember({ goals: [], draft: null, confirmed: false, theme: "" });
+prefs.remember({ goals: [], draft: null, confirmed: false, theme: "", preparation:"all" });
 const { showGuidance } = await imp("learning/guided-view.mjs");
 const ctx = {
   signal: new AbortController().signal,

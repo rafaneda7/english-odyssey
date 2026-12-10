@@ -1,4 +1,5 @@
 // Presentation metadata only. The canonical v1 export remains the educational record.
+import {preparationPolicyVersion, normalizePreparation} from "./guided-preferences.mjs";
 export const checkpointKey = "englishOdyssey.guidance.session.v1";
 export const journalRaw = () => localStorage.getItem(checkpointKey);
 const encoder = new TextEncoder();
@@ -95,7 +96,9 @@ export async function readCheckpoint(raw = journalRaw()) {
       ),
     );
     ensure(
-      data.version === 1 &&
+      data.version === 2 &&
+        data.policy === preparationPolicyVersion &&
+        typeof data.profile === 'string' && normalizePreparation(data.profile) === data.profile &&
         Array.isArray(data.ids) &&
         data.ids.length >= 1 &&
         data.ids.length <= 5 &&
@@ -110,12 +113,13 @@ export async function readCheckpoint(raw = journalRaw()) {
     return data;
   } catch {
     throw new SessionNotice(
-      "El punto de reanudación no se puede verificar. Tu partida sigue disponible en Mi progreso.",
+      "El punto de reanudación es antiguo o no se puede verificar. Descarta la sesión guiada para preparar otra; tu partida sigue disponible en Mi progreso.",
     );
   }
 }
 export async function writeCheckpoint(previous, fields, guard) {
-  const data = { ...fields, version: 1, revision: crypto.randomUUID() };
+  ensure(fields.policy===preparationPolicyVersion&&typeof fields.profile==='string'&&normalizePreparation(fields.profile)===fields.profile, 'Preparación no válida. Vuelve al tema.');
+  const data = { ...fields, version: 2, revision: crypto.randomUUID() };
   const mac = hex(
     await crypto.subtle.sign(
       "HMAC",

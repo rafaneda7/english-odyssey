@@ -1085,7 +1085,52 @@ async function risk() {
     "three fresh comparisons per build/network, cold and warm, distinct gate/session/item/assessment/feedback/heap measurements",
   );
 }
+async function personalization() {
+  const {c,p}=await tab(390,'candidate',true);
+  try {
+    await p.evaluate(()=>localStorage.setItem('englishOdyssey.guidance.ui.v1',JSON.stringify({version:1,goals:['travel'],draft:['work'],confirmed:true,theme:'past',preparation:'initial'})));
+    const before=await save(p);
+    await go(p,'mi-ruta/tema/past','#guide-preparation');
+    await wait(p,'.guide-empty');
+    assert.equal(await p.locator('[data-guide-preview]').count(),0);
+    assert.equal(await p.locator('#guide-preparation').inputValue(),'initial');
+    await shot(p,'r43-01-pasado-fundamentos');
+    const t=performance.now();
+    await p.locator('#guide-preparation').selectOption('all');
+    await wait(p,'[data-guide-preview]');
+    const preview=await p.locator('[data-guide-preview]').evaluateAll(nodes=>nodes.map(x=>x.dataset.guidePreview));
+    assert.deepEqual(preview,['culture-heritage-display-g1','culture-heritage-display-g2','culture-heritage-display-l1']);
+    evidence.r43={previewSwitchMs:round(performance.now()-t),pastInitial:0,pastAll:preview};
+    await click(p,'#guide-session');await wait(p,'#r42-start');
+    assert.equal(await p.locator('.r42 ol li').count(),5);
+    await click(p,'#r42-start');await wait(p,practice);
+    const original=await p.evaluate(k=>localStorage.getItem(k),key);
+    const cp=JSON.parse(original).data;
+    assert.equal(cp.version,2);assert.equal(cp.profile,'all');assert.equal(cp.policy,'R4.3-1');assert.deepEqual(cp.ids.slice(0,3),preview);
+    await p.evaluate(async()=>{const {remember}=await import('./learning/guided-preferences.mjs');remember({preparation:'initial'});});
+    await fill(p,cp.ids[0],false);await submit(p);await wait(p,'#r42-recheck');
+    assert.match(await p.locator('[role="alert"]').innerText(),/preparación elegida ha cambiado/);
+    assert.deepEqual(await save(p),before);assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),original);
+    await shot(p,'r43-02-perfil-cambiado');
+    await p.reload();await wait(p,'#r42-recheck');assert.equal(await p.locator(form).count(),0);
+    await click(p,'#r42-abandon');await wait(p,'#guide-preparation');await wait(p,'.guide-empty');
+    assert.deepEqual(await save(p),before);
+    for(const width of [320,390,768,1280]){
+      await p.setViewportSize({width,height:844});await go(p,'mi-ruta/tema/identity','#guide-preparation');
+      await scan(p,'R4.3 preparación '+width,width);
+      await p.locator('#guide-preparation').selectOption('Pre-A1');
+      await wait(p,'[data-guide-preview]');
+      await click(p,'#guide-preparation-reset');
+      assert.equal(await p.locator('#guide-preparation').inputValue(),'initial');
+    }
+    await p.reload();await wait(p,'#guide-preparation');
+    assert.equal(await p.locator('#guide-preparation').inputValue(),'initial');
+    assert.deepEqual(await save(p),before);
+    ok('R4.3 initial past empty, explicit exploration, shared prefix, authenticated profile and non-replay, reset, reload and responsive');
+  }finally{await c.close();}
+}
 try {
+  await personalization();
   await parity();
   await lifecycle();
   await journalFaults();

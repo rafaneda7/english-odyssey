@@ -1,7 +1,7 @@
 // Verify session scope against R2 and the independently checked full export.
 import assert from "node:assert/strict";
 import { readFileSync as read, readdirSync, writeFileSync } from "node:fs";
-import { resolve, join } from "node:path";
+import { resolve, join, dirname } from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 const [root, dir, commit, digest, dest] = process.argv.slice(2);
@@ -254,3 +254,51 @@ console.log(
   "PASS 40 session scopes, 1520 eligible IDs, all authored alternatives and distractors, 463 outside, empty and two-item plans, eligibility and independent R2 order",
 );
 console.log("R42 COVERAGE " + JSON.stringify(report));
+
+// R4.3: retain the R4.2 unrestricted regression above and verify every ceiling separately.
+const {rankedPreparation,preparationProfiles,preferences,remember}=await imp("learning/guided-preferences.mjs");
+const levels=['Pre-A1','A1','A2','B1','B1+','B2'],skills=['all','grammar','listening','reading'],now=1780000000000;
+const coverage={commit,policy:'R4.3-1',baseline:'7cefb308abed4abd83b0b75ab1522186dd5d1350',profiles:{},cases:0,invalidCases:0,empty:0};
+const durations=[];
+for(const profile of preparationProfiles){
+ const unique=new Set(),cells=[];
+ for(const [theme,scope] of scopes)for(const skill of skills){
+  const before=gate.previewRecommendations({}, {level:'all',skill,now,limit:2400},scope);
+  const ceiling=profile==='initial'?1:levels.indexOf(profile);
+  const expected=before.filter(x=>profile==='all'||(levels.includes(registry.get(x.id).level)&&levels.indexOf(registry.get(x.id).level)<=ceiling));
+  const start=performance.now();
+  const actual=rankedPreparation({gate,registry,scope,skill,state:{},profile,now});
+  durations.push(performance.now()-start);
+  assert.deepEqual(actual,expected,profile+'/'+theme+'/'+skill);
+  const ids=a.plan(theme,skill,{},profile,now);
+  assert.deepEqual(ids,expected.slice(0,5).map(x=>x.id));
+  assert.deepEqual(rankedPreparation({gate,registry,scope,skill,state:{},profile,now,limit:3}).map(x=>x.id),ids.slice(0,3));
+  if(ids.length)a.validate({candidate:pin,theme,skill,profile,policy:'R4.3-1',ids},{},0);else coverage.empty++;
+  for(const x of actual)unique.add(x.id);
+  cells.push({theme,skill,count:actual.length,byFamily:count(actual,x=>x.source),levels:count(actual,x=>registry.get(x.id).level??'unknown')});
+  coverage.cases++;
+ }
+ coverage.profiles[profile]={unique:unique.size,cells};
+}
+assert.equal(coverage.cases,320);
+assert.deepEqual(Object.fromEntries(Object.entries(coverage.profiles).map(([k,v])=>[k,v.unique])),{initial:454,'Pre-A1':243,A1:454,A2:673,B1:895,'B1+':1092,B2:1280,all:1520});
+const advanced=a.plan('past','all',{},'all',now);
+assert.deepEqual(advanced,['culture-heritage-display-g1','culture-heritage-display-g2','culture-heritage-display-l1','culture-heritage-display-l2','culture-heritage-display-l3']);
+assert.deepEqual(a.plan('past','all',{},'initial',now),[]);
+assert.throws(()=>a.validate({candidate:pin,theme:'past',skill:'all',profile:'initial',policy:'R4.3-1',ids:[advanced[0]]},{},0));
+assert.throws(()=>a.validate({candidate:pin,theme:'past',skill:'all',profile:'all',policy:'R4.2',ids:[advanced[0]]},{},0));
+for(const bad of [null,'','B3',{},[],42])for(const [theme] of scopes)for(const skill of skills){
+ assert.deepEqual(a.plan(theme,skill,{level:'B2',xp:999999},bad,now),a.plan(theme,skill,{},'initial',now));coverage.invalidCases++;
+}
+const disk=new Map();globalThis.localStorage={getItem:k=>disk.get(k)??null,setItem:(k,v)=>disk.set(k,v),removeItem:k=>disk.delete(k)};
+const prefKey='englishOdyssey.guidance.ui.v1';
+disk.set(prefKey,JSON.stringify({version:1,goals:['travel'],draft:['work'],confirmed:true,theme:'past'}));
+assert.equal(preferences().preparation,'initial');
+remember({preparation:'all'});
+assert.deepEqual(preferences(),{version:1,goals:['travel'],draft:['work'],preparation:'all',confirmed:true,theme:'past'});
+remember({preparation:'invalid'});assert.equal(preferences().preparation,'initial');assert.equal(preferences().theme,'past');
+durations.sort((a,b)=>a-b);
+coverage.pastInitial=0;coverage.pastAll=coverage.profiles.all.cells.find(x=>x.theme==='past'&&x.skill==='all').count;
+coverage.timingMs={n:durations.length,median:(durations[159]+durations[160])/2,min:durations[0],max:durations.at(-1),environment:'Node selection only, not a network or browser benchmark'};
+if(dest)writeFileSync(join(dirname(dest),'r43-coverage.json'),JSON.stringify(coverage,null,2)+'\n');
+console.log('PASS R4.3 '+JSON.stringify({cases:coverage.cases,invalid:coverage.invalidCases,empty:coverage.empty,pastInitial:coverage.pastInitial,pastAll:coverage.pastAll,unique:Object.fromEntries(Object.entries(coverage.profiles).map(([k,v])=>[k,v.unique])),timingMs:coverage.timingMs}));

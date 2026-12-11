@@ -1,0 +1,414 @@
+{
+  "schemaVersion": 1,
+  "baseline": "ad5ad59f6ad7027c37c002d8bbd43046c11e66de",
+  "status": "editorial-proposal-not-runtime",
+  "themes": [
+    {
+      "id": "identity",
+      "title": "Presentaciones personales",
+      "phase": 1,
+      "goal": "Saludar, identificar y confirmar nombres, origen, edad y datos ficticios.",
+      "requires": [],
+      "grammar": [
+        "alphabet-phonics",
+        "writing-basics",
+        "to-be",
+        "pronouns",
+        "numbers-dates-time",
+        "sentence-order"
+      ],
+      "tenses": [
+        "present-simple"
+      ],
+      "lexicon": [
+        "saludos",
+        "nombres",
+        "países",
+        "números",
+        "deletreo"
+      ],
+      "anchors": [
+        "first-hello",
+        "eo-pre-a1-u01-l02",
+        "eo-pre-a1-u01-l03",
+        "skills-register",
+        "skills-name-badge",
+        "dialogue-gate-check",
+        "production-personal-card"
+      ],
+      "recover": [
+        "first-hello",
+        "skills-name-badge"
+      ],
+      "extension": "Confirmar datos de otra persona y pedir aclaración."
+    },
+    {
+      "id": "relations",
+      "title": "Familia y relaciones",
+      "phase": 2,
+      "goal": "Presentar personas, describir relaciones y distinguir referentes.",
+      "requires": [
+        "identity"
+      ],
+      "grammar": [
+        "to-be",
+        "pronouns",
+        "nouns-plurals",
+        "adjectives-adverbs"
+      ],
+      "tenses": [
+        "present-simple"
+      ],
+      "lexicon": [
+        "parentesco",
+        "edad",
+        "descripción",
+        "emociones"
+      ],
+      "anchors": [
+        "skills-family-card",
+        "kingdom-neighbours",
+        "application-possessive-reference"
+      ],
+      "recover": [
+        "skills-family-card",
+        "pronouns"
+      ],
+      "extension": "Expresar reacciones y matizar relaciones; no exigir datos privados."
+    },
+    {
+      "id": "routines",
+      "title": "Rutinas y hábitos",
+      "phase": 2,
+      "goal": "Describir el día, frecuencia, vivienda y horarios; preguntar por hábitos.",
+      "requires": [
+        "identity"
+      ],
+      "grammar": [
+        "sentence-order",
+        "numbers-dates-time",
+        "questions-there-have",
+        "auxiliaries-short-answers",
+        "adjectives-adverbs",
+        "prepositions"
+      ],
+      "tenses": [
+        "present-simple",
+        "present-continuous"
+      ],
+      "lexicon": [
+        "horas",
+        "días",
+        "casa",
+        "tareas",
+        "frecuencia"
+      ],
+      "anchors": [
+        "skills-home-routine",
+        "skills-daily-schedule",
+        "kingdom-timetable",
+        "lex-daily-chores"
+      ],
+      "recover": [
+        "present-simple",
+        "skills-daily-schedule"
+      ],
+      "extension": "Contrastar hábito con acción temporal."
+    },
+    {
+      "id": "shopping",
+      "title": "Compras y restauración",
+      "phase": 2,
+      "goal": "Pedir productos, cantidades, preferencias y precios; gestionar cambios.",
+      "requires": [
+        "identity"
+      ],
+      "grammar": [
+        "articles-determiners",
+        "nouns-plurals",
+        "modals",
+        "numbers-dates-time"
+      ],
+      "tenses": [
+        "present-simple"
+      ],
+      "lexicon": [
+        "alimentos",
+        "cantidades",
+        "precio",
+        "pago",
+        "devolución"
+      ],
+      "anchors": [
+        "colours-and-numbers",
+        "market-please",
+        "extended-market-list",
+        "cafe",
+        "dialogue-bakery-order",
+        "returns"
+      ],
+      "recover": [
+        "market-please",
+        "lex-food-measures"
+      ],
+      "extension": "Gestionar devoluciones y reclamaciones con cortesía."
+    },
+    {
+      "id": "work",
+      "title": "Trabajo y estudios",
+      "phase": 3,
+      "goal": "Comprender instrucciones, describir tareas, horarios y responsabilidades.",
+      "requires": [
+        "identity",
+        "routines"
+      ],
+      "grammar": [
+        "questions-there-have",
+        "modals",
+        "prepositions",
+        "verb-patterns"
+      ],
+      "tenses": [
+        "present-simple",
+        "present-continuous",
+        "past-simple"
+      ],
+      "lexicon": [
+        "material escolar",
+        "estudio",
+        "turnos",
+        "responsabilidades",
+        "plazos"
+      ],
+      "anchors": [
+        "skills-classroom-kit",
+        "work",
+        "dialogue-library-help",
+        "skills-team-message",
+        "dialogue-shift-briefing",
+        "skills-job-experience"
+      ],
+      "recover": [
+        "skills-classroom-kit",
+        "work"
+      ],
+      "extension": "Coordinar entregas y negociar responsabilidades."
+    },
+    {
+      "id": "travel",
+      "title": "Viajes y transporte",
+      "phase": 3,
+      "goal": "Pedir indicaciones, interpretar billetes y horarios, resolver cambios.",
+      "requires": [
+        "identity",
+        "routines"
+      ],
+      "grammar": [
+        "prepositions",
+        "adjectives-adverbs",
+        "modals",
+        "questions-there-have"
+      ],
+      "tenses": [
+        "present-simple",
+        "past-simple",
+        "future-simple"
+      ],
+      "lexicon": [
+        "direcciones",
+        "estación",
+        "billete",
+        "alojamiento",
+        "retraso"
+      ],
+      "anchors": [
+        "find-the-well",
+        "directions",
+        "dialogue-bus-help",
+        "travel",
+        "culture-train-options",
+        "skills-travel-change"
+      ],
+      "recover": [
+        "directions",
+        "lex-transport-parts"
+      ],
+      "extension": "Explicar un imprevisto y solicitar alternativas."
+    },
+    {
+      "id": "health",
+      "title": "Salud y vida cotidiana",
+      "phase": 3,
+      "goal": "Describir sensaciones, pedir una cita y comunicar necesidades cotidianas sin dar consejo médico.",
+      "requires": [
+        "identity",
+        "routines"
+      ],
+      "grammar": [
+        "to-be",
+        "modals",
+        "questions-there-have",
+        "prepositions"
+      ],
+      "tenses": [
+        "present-simple",
+        "present-perfect"
+      ],
+      "lexicon": [
+        "cuerpo",
+        "síntomas",
+        "cita",
+        "farmacia",
+        "bienestar"
+      ],
+      "anchors": [
+        "lex-body",
+        "lex-wellbeing",
+        "appointments",
+        "dialogue-appointment-change",
+        "skills-community-services"
+      ],
+      "recover": [
+        "lex-body",
+        "appointments"
+      ],
+      "extension": "Comunicar duración de una molestia y confirmar instrucciones."
+    },
+    {
+      "id": "past",
+      "title": "Experiencias pasadas",
+      "phase": 4,
+      "goal": "Narrar hechos terminados, ordenar eventos y preguntar por experiencias.",
+      "requires": [
+        "routines",
+        "travel"
+      ],
+      "grammar": [
+        "auxiliaries-short-answers",
+        "connectors-conditionals"
+      ],
+      "tenses": [
+        "past-simple",
+        "past-continuous",
+        "present-perfect",
+        "present-perfect-continuous",
+        "past-perfect",
+        "past-perfect-continuous"
+      ],
+      "lexicon": [
+        "ayer",
+        "fechas",
+        "viajes",
+        "verbos irregulares",
+        "secuencia"
+      ],
+      "anchors": [
+        "valley-footprints",
+        "past-simple",
+        "skills-weekend-message",
+        "production-social-stories",
+        "city-witness",
+        "culture-oral-history"
+      ],
+      "recover": [
+        "past-simple",
+        "valley-footprints"
+      ],
+      "extension": "Distinguir episodio fechado, experiencia y antecedentes narrativos."
+    },
+    {
+      "id": "future",
+      "title": "Planes futuros",
+      "phase": 4,
+      "goal": "Expresar intenciones, predicciones, acuerdos y plazos.",
+      "requires": [
+        "routines",
+        "travel"
+      ],
+      "grammar": [
+        "to-be",
+        "auxiliaries-short-answers",
+        "modals",
+        "prepositions",
+        "connectors-conditionals"
+      ],
+      "tenses": [
+        "future-simple",
+        "future-continuous",
+        "future-perfect",
+        "future-perfect-continuous"
+      ],
+      "lexicon": [
+        "mañana",
+        "horarios",
+        "planes",
+        "plazos",
+        "compromisos"
+      ],
+      "anchors": [
+        "future-simple",
+        "valley-crossing",
+        "skills-event-invitation",
+        "production-daily-messages",
+        "skills-project-status"
+      ],
+      "recover": [
+        "future-simple",
+        "skills-event-invitation"
+      ],
+      "extension": "Diferenciar will, going to, horarios y acuerdos; tratar formas perfectas más adelante."
+    },
+    {
+      "id": "argument",
+      "title": "Opiniones, problemas y argumentación",
+      "phase": 5,
+      "goal": "Explicar causas, comparar opciones, negociar y justificar conclusiones con evidencia.",
+      "requires": [
+        "relations",
+        "shopping",
+        "work",
+        "health",
+        "past",
+        "future"
+      ],
+      "grammar": [
+        "connectors-conditionals",
+        "relative-clauses",
+        "passive-voice",
+        "reported-speech",
+        "conditionals-in-depth",
+        "modals-deduction",
+        "advanced-structures",
+        "phrasal-verbs"
+      ],
+      "tenses": [
+        "present-simple",
+        "past-simple",
+        "future-simple",
+        "present-perfect"
+      ],
+      "lexicon": [
+        "opinión",
+        "causa",
+        "contraste",
+        "evidencia",
+        "incertidumbre",
+        "registro"
+      ],
+      "anchors": [
+        "city-floodgate",
+        "skills-complaint-resolution",
+        "dialogue-scope-meeting",
+        "highlands-agreement",
+        "skills-evidence-opinion",
+        "dialogue-committee-debate",
+        "capstone-citadel"
+      ],
+      "recover": [
+        "city-floodgate",
+        "skills-complaint-resolution"
+      ],
+      "extension": "Consolidación B1+ antes de síntesis y argumentación B2."
+    }
+  ]
+}

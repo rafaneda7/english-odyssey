@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed-nonblocking-editorial-not-runtime",
+  "grammar": [
+    {
+      "id": "alphabet-phonics",
+      "requires": [],
+      "goal": "Reconocer letras y contrastes; IPA como apoyo, no requisito."
+    },
+    {
+      "id": "writing-basics",
+      "requires": [
+        "alphabet-phonics"
+      ],
+      "goal": "Mayúsculas, ortografía, puntuación de datos y mensajes."
+    },
+    {
+      "id": "numbers-dates-time",
+      "requires": [
+        "alphabet-phonics"
+      ],
+      "goal": "Cantidades, fechas, horas y convenciones GB/US."
+    },
+    {
+      "id": "parts-of-speech",
+      "requires": [],
+      "goal": "Reconocer función de palabras usando ejemplos breves."
+    },
+    {
+      "id": "sentence-order",
+      "requires": [
+        "parts-of-speech"
+      ],
+      "goal": "Sujeto, verbo, complemento; orden básico."
+    },
+    {
+      "id": "pronouns",
+      "requires": [
+        "sentence-order"
+      ],
+      "goal": "Sujeto, objeto, determinantes y pronombres posesivos."
+    },
+    {
+      "id": "to-be",
+      "requires": [
+        "sentence-order",
+        "pronouns"
+      ],
+      "goal": "Identidad, estados, concordancia, preguntas y negación; am/is/are antes de was/were y will be."
+    },
+    {
+      "id": "nouns-plurals",
+      "requires": [
+        "parts-of-speech"
+      ],
+      "goal": "Contabilidad, plural, genitivo; distinguir irregularidades."
+    },
+    {
+      "id": "articles-determiners",
+      "requires": [
+        "nouns-plurals"
+      ],
+      "goal": "Referencia, a/an por sonido, the, artículo cero, cantidades."
+    },
+    {
+      "id": "questions-there-have",
+      "requires": [
+        "to-be",
+        "nouns-plurals"
+      ],
+      "goal": "Preguntar, existencia y posesión en situaciones concretas."
+    },
+    {
+      "id": "auxiliaries-short-answers",
+      "requires": [
+        "to-be",
+        "pronouns",
+        "sentence-order"
+      ],
+      "goal": "Do/does/did, be, have, will según el contexto."
+    },
+    {
+      "id": "adjectives-adverbs",
+      "requires": [
+        "parts-of-speech",
+        "sentence-order"
+      ],
+      "goal": "Descripción, frecuencia, comparación, intensidad y posición."
+    },
+    {
+      "id": "prepositions",
+      "requires": [
+        "numbers-dates-time",
+        "sentence-order"
+      ],
+      "goal": "Tiempo, lugar, movimiento y colocaciones frecuentes."
+    },
+    {
+      "id": "modals",
+      "requires": [
+        "auxiliaries-short-answers"
+      ],
+      "goal": "Capacidad, petición, permiso, obligación y consejo."
+    },
+    {
+      "id": "connectors-conditionals",
+      "requires": [
+        "sentence-order",
+        "auxiliaries-short-answers"
+      ],
+      "goal": "Causa, contraste, secuencia y condiciones reales."
+    },
+    {
+      "id": "verb-patterns",
+      "requires": [
+        "sentence-order"
+      ],
+      "goal": "Patrones con -ing, infinitivo y base; significado."
+    },
+    {
+      "id": "phrasal-verbs",
+      "requires": [
+        "verb-patterns",
+        "pronouns"
+      ],
+      "goal": "Partículas, complemento y separabilidad."
+    },
+    {
+      "id": "relative-clauses",
+      "requires": [
+        "pronouns",
+        "sentence-order"
+      ],
+      "goal": "Identificación, información adicional y puntuación."
+    },
+    {
+      "id": "passive-voice",
+      "requires": [
+        "to-be",
+        "auxiliaries-short-answers"
+      ],
+      "goal": "Foco en proceso o elemento afectado, participios."
+    },
+    {
+      "id": "reported-speech",
+      "requires": [
+        "auxiliaries-short-answers",
+        "sentence-order"
+      ],
+      "goal": "Atribución, referencia temporal y orden indirecto."
+    },
+    {
+      "id": "conditionals-in-depth",
+      "requires": [
+        "connectors-conditionals",
+        "modals"
+      ],
+      "goal": "Posibilidad, hipótesis, contrafactualidad y tiempo mixto."
+    },
+    {
+      "id": "modals-deduction",
+      "requires": [
+        "modals",
+        "auxiliaries-short-answers"
+      ],
+      "goal": "Deducción, incertidumbre, consejo pasado; no mezclar con obligación."
+    },
+    {
+      "id": "advanced-structures",
+      "requires": [
+        "relative-clauses",
+        "passive-voice",
+        "reported-speech",
+        "connectors-conditionals"
+      ],
+      "goal": "Reconocer recursos complejos; no exigirlos para comunicación básica."
+    }
+  ],
+  "tenses": [
+    {
+      "id": "present-simple",
+      "requires": [
+        "to-be",
+        "sentence-order",
+        "pronouns",
+        "auxiliaries-short-answers"
+      ],
+      "priority": "core",
+      "goal": "Hábitos, estados, hechos, horarios; -s, do/does, be y preguntas."
+    },
+    {
+      "id": "past-simple",
+      "requires": [
+        "present-simple",
+        "auxiliaries-short-answers"
+      ],
+      "priority": "core",
+      "goal": "Hechos fechados, did + base, was/were, regulares e irregulares."
+    },
+    {
+      "id": "future-simple",
+      "requires": [
+        "present-simple",
+        "auxiliaries-short-answers"
+      ],
+      "priority": "core",
+      "goal": "Will para predicciones, ofrecimientos y decisiones; contrastar going to, presente programado y acuerdos."
+    },
+    {
+      "id": "present-continuous",
+      "requires": [
+        "present-simple",
+        "to-be"
+      ],
+      "priority": "development",
+      "goal": "Acciones en progreso, temporales y acuerdos; contraste estados/hábitos."
+    },
+    {
+      "id": "past-continuous",
+      "requires": [
+        "past-simple",
+        "present-continuous"
+      ],
+      "priority": "development",
+      "goal": "Fondo narrativo y eventos en progreso; when/while."
+    },
+    {
+      "id": "future-continuous",
+      "requires": [
+        "future-simple",
+        "present-continuous"
+      ],
+      "priority": "extension",
+      "goal": "Acción en curso en un momento futuro."
+    },
+    {
+      "id": "present-perfect",
+      "requires": [
+        "past-simple",
+        "auxiliaries-short-answers"
+      ],
+      "priority": "development",
+      "goal": "Experiencia, resultado y continuidad; contraste con pasado fechado."
+    },
+    {
+      "id": "past-perfect",
+      "requires": [
+        "past-simple",
+        "present-perfect"
+      ],
+      "priority": "extension",
+      "goal": "Anterioridad respecto de un punto pasado, sin exigirlo donde el orden es claro."
+    },
+    {
+      "id": "future-perfect",
+      "requires": [
+        "future-simple",
+        "present-perfect"
+      ],
+      "priority": "extension",
+      "goal": "Finalización antes de un punto futuro."
+    },
+    {
+      "id": "present-perfect-continuous",
+      "requires": [
+        "present-perfect",
+        "present-continuous"
+      ],
+      "priority": "extension",
+      "goal": "Duración/actividad reciente; contrastar resultado y proceso, verbos de estado."
+    },
+    {
+      "id": "past-perfect-continuous",
+      "requires": [
+        "past-perfect",
+        "past-continuous",
+        "present-perfect-continuous"
+      ],
+      "priority": "extension",
+      "goal": "Duración anterior a un punto pasado."
+    },
+    {
+      "id": "future-perfect-continuous",
+      "requires": [
+        "future-perfect",
+        "future-continuous",
+        "present-perfect-continuous"
+      ],
+      "priority": "extension",
+      "goal": "Duración hasta un punto futuro."
+    }
+  ],
+  "note": "Las doce etiquetas son una convención didáctica de formas/aspectos; el inglés expresa futuro de varias maneras. No confundir con doce tiempos morfológicos ni con niveles MCER. Dependencias sugeridas, no bloqueo de acceso ni requisitos de dominio."
+}

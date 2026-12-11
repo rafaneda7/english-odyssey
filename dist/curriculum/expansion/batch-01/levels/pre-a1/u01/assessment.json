@@ -1,0 +1,211 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "eo-pre-a1-u01-assessment",
+  "level": "Pre-A1",
+  "unitId": "eo-pre-a1-u01",
+  "title": "Registro de viajeros",
+  "prerequisites": [
+    "first-hello",
+    "eo-pre-a1-u01-l02",
+    "eo-pre-a1-u01-l03"
+  ],
+  "durationMinutes": 25,
+  "tasks": [
+    {
+      "kind": "choice",
+      "prompt": "Lina acaba de llegar por la mañana. ¿Qué saludo corresponde?",
+      "options": [
+        "Goodbye!",
+        "Good morning!",
+        "Good night!"
+      ],
+      "answers": [
+        "Good morning!"
+      ],
+      "hint": "Es el comienzo del día.",
+      "why": "Good morning se utiliza para saludar por la mañana.",
+      "feedback": "Good night suele ser despedida al final del día; Goodbye es despedida.",
+      "grading": "exact_option",
+      "id": "eo-pre-a1-u01-assessment-a01",
+      "skill": "language_recognition",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "listen",
+      "audio": "Hello. My name is Ada.",
+      "prompt": "¿Cómo se llama la viajera?",
+      "options": [
+        "Lina",
+        "Ada",
+        "Nora"
+      ],
+      "answers": [
+        "Ada"
+      ],
+      "hint": "Escucha después de My name is.",
+      "why": "Ada es el nombre que se presenta.",
+      "feedback": "Hello es el saludo, no el nombre.",
+      "grading": "exact_option",
+      "transcriptPolicy": "after_attempt",
+      "id": "eo-pre-a1-u01-assessment-a02",
+      "skill": "listening",
+      "scoringPolicy": "1 point if correct, 0 otherwise",
+      "audioFiles": {
+        "normal": "audio/eo-pre-a1-u01-assessment-a02-normal.mp3",
+        "slow": "audio/eo-pre-a1-u01-assessment-a02-slow.mp3"
+      }
+    },
+    {
+      "kind": "choice",
+      "prompt": "¿Cuál es la mayúscula de «j»?",
+      "options": [
+        "G",
+        "J",
+        "I"
+      ],
+      "answers": [
+        "J"
+      ],
+      "hint": "Mira la forma de la letra.",
+      "why": "J y j son la misma letra en mayúscula y minúscula.",
+      "feedback": "G y I son letras diferentes.",
+      "grading": "exact_option",
+      "id": "eo-pre-a1-u01-assessment-a03",
+      "skill": "language_recognition",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "listen",
+      "audio": "I. V. A. N.",
+      "prompt": "Selecciona el nombre registrado.",
+      "options": [
+        "Iban",
+        "Ivan",
+        "Evan"
+      ],
+      "answers": [
+        "Ivan"
+      ],
+      "hint": "Distingue I/E y V/B.",
+      "why": "I-V-A-N corresponde a Ivan.",
+      "feedback": "Iban cambia V por B; Evan empieza con E.",
+      "grading": "exact_option",
+      "transcriptPolicy": "after_attempt",
+      "id": "eo-pre-a1-u01-assessment-a04",
+      "skill": "listening",
+      "scoringPolicy": "1 point if correct, 0 otherwise",
+      "audioFiles": {
+        "normal": "audio/eo-pre-a1-u01-assessment-a04-normal.mp3",
+        "slow": "audio/eo-pre-a1-u01-assessment-a04-slow.mp3"
+      }
+    },
+    {
+      "kind": "write",
+      "prompt": "Completa «My ___ is Milo».",
+      "answers": [
+        "name"
+      ],
+      "hint": "Es la palabra que significa nombre.",
+      "why": "My name is Milo sirve para presentarse.",
+      "feedback": "My letter no es la fórmula de presentación.",
+      "grading": "normalized_exact",
+      "id": "eo-pre-a1-u01-assessment-a05",
+      "skill": "controlled_writing",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "reading",
+      "prompt": "¿Qué nombre se confirma al final?",
+      "passage": "Lina: N-O-R-A?\nMilo: No, N-O-V-A.\nLina: N-O-V-A?\nMilo: Yes.",
+      "options": [
+        "Nora",
+        "Nova",
+        "Milo"
+      ],
+      "answers": [
+        "Nova"
+      ],
+      "hint": "Sigue la corrección hasta Yes.",
+      "why": "El nombre corregido y confirmado es Nova.",
+      "feedback": "Nora es la primera hipótesis; Milo es quien responde.",
+      "grading": "exact_option",
+      "id": "eo-pre-a1-u01-assessment-a06",
+      "skill": "reading",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "speaking",
+      "prompt": "Saluda, di un nombre de 3–5 letras y deletréalo. Una persona debe poder registrar el nombre sin verlo.",
+      "answers": [
+        "Hello! My name is Ada. A-D-A."
+      ],
+      "hint": "Pausa entre las letras.",
+      "why": "Esta tarea integra saludo, presentación y transmisión del nombre.",
+      "feedback": "Si dices solo Ada, falta transmitir sus letras.",
+      "grading": "human_or_self_rubric",
+      "rubric": [
+        {
+          "criterion": "Saludo adecuado.",
+          "points": 1
+        },
+        {
+          "criterion": "Presentación comprensible.",
+          "points": 1
+        },
+        {
+          "criterion": "Deletreo completo e inteligible.",
+          "points": 1
+        }
+      ],
+      "acceptedAlternatives": [
+        "Hi! I’m Lina. L-I-N-A.",
+        "Otros nombres y saludos adecuados."
+      ],
+      "passPoints": 3,
+      "autoGrade": false,
+      "id": "eo-pre-a1-u01-assessment-a07",
+      "skill": "spoken_production",
+      "scoringPolicy": "1 point per criterion; not included in automatic score"
+    },
+    {
+      "kind": "npc_dialogue",
+      "prompt": "Lina deletrea un nombre desconocido para su ficha. Pide repetir si hace falta, escribe las letras y confírmalas. Una persona o un audio oculto debe proporcionar el nombre; no leas el modelo antes.",
+      "answers": [
+        "Lina: M-I-L-O.\nPlayer: Again, please.\nLina: M-I-L-O.\nPlayer: M-I-L-O?\nLina: Yes."
+      ],
+      "hint": "Si no surge duda, confirma directamente y explica que no necesitaste repetir.",
+      "why": "La confirmación evita errores de registro.",
+      "feedback": "Si cambias una letra sin verificar, el nombre puede ser incorrecto.",
+      "grading": "human_or_self_rubric",
+      "rubric": [
+        {
+          "criterion": "Registra todas las letras.",
+          "points": 1
+        },
+        {
+          "criterion": "Confirma la secuencia.",
+          "points": 1
+        },
+        {
+          "criterion": "Utiliza una estrategia de reparación si surge una duda.",
+          "points": 1
+        }
+      ],
+      "acceptedAlternatives": [
+        "Secuencias distintas; Slowly, please o Repeat, please como reparación."
+      ],
+      "passPoints": 3,
+      "autoGrade": false,
+      "id": "eo-pre-a1-u01-assessment-a08",
+      "skill": "interaction",
+      "scoringPolicy": "1 point per criterion; not included in automatic score"
+    }
+  ],
+  "pass": {
+    "autoCorrectMin": 5,
+    "autoTotal": 6,
+    "manualRequired": true,
+    "manualPolicy": "Las dos tareas deben alcanzar todos sus criterios esenciales; repetir únicamente las destrezas no superadas con ejemplos equivalentes."
+  },
+  "review": "Si se suspende, repasar las lecciones vinculadas al objetivo fallado y volver a realizar una tarea equivalente; no memorizar la posición de las opciones."
+}

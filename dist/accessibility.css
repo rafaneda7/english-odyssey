@@ -16,3 +16,69 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; }
 }
+
+/* Accessible controls and content reflow; preserve native check/radio semantics. */
+.profile, .hamb, .close, .text-btn { min-height: 44px; }
+.answers label, #batch-form label:has(input[type="checkbox"]),
+#rubric-form label, #everyday-attempt label:has(input[type="checkbox"]),
+#everyday-score label { min-height: 44px; display:flex; align-items:center; gap:.65rem; }
+input[type="checkbox"], input[type="radio"] { flex:0 0 auto; width:20px; height:20px; margin:4px; accent-color:#216351; }
+input:not([type="radio"]):not([type="checkbox"]), select, textarea { min-width:0; max-width:100%; }
+:focus-visible { scroll-margin-block: 12px; }
+#mast .profile:focus-visible, #mast .hamb:focus-visible { outline-color:#efc67d; }
+#modal { max-height:calc(100dvh - 24px); overflow:auto; }
+#modal h2, #modal h3 { overflow-wrap:anywhere; }
+@media (max-width:690px) {
+  #mast.expanded nav { position:static; flex-basis:100%; box-shadow:none; padding:0 0 10px; }
+  #mast.expanded .header-inner { flex-wrap:wrap; }
+  #mast.expanded nav { order:4; }
+  #mast.expanded nav a { min-height:44px; }
+  input, select, textarea { font-size:16px; }
+  #modal { max-width:calc(100vw - 24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-iteration-count:1 !important; scroll-behavior:auto !important; transition:none !important; }
+}
+
+#save-alert { background:#fff3d4; color:#49300d; border-bottom:2px solid #986019; padding:.75rem max(14px,calc((100vw - 1200px)/2)); overflow-wrap:anywhere; }
+#save-alert a { display:inline-block; text-decoration:underline; font-weight:700; padding-block:.4rem; }
+
+.cefr-sequence { padding-inline-start:1.55rem; }
+.cefr-sequence li { margin-block:.15rem; }
+.cefr-sequence a { display:inline-flex; align-items:center; min-height:44px; max-width:100%; padding-block:.25rem; text-decoration:underline; text-underline-offset:.18em; overflow-wrap:anywhere; }
+
+/* Solid surfaces beneath text: illustrated backgrounds remain visible outside copy. */
+body { background:var(--paper); }
+.hero-copy { background:#17342e; padding:clamp(12px,2vw,24px); border-radius:8px; min-width:0; }
+.hero-caption, .glass, .field-name, .map-pin:not(.active) { background:#203a35; text-shadow:none; }
+.atlas-banner span { background:#17342e; border-radius:6px; padding:.5rem; }
+.atlas-banner > svg { background:#17342e; border-radius:6px; }
+input:not([type="radio"]):not([type="checkbox"]), select, textarea { border-color:#73796e; }
+.btn.outline, .audio-btn, .answers label, .opt { border-color:#73796e; }
+:focus-visible { outline:3px solid #986019; box-shadow:0 0 0 2px #fffaf0; }
+.hero :focus-visible, .atlas-banner:focus-visible, .map-pin:focus-visible { outline-color:#ffe1a0; box-shadow:0 0 0 2px #17342e; }
+.crumb a, .footer-inner a, .line-info a { text-decoration:underline; text-underline-offset:.15em; }
+.crumb a, .footer-inner a, .line-info a, .hint summary { display:inline-flex; align-items:center; min-height:24px; }
+.panel, .exercise, .region-card { overflow-wrap:anywhere; }
+@media(max-width:690px) {
+ .hero-copy { margin:16px; max-width:calc(100% - 32px); }
+ .hero h1 { font-size:clamp(2rem,9vw,3rem); overflow-wrap:anywhere; }
+ .hero .actions, .footer-inner, .crumb { flex-wrap:wrap; }
+ .header-inner { min-width:0; }
+ .brand { white-space:normal; min-width:0; }
+ .map-pin { min-width:28px; }
+}
+@media (forced-colors:active) {
+ :focus-visible { outline:3px solid Highlight !important; box-shadow:none; }
+ .meter i { background:Highlight; }
+ .btn, .audio-btn, .map-pin, .exp-pin { border:1px solid ButtonText; }
+}
+
+/* Explicit high-contrast color pairs for the audit's indeterminate text. */
+.row-number { color:#315849; background:#e4ebdc; }
+#verb-results .example > div:first-child { color:#202c3e; background:#fffcf5; }
+textarea { color:#202c3e; background:#fffef9; }
+textarea::placeholder, input::placeholder { color:#555e66; opacity:1; }
+.atlas-banner > span b, .atlas-banner > span small { color:#fffbe8; background:#17342e; }
+.chapter > span { color:#f3d081; background:#17342e; }
+.tense-table-wrap:focus-visible { outline:3px solid #986019; outline-offset:2px; }

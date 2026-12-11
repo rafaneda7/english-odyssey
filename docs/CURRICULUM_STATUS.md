@@ -1,5 +1,7 @@
 # Estado curricular
 
+**Inventario actual del candidato:** 2.400 tareas, incluidas 1.823 de Practice Library y las 56 originales. Consultar [CURRICULUM_ACCEPTANCE.md](CURRICULUM_ACCEPTANCE.md) para distribución, mapeo representativo y limitaciones. El cuadro siguiente documenta únicamente la edición histórica v1.0.0.
+
 | Nivel | Región | Lecciones | Actividades | Fichas | Ejemplos | Evaluación |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | Pre-A1 | The First Village | 4 | 16 | 12 | 8 | 4 |

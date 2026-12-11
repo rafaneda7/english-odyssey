@@ -1,0 +1,1779 @@
+{
+  "schemaVersion": "1.0.0",
+  "levels": [
+    {
+      "id": "Pre-A1",
+      "region": "The First Village",
+      "units": [
+        {
+          "id": "eo-pre-a1-u01",
+          "title": "First Words",
+          "number": 1,
+          "lessons": [
+            {
+              "id": "first-hello",
+              "slot": "eo-pre-a1-u01-l01",
+              "level": "Pre-A1",
+              "unitId": "eo-pre-a1-u01",
+              "position": 1,
+              "title": "Saludos y presentaciones",
+              "status": "existing-verified"
+            },
+            {
+              "id": "eo-pre-a1-u01-l02",
+              "slot": "eo-pre-a1-u01-l02",
+              "level": "Pre-A1",
+              "unitId": "eo-pre-a1-u01",
+              "position": 2,
+              "title": "El alfabeto",
+              "status": "batch-01"
+            },
+            {
+              "id": "eo-pre-a1-u01-l03",
+              "slot": "eo-pre-a1-u01-l03",
+              "level": "Pre-A1",
+              "unitId": "eo-pre-a1-u01",
+              "position": 3,
+              "title": "Deletrear nombres",
+              "status": "batch-01"
+            }
+          ],
+          "assessmentId": "eo-pre-a1-u01-assessment",
+          "assessmentStatus": "batch-01"
+        },
+        {
+          "id": "eo-pre-a1-u02",
+          "title": "Numbers and Colours",
+          "number": 2,
+          "lessons": [
+            {
+              "id": "colours-and-numbers",
+              "slot": "eo-pre-a1-u02-l01",
+              "level": "Pre-A1",
+              "unitId": "eo-pre-a1-u02",
+              "position": 1,
+              "title": "Números 1–5 y colores",
+              "status": "existing-verified"
+            },
+            {
+              "id": "eo-pre-a1-u02-l02",
+              "slot": "eo-pre-a1-u02-l02",
+              "level": "Pre-A1",
+              "unitId": "eo-pre-a1-u02",
+              "position": 2,
+              "title": "Números 6–20",
+              "status": "batch-01"
+            },
+            {
+              "id": "eo-pre-a1-u02-l03",
+              "slot": "eo-pre-a1-u02-l03",
+              "level": "Pre-A1",
+              "unitId": "eo-pre-a1-u02",
+              "position": 3,
+              "title": "Describir colores",
+              "status": "batch-01"
+            }
+          ],
+          "assessmentId": "eo-pre-a1-u02-assessment",
+          "assessmentStatus": "batch-01"
+        },
+        {
+          "id": "eo-pre-a1-u03",
+          "title": "Everyday Objects",
+          "number": 3,
+          "lessons": [
+            {
+              "id": "eo-pre-a1-u03-l01",
+              "slot": "eo-pre-a1-u03-l01",
+              "level": "Pre-A1",
+              "unitId": "eo-pre-a1-u03",
+              "position": 1,
+              "title": "Objetos y a/an",
+              "status": "batch-01"
+            },
+            {
+              "id": "eo-pre-a1-u03-l02",
+              "slot": "eo-pre-a1-u03-l02",
+              "level": "Pre-A1",
+              "unitId": "eo-pre-a1-u03",
+              "position": 2,
+              "title": "This y that",
+              "status": "batch-01"
+            },
+            {
+              "id": "market-please",
+              "slot": "eo-pre-a1-u03-l03",
+              "level": "Pre-A1",
+              "unitId": "eo-pre-a1-u03",
+              "position": 3,
+              "title": "Pedidos en el mercado",
+              "status": "existing-verified"
+            }
+          ],
+          "assessmentId": "eo-pre-a1-u03-assessment",
+          "assessmentStatus": "batch-01"
+        },
+        {
+          "id": "eo-pre-a1-u04",
+          "title": "Finding Your Way",
+          "number": 4,
+          "lessons": [
+            {
+              "id": "find-the-well",
+              "slot": "eo-pre-a1-u04-l01",
+              "level": "Pre-A1",
+              "unitId": "eo-pre-a1-u04",
+              "position": 1,
+              "title": "El camino al pozo",
+              "status": "existing-verified"
+            },
+            {
+              "id": "eo-pre-a1-u04-l02",
+              "slot": "eo-pre-a1-u04-l02",
+              "level": "Pre-A1",
+              "unitId": "eo-pre-a1-u04",
+              "position": 2,
+              "title": "In, on y under",
+              "status": "planned"
+            },
+            {
+              "id": "eo-pre-a1-u04-l03",
+              "slot": "eo-pre-a1-u04-l03",
+              "level": "Pre-A1",
+              "unitId": "eo-pre-a1-u04",
+              "position": 3,
+              "title": "Instrucciones básicas",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-pre-a1-u04-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-pre-a1-u05",
+          "title": "People and Family",
+          "number": 5,
+          "lessons": [
+            {
+              "id": "eo-pre-a1-u05-l01",
+              "slot": "eo-pre-a1-u05-l01",
+              "level": "Pre-A1",
+              "unitId": "eo-pre-a1-u05",
+              "position": 1,
+              "title": "Familia",
+              "status": "planned"
+            },
+            {
+              "id": "eo-pre-a1-u05-l02",
+              "slot": "eo-pre-a1-u05-l02",
+              "level": "Pre-A1",
+              "unitId": "eo-pre-a1-u05",
+              "position": 2,
+              "title": "I, you, he, she",
+              "status": "planned"
+            },
+            {
+              "id": "eo-pre-a1-u05-l03",
+              "slot": "eo-pre-a1-u05-l03",
+              "level": "Pre-A1",
+              "unitId": "eo-pre-a1-u05",
+              "position": 3,
+              "title": "My y your",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-pre-a1-u05-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-pre-a1-u06",
+          "title": "Who Am I?",
+          "number": 6,
+          "lessons": [
+            {
+              "id": "eo-pre-a1-u06-l01",
+              "slot": "eo-pre-a1-u06-l01",
+              "level": "Pre-A1",
+              "unitId": "eo-pre-a1-u06",
+              "position": 1,
+              "title": "I am y you are",
+              "status": "planned"
+            },
+            {
+              "id": "eo-pre-a1-u06-l02",
+              "slot": "eo-pre-a1-u06-l02",
+              "level": "Pre-A1",
+              "unitId": "eo-pre-a1-u06",
+              "position": 2,
+              "title": "Edad y procedencia",
+              "status": "planned"
+            },
+            {
+              "id": "eo-pre-a1-u06-l03",
+              "slot": "eo-pre-a1-u06-l03",
+              "level": "Pre-A1",
+              "unitId": "eo-pre-a1-u06",
+              "position": 3,
+              "title": "Preguntas personales",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-pre-a1-u06-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-pre-a1-u07",
+          "title": "Everyday Life",
+          "number": 7,
+          "lessons": [
+            {
+              "id": "eo-pre-a1-u07-l01",
+              "slot": "eo-pre-a1-u07-l01",
+              "level": "Pre-A1",
+              "unitId": "eo-pre-a1-u07",
+              "position": 1,
+              "title": "Partes del cuerpo",
+              "status": "planned"
+            },
+            {
+              "id": "eo-pre-a1-u07-l02",
+              "slot": "eo-pre-a1-u07-l02",
+              "level": "Pre-A1",
+              "unitId": "eo-pre-a1-u07",
+              "position": 2,
+              "title": "Comida y bebida",
+              "status": "planned"
+            },
+            {
+              "id": "eo-pre-a1-u07-l03",
+              "slot": "eo-pre-a1-u07-l03",
+              "level": "Pre-A1",
+              "unitId": "eo-pre-a1-u07",
+              "position": 3,
+              "title": "Gustos básicos",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-pre-a1-u07-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-pre-a1-u08",
+          "title": "The Village Trial",
+          "number": 8,
+          "lessons": [
+            {
+              "id": "eo-pre-a1-u08-l01",
+              "slot": "eo-pre-a1-u08-l01",
+              "level": "Pre-A1",
+              "unitId": "eo-pre-a1-u08",
+              "position": 1,
+              "title": "Días de la semana",
+              "status": "planned"
+            },
+            {
+              "id": "eo-pre-a1-u08-l02",
+              "slot": "eo-pre-a1-u08-l02",
+              "level": "Pre-A1",
+              "unitId": "eo-pre-a1-u08",
+              "position": 2,
+              "title": "Peticiones de ayuda",
+              "status": "planned"
+            },
+            {
+              "id": "eo-pre-a1-u08-l03",
+              "slot": "eo-pre-a1-u08-l03",
+              "level": "Pre-A1",
+              "unitId": "eo-pre-a1-u08",
+              "position": 3,
+              "title": "Conversación integradora",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-pre-a1-u08-assessment",
+          "assessmentStatus": "planned"
+        }
+      ]
+    },
+    {
+      "id": "A1",
+      "region": "The Kingdom of Beginnings",
+      "units": [
+        {
+          "id": "eo-a1-u01",
+          "title": "Personal Identity",
+          "number": 1,
+          "lessons": [
+            {
+              "id": "eo-a1-u01-l01",
+              "slot": "eo-a1-u01-l01",
+              "level": "A1",
+              "unitId": "eo-a1-u01",
+              "position": 1,
+              "title": "Verbo to be",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a1-u01-l02",
+              "slot": "eo-a1-u01-l02",
+              "level": "A1",
+              "unitId": "eo-a1-u01",
+              "position": 2,
+              "title": "Negaciones y preguntas",
+              "status": "planned"
+            },
+            {
+              "id": "kingdom-neighbours",
+              "slot": "eo-a1-u01-l03",
+              "level": "A1",
+              "unitId": "eo-a1-u01",
+              "position": 3,
+              "title": "La nueva vecina",
+              "status": "existing-verified"
+            }
+          ],
+          "assessmentId": "eo-a1-u01-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-a1-u02",
+          "title": "My Belongings",
+          "number": 2,
+          "lessons": [
+            {
+              "id": "eo-a1-u02-l01",
+              "slot": "eo-a1-u02-l01",
+              "level": "A1",
+              "unitId": "eo-a1-u02",
+              "position": 1,
+              "title": "Artículos a, an, the",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a1-u02-l02",
+              "slot": "eo-a1-u02-l02",
+              "level": "A1",
+              "unitId": "eo-a1-u02",
+              "position": 2,
+              "title": "Plurales regulares e irregulares",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a1-u02-l03",
+              "slot": "eo-a1-u02-l03",
+              "level": "A1",
+              "unitId": "eo-a1-u02",
+              "position": 3,
+              "title": "Posesivos y genitivo sajón",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-a1-u02-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-a1-u03",
+          "title": "Daily Routines",
+          "number": 3,
+          "lessons": [
+            {
+              "id": "eo-a1-u03-l01",
+              "slot": "eo-a1-u03-l01",
+              "level": "A1",
+              "unitId": "eo-a1-u03",
+              "position": 1,
+              "title": "Presente simple afirmativo",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a1-u03-l02",
+              "slot": "eo-a1-u03-l02",
+              "level": "A1",
+              "unitId": "eo-a1-u03",
+              "position": 2,
+              "title": "Do y does",
+              "status": "planned"
+            },
+            {
+              "id": "kingdom-timetable",
+              "slot": "eo-a1-u03-l03",
+              "level": "A1",
+              "unitId": "eo-a1-u03",
+              "position": 3,
+              "title": "El horario del mercado",
+              "status": "existing-verified"
+            }
+          ],
+          "assessmentId": "eo-a1-u03-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-a1-u04",
+          "title": "Time and Habits",
+          "number": 4,
+          "lessons": [
+            {
+              "id": "eo-a1-u04-l01",
+              "slot": "eo-a1-u04-l01",
+              "level": "A1",
+              "unitId": "eo-a1-u04",
+              "position": 1,
+              "title": "Adverbios de frecuencia",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a1-u04-l02",
+              "slot": "eo-a1-u04-l02",
+              "level": "A1",
+              "unitId": "eo-a1-u04",
+              "position": 2,
+              "title": "Horas y fechas",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a1-u04-l03",
+              "slot": "eo-a1-u04-l03",
+              "level": "A1",
+              "unitId": "eo-a1-u04",
+              "position": 3,
+              "title": "Rutinas semanales",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-a1-u04-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-a1-u05",
+          "title": "Around the Kingdom",
+          "number": 5,
+          "lessons": [
+            {
+              "id": "eo-a1-u05-l01",
+              "slot": "eo-a1-u05-l01",
+              "level": "A1",
+              "unitId": "eo-a1-u05",
+              "position": 1,
+              "title": "There is / are",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a1-u05-l02",
+              "slot": "eo-a1-u05-l02",
+              "level": "A1",
+              "unitId": "eo-a1-u05",
+              "position": 2,
+              "title": "Preposiciones de lugar",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a1-u05-l03",
+              "slot": "eo-a1-u05-l03",
+              "level": "A1",
+              "unitId": "eo-a1-u05",
+              "position": 3,
+              "title": "Pedir indicaciones",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-a1-u05-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-a1-u06",
+          "title": "Food and Shopping",
+          "number": 6,
+          "lessons": [
+            {
+              "id": "eo-a1-u06-l01",
+              "slot": "eo-a1-u06-l01",
+              "level": "A1",
+              "unitId": "eo-a1-u06",
+              "position": 1,
+              "title": "Contables e incontables",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a1-u06-l02",
+              "slot": "eo-a1-u06-l02",
+              "level": "A1",
+              "unitId": "eo-a1-u06",
+              "position": 2,
+              "title": "Some y any",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a1-u06-l03",
+              "slot": "eo-a1-u06-l03",
+              "level": "A1",
+              "unitId": "eo-a1-u06",
+              "position": 3,
+              "title": "Precios y compras",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-a1-u06-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-a1-u07",
+          "title": "Right Now",
+          "number": 7,
+          "lessons": [
+            {
+              "id": "eo-a1-u07-l01",
+              "slot": "eo-a1-u07-l01",
+              "level": "A1",
+              "unitId": "eo-a1-u07",
+              "position": 1,
+              "title": "Presente continuo",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a1-u07-l02",
+              "slot": "eo-a1-u07-l02",
+              "level": "A1",
+              "unitId": "eo-a1-u07",
+              "position": 2,
+              "title": "Simple vs. continuo",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a1-u07-l03",
+              "slot": "eo-a1-u07-l03",
+              "level": "A1",
+              "unitId": "eo-a1-u07",
+              "position": 3,
+              "title": "Ropa y acciones",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-a1-u07-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-a1-u08",
+          "title": "Everyday Communication",
+          "number": 8,
+          "lessons": [
+            {
+              "id": "eo-a1-u08-l01",
+              "slot": "eo-a1-u08-l01",
+              "level": "A1",
+              "unitId": "eo-a1-u08",
+              "position": 1,
+              "title": "Can y can't",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a1-u08-l02",
+              "slot": "eo-a1-u08-l02",
+              "level": "A1",
+              "unitId": "eo-a1-u08",
+              "position": 2,
+              "title": "Invitaciones y peticiones",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a1-u08-l03",
+              "slot": "eo-a1-u08-l03",
+              "level": "A1",
+              "unitId": "eo-a1-u08",
+              "position": 3,
+              "title": "Misión comunicativa A1",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-a1-u08-assessment",
+          "assessmentStatus": "planned"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "region": "The Valley of Conversations",
+      "units": [
+        {
+          "id": "eo-a2-u01",
+          "title": "Yesterday",
+          "number": 1,
+          "lessons": [
+            {
+              "id": "eo-a2-u01-l01",
+              "slot": "eo-a2-u01-l01",
+              "level": "A2",
+              "unitId": "eo-a2-u01",
+              "position": 1,
+              "title": "Was y were",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a2-u01-l02",
+              "slot": "eo-a2-u01-l02",
+              "level": "A2",
+              "unitId": "eo-a2-u01",
+              "position": 2,
+              "title": "Pasado regular e irregular",
+              "status": "planned"
+            },
+            {
+              "id": "valley-footprints",
+              "slot": "eo-a2-u01-l03",
+              "level": "A2",
+              "unitId": "eo-a2-u01",
+              "position": 3,
+              "title": "Huellas junto al río",
+              "status": "existing-verified"
+            }
+          ],
+          "assessmentId": "eo-a2-u01-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-a2-u02",
+          "title": "Telling Stories",
+          "number": 2,
+          "lessons": [
+            {
+              "id": "eo-a2-u02-l01",
+              "slot": "eo-a2-u02-l01",
+              "level": "A2",
+              "unitId": "eo-a2-u02",
+              "position": 1,
+              "title": "Pasado continuo",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a2-u02-l02",
+              "slot": "eo-a2-u02-l02",
+              "level": "A2",
+              "unitId": "eo-a2-u02",
+              "position": 2,
+              "title": "When y while",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a2-u02-l03",
+              "slot": "eo-a2-u02-l03",
+              "level": "A2",
+              "unitId": "eo-a2-u02",
+              "position": 3,
+              "title": "Secuencia de acontecimientos",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-a2-u02-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-a2-u03",
+          "title": "Making Plans",
+          "number": 3,
+          "lessons": [
+            {
+              "id": "eo-a2-u03-l01",
+              "slot": "eo-a2-u03-l01",
+              "level": "A2",
+              "unitId": "eo-a2-u03",
+              "position": 1,
+              "title": "Going to",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a2-u03-l02",
+              "slot": "eo-a2-u03-l02",
+              "level": "A2",
+              "unitId": "eo-a2-u03",
+              "position": 2,
+              "title": "Will y decisiones",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a2-u03-l03",
+              "slot": "eo-a2-u03-l03",
+              "level": "A2",
+              "unitId": "eo-a2-u03",
+              "position": 3,
+              "title": "Planes y citas",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-a2-u03-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-a2-u04",
+          "title": "Comparing Choices",
+          "number": 4,
+          "lessons": [
+            {
+              "id": "eo-a2-u04-l01",
+              "slot": "eo-a2-u04-l01",
+              "level": "A2",
+              "unitId": "eo-a2-u04",
+              "position": 1,
+              "title": "Comparativos",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a2-u04-l02",
+              "slot": "eo-a2-u04-l02",
+              "level": "A2",
+              "unitId": "eo-a2-u04",
+              "position": 2,
+              "title": "Superlativos",
+              "status": "planned"
+            },
+            {
+              "id": "valley-crossing",
+              "slot": "eo-a2-u04-l03",
+              "level": "A2",
+              "unitId": "eo-a2-u04",
+              "position": 3,
+              "title": "La próxima travesía",
+              "status": "existing-verified"
+            }
+          ],
+          "assessmentId": "eo-a2-u04-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-a2-u05",
+          "title": "Rules and Advice",
+          "number": 5,
+          "lessons": [
+            {
+              "id": "eo-a2-u05-l01",
+              "slot": "eo-a2-u05-l01",
+              "level": "A2",
+              "unitId": "eo-a2-u05",
+              "position": 1,
+              "title": "Must y have to",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a2-u05-l02",
+              "slot": "eo-a2-u05-l02",
+              "level": "A2",
+              "unitId": "eo-a2-u05",
+              "position": 2,
+              "title": "Should y shouldn't",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a2-u05-l03",
+              "slot": "eo-a2-u05-l03",
+              "level": "A2",
+              "unitId": "eo-a2-u05",
+              "position": 3,
+              "title": "Permisos y prohibiciones",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-a2-u05-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-a2-u06",
+          "title": "Experiences",
+          "number": 6,
+          "lessons": [
+            {
+              "id": "eo-a2-u06-l01",
+              "slot": "eo-a2-u06-l01",
+              "level": "A2",
+              "unitId": "eo-a2-u06",
+              "position": 1,
+              "title": "Present perfect inicial",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a2-u06-l02",
+              "slot": "eo-a2-u06-l02",
+              "level": "A2",
+              "unitId": "eo-a2-u06",
+              "position": 2,
+              "title": "Ever y never",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a2-u06-l03",
+              "slot": "eo-a2-u06-l03",
+              "level": "A2",
+              "unitId": "eo-a2-u06",
+              "position": 3,
+              "title": "Yet, already y just",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-a2-u06-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-a2-u07",
+          "title": "Practical English",
+          "number": 7,
+          "lessons": [
+            {
+              "id": "eo-a2-u07-l01",
+              "slot": "eo-a2-u07-l01",
+              "level": "A2",
+              "unitId": "eo-a2-u07",
+              "position": 1,
+              "title": "Salud y síntomas",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a2-u07-l02",
+              "slot": "eo-a2-u07-l02",
+              "level": "A2",
+              "unitId": "eo-a2-u07",
+              "position": 2,
+              "title": "Viajes y alojamiento",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a2-u07-l03",
+              "slot": "eo-a2-u07-l03",
+              "level": "A2",
+              "unitId": "eo-a2-u07",
+              "position": 3,
+              "title": "Problemas y reclamaciones",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-a2-u07-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-a2-u08",
+          "title": "The Valley Expedition",
+          "number": 8,
+          "lessons": [
+            {
+              "id": "eo-a2-u08-l01",
+              "slot": "eo-a2-u08-l01",
+              "level": "A2",
+              "unitId": "eo-a2-u08",
+              "position": 1,
+              "title": "Too y enough",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a2-u08-l02",
+              "slot": "eo-a2-u08-l02",
+              "level": "A2",
+              "unitId": "eo-a2-u08",
+              "position": 2,
+              "title": "Infinitivo y gerundio inicial",
+              "status": "planned"
+            },
+            {
+              "id": "eo-a2-u08-l03",
+              "slot": "eo-a2-u08-l03",
+              "level": "A2",
+              "unitId": "eo-a2-u08",
+              "position": 3,
+              "title": "Misión comunicativa A2",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-a2-u08-assessment",
+          "assessmentStatus": "planned"
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "region": "The City of Stories",
+      "units": [
+        {
+          "id": "eo-b1-u01",
+          "title": "Life Experiences",
+          "number": 1,
+          "lessons": [
+            {
+              "id": "eo-b1-u01-l01",
+              "slot": "eo-b1-u01-l01",
+              "level": "B1",
+              "unitId": "eo-b1-u01",
+              "position": 1,
+              "title": "Present perfect vs. past simple",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-u01-l02",
+              "slot": "eo-b1-u01-l02",
+              "level": "B1",
+              "unitId": "eo-b1-u01",
+              "position": 2,
+              "title": "For y since",
+              "status": "planned"
+            },
+            {
+              "id": "city-witness",
+              "slot": "eo-b1-u01-l03",
+              "level": "B1",
+              "unitId": "eo-b1-u01",
+              "position": 3,
+              "title": "La entrevista del archivo",
+              "status": "existing-verified"
+            }
+          ],
+          "assessmentId": "eo-b1-u01-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-b1-u02",
+          "title": "Possible Futures",
+          "number": 2,
+          "lessons": [
+            {
+              "id": "eo-b1-u02-l01",
+              "slot": "eo-b1-u02-l01",
+              "level": "B1",
+              "unitId": "eo-b1-u02",
+              "position": 1,
+              "title": "Zero y first conditional",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-u02-l02",
+              "slot": "eo-b1-u02-l02",
+              "level": "B1",
+              "unitId": "eo-b1-u02",
+              "position": 2,
+              "title": "Second conditional",
+              "status": "planned"
+            },
+            {
+              "id": "city-floodgate",
+              "slot": "eo-b1-u02-l03",
+              "level": "B1",
+              "unitId": "eo-b1-u02",
+              "position": 3,
+              "title": "La compuerta de la ciudad",
+              "status": "existing-verified"
+            }
+          ],
+          "assessmentId": "eo-b1-u02-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-b1-u03",
+          "title": "Stories and Memories",
+          "number": 3,
+          "lessons": [
+            {
+              "id": "eo-b1-u03-l01",
+              "slot": "eo-b1-u03-l01",
+              "level": "B1",
+              "unitId": "eo-b1-u03",
+              "position": 1,
+              "title": "Past perfect",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-u03-l02",
+              "slot": "eo-b1-u03-l02",
+              "level": "B1",
+              "unitId": "eo-b1-u03",
+              "position": 2,
+              "title": "Used to",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-u03-l03",
+              "slot": "eo-b1-u03-l03",
+              "level": "B1",
+              "unitId": "eo-b1-u03",
+              "position": 3,
+              "title": "Tiempos narrativos",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-b1-u03-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-b1-u04",
+          "title": "How Things Work",
+          "number": 4,
+          "lessons": [
+            {
+              "id": "eo-b1-u04-l01",
+              "slot": "eo-b1-u04-l01",
+              "level": "B1",
+              "unitId": "eo-b1-u04",
+              "position": 1,
+              "title": "Voz pasiva presente",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-u04-l02",
+              "slot": "eo-b1-u04-l02",
+              "level": "B1",
+              "unitId": "eo-b1-u04",
+              "position": 2,
+              "title": "Voz pasiva pasada",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-u04-l03",
+              "slot": "eo-b1-u04-l03",
+              "level": "B1",
+              "unitId": "eo-b1-u04",
+              "position": 3,
+              "title": "Describir procesos",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-b1-u04-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-b1-u05",
+          "title": "Reporting Information",
+          "number": 5,
+          "lessons": [
+            {
+              "id": "eo-b1-u05-l01",
+              "slot": "eo-b1-u05-l01",
+              "level": "B1",
+              "unitId": "eo-b1-u05",
+              "position": 1,
+              "title": "Reported statements",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-u05-l02",
+              "slot": "eo-b1-u05-l02",
+              "level": "B1",
+              "unitId": "eo-b1-u05",
+              "position": 2,
+              "title": "Reported questions",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-u05-l03",
+              "slot": "eo-b1-u05-l03",
+              "level": "B1",
+              "unitId": "eo-b1-u05",
+              "position": 3,
+              "title": "Transmitir instrucciones",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-b1-u05-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-b1-u06",
+          "title": "Natural Communication",
+          "number": 6,
+          "lessons": [
+            {
+              "id": "eo-b1-u06-l01",
+              "slot": "eo-b1-u06-l01",
+              "level": "B1",
+              "unitId": "eo-b1-u06",
+              "position": 1,
+              "title": "Phrasal verbs separables",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-u06-l02",
+              "slot": "eo-b1-u06-l02",
+              "level": "B1",
+              "unitId": "eo-b1-u06",
+              "position": 2,
+              "title": "Phrasal verbs inseparables",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-u06-l03",
+              "slot": "eo-b1-u06-l03",
+              "level": "B1",
+              "unitId": "eo-b1-u06",
+              "position": 3,
+              "title": "Expresiones conversacionales",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-b1-u06-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-b1-u07",
+          "title": "Opinions and Ideas",
+          "number": 7,
+          "lessons": [
+            {
+              "id": "eo-b1-u07-l01",
+              "slot": "eo-b1-u07-l01",
+              "level": "B1",
+              "unitId": "eo-b1-u07",
+              "position": 1,
+              "title": "Relative clauses",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-u07-l02",
+              "slot": "eo-b1-u07-l02",
+              "level": "B1",
+              "unitId": "eo-b1-u07",
+              "position": 2,
+              "title": "Conectores argumentativos",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-u07-l03",
+              "slot": "eo-b1-u07-l03",
+              "level": "B1",
+              "unitId": "eo-b1-u07",
+              "position": 3,
+              "title": "Expresar acuerdo y desacuerdo",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-b1-u07-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-b1-u08",
+          "title": "Independent English",
+          "number": 8,
+          "lessons": [
+            {
+              "id": "eo-b1-u08-l01",
+              "slot": "eo-b1-u08-l01",
+              "level": "B1",
+              "unitId": "eo-b1-u08",
+              "position": 1,
+              "title": "Correos y mensajes",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-u08-l02",
+              "slot": "eo-b1-u08-l02",
+              "level": "B1",
+              "unitId": "eo-b1-u08",
+              "position": 2,
+              "title": "Presentaciones breves",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-u08-l03",
+              "slot": "eo-b1-u08-l03",
+              "level": "B1",
+              "unitId": "eo-b1-u08",
+              "position": 3,
+              "title": "Investigación narrativa B1",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-b1-u08-assessment",
+          "assessmentStatus": "planned"
+        }
+      ]
+    },
+    {
+      "id": "B1+",
+      "region": "The Highlands of Fluency",
+      "units": [
+        {
+          "id": "eo-b1-plus-u01",
+          "title": "Time and Meaning",
+          "number": 1,
+          "lessons": [
+            {
+              "id": "eo-b1-plus-u01-l01",
+              "slot": "eo-b1-plus-u01-l01",
+              "level": "B1+",
+              "unitId": "eo-b1-plus-u01",
+              "position": 1,
+              "title": "Present perfect continuous",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-plus-u01-l02",
+              "slot": "eo-b1-plus-u01-l02",
+              "level": "B1+",
+              "unitId": "eo-b1-plus-u01",
+              "position": 2,
+              "title": "Simple vs. continuous",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-plus-u01-l03",
+              "slot": "eo-b1-plus-u01-l03",
+              "level": "B1+",
+              "unitId": "eo-b1-plus-u01",
+              "position": 3,
+              "title": "Consolidación de tiempos",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-b1-plus-u01-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-b1-plus-u02",
+          "title": "Different Perspectives",
+          "number": 2,
+          "lessons": [
+            {
+              "id": "eo-b1-plus-u02-l01",
+              "slot": "eo-b1-plus-u02-l01",
+              "level": "B1+",
+              "unitId": "eo-b1-plus-u02",
+              "position": 1,
+              "title": "Conectores de contraste",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-plus-u02-l02",
+              "slot": "eo-b1-plus-u02-l02",
+              "level": "B1+",
+              "unitId": "eo-b1-plus-u02",
+              "position": 2,
+              "title": "Atribución de información",
+              "status": "planned"
+            },
+            {
+              "id": "highlands-accounts",
+              "slot": "eo-b1-plus-u02-l03",
+              "level": "B1+",
+              "unitId": "eo-b1-plus-u02",
+              "position": 3,
+              "title": "Dos versiones de la niebla",
+              "status": "existing-verified"
+            }
+          ],
+          "assessmentId": "eo-b1-plus-u02-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-b1-plus-u03",
+          "title": "Negotiation",
+          "number": 3,
+          "lessons": [
+            {
+              "id": "eo-b1-plus-u03-l01",
+              "slot": "eo-b1-plus-u03-l01",
+              "level": "B1+",
+              "unitId": "eo-b1-plus-u03",
+              "position": 1,
+              "title": "Peticiones indirectas",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-plus-u03-l02",
+              "slot": "eo-b1-plus-u03-l02",
+              "level": "B1+",
+              "unitId": "eo-b1-plus-u03",
+              "position": 2,
+              "title": "Condiciones y concesiones",
+              "status": "planned"
+            },
+            {
+              "id": "highlands-agreement",
+              "slot": "eo-b1-plus-u03-l03",
+              "level": "B1+",
+              "unitId": "eo-b1-plus-u03",
+              "position": 3,
+              "title": "Un pacto en el paso",
+              "status": "existing-verified"
+            }
+          ],
+          "assessmentId": "eo-b1-plus-u03-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-b1-plus-u04",
+          "title": "Sounding Natural",
+          "number": 4,
+          "lessons": [
+            {
+              "id": "eo-b1-plus-u04-l01",
+              "slot": "eo-b1-plus-u04-l01",
+              "level": "B1+",
+              "unitId": "eo-b1-plus-u04",
+              "position": 1,
+              "title": "Collocations verbales",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-plus-u04-l02",
+              "slot": "eo-b1-plus-u04-l02",
+              "level": "B1+",
+              "unitId": "eo-b1-plus-u04",
+              "position": 2,
+              "title": "Collocations adjetivales",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-plus-u04-l03",
+              "slot": "eo-b1-plus-u04-l03",
+              "level": "B1+",
+              "unitId": "eo-b1-plus-u04",
+              "position": 3,
+              "title": "Formación de palabras",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-b1-plus-u04-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-b1-plus-u05",
+          "title": "Professional English",
+          "number": 5,
+          "lessons": [
+            {
+              "id": "eo-b1-plus-u05-l01",
+              "slot": "eo-b1-plus-u05-l01",
+              "level": "B1+",
+              "unitId": "eo-b1-plus-u05",
+              "position": 1,
+              "title": "Entrevistas laborales",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-plus-u05-l02",
+              "slot": "eo-b1-plus-u05-l02",
+              "level": "B1+",
+              "unitId": "eo-b1-plus-u05",
+              "position": 2,
+              "title": "Reuniones y propuestas",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-plus-u05-l03",
+              "slot": "eo-b1-plus-u05-l03",
+              "level": "B1+",
+              "unitId": "eo-b1-plus-u05",
+              "position": 3,
+              "title": "Correos profesionales",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-b1-plus-u05-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-b1-plus-u06",
+          "title": "Communication Strategies",
+          "number": 6,
+          "lessons": [
+            {
+              "id": "eo-b1-plus-u06-l01",
+              "slot": "eo-b1-plus-u06-l01",
+              "level": "B1+",
+              "unitId": "eo-b1-plus-u06",
+              "position": 1,
+              "title": "Parafrasear",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-plus-u06-l02",
+              "slot": "eo-b1-plus-u06-l02",
+              "level": "B1+",
+              "unitId": "eo-b1-plus-u06",
+              "position": 2,
+              "title": "Aclarar malentendidos",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-plus-u06-l03",
+              "slot": "eo-b1-plus-u06-l03",
+              "level": "B1+",
+              "unitId": "eo-b1-plus-u06",
+              "position": 3,
+              "title": "Turnos de conversación",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-b1-plus-u06-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-b1-plus-u07",
+          "title": "Complex Situations",
+          "number": 7,
+          "lessons": [
+            {
+              "id": "eo-b1-plus-u07-l01",
+              "slot": "eo-b1-plus-u07-l01",
+              "level": "B1+",
+              "unitId": "eo-b1-plus-u07",
+              "position": 1,
+              "title": "Modales de deducción",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-plus-u07-l02",
+              "slot": "eo-b1-plus-u07-l02",
+              "level": "B1+",
+              "unitId": "eo-b1-plus-u07",
+              "position": 2,
+              "title": "Gerundios e infinitivos",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-plus-u07-l03",
+              "slot": "eo-b1-plus-u07-l03",
+              "level": "B1+",
+              "unitId": "eo-b1-plus-u07",
+              "position": 3,
+              "title": "Resolver conflictos",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-b1-plus-u07-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-b1-plus-u08",
+          "title": "The Fluency Trial",
+          "number": 8,
+          "lessons": [
+            {
+              "id": "eo-b1-plus-u08-l01",
+              "slot": "eo-b1-plus-u08-l01",
+              "level": "B1+",
+              "unitId": "eo-b1-plus-u08",
+              "position": 1,
+              "title": "Lectura extensiva",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-plus-u08-l02",
+              "slot": "eo-b1-plus-u08-l02",
+              "level": "B1+",
+              "unitId": "eo-b1-plus-u08",
+              "position": 2,
+              "title": "Producción oral sostenida",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b1-plus-u08-l03",
+              "slot": "eo-b1-plus-u08-l03",
+              "level": "B1+",
+              "unitId": "eo-b1-plus-u08",
+              "position": 3,
+              "title": "Expedición integradora B1+",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-b1-plus-u08-assessment",
+          "assessmentStatus": "planned"
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "region": "The Citadel of Mastery",
+      "units": [
+        {
+          "id": "eo-b2-u01",
+          "title": "Hypothetical Worlds",
+          "number": 1,
+          "lessons": [
+            {
+              "id": "eo-b2-u01-l01",
+              "slot": "eo-b2-u01-l01",
+              "level": "B2",
+              "unitId": "eo-b2-u01",
+              "position": 1,
+              "title": "Third conditional",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b2-u01-l02",
+              "slot": "eo-b2-u01-l02",
+              "level": "B2",
+              "unitId": "eo-b2-u01",
+              "position": 2,
+              "title": "Mixed conditionals",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b2-u01-l03",
+              "slot": "eo-b2-u01-l03",
+              "level": "B2",
+              "unitId": "eo-b2-u01",
+              "position": 3,
+              "title": "Wish e if only",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-b2-u01-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-b2-u02",
+          "title": "Evidence and Certainty",
+          "number": 2,
+          "lessons": [
+            {
+              "id": "eo-b2-u02-l01",
+              "slot": "eo-b2-u02-l01",
+              "level": "B2",
+              "unitId": "eo-b2-u02",
+              "position": 1,
+              "title": "Modales perfectos",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b2-u02-l02",
+              "slot": "eo-b2-u02-l02",
+              "level": "B2",
+              "unitId": "eo-b2-u02",
+              "position": 2,
+              "title": "Reporting passive",
+              "status": "planned"
+            },
+            {
+              "id": "citadel-evidence",
+              "slot": "eo-b2-u02-l03",
+              "level": "B2",
+              "unitId": "eo-b2-u02",
+              "position": 3,
+              "title": "La prueba del archivo",
+              "status": "existing-verified"
+            }
+          ],
+          "assessmentId": "eo-b2-u02-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-b2-u03",
+          "title": "Persuasion",
+          "number": 3,
+          "lessons": [
+            {
+              "id": "eo-b2-u03-l01",
+              "slot": "eo-b2-u03-l01",
+              "level": "B2",
+              "unitId": "eo-b2-u03",
+              "position": 1,
+              "title": "Concesión y contraste",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b2-u03-l02",
+              "slot": "eo-b2-u03-l02",
+              "level": "B2",
+              "unitId": "eo-b2-u03",
+              "position": 2,
+              "title": "Hedging y matices",
+              "status": "planned"
+            },
+            {
+              "id": "citadel-council",
+              "slot": "eo-b2-u03-l03",
+              "level": "B2",
+              "unitId": "eo-b2-u03",
+              "position": 3,
+              "title": "La recomendación del consejo",
+              "status": "existing-verified"
+            }
+          ],
+          "assessmentId": "eo-b2-u03-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-b2-u04",
+          "title": "Advanced Structures",
+          "number": 4,
+          "lessons": [
+            {
+              "id": "eo-b2-u04-l01",
+              "slot": "eo-b2-u04-l01",
+              "level": "B2",
+              "unitId": "eo-b2-u04",
+              "position": 1,
+              "title": "Participle clauses",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b2-u04-l02",
+              "slot": "eo-b2-u04-l02",
+              "level": "B2",
+              "unitId": "eo-b2-u04",
+              "position": 2,
+              "title": "Causative have/get",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b2-u04-l03",
+              "slot": "eo-b2-u04-l03",
+              "level": "B2",
+              "unitId": "eo-b2-u04",
+              "position": 3,
+              "title": "Inversión y énfasis",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-b2-u04-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-b2-u05",
+          "title": "Language in Context",
+          "number": 5,
+          "lessons": [
+            {
+              "id": "eo-b2-u05-l01",
+              "slot": "eo-b2-u05-l01",
+              "level": "B2",
+              "unitId": "eo-b2-u05",
+              "position": 1,
+              "title": "Idioms frecuentes",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b2-u05-l02",
+              "slot": "eo-b2-u05-l02",
+              "level": "B2",
+              "unitId": "eo-b2-u05",
+              "position": 2,
+              "title": "Registro formal e informal",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b2-u05-l03",
+              "slot": "eo-b2-u05-l03",
+              "level": "B2",
+              "unitId": "eo-b2-u05",
+              "position": 3,
+              "title": "Collocations avanzadas",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-b2-u05-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-b2-u06",
+          "title": "Academic and Professional",
+          "number": 6,
+          "lessons": [
+            {
+              "id": "eo-b2-u06-l01",
+              "slot": "eo-b2-u06-l01",
+              "level": "B2",
+              "unitId": "eo-b2-u06",
+              "position": 1,
+              "title": "Ensayo argumentativo",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b2-u06-l02",
+              "slot": "eo-b2-u06-l02",
+              "level": "B2",
+              "unitId": "eo-b2-u06",
+              "position": 2,
+              "title": "Informes y propuestas",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b2-u06-l03",
+              "slot": "eo-b2-u06-l03",
+              "level": "B2",
+              "unitId": "eo-b2-u06",
+              "position": 3,
+              "title": "Resumen y síntesis",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-b2-u06-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-b2-u07",
+          "title": "Understanding Nuance",
+          "number": 7,
+          "lessons": [
+            {
+              "id": "eo-b2-u07-l01",
+              "slot": "eo-b2-u07-l01",
+              "level": "B2",
+              "unitId": "eo-b2-u07",
+              "position": 1,
+              "title": "Intención e inferencias",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b2-u07-l02",
+              "slot": "eo-b2-u07-l02",
+              "level": "B2",
+              "unitId": "eo-b2-u07",
+              "position": 2,
+              "title": "Lectura crítica",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b2-u07-l03",
+              "slot": "eo-b2-u07-l03",
+              "level": "B2",
+              "unitId": "eo-b2-u07",
+              "position": 3,
+              "title": "Debates y comprensión oral",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-b2-u07-assessment",
+          "assessmentStatus": "planned"
+        },
+        {
+          "id": "eo-b2-u08",
+          "title": "The Lost Words",
+          "number": 8,
+          "lessons": [
+            {
+              "id": "eo-b2-u08-l01",
+              "slot": "eo-b2-u08-l01",
+              "level": "B2",
+              "unitId": "eo-b2-u08",
+              "position": 1,
+              "title": "Mediación lingüística",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b2-u08-l02",
+              "slot": "eo-b2-u08-l02",
+              "level": "B2",
+              "unitId": "eo-b2-u08",
+              "position": 2,
+              "title": "Proyecto comunicativo final",
+              "status": "planned"
+            },
+            {
+              "id": "eo-b2-u08-l03",
+              "slot": "eo-b2-u08-l03",
+              "level": "B2",
+              "unitId": "eo-b2-u08",
+              "position": 3,
+              "title": "The Mastery Trial",
+              "status": "planned"
+            }
+          ],
+          "assessmentId": "eo-b2-u08-assessment",
+          "assessmentStatus": "planned"
+        }
+      ]
+    }
+  ],
+  "sourceBaseline": {
+    "branch": "main",
+    "curriculumBlob": "2f61536426d3ca1255bc7c933b159e82ffa26fb0",
+    "fragmentBlob": "81b8480705d4f8597ed5d51f0ecfc969eb29c9cf"
+  },
+  "notes": [
+    "Existing lessons verified by read-only inspection; four activities each.",
+    "Planned IDs reserved, not implemented.",
+    "B1+ is an internal consolidation stage."
+  ]
+}

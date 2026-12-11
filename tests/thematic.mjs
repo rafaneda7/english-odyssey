@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {lessons} from '../dist/curriculum.js';
+import {topics,stages,topicLinks,orderedLessons,nextLesson,topicProgress} from '../dist/academy/topics.mjs';
+const ids=new Set(lessons.map(l=>l.id));
+assert.equal(stages.length,8);
+assert.ok(lessons.every(l=>topicLinks[l.id]));
+assert.ok(Object.keys(topicLinks).every(id=>ids.has(id)));
+assert.ok(Object.values(topicLinks).every(x=>x.stage>=1&&x.stage<=8&&x.topics.every(k=>topics.some(t=>t[0]===k))));
+const before=lessons.map(l=>l.id);const ordered=orderedLessons(lessons);assert.deepEqual(lessons.map(l=>l.id),before);
+assert.equal(nextLesson(lessons,{}).id,ordered[0].id);assert.notEqual(nextLesson(lessons,{[ordered[0].id]:75}).id,ordered[0].id);
+assert.equal(topicProgress(lessons,{'first-hello':75},'foundations').done,1);
+console.log('PASS thematic mapping and derived progress');

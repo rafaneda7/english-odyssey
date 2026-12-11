@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {buildActivityRegistry} from '../dist/learning/activity-registry.mjs';
+import {learningAnalytics,reviewAnalytics} from '../dist/learning/learning-analytics.mjs';
+import {writeScopedRecord} from '../dist/learning/learning-records.mjs';
+const root=new URL('../dist/curriculum/expansion/batch-01/',import.meta.url),json=p=>JSON.parse(readFileSync(new URL(p,root),'utf8'));
+const r=await buildActivityRegistry(json),e=r.get('checkpoint-Pre-A1-r1');
+const state={level:'Pre-A1',learning:{curriculumBank:{tasks:{[e.id]:{attempts:1,correct:0,last:false,mode:'auto',at:10}}}}};
+const m=learningAnalytics(r,state,100);
+assert.equal(m.overall.reinforcement,1);assert.equal(m.reinforcementActivities,0);assert.equal(m.recommendations.counts.retry,0);assert.ok(!m.recommendations.recommendations.some(x=>x.id===e.id));assert.equal(m.overall.insufficient,2399);assert.equal(m.recommendations.recommendations.length,12);
+const fresh=reviewAnalytics({},json('vocabulary.json'),100);assert.equal(fresh.newByStore.irregular,110);assert.equal(fresh.pendingCards,0);assert.equal(fresh.newCards,Object.values(fresh.newByStore).reduce((a,b)=>a+b,0));
+const mixed=reviewAnalytics({learning:{irregularVerbs:{go:{box:1,due:50},be:{box:1,due:200}}}},json('vocabulary.json'),100);assert.equal(mixed.byStore.irregular,1);assert.equal(mixed.newByStore.irregular,108);assert.equal(mixed.pendingCards,1);
+const malformed={learning:{curriculumBank:{words:{x:null}}}};assert.throws(()=>writeScopedRecord(malformed,'curriculumBank','words','x',{box:0,due:0}),/incompatible/);assert.equal(malformed.learning.curriculumBank.words.x,null);
+console.log('PASS R2-UX-004: total vs eligible reinforcement, selected recommendations, new vs scheduled due cards; explicit invalid card preserved');

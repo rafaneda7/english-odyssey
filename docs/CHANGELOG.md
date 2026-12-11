@@ -1,5 +1,11 @@
 # Cambios por versión
 
+## rc.1 — candidato técnico, sin publicar
+
+Ampliación curricular a 2.400 tareas; módulos de gramática, tiempos, práctica comunicativa, repaso e itinerario MCER. Auditorías lingüística y pedagógica, diagnóstico de comprobaciones persistente, mejoras de accesibilidad y rendimiento, preparación offline con integridad por recurso, recuperación de partidas y CI sobre distribución empaquetada. No se crea etiqueta ni GitHub Release. Validación independiente y autorización de publicación pendientes. [Alcance y recuperación](RELEASE_CANDIDATE.md).
+
+## Historial de v1.0.0 y recuperación
+
 | Versión | Cambios |
 | --- | --- |
 | Preparación para GitHub (posterior a v1.0.0) | Se agruparon los informes en `docs/`, se simplificó el README y se preparó un ZIP con las tres ramas Git listas para subir. |

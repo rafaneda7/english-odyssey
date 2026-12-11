@@ -100,3 +100,7 @@ Cada fila identifica la operación, su resultado exigido y la evidencia que debe
 | R45-AC-035 | Dos generaciones limpias reproducibles 22/22; CI exacta push regression/browser/candidate success, sin aserciones eliminadas. | CI y compare-r36-exports |
 | R45-AC-036 | Tres artefactos congelados y cotejados con hashes, tamaños, manifest, identidad, offline, gzip y expiración; ZIP verificable. | Manifiestos, logs y comprobación ZIP |
 | R45-AC-037 | Documentación de decisiones y cambios mínimos, riesgos y límites, freeze oficial R4.5-DEV, único Markdown QA09 verificable. | Este documento, PR #1 y traspaso QA09 |
+
+### Delimitación de la medición de red
+
+La primera [ejecución de CI](https://github.com/rafaneda7/english-odyssey/actions/runs/48771655396/job/149937040719) detuvo el empaquetado porque Resource Timing atribuyó una finalización al intervalo del filtro. En Chromium local se reprodujo desplazando el comienzo del filtro 95 ms en una sonda de diagnóstico. La solicitud de `adventure-links.mjs` se había iniciado al mostrar el plan. La sonda registró también la llegada tardía de `book.webp`. El ensayo definitivo conserva las marcas de contenido y dos cuadros, registra el tiempo hasta disponer de esos recursos como `settledMs` y contabiliza sus bytes en la etapa del plan. Luego exige **cero** recursos finalizados y **cero** peticiones iniciadas por el filtro, con comprobación adicional de `Network.requestWillBeSent`. La espera se basa en el estado de la interfaz, sin pausa artificial. El cambio de instrumentación no altera la aplicación.

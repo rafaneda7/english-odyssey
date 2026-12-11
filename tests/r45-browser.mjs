@@ -478,10 +478,18 @@ async function measure(){
         if(direct)await goto(p,'inicio','main h1',site);
         if(limited)await session.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:200000,
           uploadThroughput:93750,connectionType:'cellular3g'});
-        const timing=async(fn,documentLoad=false)=>{
+        let started=0;
+        session.on('Network.requestWillBeSent',()=>{started++;});
+        const timing=async(fn,documentLoad=false,settle=null)=>{
           await p.evaluate(()=>performance.clearResourceTimings());
           const before=(await session.send('Runtime.getHeapUsage')).usedSize;
+          const initial=started;
           const t=performance.now();await fn();const ready=performance.now();await frame(p);const visual=performance.now();
+          // Resource Timing records completion, even if the request began on
+          // the previous screen. Charge late plan assets to their own stage
+          // without moving the content or two-frame timestamps.
+          if(settle)await settle();
+          const settled=performance.now();
           const after=(await session.send('Runtime.getHeapUsage')).usedSize;
           const entries=await p.evaluate(nav=>{
             const items=performance.getEntriesByType('resource');
@@ -492,7 +500,7 @@ async function measure(){
               delivery:data.length,deliveryBody:sum(data,'encodedBodySize'),deliveryBytes:sum(data,'transferSize'),
               heavy:items.filter(r=>/learning\/delivery|\/bank(?:-model\.mjs|\.js)|\.mp3$/.test(r.name)).length};
           },documentLoad);
-          return {ms:ready-t,visualMs:visual-t,heapBefore:before,heapAfter:after,...entries};
+          return {ms:ready-t,visualMs:visual-t,settledMs:settled-t,started:started-initial,heapBefore:before,heapAfter:after,...entries};
         };
         const advance=async(hash,ready,useBridge=false)=>{
           await p.evaluate(({hash,click})=>{
@@ -506,13 +514,19 @@ async function measure(){
           const cold=row.temperature==='cold';
           if(direct){
             await advance('mi-ruta/objetivos','#guide-goals');
-            row.direct=await timing(()=>advance('mi-ruta/plan','.guide-phase'));
+            row.direct=await timing(()=>advance('mi-ruta/plan','.guide-phase'),false,async()=>{
+              await p.waitForFunction(candidate=>{
+                const book=document.querySelector('.guide-start img');
+                return book?.complete&&book.naturalWidth>0&&(!candidate||document.querySelector('.journey-links'));
+              },site==='candidate');
+            });
             assert.equal(row.direct.delivery,cold?23:0);
             await advance('mi-ruta/tema/identity','[data-guide-preview]');
             row.filter=await timing(()=>p.evaluate(()=>{
               const el=document.querySelector('#guide-skill');el.value='reading';el.dispatchEvent(new Event('change',{bubbles:true}));
             }));
             assert.equal(row.filter.requests,0);
+            assert.equal(row.filter.started,0);
             row.ids=await p.locator('[data-guide-preview]').evaluateAll(nodes=>nodes.map(el=>el.dataset.guidePreview));
             assert.equal(row.ids.length,3);
           }else{

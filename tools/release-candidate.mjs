@@ -18,7 +18,7 @@ const read=p=>readFileSync(p);
 const manifest={self:{}};
 runInNewContext(read(join(runtime,'offline-assets.js')).toString('utf8'),manifest);
 const {EO_OFFLINE_VERSION:sourceVersion,EO_OFFLINE_ASSETS:paths,EO_OFFLINE_HASHES:hashes}=manifest.self;
-assert.equal(paths.length,504,'501 accepted resources plus the progress controller, view and styles');
+assert.equal(paths.length,505,'504 accepted resources plus optional adventure navigation');
 assert.ok(paths.includes('learning/r4-entry-gate.mjs'),'R4.0 guard must be packaged');
 assert.equal(paths.length,hashes.length);
 const assets=Array.from(paths);

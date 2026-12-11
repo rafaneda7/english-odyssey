@@ -20,7 +20,7 @@ function readablePreferences() {
   } catch { return false; }
 }
 
-export function mountProgress(panel, signal) {
+export function mountProgress(panel, signal, returnFilters=()=>{}) {
   panel.innerHTML = dashboardShell();
   const find = id => panel.querySelector('#'+id);
   const results = find('learning-summary-result');
@@ -149,7 +149,9 @@ export function mountProgress(panel, signal) {
       const prefs = preferences();
       body.innerHTML = filters(cards);
       const theme = find('progress-theme');
-      theme.value = cards.find(card=>card.id===prefs.theme)?.id ?? cards[0].id;
+      const previous=returnFilters();
+      theme.value = cards.find(card=>card.id===previous?.theme)?.id ?? cards.find(card=>card.id===prefs.theme)?.id ?? cards[0].id;
+      if (['all','reading','grammar','listening'].includes(previous?.skill)) find('progress-skill').value=previous.skill;
       const profile = find('progress-preparation');
       profile.onchange = () => {
         if (!profile.isConnected || !current()) return;

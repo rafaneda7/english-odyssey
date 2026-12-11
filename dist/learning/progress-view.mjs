@@ -136,7 +136,7 @@ export function filters(cards) {
   <div id="progress-selection" aria-live="polite"></div>`;
 }
 
-const reasons = {retry:'Refuerza un error anterior',review:'Repaso pendiente',new:'Nueva para ti'};
+const reasons = {retry:'Refuerza un error anterior',review:'Repaso pendiente',new:'Sin evidencia individual suficiente'};
 export function selection(result, temporary) {
   const {id,skill,profile,selected,available,completed,consolidated,recommendations} = result;
   const list = recommendations.map(r=>`<li data-suggestion="${esc(r.id)}">

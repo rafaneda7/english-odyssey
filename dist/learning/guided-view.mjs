@@ -1,4 +1,4 @@
-import {main, esc, icon, go, crumb} from '../common.js';
+import {main, esc, icon, go, crumb, guidedText} from '../common.js';
 import {state} from '../store.js';
 import {goals, preferences, remember, temporaryPreferences, preparationProfiles, preparationLabel} from './guided-preferences.mjs';
 
@@ -60,7 +60,7 @@ function bindPreparation(prefs, signal, onChange=()=>{}) {
   refresh(prefs,true);
   return {refresh,live};
 }
-const manualResource = item => `<a class="guide-resource" href="#${esc(item.route)}">${esc(item.title)}${icon('chevron',16)}</a>`;
+const manualResource = (item, prefix = '') => `<a class="guide-resource" href="#${esc(item.route)}"><span>${esc(prefix)}${guidedText(item,item.title)}</span>${icon('chevron',16)}</a>`;
 
 function choose(prefs, signal) {
   const selected = prefs.draft ?? prefs.goals;
@@ -110,7 +110,7 @@ function detail(view, card, prefs, signal, fallback, filters) {
   const selected = chosenGoals(prefs.goals);
   const focus = Object.hasOwn(skills,filters?.skill) ? filters.skill : selected.find(g => g.theme === card.id && g.skill)?.skill ?? 'all';
   frame(card.title, heading(card.title, card.goal) + `<div class="actions">${link('mi-ruta/plan','Ver todos los temas')}${link('mi-ruta/objetivos','Editar objetivos')}</div>${preparationControl(prefs)}${storageNote()}
-    <div class="guide-detail"><section class="panel"><h2>Qué aprenderé</h2><p>${esc(card.words.join(' · '))}</p><h3>Teoría y ejemplos · preparación temática opcional</h3>${card.study.map(manualResource).join('')}<h3>Gramática relacionada</h3>${card.grammar.slice(0,4).map(manualResource).join('')}</section>
+    <div class="guide-detail"><section class="panel"><h2>Qué aprenderé</h2><p>${esc(card.words.join(' · '))}</p><h3>Teoría y ejemplos · preparación temática opcional</h3>${card.study.map(item => manualResource(item)).join('')}<h3>Gramática relacionada</h3>${card.grammar.slice(0,4).map(item => manualResource(item)).join('')}</section>
     <section class="panel"><h2>Práctica recomendada</h2><p>Mira una consigna antes de decidir si quieres abrir su material.</p><label for="guide-skill">Destreza</label><select id="guide-skill">${Object.entries(skills).map(([v,l])=>`<option value="${v}" ${v===focus?'selected':''}>${esc(l)}</option>`).join('')}</select><div class="actions"><a id="guide-session" class="btn primary" href="#mi-ruta/sesion/${esc(card.id)}">Comenzar sesión</a>${resumeSessionLink()}</div><div id="guide-previews" aria-live="polite"></div></section></div>
     <div class="actions">${link(prefs.confirmed?'mi-ruta/plan':'mi-ruta/vista','Volver a mi ruta')}${link('academia','Explorar academias')}${link('progreso','Consultar mi progreso')}</div>`);
   const picker = document.querySelector('#guide-skill'),session=document.querySelector('#guide-session'),previews=document.querySelector('#guide-previews');
@@ -119,7 +119,7 @@ function detail(view, card, prefs, signal, fallback, filters) {
     try {
       session.href = '#mi-ruta/sesion/'+card.id+'~'+picker.value;
       const result = view.preview(card.id, state, picker.value, p.preparation);
-      const practice = result.recommendations.map(item => `<li data-guide-preview="${esc(item.id)}"><small>${esc(reasonLabels[item.reason])} · ${esc(item.level ?? 'sin nivel editorial')}</small><p>${esc(item.prompt)}</p>${manualResource({...item,title:'Abrir material · '+item.title})}</li>`).join('');
+      const practice = result.recommendations.map(item => `<li data-guide-preview="${esc(item.id)}"><small>${esc(reasonLabels[item.reason])} · ${esc(item.level ?? 'sin nivel editorial')}</small><p>${guidedText(item,item.prompt)}</p>${manualResource(item,'Abrir material · ')}</li>`).join('');
       const evidence = result.practiced ? `En tu historial hay ${result.practiced} ${result.practiced === 1 ? 'actividad' : 'actividades'} de este tema con al menos un acierto registrado.` : 'Todavía no hay aciertos individuales compatibles para mostrar en este tema.';
       previews.innerHTML = (practice ? `<ul class="guide-samples">${practice}</ul>` : '<p class="guide-empty">No hay prácticas recomendadas para esta selección. Puedes cambiar la destreza, ajustar tu preparación o abrir la teoría del tema sin ampliar el nivel automáticamente.</p>') + `<p class="guide-evidence">${esc(evidence)}</p>`;
     } catch { fallback(); }

@@ -125,6 +125,26 @@ try{
     await shot(p,'r46-forced-focus.png',p.locator('#speaking-recorder'));
     R.modes.push('1280×1024 at 400% viewport equivalent (320×256), forced colors and reduced motion; physical zoom and screen reader not exercised');
   }finally{await c.close();}
+  const languageTab=await lab.tab({viewport:{width:320,height:640}});
+  try{
+    const page=languageTab.p;
+    await lab.go(page,'candidate','mi-ruta/tema/identity','[data-guide-preview]');
+    R.languages=await page.evaluate(()=>{
+      const sample=document.querySelector('[data-guide-preview] p');
+      return {
+        page:document.documentElement.lang,
+        english:[...document.querySelectorAll('.guide-resource [lang="en"]')].map(e=>e.textContent),
+        title:sample.querySelector('[lang="en"]')?.textContent,
+        full:sample.textContent,
+        surrounding:sample.closest('[lang]').lang
+      };
+    });
+    assert.equal(R.languages.page,'es');
+    assert.equal(R.languages.surrounding,'es');
+    assert(R.languages.english.includes('Present Simple'));
+    assert.equal(R.languages.title,'Numbers, names and simple questions');
+    assert.equal(R.languages.full,'Numbers, names and simple questions — Pregunta por un número de habitación.');
+  }finally{await languageTab.c.close();}
   R.recorder=await testRecorder(lab);
   await lab.save('r46-accessibility.json');
   console.log('PASS R4.6 accessibility',R.chromium,R.layout.length,'layout states',R.scans.length,'document scans',R.recorder);

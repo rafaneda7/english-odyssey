@@ -1,4 +1,4 @@
-import {esc, icon} from '../common.js';
+import {esc, icon, guidedText} from '../common.js';
 import {preparationLabel, preparationProfiles} from './guided-preferences.mjs';
 
 const labels = new Map(Object.entries({
@@ -141,7 +141,7 @@ export function selection(result, temporary) {
   const {id,skill,profile,selected,available,completed,consolidated,recommendations} = result;
   const list = recommendations.map(r=>`<li data-suggestion="${esc(r.id)}">
     <b>${esc(reasons[r.reason])}</b> · ${esc(r.level??'Sin nivel editorial')}
-    <p>${esc(r.prompt)}</p></li>`).join('');
+    <p>${guidedText(r,r.prompt)}</p></li>`).join('');
   const badge = selected
     ? `${completed} de ${selected} actividades con algún acierto · ${consolidated} de ${selected} con consolidación estimada`
     : 'Sin actividades en este ámbito. La cobertura no aplica.';

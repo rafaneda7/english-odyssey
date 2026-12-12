@@ -46,6 +46,22 @@ for(const [path,source] of allowed){
 }
 assert.equal(execFileSync('git',['status','--porcelain','--untracked-files=no'],{cwd:root,encoding:'utf8'}).trim(),'','Build from a clean checkout');
 if(process.env.GITHUB_SHA)assert.equal(sha,process.env.GITHUB_SHA,'CI checkout mismatch');
+// Compact only complete JSON literals in authored bank modules. Keep every
+// token inside a string, plus all imports, expressions and surrounding JS.
+for (const [path, bytes] of content) {
+  if (!/^site\/academy\/bank-[\w-]+-data\.mjs$/.test(path)) continue;
+  const source = bytes.toString('utf8');
+  const compact = source.replace(
+    /^((?:export )?const \w+\s*=\s*)([\[{]\n[\s\S]*?^[\]}]);/gm,
+    (original, declaration, literal) => {
+      try { JSON.parse(literal); } catch { return original; }
+      const packed = literal.replace(/"(?:\\.|[^"\\])*"|\s+/g, token => token[0] === '"' ? token : '');
+      assert.deepEqual(JSON.parse(packed), JSON.parse(literal));
+      return declaration + packed + ';';
+    }
+  );
+  content.set(path, Buffer.from(compact));
+}
 const delivery=buildGuidedDelivery(root,sha,content.get('site/index.html').toString('utf8'),content.get('site/learning/guided-bootstrap.mjs').toString('utf8'));
 content.set('site/index.html',delivery.html);
 content.set('site/learning/guided-bootstrap.mjs',delivery.bootstrap);

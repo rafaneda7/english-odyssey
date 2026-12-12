@@ -1,4 +1,3 @@
-import {loadActivityRegistry} from './activity-registry.mjs';
 import {recommendActivities} from './adaptive-engine.mjs';
 import {activityEvidence} from './mastery-model.mjs';
 import {openEntryGate, schemaVersion} from './r4-entry-gate.mjs';
@@ -51,14 +50,15 @@ async function readBundle(base, descriptor, signal) {
   requireValue(manifest.sourceCommit === descriptor.commit && manifest.files.length === 21);
   requireValue(manifest.files.every(x => /^R[\w]+\.(?:jsonl?|csv)$/.test(x.path) && Number.isSafeInteger(x.bytes) && x.bytes >= 0));
   const files = new Map();
-  const queue = manifest.files.values();
+  // Overlap large transfers with the smaller tail without changing the manifest or gate.
+  const queue = [...manifest.files].sort((a,b) => b.bytes - a.bytes).values();
   async function loadNext() {
     for (const file of queue) {
       const response = await request(base, file.path+'.gz', signal);
       files.set(file.path, await unpack(response, file.bytes));
     }
   }
-  await Promise.all([loadNext(), loadNext(), loadNext()]);
+  await Promise.all([loadNext(), loadNext(), loadNext(), loadNext()]);
   return {files, manifestBytes};
 }
 
@@ -156,7 +156,12 @@ export async function getGuidance(signal, retry=false, onVerification=()=>{}) {
     await verify(bytes, descriptorSha256);
     const descriptor = json(bytes);
     requireValue(descriptor.format === 'english-odyssey-guidance/1' && descriptor.contract === schemaVersion && descriptor.commit === commit && /^[a-f0-9]{64}$/.test(descriptor.manifestSha256));
-    const [bundle, registry] = await Promise.all([readBundle(base, descriptor, controller.signal), loadActivityRegistry()]);
+    // Only an explicitly opened, pinned build requests the bank. Its module graph
+    // and the verified delivery can now travel concurrently.
+    const [bundle, registry] = await Promise.all([
+      readBundle(base, descriptor, controller.signal),
+      import('./activity-registry.mjs').then(module => module.loadActivityRegistry())
+    ]);
     signal.throwIfAborted();
     onVerification();
     const gate = await openEntryGate({...bundle, registry, recommendActivities, activityEvidence, expectedCommit:commit, expectedManifestSha256:descriptor.manifestSha256});

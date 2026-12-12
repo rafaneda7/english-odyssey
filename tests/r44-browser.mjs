@@ -320,7 +320,10 @@ async function exercise() {
     const block=new Promise(r=>{unblock=r;}), started=new Promise(r=>{notify=r;});
     await p.route('**/identity.json',async route=>{notify();await block;await route.continue().catch(()=>{});},{times:1});
     await p.click(open);await started;
-    assert.match(await text(p,'#progress-guide-status'),/Comprobando/);
+    assert.equal(await text(p,'#progress-guide-status'),'Descargando los materiales de tu ruta…');
+    assert.equal(await p.locator('#progress-guide-status').getAttribute('role'),'status');
+    assert.equal(await p.locator('#progress-guide-body').getAttribute('aria-busy'),'true');
+    assert.equal(await p.locator(open).getAttribute('aria-expanded'),'false');
     return unblock;
   }
   await group('Two real tabs, both profile directions, delayed click, skill and conflicting save', {pref:JSON.stringify(prefs('all','past'))},async(p,c)=>{

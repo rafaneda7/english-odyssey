@@ -528,7 +528,11 @@ try {
     await r.continue().catch(() => {});
   });
   await rp.goto(url("mi-ruta/tema/past"));
-  await rp.getByText("Cargando la ruta…").waitFor();
+  const loading = rp.locator("#guide-loading-status");
+  await loading.waitFor();
+  assert.equal(await loading.getAttribute("role"), "status");
+  assert.equal(await loading.textContent(), "Descargando los materiales de tu ruta…");
+  assert.equal(await rp.locator("[data-guide-preview]").count(), 0);
   await axe(rp, "carga");
   await rp
     .locator(".guided")

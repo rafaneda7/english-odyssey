@@ -43,6 +43,8 @@ export function mountProgress(panel, signal, returnFilters=()=>{}) {
     pending?.abort();
     pending = verified = displayed = undefined;
     body.replaceChildren();
+    open.setAttribute('aria-expanded','false');
+    body.setAttribute('aria-busy','false');
     open.textContent = 'Ver sugerencias';
     notice.textContent = '';
   }
@@ -138,12 +140,15 @@ export function mountProgress(panel, signal, returnFilters=()=>{}) {
     const request = new AbortController();
     pending = request;
     open.textContent = 'Cancelar';
-    notice.textContent = 'Comprobando los materiales de tu ruta…';
+    body.setAttribute('aria-busy','true');
+    notice.textContent = 'Descargando los materiales de tu ruta…';
     const valid = () => pending === request && !request.signal.aborted && current();
     try {
       const {getGuidance} = await import('./guided-bootstrap.mjs');
       if (!valid()) return;
-      const view = await getGuidance(request.signal,retry);
+      const view = await getGuidance(request.signal,retry, () => {
+        if (valid()) notice.textContent = 'Verificando los materiales de tu ruta…';
+      });
       if (!valid()) return;
       const cards = view.path();
       const prefs = preferences();
@@ -168,6 +173,8 @@ export function mountProgress(panel, signal, returnFilters=()=>{}) {
       find('progress-skill').onchange = changed;
       verified = view;
       pending = undefined;
+      body.setAttribute('aria-busy','false');
+      open.setAttribute('aria-expanded','true');
       open.textContent = 'Ocultar sugerencias';
       update();
     } catch {

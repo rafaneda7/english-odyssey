@@ -140,7 +140,7 @@ function composeView(gate, registry, files) {
   return result;
 }
 
-export async function getGuidance(signal, retry=false) {
+export async function getGuidance(signal, retry=false, onVerification=()=>{}) {
   const pin = shellPin();
   requireValue(typeof pin === 'string' && pin === runtimePin && /^[a-f0-9]{40}\.[a-f0-9]{64}$/.test(pin));
   if (active?.pin === pin && !retry) return active.view;
@@ -158,6 +158,7 @@ export async function getGuidance(signal, retry=false) {
     requireValue(descriptor.format === 'english-odyssey-guidance/1' && descriptor.contract === schemaVersion && descriptor.commit === commit && /^[a-f0-9]{64}$/.test(descriptor.manifestSha256));
     const [bundle, registry] = await Promise.all([readBundle(base, descriptor, controller.signal), loadActivityRegistry()]);
     signal.throwIfAborted();
+    onVerification();
     const gate = await openEntryGate({...bundle, registry, recommendActivities, activityEvidence, expectedCommit:commit, expectedManifestSha256:descriptor.manifestSha256});
     requireValue(gate.ready && !gate.automationEnabled);
     signal.throwIfAborted();

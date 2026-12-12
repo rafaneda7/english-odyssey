@@ -82,3 +82,18 @@ textarea::placeholder, input::placeholder { color:#555e66; opacity:1; }
 .atlas-banner > span b, .atlas-banner > span small { color:#fffbe8; background:#17342e; }
 .chapter > span { color:#f3d081; background:#17342e; }
 .tense-table-wrap:focus-visible { outline:3px solid #986019; outline-offset:2px; }
+
+/* Keep the native disclosure marker and keyboard behavior. */
+#speaking-recorder summary {
+  min-block-size: 44px;
+  padding-block: .65rem;
+  cursor: pointer;
+}
+#speaking-recorder audio { max-inline-size: 100%; }
+@media (max-width: 690px) {
+  #verb-results .example { flex-wrap: wrap; }
+  #verb-results .example > div:first-child {
+    flex: 1 1 100%;
+    min-inline-size: 0;
+  }
+}

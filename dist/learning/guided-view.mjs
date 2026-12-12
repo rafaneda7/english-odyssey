@@ -153,12 +153,17 @@ export async function showGuidance(step, themeId, {signal, resumeLesson, onReady
     onReady();
     document.querySelector('#guide-retry').onclick = () => {void showGuidance(step, themeId, {signal,resumeLesson,onReady,returnFilters}, true).then(()=>{if(!signal.aborted)main().focus();});};
   };
-  frame('Mi ruta', heading('Mi ruta','Preparando los materiales de tu itinerario.')+'<p class="panel" role="status">Cargando la ruta…</p>'+manual());
+  frame('Mi ruta', heading('Mi ruta','Puedes salir y volver a intentarlo en cualquier momento.')+
+    '<p class="panel" id="guide-loading-status" role="status">Descargando los materiales de tu ruta…</p>'+
+    link('mi-ruta/objetivos','Cancelar y volver a mis objetivos')+manual());
+  const status = document.querySelector('#guide-loading-status');
   try {
     const returning=returnFilters();
     const {getGuidance} = await import('./guided-bootstrap.mjs');
     if (signal.aborted) return;
-    const view = await getGuidance(signal, retry);
+    const view = await getGuidance(signal, retry, () => {
+      if (!signal.aborted && status?.isConnected) status.textContent = 'Verificando los materiales de tu ruta…';
+    });
     if (signal.aborted) return;
     if (step === 'sesion') { await view.openSession(themeId, signal); return; }
     const cards = view.path();

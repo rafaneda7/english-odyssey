@@ -96,7 +96,7 @@ export function dashboardShell() {
     </div>
     <p>Consulta qué puedes practicar con la preparación que elegiste. La primera carga del material puede tardar unos segundos.</p>
     <div class="actions">
-      <button type="button" class="btn primary" id="progress-guide-load">Ver sugerencias</button>
+      <button type="button" class="btn primary" id="progress-guide-load" aria-controls="progress-guide-body" aria-expanded="false">Ver sugerencias</button>
       <a class="btn outline" href="#academia">Explorar academias</a>
     </div>
     <p id="progress-guide-status" role="status"></p>

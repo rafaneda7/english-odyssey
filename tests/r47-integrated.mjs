@@ -136,7 +136,8 @@ try{
       await p.locator('#guide-goals input[value="daily"]').check();
       await p.locator('#guide-goals button[type="submit"]').click();await p.locator('#guide-confirm').waitFor();
       await p.locator('#guide-confirm').click();await p.locator('#guide-session').waitFor();
-      await p.locator('a[href="#mi-ruta/plan"]').first().click();await p.locator('.guide-phase').waitFor();
+      await p.locator('a[href="#mi-ruta/plan"]').first().click();await p.locator('.guide-phase').first().waitFor();
+      assert.equal(await p.locator('.guide-phase').count(),5,'all five learning phases must be rendered');
       await p.locator('a[href="#mi-ruta/tema/past"]').first().click();await p.locator('.guide-empty').waitFor();
       assert.equal(await p.locator('[data-guide-preview]').count(),0);
       await p.locator('#guide-preparation').selectOption('all');await p.locator('[data-guide-preview]').first().waitFor();

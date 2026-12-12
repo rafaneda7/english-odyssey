@@ -43,7 +43,7 @@ jobs:
     outputs:
       runtime: ${{ steps.tested.outputs.digest }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -93,10 +93,22 @@ jobs:
         run: EO_R41_BASELINE="$RUNNER_TEMP/r41-baseline/candidate/site" node tests/r42-browser.mjs
         env:
           EO_DIST: candidate/site
+      - name: Compare mobile accessibility, journeys, loading and retained memory against accepted R4.5
+        env:
+          EO_DIST: candidate/site
+          EO_EVIDENCE: r42-evidence
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/r45-baseline" d8fc5bb443523ddcc00183cf8516213720428273
+          env -u GITHUB_SHA node "$RUNNER_TEMP/r45-baseline/tools/release-candidate.mjs" stage candidate
+          export EO_R45_BASELINE="$RUNNER_TEMP/r45-baseline/candidate/site"
+          node tests/r46-accessibility.mjs
+          node tests/r45-browser.mjs --compare-r45
+          node tests/r44-browser.mjs --compare-r45
+          node tests/r46-profile.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: english-odyssey-r45-browser-evidence-${{ github.sha }}
+          name: english-odyssey-r46-browser-evidence-${{ github.sha }}
           path: r42-evidence/
           if-no-files-found: warn
           retention-days: 30

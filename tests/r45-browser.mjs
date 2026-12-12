@@ -7,12 +7,13 @@ import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {chromium} from 'playwright';
 
-const sites={candidate:resolve(process.env.EO_DIST||'candidate/site'),baseline:resolve(process.env.EO_R44_BASELINE)};
+const pairedR45=process.argv.includes('--compare-r45');
+const sites={candidate:resolve(process.env.EO_DIST||'candidate/site'),baseline:resolve(pairedR45 ? process.env.EO_R45_BASELINE : process.env.EO_R44_BASELINE)};
 const out=resolve(process.env.EO_EVIDENCE||'r42-evidence');
 await mkdir(out,{recursive:true});
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const [release,accepted]=await Promise.all(Object.values(sites).map(root=>readFile(join(dirname(root),'RELEASE_MANIFEST.json'))));
-assert.equal(sha(accepted),'cc0fb17da1fa836f1929627cf8523e9245d39a028cf0cc7307e79c0eec3b316e');
+assert.equal(sha(accepted),pairedR45 ? 'd6076689198f89a7740957cf9002d1c0c034e00143b901445ec4b97fbbaca0b9' : 'cc0fb17da1fa836f1929627cf8523e9245d39a028cf0cc7307e79c0eec3b316e');
 const report={head:JSON.parse(release).sourceCommit,manifest:sha(release),baseline:JSON.parse(accepted).sourceCommit,
   accepted:sha(accepted),checks:[],screens:[],layout:[],axe:[],samples:[],errors:[],external:[]};
 const mime={'.html':'text/html; charset=utf-8','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json',
@@ -502,13 +503,14 @@ async function measure(){
           },documentLoad);
           return {ms:ready-t,visualMs:visual-t,settledMs:settled-t,started:started-initial,heapBefore:before,heapAfter:after,...entries};
         };
+        const hasBridge=pairedR45 || site==='candidate';
         const advance=async(hash,ready,useBridge=false)=>{
           await p.evaluate(({hash,click})=>{
             if(click)document.querySelector('.journey-links a[href="#'+hash+'"]').click();
             else location.hash=hash;
-          },{hash,click:useBridge&&site==='candidate'});
+          },{hash,click:useBridge&&hasBridge});
           await p.waitForFunction(([h,s,bridge])=>location.hash==='#'+h&&document.querySelector(s)&&
-            (!bridge||!!document.querySelector('.journey-links')),[hash,ready,site==='candidate'&&!direct&&hash!=='inicio']);
+            (!bridge||!!document.querySelector('.journey-links')),[hash,ready,hasBridge&&!direct&&hash!=='inicio']);
         };
         for(const row of rows){
           const cold=row.temperature==='cold';
@@ -518,7 +520,7 @@ async function measure(){
               await p.waitForFunction(candidate=>{
                 const book=document.querySelector('.guide-start img');
                 return book?.complete&&book.naturalWidth>0&&(!candidate||document.querySelector('.journey-links'));
-              },site==='candidate');
+              },hasBridge);
             });
             assert.equal(row.direct.delivery,cold?23:0);
             await advance('mi-ruta/tema/identity','[data-guide-preview]');
@@ -560,16 +562,18 @@ async function measure(){
 }
 
 try{
-  await play('baseline');
-  await play('candidate');
-  assert.deepEqual(report.parity.candidate,report.parity.baseline);
-  await pauseTrip();
-  await navigate();
-  await layouts();
+  if(!pairedR45){
+    await play('baseline');
+    await play('candidate');
+    assert.deepEqual(report.parity.candidate,report.parity.baseline);
+    await pauseTrip();
+    await navigate();
+    await layouts();
+  }
   await measure();
   assert.deepEqual(report.errors,[]);
   assert.deepEqual(report.external,[]);
-  await writeFile(join(out,'r45-browser.json'),JSON.stringify(report,null,2)+'\n');
+  await writeFile(join(out,pairedR45?'r46-journeys.json':'r45-browser.json'),JSON.stringify(report,null,2)+'\n');
   console.log('PASS R4.5 Chromium',report.chromium,report.head,report.checks.length,'groups',report.axe.length,'axe',report.layout.length,'layouts');
 }finally{
   await browser.close();server.close();

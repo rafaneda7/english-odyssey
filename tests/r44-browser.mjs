@@ -7,12 +7,13 @@ import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {chromium} from 'playwright';
 
-const sites={candidate:resolve(process.env.EO_DIST||'candidate/site'),baseline:resolve(process.env.EO_R431_BASELINE)};
+const pairedR45=process.argv.includes('--compare-r45');
+const sites={candidate:resolve(process.env.EO_DIST||'candidate/site'),baseline:resolve(pairedR45 ? process.env.EO_R45_BASELINE : process.env.EO_R431_BASELINE)};
 const out=resolve(process.env.EO_EVIDENCE||'r42-evidence');
 await mkdir(out,{recursive:true});
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const [release,accepted]=await Promise.all(Object.values(sites).map(root=>readFile(join(dirname(root),'RELEASE_MANIFEST.json'))));
-assert.equal(sha(accepted),'8ea971720288b7ffa4be270f6e88053b97a0b0f726b340f4686d2889da3e1edf');
+assert.equal(sha(accepted),pairedR45 ? 'd6076689198f89a7740957cf9002d1c0c034e00143b901445ec4b97fbbaca0b9' : '8ea971720288b7ffa4be270f6e88053b97a0b0f726b340f4686d2889da3e1edf');
 const report={head:JSON.parse(release).sourceCommit,manifest:sha(release),baseline:JSON.parse(accepted).sourceCommit,
   accepted:sha(accepted),checks:[],screens:[],layout:[],axe:[],samples:[],errors:[],external:[]};
 const mime={'.html':'text/html; charset=utf-8','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json',
@@ -93,7 +94,7 @@ async function measure() {
     const {c,p}=await tab({save:JSON.stringify(adventure),pref:JSON.stringify(prefs('initial'))});
     const cd=await c.newCDPSession(p);
     p.setDefaultTimeout(75000);
-    const candidate=site==='candidate';
+    const candidate=pairedR45||site==='candidate';
     try {
       await cd.send('Network.enable');
       await cd.send('Network.setCacheDisabled',{cacheDisabled:true});
@@ -474,11 +475,11 @@ async function exercise() {
   assert.deepEqual(report.external,[]);
 }
 try{
-  await exercise();
+  if(!pairedR45)await exercise();
   await measure();
   assert.deepEqual(report.errors,[]);
   assert.deepEqual(report.external,[]);
-  await writeFile(join(out,'r44-browser.json'),JSON.stringify(report,null,2)+'\n');
+  await writeFile(join(out,pairedR45?'r46-history.json':'r44-browser.json'),JSON.stringify(report,null,2)+'\n');
   console.log('PASS R4.4 Chromium',report.chromium,report.head,report.checks.length,'groups',report.axe.length,'axe',report.layout.length,'layouts');
 }finally{
   await browser.close();server.close();

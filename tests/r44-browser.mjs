@@ -7,13 +7,14 @@ import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {chromium} from 'playwright';
 
-const pairedR45=process.argv.includes('--compare-r45');
-const sites={candidate:resolve(process.env.EO_DIST||'candidate/site'),baseline:resolve(pairedR45 ? process.env.EO_R45_BASELINE : process.env.EO_R431_BASELINE)};
+const pairedR46=process.argv.includes('--compare-r46');
+const pairedR45=pairedR46||process.argv.includes('--compare-r45');
+const sites={candidate:resolve(process.env.EO_DIST||'candidate/site'),baseline:resolve(pairedR46 ? process.env.EO_R46_BASELINE : pairedR45 ? process.env.EO_R45_BASELINE : process.env.EO_R431_BASELINE)};
 const out=resolve(process.env.EO_EVIDENCE||'r42-evidence');
 await mkdir(out,{recursive:true});
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const [release,accepted]=await Promise.all(Object.values(sites).map(root=>readFile(join(dirname(root),'RELEASE_MANIFEST.json'))));
-assert.equal(sha(accepted),pairedR45 ? 'd6076689198f89a7740957cf9002d1c0c034e00143b901445ec4b97fbbaca0b9' : '8ea971720288b7ffa4be270f6e88053b97a0b0f726b340f4686d2889da3e1edf');
+assert.equal(sha(accepted),pairedR46 ? '0ca9b226f7945aff3d29538d95b08f6cc14b98121ca0e856709c950737f53ec8' : pairedR45 ? 'd6076689198f89a7740957cf9002d1c0c034e00143b901445ec4b97fbbaca0b9' : '8ea971720288b7ffa4be270f6e88053b97a0b0f726b340f4686d2889da3e1edf');
 const report={head:JSON.parse(release).sourceCommit,manifest:sha(release),baseline:JSON.parse(accepted).sourceCommit,
   accepted:sha(accepted),checks:[],screens:[],layout:[],axe:[],samples:[],errors:[],external:[]};
 const mime={'.html':'text/html; charset=utf-8','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json',
@@ -482,7 +483,7 @@ try{
   await measure();
   assert.deepEqual(report.errors,[]);
   assert.deepEqual(report.external,[]);
-  await writeFile(join(out,pairedR45?'r46-history.json':'r44-browser.json'),JSON.stringify(report,null,2)+'\n');
+  await writeFile(join(out,pairedR46?'r47-history.json':pairedR45?'r46-history.json':'r44-browser.json'),JSON.stringify(report,null,2)+'\n');
   console.log('PASS R4.4 Chromium',report.chromium,report.head,report.checks.length,'groups',report.axe.length,'axe',report.layout.length,'layouts');
 }finally{
   await browser.close();server.close();

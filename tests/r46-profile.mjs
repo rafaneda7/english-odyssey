@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {openLab,saveKey} from './r46-harness.mjs';
 
 const lab=await openLab(),R=lab.report;
@@ -157,3 +159,6 @@ try{
   await lab.save('r46-profile.json');
   console.log('PASS R4.6 profiles',R.profiles.length,'instrumented,',R.encoded.length,'HTTP Brotli,',R.offline.length,'previously prepared,',R.memory.length,'heap series');
 }finally{await lab.close();}
+
+// R4.7 integration gate: existing R4.6 measurements above are retained.
+execFileSync(process.execPath,[fileURLToPath(new URL('./r47-integrated.mjs',import.meta.url))],{stdio:'inherit'});

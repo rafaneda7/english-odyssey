@@ -209,7 +209,8 @@ try{
   }
   async function inventory(p,site){
     const ctx={self:{}};runInNewContext(await readFile(join(lab.roots[site],'offline-assets.js'),'utf8'),ctx);
-    const expected=ctx.self.EO_OFFLINE_ASSETS.map((path,i)=>[path,ctx.self.EO_OFFLINE_HASHES[i]]);
+    // Build the expected array in this realm; deepStrictEqual also compares prototypes.
+    const expected=Array.from(ctx.self.EO_OFFLINE_ASSETS,(path,i)=>[path,ctx.self.EO_OFFLINE_HASHES[i]]);
     const actual=await p.evaluate(async version=>{
       const reg=await navigator.serviceWorker.getRegistration(),names=await caches.keys();
       const name='english-odyssey-offline:'+reg.scope+':'+version;

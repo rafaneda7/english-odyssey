@@ -7,14 +7,15 @@ import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {chromium} from 'playwright';
 
-const pairedR46=process.argv.includes('--compare-r46');
+const pairedR47=process.argv.includes('--compare-r47');
+const pairedR46=pairedR47||process.argv.includes('--compare-r46');
 const pairedR45=pairedR46||process.argv.includes('--compare-r45');
-const sites={candidate:resolve(process.env.EO_DIST||'candidate/site'),baseline:resolve(pairedR46 ? process.env.EO_R46_BASELINE : pairedR45 ? process.env.EO_R45_BASELINE : process.env.EO_R44_BASELINE)};
+const sites={candidate:resolve(process.env.EO_DIST||'candidate/site'),baseline:resolve(pairedR47 ? process.env.EO_R47_BASELINE : pairedR46 ? process.env.EO_R46_BASELINE : pairedR45 ? process.env.EO_R45_BASELINE : process.env.EO_R44_BASELINE)};
 const out=resolve(process.env.EO_EVIDENCE||'r42-evidence');
 await mkdir(out,{recursive:true});
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const [release,accepted]=await Promise.all(Object.values(sites).map(root=>readFile(join(dirname(root),'RELEASE_MANIFEST.json'))));
-assert.equal(sha(accepted),pairedR46 ? '0ca9b226f7945aff3d29538d95b08f6cc14b98121ca0e856709c950737f53ec8' : pairedR45 ? 'd6076689198f89a7740957cf9002d1c0c034e00143b901445ec4b97fbbaca0b9' : 'cc0fb17da1fa836f1929627cf8523e9245d39a028cf0cc7307e79c0eec3b316e');
+assert.equal(sha(accepted),pairedR47 ? 'd5f0d0c3143769a12ea89e943f0ede14084ecfc3c098d4dd1adbaf8f036c8188' : pairedR46 ? '0ca9b226f7945aff3d29538d95b08f6cc14b98121ca0e856709c950737f53ec8' : pairedR45 ? 'd6076689198f89a7740957cf9002d1c0c034e00143b901445ec4b97fbbaca0b9' : 'cc0fb17da1fa836f1929627cf8523e9245d39a028cf0cc7307e79c0eec3b316e');
 const report={head:JSON.parse(release).sourceCommit,manifest:sha(release),baseline:JSON.parse(accepted).sourceCommit,
   accepted:sha(accepted),checks:[],screens:[],layout:[],axe:[],samples:[],errors:[],external:[]};
 const mime={'.html':'text/html; charset=utf-8','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json',
@@ -574,7 +575,7 @@ try{
   await measure();
   assert.deepEqual(report.errors,[]);
   assert.deepEqual(report.external,[]);
-  await writeFile(join(out,pairedR46?'r47-journeys.json':pairedR45?'r46-journeys.json':'r45-browser.json'),JSON.stringify(report,null,2)+'\n');
+  await writeFile(join(out,pairedR47?'r50-journeys.json':pairedR46?'r47-journeys.json':pairedR45?'r46-journeys.json':'r45-browser.json'),JSON.stringify(report,null,2)+'\n');
   console.log('PASS R4.5 Chromium',report.chromium,report.head,report.checks.length,'groups',report.axe.length,'axe',report.layout.length,'layouts');
 }finally{
   await browser.close();server.close();

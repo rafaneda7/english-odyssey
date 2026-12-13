@@ -10,13 +10,15 @@ import {createRequire} from 'node:module';
 import {runInNewContext} from 'node:vm';
 import {openLab,sha,saveKey,traveler,recorderRoute,summary} from './r46-harness.mjs';
 
-const baseline='77b560114432aadf0ec79e62fa05ddb1b19b2503';
-const manifest='0ca9b226f7945aff3d29538d95b08f6cc14b98121ca0e856709c950737f53ec8';
+const r50=process.argv.includes('--r50');
+const baseline=r50?'ffa78e0940f0e5c442ebd6054545133a7911298d':'77b560114432aadf0ec79e62fa05ddb1b19b2503';
+const manifest=r50?'d5f0d0c3143769a12ea89e943f0ede14084ecfc3c098d4dd1adbaf8f036c8188':'0ca9b226f7945aff3d29538d95b08f6cc14b98121ca0e856709c950737f53ec8';
 const work=await mkdtemp(join(process.env.RUNNER_TEMP||tmpdir(),'eo-r46-'));
 let lab,added=false;
 const run=(file,args=[],env=process.env)=>execFileSync(process.execPath,[fileURLToPath(new URL(file,import.meta.url)),...args],{env,stdio:'inherit'});
 try{
-  let root=process.env.EO_R46_BASELINE;
+  const baselineEnv=r50?'EO_R47_BASELINE':'EO_R46_BASELINE';
+  let root=process.env[baselineEnv];
   if(!root){
     execFileSync('git',['worktree','add','--detach',work,baseline],{stdio:'inherit'});added=true;
     const env={...process.env};delete env.GITHUB_SHA;delete env.R41_APPROVED_MANIFEST_SHA256;delete env.R41_BROWSER_RUNTIME_SHA256;
@@ -25,10 +27,10 @@ try{
   }
   root=resolve(root);
   assert.equal(sha(await readFile(join(dirname(root),'RELEASE_MANIFEST.json'))),manifest);
-  const env={...process.env,EO_R46_BASELINE:root};
+  const env={...process.env,[baselineEnv]:root};
   // Keep the existing paired sample design and assertions, with the exact R4.6 control.
-  run('./r45-browser.mjs',['--compare-r46'],env);
-  run('./r44-browser.mjs',['--compare-r46'],env);
+  run('./r45-browser.mjs',[r50?'--compare-r47':'--compare-r46'],env);
+  run('./r44-browser.mjs',[r50?'--compare-r47':'--compare-r46'],env);
   lab=await openLab({baselinePath:root,baselineManifest:manifest});
   const R=lab.report;
   assert.equal(R.baseline,baseline);
@@ -234,6 +236,11 @@ try{
       await lab.go(p,site,'progreso','#offline-prepare');
       const before=await snap(p);
       assert.equal(await p.evaluate(async()=>!!(await navigator.serviceWorker.getRegistration())),false);
+      if(r50&&site==='candidate'){
+        const cost=await p.locator('#offline-prepare').locator('..').innerText();
+        assert.match(cost,/voluntaria.*sin descargar/);
+        assert.match(cost,/64 s.*9,49 MB.*9,26 MB/);
+      }
       // Page CDP throttling does not establish worker bandwidth. Apply a
       // separate shared server model (body bytes, 200 kB/s, 150ms per arrival).
       // This is not a real radio or the direct-opening CDP measurement.
@@ -283,11 +290,31 @@ try{
   for(let n=1;n<=3;n++)for(const site of n===2?['candidate','baseline']:['baseline','candidate'])await encodedOpening(site,n);
   for(const limited of [false,true])for(let n=1;n<=3;n++)for(const site of n===2?['candidate','baseline']:['baseline','candidate'])await prepared(site,limited,n);
   assert.equal(R.brotli.length,12);assert.equal(R.preparations.length,12);assert.equal(R.offlineOpenings.length,12);
+  if(r50){
+    // PM-R4.7: preserve the original target and temporary mitigation; compare with exact R4.7.
+    const journeys=JSON.parse(await readFile(join(lab.out,'r50-journeys.json')));
+    assert.equal(journeys.head,R.head);assert.equal(journeys.baseline,baseline);
+    const select=site=>journeys.summary.find(x=>x.site===site&&x.limited&&x.temperature==='cold').direct.ms.median;
+    const standard=select('candidate'),reference=select('baseline'),change=100*(standard/reference-1);
+    const preparation=R.preparations.filter(x=>x.site==='candidate'&&x.limited).map(x=>x.ms);
+    const offline=R.offlineOpenings.filter(x=>x.site==='candidate').map(x=>x.ms);
+    assert.equal(preparation.length,3);assert.equal(offline.length,6);assert.equal(R.repair.length,1);
+    const repair=R.repair[0];
+    R.risk001={originalTargetMs:8000,originalTargetMetInSample:standard<=8000,riskOpen:true,
+      baseline:reference,standard,regressionPercent:change,preparation,offline,repair:repair.repairMs,
+      limits:{standard:12000,regressionPercent:20,preparation:70000,offline:500,repair:1000},
+      scope:'PM temporary DEV/QA mitigation, not pilot or public-release acceptance'};
+    console.log('R5.0 RISK-001 '+JSON.stringify(R.risk001));
+    assert.ok(standard<=12000&&change<=20,'PM cold standard threshold or relative regression exceeded');
+    assert.ok(preparation.every(ms=>ms<=70000),'PM preparation threshold exceeded');
+    assert.ok(offline.every(ms=>ms<=500),'PM offline opening threshold exceeded');
+    assert.ok(repair.repairMs<=1000&&repair.repaired.allHashesVerified&&repair.saveUnchanged&&repair.noPartial&&repair.manualAvailable,'PM repair gate');
+  }
   R.complete=true;
-  await lab.save('r47-integration.json');
+  await lab.save(r50?'r50-integration.json':'r47-integration.json');
   console.log('PASS R4.7 integration',R.head,'focused contrast/recorder, 2 journeys, 12 Brotli, 12 preparations, 12 offline openings; risk adjudication remains PM');
 }catch(e){
-  if(lab){lab.report.failure=String(e.stack||e);await writeFile(join(lab.out,'r47-integration.json'),JSON.stringify(lab.report,null,2)+'\n');}
+  if(lab){lab.report.failure=String(e.stack||e);await writeFile(join(lab.out,r50?'r50-integration.json':'r47-integration.json'),JSON.stringify(lab.report,null,2)+'\n');}
   throw e;
 }finally{
   if(lab)await lab.close();

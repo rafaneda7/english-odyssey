@@ -105,6 +105,11 @@ jobs:
           node tests/r45-browser.mjs --compare-r45
           node tests/r44-browser.mjs --compare-r45
           node tests/r46-profile.mjs
+      - name: R5.0 exact R4.7 control, integration and PM RISK-001 mitigation
+        env:
+          EO_DIST: candidate/site
+          EO_EVIDENCE: r42-evidence
+        run: node tests/r47-integrated.mjs --r50
       - uses: actions/upload-artifact@v4
         if: always()
         with:

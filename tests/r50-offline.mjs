@@ -14,10 +14,10 @@ function fixture({version=manifest.self.EO_OFFLINE_VERSION,overrides=new Map(),d
  const handlers=new Map(),name='english-odyssey-offline:'+scope+':'+version;
  const bytes=u=>overrides.get(u)??read(u.slice(scope.length));
  const storage=new Map(urls.map(u=>[u,bytes(u)]));db.set(name,storage);
- const state={online:true,wrong:false,gate:null,hook:null,downloads:[],reads:0};
+ const state={online:true,wrong:false,failPut:false,gate:null,hook:null,downloads:[],reads:0};
  const open=async key=>{
   if(!db.has(key))db.set(key,new Map());const store=db.get(key);
-  return {match:async u=>{state.reads++;const b=store.get(u);await state.hook?.(u,store);return b===undefined?undefined:new Response(b);},put:async(u,r)=>store.set(u,Buffer.from(await r.arrayBuffer()))};
+  return {match:async u=>{state.reads++;const b=store.get(u);await state.hook?.(u,store);return b===undefined?undefined:new Response(b);},put:async(u,r)=>{if(state.failPut)throw Error('cache write failed');store.set(u,Buffer.from(await r.arrayBuffer()));}};
  };
  const self={registration:{scope},location:new URL(scope),clients:{claim:async()=>{}},addEventListener:(type,fn)=>handlers.set(type,fn),EO_OFFLINE_VERSION:version,EO_OFFLINE_ASSETS:paths,EO_OFFLINE_HASHES:urls.map(u=>sha(bytes(u)))};
  const caches={open,keys:async()=>Array.from(db.keys()),delete:async k=>db.delete(k)};
@@ -41,6 +41,14 @@ async function temporal(){
   f.poison(entry);assert.equal((await f.ask('EO_STATUS')).ready,false,'a fresh inspection must not reuse readiness');
   f.state.online=false;assert.equal((await f.request()).status,503);f.state.online=true;await body(await f.request(),f.bytes(entry));assert.equal((await f.ask('EO_STATUS')).ready,true);
  }
+ // A mutation after an earlier entry was read in the final pass is not an atomic-snapshot guarantee.
+ for(const type of ['EO_STATUS','EO_PREPARE']){
+  const final=fixture();let visits=0;
+  final.state.hook=(u,store)=>{if(u===later&&++visits===2)store.set(entry,Buffer.from('corrupt'));};
+  const observed=await final.ask(type);assert.equal(visits,2);assert.equal(observed.semantics,'non-atomic-verification');
+  final.state.hook=null;final.state.online=false;assert.equal((await final.request()).status,503);assert.equal((await final.ask('EO_STATUS')).ready,false);
+  final.state.online=true;assert.equal((await final.ask('EO_PREPARE')).ready,true);
+ }
  const f=fixture();let evicted=false;f.state.hook=(u)=>{if(u===later&&!evicted){evicted=true;f.db.delete(f.name);}};
  assert.equal((await f.ask('EO_PREPARE')).ready,false,'reopen named cache for confirmation, not detached Cache handle');
  const install=fixture();let mutated=false;install.state.hook=(u,store)=>{if(u===later&&!mutated){mutated=true;store.set(entry,Buffer.from('corrupt'));}};
@@ -53,13 +61,17 @@ async function concurrent(){
  await wait(()=>f.state.reads>=before+8&&f.state.downloads.length>=1);gate.resolve();const responses=await Promise.all(requests);f.state.gate=null;
  for(const [i,r] of responses.entries()){if(i%2){assert.equal(r.headers.get('Content-Range'),'bytes 0-9/'+f.bytes(audio).length);await body(r,f.bytes(audio).subarray(0,10),206);}else await body(r,f.bytes(audio));}
  assert.equal(f.state.downloads.length,1,'eight concurrent requests must share one repair');
- f.poison(entry);f.state.downloads.length=0;const shared=deferred();f.state.gate=shared;const prep=f.ask('EO_PREPARE');await wait(()=>f.state.downloads.length===1);const request=f.request();shared.resolve();await body(await request,f.bytes(entry));assert.equal((await prep).ready,true);f.state.gate=null;assert.equal(f.state.downloads.length,1,'prepare and fetch share repair');
+ f.poison(entry);f.state.downloads.length=0;const shared=deferred();f.state.gate=shared;const prep=f.ask('EO_PREPARE');await wait(()=>f.state.downloads.length===1);const readBefore=f.state.reads;const request=f.request();await wait(()=>f.state.reads>readBefore);shared.resolve();await body(await request,f.bytes(entry));assert.equal((await prep).ready,true);f.state.gate=null;assert.equal(f.state.downloads.length,1,'prepare and fetch share repair');
  for(const fault of ['online','wrong']){
   f.poison(entry);f.state[fault]=fault==='wrong';const blocked=deferred();f.state.gate=blocked;f.state.downloads.length=0;const initial=f.state.reads;
   const pending=Array.from({length:8},()=>f.request());await wait(()=>f.state.reads>=initial+8&&f.state.downloads.length>=1);blocked.resolve();const failed=await Promise.all(pending);f.state.gate=null;
   for(const r of failed)assert.equal(r.status,503);assert.equal(f.storage().get(entry).toString(),'corrupt');
   f.state.online=true;f.state.wrong=false;f.state.downloads.length=0;await body(await f.request(),f.bytes(entry));assert.equal(f.state.downloads.length,1,'failed flight must be removed before retry');
  }
+ f.poison(entry);f.state.failPut=true;assert.equal((await f.request()).status,503);assert.equal(f.storage().get(entry).toString(),'corrupt');
+ f.state.failPut=false;await body(await f.request(),f.bytes(entry));
+ assert.equal((await f.request(audio,{Range:'bytes=999999999-'})).status,416);
+ const suffix=await f.request(audio,{Range:'bytes=-10'});await body(suffix,f.bytes(audio).subarray(-10),206);
  const db=new Map(),old=fixture({db}),next=fixture({db,version:'v2',overrides:new Map([[entry,Buffer.from('new release')]])});old.poison(entry);next.poison(entry);old.state.wrong=true;
  const [oldRes,newRes]=await Promise.all([old.request(),next.request()]);assert.equal(oldRes.status,503);await body(newRes,next.bytes(entry));assert.equal(old.storage().get(entry).toString(),'corrupt');assert.equal(old.state.downloads.length,1);assert.equal(next.state.downloads.length,1);
  const foreign='english-odyssey-offline:https://example.test/other/:v1';db.set(foreign,new Map());await next.lifecycle('activate');assert(!db.has(old.name));assert(db.has(next.name)&&db.has(foreign));
@@ -73,11 +85,12 @@ if(!which||which==='2'){
  Object.defineProperty(globalThis,'navigator',{configurable:true,value:{onLine:true,serviceWorker:{getRegistration:async()=>registration}}});
  globalThis.window={isSecureContext:true,caches:{}};globalThis.location={href:scope+'index.html#progreso'};
  globalThis.document={querySelector:s=>s==='#offline-prepare'?button:note};
+ globalThis.MessageChannel=class{constructor(){this.port1={close(){}};this.port2={postMessage:data=>this.port1.onmessage?.({data}),close(){}};}};
  const ui=await import('data:text/javascript;base64,'+read('offline.js').toString('base64'));
  assert.match(ui.offlinePanel(),/voluntaria/);assert.match(ui.offlinePanel(),/64 s.*9,49 MB.*9,26 MB/);
  ui.mountOffline();await wait(()=>ports.length===1);assert.equal(ports[0].type,'EO_STATUS');
  await button.onclick();assert.match(note.textContent,/Paquete offline preparado:.*última comprobación.*no una garantía permanente/);
  ports[0].port.postMessage({ready:false,count:0,total:paths.length});ports[0].port.close();
- await new Promise(r=>setTimeout(r,25));assert.match(note.textContent,/Paquete offline preparado:/,'late mount status cannot overwrite newer prepare');
+ await Promise.resolve();await Promise.resolve();assert.match(note.textContent,/Paquete offline preparado:/,'late mount status cannot overwrite newer prepare');
  console.log('PASS R5.0 UI: opt-in cost, temporal wording, stale asynchronous status cannot overwrite later preparation');
 }

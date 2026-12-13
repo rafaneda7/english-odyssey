@@ -14,10 +14,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: '22'
+          package-manager-cache: false
       - run: npm test
       - run: |
           test ! -e r3-output-a
@@ -33,7 +34,7 @@ jobs:
           node tests/r41-contract-regressions.mjs dist r3-output-a "$GITHUB_SHA" "$digest"
           node tests/r42-contract.mjs dist r3-output-a "$GITHUB_SHA" "$digest"
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: english-odyssey-r3-curriculum-${{ github.sha }}
           path: r3-output-a/
@@ -45,12 +46,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: '22'
+          package-manager-cache: false
       - run: npm install --no-save --package-lock=false playwright@1.65.0 axe-core@4.10.3
       - run: npx playwright install --with-deps chromium
       - run: node tools/release-candidate.mjs stage candidate
@@ -110,7 +112,7 @@ jobs:
           EO_DIST: candidate/site
           EO_EVIDENCE: r42-evidence
         run: node tests/r47-integrated.mjs --r50
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:
           name: english-odyssey-r46-browser-evidence-${{ github.sha }}
@@ -139,10 +141,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: '22'
+          package-manager-cache: false
       - run: node tools/release-candidate.mjs stage candidate
       - run: node tools/release-candidate.mjs verify candidate
       - run: test "$(sha256sum candidate/RELEASE_MANIFEST.json | cut -d ' ' -f1)" = "$R41_BROWSER_RUNTIME_SHA256"
@@ -150,7 +153,7 @@ jobs:
       - run: |
           cd release-output
           sha256sum --check SHA256SUMS.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: english-odyssey-r2-dev-${{ github.sha }}
           path: release-output/

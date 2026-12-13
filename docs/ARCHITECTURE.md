@@ -17,3 +17,7 @@ El contrato de una actividad consta de `kind`, `prompt`, `answers`, `hint` y `wh
 
 Las recompensas del capítulo y la XP histórica se derivan de las misiones, lecciones y evaluaciones superadas. Una segunda visita al campanario conserva el resultado. La autoevaluación de una producción oral o escrita se distingue del porcentaje de respuestas calificadas.
 
+
+## R2 — Unified Learning Engine
+
+The existing routes, content, assessors and store remain authoritative. The common layer in `dist/learning/` adds activity-registry (lazy references), assessment-engine (legacy/rich adapters), learning-records (canonical reads and additive v1 evidence), mastery-model, review-scheduler, adaptive-engine and learning-analytics. No second database or content copy. Legacy aggregate and positional records remain intact. Mi progreso invokes analytics on demand; the original practice library uses shared retrieval policy and all existing routes remain freely accessible. See [R2_LEARNING_ENGINE.md](R2_LEARNING_ENGINE.md) for contracts, decisions, risks and tests.

@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "eo-pre-a1-u03-assessment",
+  "level": "Pre-A1",
+  "unitId": "eo-pre-a1-u03",
+  "title": "Encargo en el mercado",
+  "prerequisites": [
+    "eo-pre-a1-u03-l01",
+    "eo-pre-a1-u03-l02",
+    "market-please"
+  ],
+  "durationMinutes": 25,
+  "tasks": [
+    {
+      "kind": "choice",
+      "prompt": "Selecciona el artículo correcto para «___ egg».",
+      "options": [
+        "a",
+        "an",
+        "two"
+      ],
+      "answers": [
+        "an"
+      ],
+      "hint": "Egg empieza con vocal.",
+      "why": "An precede al sonido vocálico de egg.",
+      "feedback": "A egg no es la combinación correcta; two exige eggs.",
+      "grading": "exact_option",
+      "id": "eo-pre-a1-u03-assessment-a01",
+      "skill": "language_recognition",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "listen",
+      "audio": "An orange cup.",
+      "prompt": "¿Qué objeto pide Milo?",
+      "options": [
+        "Una naranja",
+        "Una taza naranja",
+        "Una caja naranja"
+      ],
+      "answers": [
+        "Una taza naranja"
+      ],
+      "hint": "Escucha cup al final.",
+      "why": "Orange describe cup.",
+      "feedback": "An orange sin cup sería una fruta; box es caja.",
+      "grading": "exact_option",
+      "transcriptPolicy": "after_attempt",
+      "id": "eo-pre-a1-u03-assessment-a02",
+      "skill": "listening",
+      "scoringPolicy": "1 point if correct, 0 otherwise",
+      "audioFiles": {
+        "normal": "audio/eo-pre-a1-u03-assessment-a02-normal.mp3",
+        "slow": "audio/eo-pre-a1-u03-assessment-a02-slow.mp3"
+      }
+    },
+    {
+      "kind": "write",
+      "prompt": "Completa «___ green umbrella» con a/an.",
+      "answers": [
+        "a"
+      ],
+      "hint": "La palabra inmediatamente posterior es green.",
+      "why": "Green empieza por /g/, una consonante.",
+      "feedback": "An umbrella sería correcto sin green.",
+      "grading": "normalized_exact",
+      "id": "eo-pre-a1-u03-assessment-a03",
+      "skill": "controlled_writing",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hay un libro en la mano de Lina. Habla Lina: ¿qué frase identifica ese libro?",
+      "options": [
+        "This is a book.",
+        "That is an egg.",
+        "This a book."
+      ],
+      "answers": [
+        "This is a book."
+      ],
+      "hint": "El libro está junto a quien habla.",
+      "why": "This is a book identifica el referente cercano.",
+      "feedback": "This a book carece de is; la otra frase cambia referente.",
+      "grading": "exact_option",
+      "id": "eo-pre-a1-u03-assessment-a04",
+      "skill": "language_recognition",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "listen",
+      "audio": "Two red apples, please.",
+      "prompt": "¿Qué hay que poner en la cesta?",
+      "options": [
+        "Una manzana roja",
+        "Dos manzanas rojas",
+        "Dos manzanas verdes"
+      ],
+      "answers": [
+        "Dos manzanas rojas"
+      ],
+      "hint": "Cantidad + color + objeto.",
+      "why": "Two red apples pide dos manzanas rojas.",
+      "feedback": "One es uno; green es verde.",
+      "grading": "exact_option",
+      "transcriptPolicy": "after_attempt",
+      "id": "eo-pre-a1-u03-assessment-a05",
+      "skill": "listening",
+      "scoringPolicy": "1 point if correct, 0 otherwise",
+      "audioFiles": {
+        "normal": "audio/eo-pre-a1-u03-assessment-a05-normal.mp3",
+        "slow": "audio/eo-pre-a1-u03-assessment-a05-slow.mp3"
+      }
+    },
+    {
+      "kind": "reading",
+      "prompt": "¿Qué frase agradece el pedido una vez recibido?",
+      "passage": "Milo: Two green apples.\nLina: Thank you.",
+      "options": [
+        "Two green apples.",
+        "Thank you.",
+        "What is that?"
+      ],
+      "answers": [
+        "Thank you."
+      ],
+      "hint": "El pedido ya se ha entregado.",
+      "why": "Thank you expresa agradecimiento.",
+      "feedback": "What is that? solicita identificar algo.",
+      "grading": "exact_option",
+      "id": "eo-pre-a1-u03-assessment-a06",
+      "skill": "reading",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "npc_dialogue",
+      "prompt": "En el mercado señala una taza blanca cercana y un paraguas lejano. Pide además dos manzanas verdes. Cuando Milo te entrega el pedido, da las gracias.",
+      "answers": [
+        "This is a white cup. That is an umbrella. Two green apples, please. Thank you."
+      ],
+      "hint": "Divide la conversación en turnos.",
+      "why": "Se evalúa la resolución del encargo, no una selección múltiple.",
+      "feedback": "An white cup no es correcto; no omitas please en este encargo cortés.",
+      "grading": "human_or_self_rubric",
+      "rubric": [
+        {
+          "criterion": "Identifica los dos objetos con this/that.",
+          "points": 1
+        },
+        {
+          "criterion": "Utiliza a/an apropiadamente.",
+          "points": 1
+        },
+        {
+          "criterion": "Pide dos manzanas verdes con cortesía.",
+          "points": 1
+        },
+        {
+          "criterion": "Da las gracias al recibirlas.",
+          "points": 1
+        }
+      ],
+      "acceptedAlternatives": [
+        "This is a white cup. That’s an umbrella. Two green apples, please. Thanks."
+      ],
+      "passPoints": 4,
+      "autoGrade": false,
+      "id": "eo-pre-a1-u03-assessment-a07",
+      "skill": "interaction",
+      "scoringPolicy": "1 point per criterion; not included in automatic score"
+    },
+    {
+      "kind": "writing",
+      "prompt": "Redacta cuatro rótulos: un huevo, un libro azul, dos bolsas amarillas y una naranja (la fruta).",
+      "answers": [
+        "An egg. A blue book. Two yellow bags. An orange."
+      ],
+      "hint": "Distingue orange fruta de orange color.",
+      "why": "Las etiquetas integran artículos, cantidades y descripción.",
+      "feedback": "An blue book confunde el sonido de la palabra posterior.",
+      "grading": "human_or_self_rubric",
+      "rubric": [
+        {
+          "criterion": "Los cuatro objetos son correctos.",
+          "points": 1
+        },
+        {
+          "criterion": "Los artículos corresponden a los sonidos.",
+          "points": 1
+        },
+        {
+          "criterion": "La cantidad, color y plural de las bolsas coinciden.",
+          "points": 1
+        }
+      ],
+      "acceptedAlternatives": [
+        "an egg; a blue book; two yellow bags; an orange"
+      ],
+      "passPoints": 3,
+      "autoGrade": false,
+      "id": "eo-pre-a1-u03-assessment-a08",
+      "skill": "written_production",
+      "scoringPolicy": "1 point per criterion; not included in automatic score"
+    }
+  ],
+  "pass": {
+    "autoCorrectMin": 5,
+    "autoTotal": 6,
+    "manualRequired": true,
+    "manualPolicy": "Las dos tareas deben alcanzar todos sus criterios esenciales; repetir únicamente las destrezas no superadas con ejemplos equivalentes."
+  },
+  "review": "Si se suspende, repasar las lecciones vinculadas al objetivo fallado y volver a realizar una tarea equivalente; no memorizar la posición de las opciones."
+}

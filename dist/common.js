@@ -22,10 +22,21 @@ const icons = {
 };
 export const icon=(name,size=20)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+(icons[name]||icons.spark)+'"/></svg>';
 export const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// The current catalogue uses English titles in these collections. Only mark an
+// exact title or its prefix, keeping Spanish instructions in the page language.
+export function guidedText(item, text) {
+  const title = item.title;
+  const collection = item.route?.split('/')[0];
+  const english = ['gramatica','tiempo','tense-labs','everyday','banco'].includes(collection);
+  if (!english || !title || title.startsWith('Comprobación ') ||
+      (text !== title && !text?.startsWith(title + ' — '))) return esc(text);
+  return '<span lang="en">' + esc(title) + '</span>' + esc(text.slice(title.length));
+}
+
 export const main=()=>document.querySelector('main');
 export function go(route){if(location.hash==='#'+route) window.dispatchEvent(new Event('hashchange')); else location.hash=route;}
 export function toast(text){const t=document.querySelector('#toast');t.textContent=text;t.classList.add('shown');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('shown'),3400);}
-export function openModal(content){const d=document.querySelector('#modal');d.innerHTML='<button aria-label="Cerrar" class="close" data-dismiss>'+icon('close')+'</button>'+content;const heading=d.querySelector('h2,h3');if(heading){heading.id='dialog-title';d.setAttribute('aria-labelledby',heading.id);}else d.removeAttribute('aria-labelledby');if(!d.open)d.showModal();d.querySelector('[data-dismiss]').onclick=()=>d.close();d.onclick=e=>{if(e.target===d){const box=d.getBoundingClientRect();if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)d.close();}};return d;}
+export function openModal(content){const d=document.querySelector('#modal');d.innerHTML='<button aria-label="Cerrar" class="close" data-dismiss>'+icon('close')+'</button>'+content;const heading=d.querySelector('h2,h3');if(heading){heading.id='dialog-title';d.setAttribute('aria-labelledby',heading.id);}else d.removeAttribute('aria-labelledby');if(!d.open)d.showModal();else d.querySelector('[data-dismiss]').focus?.();d.querySelector('[data-dismiss]').onclick=()=>d.close();d.onclick=e=>{if(e.target===d){const box=d.getBoundingClientRect();if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)d.close();}};return d;}
 export const crumb=(label,parent='Inicio',to='inicio')=>'<div class="crumb"><a href="#'+to+'">'+esc(parent)+'</a>'+icon('chevron',13)+'<span>'+esc(label)+'</span></div>';
 export const bar=(value,total)=>'<span class="meter" role="meter" aria-label="Progreso" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+value+'"><i style="width:'+Math.min(100,Math.round(100*value/(total||1)))+'%"></i></span>';
 export function normalize(s){return String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’‘']/g,'').replace(/[^a-z0-9]+/g,' ').trim();}

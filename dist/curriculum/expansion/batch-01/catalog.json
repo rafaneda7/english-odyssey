@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "batchId": "eo-batch-01",
+  "lessons": [
+    {
+      "id": "eo-pre-a1-u01-l02",
+      "title": "El alfabeto",
+      "path": "levels/pre-a1/u01/eo-pre-a1-u01-l02.json",
+      "stage": 1,
+      "topics": [
+        "foundations",
+        "listening"
+      ]
+    },
+    {
+      "id": "eo-pre-a1-u01-l03",
+      "title": "Deletrear nombres",
+      "path": "levels/pre-a1/u01/eo-pre-a1-u01-l03.json",
+      "stage": 1,
+      "topics": [
+        "foundations",
+        "speaking",
+        "everyday"
+      ]
+    },
+    {
+      "id": "eo-pre-a1-u02-l02",
+      "title": "Números 6–20",
+      "path": "levels/pre-a1/u02/eo-pre-a1-u02-l02.json",
+      "stage": 1,
+      "topics": [
+        "foundations",
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "eo-pre-a1-u02-l03",
+      "title": "Describir colores",
+      "path": "levels/pre-a1/u02/eo-pre-a1-u02-l03.json",
+      "stage": 1,
+      "topics": [
+        "foundations",
+        "vocabulary",
+        "grammar"
+      ]
+    },
+    {
+      "id": "eo-pre-a1-u03-l01",
+      "title": "Objetos y a/an",
+      "path": "levels/pre-a1/u03/eo-pre-a1-u03-l01.json",
+      "stage": 2,
+      "topics": [
+        "foundations",
+        "grammar",
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "eo-pre-a1-u03-l02",
+      "title": "This y that",
+      "path": "levels/pre-a1/u03/eo-pre-a1-u03-l02.json",
+      "stage": 2,
+      "topics": [
+        "foundations",
+        "grammar",
+        "everyday"
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "eo-pre-a1-u01-assessment",
+      "title": "Registro de viajeros",
+      "path": "levels/pre-a1/u01/assessment.json"
+    },
+    {
+      "id": "eo-pre-a1-u02-assessment",
+      "title": "Inventario de colores",
+      "path": "levels/pre-a1/u02/assessment.json"
+    },
+    {
+      "id": "eo-pre-a1-u03-assessment",
+      "title": "Encargo en el mercado",
+      "path": "levels/pre-a1/u03/assessment.json"
+    }
+  ]
+}

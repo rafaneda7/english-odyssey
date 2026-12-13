@@ -1,0 +1,576 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "eo-pre-a1-u02-l03",
+  "level": "Pre-A1",
+  "unitId": "eo-pre-a1-u02",
+  "position": 3,
+  "title": "Describir colores",
+  "goal": "Describir y distinguir objetos por colores, incluyendo matices básicos.",
+  "objectives": [
+    "Reconocer seis colores nuevos y dos modificadores de tono.",
+    "Colocar un adjetivo de color antes del nombre sin cambiarlo en plural.",
+    "Identificar un objeto por cantidad, color y nombre."
+  ],
+  "prerequisites": [
+    "colours-and-numbers",
+    "eo-pre-a1-u02-l02"
+  ],
+  "durationMinutes": 40,
+  "cefr": {
+    "level": "Pre-A1",
+    "alignment": "Objetivos operativos propios, inspirados en las escalas del MCER; no equivalencia certificadora.",
+    "competencies": [
+      "Comprensión escrita: identificar etiquetas descriptivas muy breves.",
+      "Comprensión oral: reconocer características de objetos familiares.",
+      "Producción: formular grupos nominales sencillos."
+    ]
+  },
+  "tip": "Ya conoces red, blue y green. Añade black (negro), white (blanco), yellow (amarillo), orange (naranja), pink (rosa), purple (morado), brown (marrón) y grey/gray (gris). Orange también puede significar naranja como fruta; aquí es un color.",
+  "theory": [
+    {
+      "title": "Los colores como adjetivos",
+      "explanationEs": "Ya conoces red, blue y green. Añade black (negro), white (blanco), yellow (amarillo), orange (naranja), pink (rosa), purple (morado), brown (marrón) y grey/gray (gris). Orange también puede significar naranja como fruta; aquí es un color."
+    },
+    {
+      "title": "Orden de las palabras",
+      "explanationEs": "En una descripción breve, el color va antes del nombre: a blue bag (una bolsa azul), two black keys (dos llaves negras). Con una cantidad, coloca primero el número, después el color, y al final el objeto. En español el color suele ir detrás; no copies ese orden al inglés."
+    },
+    {
+      "title": "Sin género ni plural en el adjetivo",
+      "explanationEs": "Blue no cambia si describes una bolsa, varias bolsas o un objeto distinto. One blue bag / six blue bags. El plural está en bags, no en blue. Evita two blues bags o two bags blue. Cuando el color se usa después de is, el patrón cambia: The bag is blue. Apréndelo como fórmula de reconocimiento, no como una nueva conjugación."
+    },
+    {
+      "title": "Tonos claros y oscuros",
+      "explanationEs": "Light blue significa azul claro; dark blue, azul oscuro. Light y dark van antes del color. Un objeto puede ser black and white (blanco y negro). No hace falta dominar la mezcla de colores; basta reconocer las etiquetas."
+    },
+    {
+      "title": "Comprender aunque la imagen no ayude",
+      "explanationEs": "Lee o escucha primero el número, el color y el objeto. Usa etiquetas textuales o nombres accesibles si no distingues colores en pantalla. El objetivo es aprender inglés, no superar una prueba de visión cromática. Grey es grafía británica y gray estadounidense; ambas son correctas."
+    }
+  ],
+  "words": [
+    {
+      "en": "black",
+      "es": "negro",
+      "pos": "adjective",
+      "example": "A black bag.",
+      "exampleEs": "Una bolsa negra.",
+      "id": "eo-pre-a1-u02-l03-v01"
+    },
+    {
+      "en": "white",
+      "es": "blanco",
+      "pos": "adjective",
+      "example": "A white key.",
+      "exampleEs": "Una llave blanca.",
+      "id": "eo-pre-a1-u02-l03-v02"
+    },
+    {
+      "en": "yellow",
+      "es": "amarillo",
+      "pos": "adjective",
+      "example": "Two yellow bags.",
+      "exampleEs": "Dos bolsas amarillas.",
+      "id": "eo-pre-a1-u02-l03-v03"
+    },
+    {
+      "en": "orange",
+      "es": "naranja",
+      "pos": "adjective",
+      "example": "An orange bag.",
+      "exampleEs": "Una bolsa naranja.",
+      "id": "eo-pre-a1-u02-l03-v04"
+    },
+    {
+      "en": "pink",
+      "es": "rosa",
+      "pos": "adjective",
+      "example": "A pink bag.",
+      "exampleEs": "Una bolsa rosa.",
+      "id": "eo-pre-a1-u02-l03-v05"
+    },
+    {
+      "en": "purple",
+      "es": "morado",
+      "pos": "adjective",
+      "example": "Three purple bags.",
+      "exampleEs": "Tres bolsas moradas.",
+      "id": "eo-pre-a1-u02-l03-v06"
+    },
+    {
+      "en": "brown",
+      "es": "marrón",
+      "pos": "adjective",
+      "example": "Six brown stones.",
+      "exampleEs": "Seis piedras marrones.",
+      "id": "eo-pre-a1-u02-l03-v07"
+    },
+    {
+      "en": "grey",
+      "es": "gris",
+      "pos": "adjective",
+      "example": "A grey stone.",
+      "exampleEs": "Una piedra gris.",
+      "id": "eo-pre-a1-u02-l03-v08",
+      "gb": "grey",
+      "us": "gray"
+    },
+    {
+      "en": "light",
+      "es": "claro (tono)",
+      "pos": "adjective",
+      "example": "A light blue bag.",
+      "exampleEs": "Una bolsa azul claro.",
+      "id": "eo-pre-a1-u02-l03-v09"
+    },
+    {
+      "en": "dark",
+      "es": "oscuro (tono)",
+      "pos": "adjective",
+      "example": "Two dark green bags.",
+      "exampleEs": "Dos bolsas verde oscuro.",
+      "id": "eo-pre-a1-u02-l03-v10"
+    }
+  ],
+  "examples": [
+    {
+      "en": "One yellow bag.",
+      "es": "Una bolsa amarilla."
+    },
+    {
+      "en": "Four purple bags.",
+      "es": "Cuatro bolsas moradas."
+    },
+    {
+      "en": "Ten black keys.",
+      "es": "Diez llaves negras."
+    },
+    {
+      "en": "A light blue bag.",
+      "es": "Una bolsa azul claro."
+    },
+    {
+      "en": "The bag is not white.",
+      "es": "La bolsa no es blanca. (Reconocimiento guiado.)"
+    },
+    {
+      "en": "What colour? — Brown.",
+      "es": "¿De qué color? — Marrón. (Fórmula fija.)"
+    }
+  ],
+  "tasks": [
+    {
+      "kind": "choice",
+      "prompt": "Selecciona la traducción de «purple».",
+      "options": [
+        "rosa",
+        "morado",
+        "marrón"
+      ],
+      "answers": [
+        "morado"
+      ],
+      "hint": "No es pink.",
+      "why": "Purple es morado.",
+      "feedback": "Pink es rosa; brown es marrón.",
+      "grading": "exact_option",
+      "id": "eo-pre-a1-u02-l03-a01",
+      "skill": "language_recognition",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "match",
+      "prompt": "Une el color escrito con su significado.",
+      "rightOptions": [
+        "gris",
+        "amarillo",
+        "negro",
+        "blanco"
+      ],
+      "answers": [
+        {
+          "black": "negro",
+          "white": "blanco",
+          "yellow": "amarillo",
+          "grey": "gris"
+        }
+      ],
+      "hint": "Observa las etiquetas, no necesitas una imagen.",
+      "why": "Cada palabra identifica un color diferente.",
+      "feedback": "White es blanco; black es negro.",
+      "grading": "all_pairs",
+      "id": "eo-pre-a1-u02-l03-a02",
+      "leftItems": [
+        "black",
+        "white",
+        "yellow",
+        "grey"
+      ],
+      "skill": "lexical_recognition",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "listen",
+      "audio": "Seven brown bags.",
+      "prompt": "¿Qué debes llevar?",
+      "options": [
+        "Siete bolsas marrones",
+        "Siete bolsas negras",
+        "Seis bolsas marrones"
+      ],
+      "answers": [
+        "Siete bolsas marrones"
+      ],
+      "hint": "Escucha la cantidad y el color.",
+      "why": "Seven brown bags identifica siete bolsas marrones.",
+      "feedback": "Black no es brown y six no es seven.",
+      "grading": "exact_option",
+      "transcriptPolicy": "after_attempt",
+      "id": "eo-pre-a1-u02-l03-a03",
+      "skill": "listening",
+      "scoringPolicy": "1 point if correct, 0 otherwise",
+      "audioFiles": {
+        "normal": "audio/eo-pre-a1-u02-l03-a03-normal.mp3",
+        "slow": "audio/eo-pre-a1-u02-l03-a03-slow.mp3"
+      }
+    },
+    {
+      "kind": "order",
+      "prompt": "Construye «dos llaves amarillas».",
+      "tokens": [
+        "keys",
+        "yellow",
+        "Two"
+      ],
+      "answers": [
+        [
+          "Two",
+          "yellow",
+          "keys"
+        ]
+      ],
+      "hint": "Número, color, objeto.",
+      "why": "Two yellow keys coloca el adjetivo antes del sustantivo.",
+      "feedback": "No reproduzcas el orden español keys yellow.",
+      "grading": "token_sequence",
+      "id": "eo-pre-a1-u02-l03-a04",
+      "skill": "language_structure",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "write",
+      "prompt": "Corrige solo el adjetivo incorrecto: «three pinks bags».",
+      "answers": [
+        "pink"
+      ],
+      "hint": "El color no lleva plural.",
+      "why": "Pink no cambia ante un nombre plural.",
+      "feedback": "La -s pertenece a bags, no al adjetivo.",
+      "grading": "normalized_exact",
+      "id": "eo-pre-a1-u02-l03-a05",
+      "skill": "controlled_writing",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "reading",
+      "prompt": "¿Qué tono tiene la bolsa número 2?",
+      "passage": "1 — dark blue bag\n2 — light blue bag\n3 — green bag",
+      "options": [
+        "Azul oscuro",
+        "Azul claro",
+        "Verde"
+      ],
+      "answers": [
+        "Azul claro"
+      ],
+      "hint": "Busca la etiqueta 2.",
+      "why": "Light blue significa azul claro.",
+      "feedback": "Dark blue es azul oscuro y corresponde al número 1.",
+      "grading": "exact_option",
+      "id": "eo-pre-a1-u02-l03-a06",
+      "skill": "reading",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "listen",
+      "audio": "Three white stones.",
+      "prompt": "Elige la descripción exacta.",
+      "options": [
+        "Tres piedras grises",
+        "Tres piedras blancas",
+        "Cuatro piedras blancas"
+      ],
+      "answers": [
+        "Tres piedras blancas"
+      ],
+      "hint": "White es blanco.",
+      "why": "Three white stones indica tres piedras blancas.",
+      "feedback": "Grey es gris y four es cuatro.",
+      "grading": "exact_option",
+      "transcriptPolicy": "after_attempt",
+      "id": "eo-pre-a1-u02-l03-a07",
+      "skill": "listening",
+      "scoringPolicy": "1 point if correct, 0 otherwise",
+      "audioFiles": {
+        "normal": "audio/eo-pre-a1-u02-l03-a07-normal.mp3",
+        "slow": "audio/eo-pre-a1-u02-l03-a07-slow.mp3"
+      }
+    },
+    {
+      "kind": "write",
+      "prompt": "Escribe el color gris en inglés.",
+      "answers": [
+        "grey",
+        "gray"
+      ],
+      "hint": "Hay dos grafías estándar.",
+      "why": "Grey y gray son variantes británica y estadounidense.",
+      "feedback": "Green es verde, no gris.",
+      "grading": "normalized_exact",
+      "id": "eo-pre-a1-u02-l03-a08",
+      "skill": "controlled_writing",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "writing",
+      "prompt": "Redacta tres etiquetas en inglés para 2 bolsas negras, 8 llaves blancas y 1 bolsa azul oscuro.",
+      "answers": [
+        "Two black bags. Eight white keys. One dark blue bag."
+      ],
+      "hint": "Usa la plantilla número + color + objeto.",
+      "why": "Las etiquetas deben permitir seleccionar exactamente el artículo.",
+      "feedback": "Evita poner -s en black o white.",
+      "grading": "human_or_self_rubric",
+      "rubric": [
+        {
+          "criterion": "Las cantidades coinciden.",
+          "points": 1
+        },
+        {
+          "criterion": "Los tres colores son correctos.",
+          "points": 1
+        },
+        {
+          "criterion": "El color precede al nombre y el plural corresponde al número.",
+          "points": 1
+        }
+      ],
+      "acceptedAlternatives": [
+        "2 black bags; 8 white keys; 1 dark blue bag."
+      ],
+      "passPoints": 3,
+      "autoGrade": false,
+      "id": "eo-pre-a1-u02-l03-a09",
+      "skill": "written_production",
+      "scoringPolicy": "1 point per criterion; not included in automatic score"
+    },
+    {
+      "kind": "speaking",
+      "prompt": "Describe una bolsa o un objeto que tengas delante y otro de distinto color. Usa colores de esta lección; si no tienes objetos, usa las etiquetas imaginarias white key y orange bag.",
+      "answers": [
+        "A white key. An orange bag."
+      ],
+      "hint": "Puedes usar one antes del color si aún no has estudiado a/an.",
+      "why": "Comunicar una característica permite distinguir objetos similares.",
+      "feedback": "No se exige dominar a/an todavía; no penalices esa elección aquí.",
+      "grading": "human_or_self_rubric",
+      "rubric": [
+        {
+          "criterion": "Identifica ambos colores.",
+          "points": 1
+        },
+        {
+          "criterion": "Mantiene color antes de objeto.",
+          "points": 1
+        },
+        {
+          "criterion": "Se entienden las dos descripciones.",
+          "points": 1
+        }
+      ],
+      "acceptedAlternatives": [
+        "One white key. One orange bag.",
+        "A brown bag. A yellow key."
+      ],
+      "passPoints": 3,
+      "autoGrade": false,
+      "id": "eo-pre-a1-u02-l03-a10",
+      "skill": "spoken_production",
+      "scoringPolicy": "1 point per criterion; not included in automatic score"
+    }
+  ],
+  "assessment": {
+    "id": "eo-pre-a1-u02-l03-check",
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "¿Qué grupo nominal es correcto?",
+        "options": [
+          "Two bags yellow",
+          "Two yellow bags",
+          "Two yellows bags"
+        ],
+        "answers": [
+          "Two yellow bags"
+        ],
+        "hint": "Color antes del nombre.",
+        "why": "El adjetivo yellow no cambia en plural.",
+        "feedback": "Bags lleva -s; yellow no.",
+        "grading": "exact_option",
+        "id": "eo-pre-a1-u02-l03-e01",
+        "skill": "language_recognition",
+        "scoringPolicy": "1 point if correct, 0 otherwise"
+      },
+      {
+        "kind": "listen",
+        "audio": "Eleven black keys.",
+        "prompt": "¿Qué cantidad y color oyes?",
+        "options": [
+          "11 llaves negras",
+          "11 llaves blancas",
+          "12 llaves negras"
+        ],
+        "answers": [
+          "11 llaves negras"
+        ],
+        "hint": "Escucha eleven y black.",
+        "why": "Eleven black keys significa once llaves negras.",
+        "feedback": "Twelve es doce; white es blanco.",
+        "grading": "exact_option",
+        "transcriptPolicy": "after_attempt",
+        "id": "eo-pre-a1-u02-l03-e02",
+        "skill": "listening",
+        "scoringPolicy": "1 point if correct, 0 otherwise",
+        "audioFiles": {
+          "normal": "audio/eo-pre-a1-u02-l03-e02-normal.mp3",
+          "slow": "audio/eo-pre-a1-u02-l03-e02-slow.mp3"
+        }
+      },
+      {
+        "kind": "write",
+        "prompt": "Completa «___ green» para decir verde oscuro.",
+        "answers": [
+          "dark"
+        ],
+        "hint": "Es lo contrario de light.",
+        "why": "Dark green significa verde oscuro.",
+        "feedback": "Light green sería verde claro.",
+        "grading": "normalized_exact",
+        "id": "eo-pre-a1-u02-l03-e03",
+        "skill": "controlled_writing",
+        "scoringPolicy": "1 point if correct, 0 otherwise"
+      },
+      {
+        "kind": "reading",
+        "prompt": "¿Qué bolsa tiene tono claro?",
+        "passage": "A — dark blue bag\nB — light blue bag\nC — brown bag",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "answers": [
+          "B"
+        ],
+        "hint": "Busca light.",
+        "why": "La etiqueta B indica un tono claro.",
+        "feedback": "A es oscuro; C es marrón.",
+        "grading": "exact_option",
+        "id": "eo-pre-a1-u02-l03-e04",
+        "skill": "reading",
+        "scoringPolicy": "1 point if correct, 0 otherwise"
+      },
+      {
+        "kind": "writing",
+        "prompt": "Escribe dos etiquetas distintas: seis piedras grises y catorce bolsas rosas.",
+        "answers": [
+          "Six grey stones. Fourteen pink bags."
+        ],
+        "hint": "Puedes utilizar gray en lugar de grey.",
+        "why": "La descripción completa identifica el lote.",
+        "feedback": "No añadas plural a pink ni grey.",
+        "grading": "human_or_self_rubric",
+        "rubric": [
+          {
+            "criterion": "Las cantidades y objetos coinciden.",
+            "points": 1
+          },
+          {
+            "criterion": "Los colores son correctos.",
+            "points": 1
+          },
+          {
+            "criterion": "Orden y plural correctos.",
+            "points": 1
+          }
+        ],
+        "acceptedAlternatives": [
+          "Six gray stones. Fourteen pink bags.",
+          "6 grey stones; 14 pink bags."
+        ],
+        "passPoints": 3,
+        "autoGrade": false,
+        "id": "eo-pre-a1-u02-l03-e05",
+        "skill": "written_production",
+        "scoringPolicy": "1 point per criterion; not included in automatic score"
+      }
+    ],
+    "pass": {
+      "autoCorrectMin": 3,
+      "autoTotal": 4,
+      "manualRequired": true,
+      "manualPolicy": "Todos los criterios de la tarea de producción; repetir con un ejemplo diferente si no se cumplen."
+    }
+  },
+  "quest": {
+    "npc": "Milo",
+    "region": "The First Village",
+    "title": "Las cajas equivocadas",
+    "contextEs": "Las cajas del puesto han recibido etiquetas mezcladas. Milo necesita clasificar los pedidos sin depender del color visual.",
+    "objective": "Usar etiquetas de cantidad, tono y objeto.",
+    "steps": [
+      {
+        "npcEn": "Four purple bags.",
+        "npcEs": "Cuatro bolsas moradas.",
+        "playerAction": "Seleccionar el lote identificado con 4 y purple.",
+        "successCondition": "Cantidad y color correctos."
+      },
+      {
+        "npcEn": "Light blue, please.",
+        "npcEs": "Azul claro, por favor.",
+        "playerAction": "Cambiar la etiqueta dark blue por light blue.",
+        "successCondition": "Etiqueta light blue."
+      },
+      {
+        "npcEn": "What colour?",
+        "npcEs": "¿De qué color?",
+        "playerAction": "Describir en voz alta una caja etiquetada brown.",
+        "successCondition": "Brown reconocido en autorrevisión."
+      }
+    ],
+    "reward": {
+      "type": "learning_badge",
+      "id": "eo-pre-a1-u02-l03-reward",
+      "label": "Maestro de las etiquetas",
+      "suggestedXp": 35
+    },
+    "failureRecovery": "Mostrar etiquetas accesibles y separar cantidad, color y objeto; repetir con otro lote.",
+    "engineStatus": "design_only"
+  },
+  "review": {
+    "daysAfterCompletion": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ],
+    "taskIds": [
+      "eo-pre-a1-u02-l03-a01",
+      "eo-pre-a1-u02-l03-a03",
+      "eo-pre-a1-u02-l03-a05",
+      "eo-pre-a1-u02-l03-a08"
+    ],
+    "method": "Recuperar sin mirar; reordenar opciones; alternar comprensión y producción. Los fallos regresan al día 1."
+  }
+}

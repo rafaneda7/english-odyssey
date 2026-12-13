@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {buildActivityRegistry} from '../dist/learning/activity-registry.mjs';
+const disk=new Map();let quota=false;globalThis.localStorage={getItem:k=>disk.get(k)??null,setItem:(k,v)=>{if(quota)throw Error('quota');disk.set(k,v);}};
+const store=await import('../dist/store.js'),r=await buildActivityRegistry(p=>JSON.parse(readFileSync(new URL('../dist/curriculum/expansion/batch-01/'+p,import.meta.url))));
+const valid={attempts:1,correct:1,last:true,mode:'auto',at:10,foreign:{keep:1}};
+const legacy={unifiedEvidence:{tasks:{'inventory-legacy-first-hello-0':{...valid,source:'grammar'}}}};
+const bank={curriculumBank:{tasks:{'deep-present-simple-g1':{...valid,mode:'self'}}}};
+store.importSave({version:1,learning:legacy});assert.match(store.saveIssue(),/incompatibles/);
+store.importSave({version:1,learning:bank});assert.match(store.saveIssue(),/pendiente/);
+const reload=await import('../dist/store.js?r29-warning');assert.match(reload.saveIssue(),/pendiente/);
+// Node has no file:// fetch by default; simulate unavailable catalog explicitly.
+const oldFetch=globalThis.fetch;globalThis.fetch=async()=>{throw Error('offline unavailable');};await reload.checkCanonicalEvidence();assert.match(reload.saveIssue(),/no disponible/);globalThis.fetch=oldFetch;
+reload.registerEvidenceCatalog(r.entries,true);assert.match(reload.saveIssue(),/incompatibles/);
+assert.deepEqual(reload.exportSave().learning.curriculumBank,bank.curriculumBank);
+reload.importSave({version:1,learning:{curriculumBank:{tasks:{'deep-present-simple-g1':valid}}}});assert.equal(reload.saveIssue(),'');
+reload.importSave({version:1,learning:bank});assert.match(reload.saveIssue(),/incompatibles/);
+quota=true;reload.state.name='Unsaved';assert.equal(reload.save(),false);assert.match(reload.saveIssue(),/guardar/);assert.match(reload.saveIssue(),/incompatibles/);quota=false;
+const latest=JSON.parse(disk.get('englishOdyssey.save.v1'));latest.name='Other tab';disk.set('englishOdyssey.save.v1',JSON.stringify(latest));assert.equal(reload.save(),false);assert.match(reload.saveIssue(),/otra pestaña/);assert.match(reload.saveIssue(),/incompatibles/);
+reload.importSave({version:1});assert.equal(reload.saveIssue(),'');
+console.log('PASS R28-UX-007 immediate structural/legacy, lazy pending/unavailable/canonical, reload/import, no false warning on valid, quota/conflict priority');

@@ -1,5 +1,7 @@
 # Documentación
 
+**Candidato actual (PR #1):** [Release Candidate](RELEASE_CANDIDATE.md) · [Auditoría curricular](CURRICULUM_ACCEPTANCE.md) · [QA manual](PHASE04_MANUAL_QA.md) · [Validación humana MCER](CEFR_HUMAN_VALIDATION.md). Los informes de recuperación, ZIP y versión v1.0.0 que siguen son históricos; no describen el inventario completo del candidato.
+
 | Para… | Consulta |
 | --- | --- |
 | Entender el juego y sus módulos | [Arquitectura](ARCHITECTURE.md) |

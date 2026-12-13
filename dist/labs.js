@@ -4,6 +4,7 @@ import {state, save} from './store.js';
 import {main, esc, icon, go, crumb} from './common.js';
 import {audioButton, silence} from './sound.js';
 import {difficulty, exercise, listening, recordAnswer, review} from './academy.js';
+import {assessActivity} from './learning/assessment-engine.mjs';
 
 let cleanup = () => {};
 export function leaveLab() { cleanup(); cleanup = () => {}; }
@@ -89,7 +90,7 @@ function readingAndWriting(level) {
   input.value = draft;
 
   function readingFeedback() {
-    const correct = task.answers.includes(readingAnswer);
+    const correct = assessActivity(task,readingAnswer,'legacy-exact').met;
     readingForm.querySelector('fieldset').disabled = true;
     readingForm.querySelector('button').disabled = true;
     feedback.innerHTML = '<div class="feedback ' + (correct ? 'good' : 'retry') + '"><strong>' +
@@ -115,7 +116,7 @@ function readingAndWriting(level) {
     if (!task.options.includes(value)) return;
     readingAnswer = value;
     item.readingAnswer = value;
-    recordAnswer(task, task.answers.includes(value), 'read');
+    recordAnswer(task, assessActivity(task,value,'legacy-exact').met, 'read');
     readingFeedback();
     document.querySelector('#reading-retry').focus();
   };

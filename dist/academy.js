@@ -1,5 +1,8 @@
+import {unifiedDictionary} from './academy/vocabulary.js';
 import {levels,lessons,assessments} from './curriculum.js';
-import {esc,icon,main,go,toast,bar,crumb,normalize} from './common.js';
+import {esc,icon,main,go,toast,bar,crumb} from './common.js';
+import {assessActivity} from './learning/assessment-engine.mjs';
+import {legacyActivityId,recordActivityEvidence} from './learning/learning-records.mjs';
 import {state,save,dueCards,markCard,finishLesson,addReview} from './store.js';
 import {audioButton,silence} from './sound.js';
 const names=['Primeros pasos','Fundamentos','Vida cotidiana','Historias y opiniones','Conversaciones avanzadas','Argumentación y matices'];
@@ -37,7 +40,7 @@ export function academy(id) {
     : '<h3>Encargo de la región</h3><p>Usa el inglés de esta unidad en su encargo del atlas. Recupera la campana de la aldea para comenzar los encargos.</p><a class="link" href="#expedicion/' + group.id + '">Ver encargo de ' + group.id + '</a>';
   wrap(crumb('Academia') + title('Cuaderno de viaje', 'Academia de inglés',
     'Elige una región para estudiar sus lecciones y poner a prueba lo aprendido.') +
-    '<div class="level-tabs" aria-label="Niveles">' + tabs + '</div><div class="two-col">' +
+    '<div class="level-tabs" role="group" aria-label="Niveles">' + tabs + '</div><div class="two-col">' +
     '<section class="panel lesson-panel"><div class="panel-label">' + icon('book') + esc(group.region) +
     '</div><h2>' + names[idx] + '</h2><p>' + esc(group.goal) + '</p><div class="line-info">' +
     '<strong>' + done + ' de ' + unit.length + ' lecciones</strong><span>' + group.id + '</span></div>' +
@@ -63,7 +66,7 @@ export function difficulty(task) {
   return state.learning?.challenges?.[key] ?? state.challenges?.[key] ?? 0;
 }
 
-export function recordAnswer(task, correct, kind = task.kind) {
+export function recordAnswer(task, correct, kind = task.kind, activitySource) {
   state.skills ??= {};
   const skill = state.skills[kind] ??= {right: 0, total: 0};
   skill.total += 1;
@@ -76,20 +79,14 @@ export function recordAnswer(task, correct, kind = task.kind) {
     if (count > 0) challenges[key] = Math.min(100, count);
     else delete challenges[key];
   }
-  save();
-}
-
-// Each spelling pair represents the same word in the two written standards.
-const sharedSpelling = {
-  colour:'color', colours:'colors', coloured:'colored', favourite:'favorite',
-  favourites:'favorites', neighbour:'neighbor', neighbours:'neighbors',
-  centre:'center', centres:'centers', theatre:'theater', grey:'gray',
-  travelled:'traveled', travelling:'traveling', traveller:'traveler',
-  travellers:'travelers', organise:'organize', organised:'organized'
-};
-function writtenKey(value) {
-  return normalize(value).split(' ').map(word => Object.hasOwn(sharedSpelling, word)
-    ? sharedSpelling[word] : word).join(' ');
+  let warning='';
+  try {
+    if(key){const i=key.lastIndexOf('@');recordActivityEvidence(state,legacyActivityId(key.slice(0,i),Number(key.slice(i+1))),'legacy',correct);}
+    else if(activitySource&&task.id)recordActivityEvidence(state,task.id,activitySource,correct);
+  } catch(error) {warning=error.message;}
+  const saved = save();
+  if(saved&&warning)toast(warning);
+  return {persisted:saved && !warning, warning};
 }
 
 export function skillSummary() {
@@ -113,7 +110,7 @@ export function skillSummary() {
     oral + '</b></div>' + review + '</section>';
 }
 export function lesson(id){const l=lessons.find(x=>x.id===id);if(!l){go('academia');return;}
- wrap(crumb(l.title,'Academia','academia/'+l.level)+title(l.level+' · Lección',l.title,l.goal)+'<div class="two-col"><section class="panel lesson-panel"><div class="panel-label">'+icon('feather')+' Antes de practicar</div><h2>Observa cómo se usa</h2><p class="teaching-tip">'+esc(l.tip)+'</p>'+l.examples.map(x=>'<div class="example"><div><strong lang="en">'+esc(x.en)+'</strong><small>'+esc(x.es)+'</small></div>'+audioButton(x.en)+'</div>').join('')+'<button id="begin" class="btn primary">'+icon('play',17)+' Empezar práctica</button></section><aside class="panel glossary"><img class="item-illus" src="./art/book.webp" alt=""><div class="eyebrow">Vocabulario de la lección</div><h3>Palabras de viaje</h3>'+l.words.map(w=>'<div><b lang="en">'+esc(wordFor(w))+'</b><span>'+esc(w.es)+'</span></div>').join('')+'</aside></div>');
+ wrap(crumb(l.title,'Academia','academia/'+l.level)+title('Lección · '+l.level+' (referencia MCER)',l.title,l.goal)+'<div class="two-col"><section class="panel lesson-panel"><div class="panel-label">'+icon('feather')+' Antes de practicar</div><h2>Observa cómo se usa</h2><p class="teaching-tip">'+esc(l.tip)+'</p>'+l.examples.map(x=>'<div class="example"><div><strong lang="en">'+esc(x.en)+'</strong><small>'+esc(x.es)+'</small></div>'+audioButton(x.en)+'</div>').join('')+'<button id="begin" class="btn primary">'+icon('play',17)+' Empezar práctica</button></section><aside class="panel glossary"><img class="item-illus" src="./art/book.webp" alt=""><div class="eyebrow">Vocabulario de la lección</div><h3>Palabras de viaje</h3>'+l.words.map(w=>'<div><b lang="en">'+esc(wordFor(w))+'</b><span>'+esc(w.es)+'</span></div>').join('')+'</aside></div>');
  document.querySelector('#begin').onclick=()=>exercise(l.tasks,{label:l.title,back:'leccion/'+id,backLabel:'Lección',onFinish:(n)=>finishLesson(l,n),next:()=>{const follow=lessons[lessons.indexOf(l)+1];return follow?.level===l.level?'leccion/'+follow.id:'academia/'+l.level;}});
 }
 export function exam(level){if(!Object.hasOwn(assessments,level)){go('academia');return;}exercise(assessments[level],{label:'Desafío de '+level,back:'academia/'+level,exam:true,onFinish:(n,total)=>{const pct=Math.round(n*100/total);state.exam[level]=Math.max(state.exam[level]??0,pct);save();return pct;},next:()=>'academia/'+level});}
@@ -154,8 +151,8 @@ export function exercise(tasks, opt) {
         esc(answer)+'</span><i aria-hidden="true">'+String.fromCharCode(65+i)+'</i></label>').join('')+'</div>'
       : '<label for="written">Tu respuesta en inglés</label><input id="written" name="choice" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" required maxlength="350" placeholder="Escribe aquí…">';
     wrap(crumb(opt.label, label, opt.back) + '<article class="exercise panel"><div class="line-info">' +
-      '<span class="eyebrow">' + esc(opt.label) + '</span><b>' + (index+1) + ' / ' + tasks.length +
-      '</b></div>' + bar(index,tasks.length) + '<div class="panel-label">' + icon(iconName) +
+      '<span class="eyebrow">' + esc(opt.label) + '</span><b>' + (opt.guided ? opt.guided.position : index+1) + ' / ' + (opt.guided?.total ?? tasks.length) +
+      '</b></div>' + bar(opt.guided ? opt.guided.position-1 : index,opt.guided?.total ?? tasks.length) + '<div class="panel-label">' + icon(iconName) +
       esc(skillNames[task.kind]) + '</div><h2 id="exercise-prompt" tabindex="-1">' + esc(task.prompt) + '</h2>' +
       (task.audio ? '<div class="audio-row">' + audioButton(task.audio) + audioButton(task.audio,true) + '</div>' : '') +
       '<form id="answer">' + input + (!opt.exam ? '<details class="hint"><summary>Ver pista</summary>' + esc(task.hint) + '</details>' : '') +
@@ -167,32 +164,44 @@ export function exercise(tasks, opt) {
     form.onsubmit = event => {
       event.preventDefault();
       if (answered) return;
-      const answer = String(new FormData(form).get('choice') ?? '').trim();
+      const raw = String(new FormData(form).get('choice') ?? '');
+      const answer = hasOptions ? raw : raw.trim();
       if (!answer) return;
       answered = true;
-      const key = task.kind === 'write' ? writtenKey : normalize;
-      const ok = task.answers.some(accepted => key(accepted) === key(answer));
-      if (ok) correct++;
-      else mistakes.push(task);
-      recordAnswer(task, ok);
+      // A selected authored option is an exact choice, not a free-text response.
       form.querySelectorAll('input,button').forEach(control => control.disabled = true);
+      const evaluateAndRecord = (guard) => {
+        const ok = assessActivity(task,answer,hasOptions?'legacy-exact':'legacy-normalized').met;
+        guard?.();
+        if (ok) correct++;
+        else mistakes.push(task);
+        return {ok, ...recordAnswer(task, ok, task.kind, opt.activitySource)};
+      };
+      if (opt.guided) {
+        void opt.guided.submit(evaluateAndRecord, showFeedback);
+      } else {
+        showFeedback(evaluateAndRecord());
+      }
+    };
+    function showFeedback({ok}) {
       const feedback = document.querySelector('#feedback');
       feedback.innerHTML = '<div class="feedback ' + (ok ? 'good' : 'retry') + '"><strong>' +
         icon(ok ? 'check' : 'feather',18) + (ok ? 'Respuesta correcta' : 'Repasa esta expresión') +
         '</strong><p>' + (!ok ? '<b>' + esc(task.answers[0]) + '</b> · ' : '') + esc(task.why) + '</p>' +
         (task.audio ? '<p lang="en">' + esc(task.audio) + '</p>' : '') +
         '</div><button class="btn primary" id="advance">' +
-        (index===tasks.length-1 ? 'Ver resultado' : 'Continuar') + '</button>';
+        (opt.guided ? opt.guided.nextLabel : index===tasks.length-1 ? 'Ver resultado' : 'Continuar') + '</button>';
       const next = document.querySelector('#advance');
       next.focus();
       next.onclick = () => {
         if (next.disabled) return;
         next.disabled = true;
+        if (opt.guided) { opt.guided.next(); return; }
         index++;
         if (index < tasks.length) draw();
         else results();
       };
-    };
+    }
   }
 
   function results() {
@@ -216,15 +225,12 @@ export function exercise(tasks, opt) {
     document.querySelector('#again').onclick = () => exercise(tasks, opt);
     if (mistakes.length) document.querySelector('#retry-missed').onclick = () => exercise(mistakes, {
       label: 'Repaso · ' + opt.label.replace(/^Repaso · /, ''), back: opt.back, backLabel: opt.backLabel,
-      practice: true, onFinish: (right, total) => Math.round(right * 100 / total), next: () => opt.back
+      practice: true, activitySource: opt.activitySource, onFinish: (right, total) => Math.round(right * 100 / total), next: () => opt.back
     });
   }
   draw();
 }
-export function dictionary(){const entries=lessons.flatMap(l=>l.words.map((w,i)=>({w,l,i})));
- wrap(crumb('Diccionario')+title('Cuaderno de viaje','Diccionario bilingüe','Busca una expresión, escucha cómo suena y guárdala para repasarla.')+'<div class="searchbar">'+icon('search')+'<input id="search" type="search" aria-label="Buscar en inglés o español" placeholder="Buscar en inglés o español…"></div><div id="entries" class="dict-grid"></div>');
- const show=()=>{const q=normalize(document.querySelector('#search').value);const list=entries.filter(({w})=>[w.en,w.es,w.us,w.gb].some(x=>x&&normalize(x).includes(q)));document.querySelector('#entries').innerHTML=list.map(({l,w,i})=>'<article class="panel dict-entry"><span class="tiny">'+esc(l.level)+'</span><h3 lang="en">'+esc(wordFor(w))+'</h3>'+((w.us && w.gb && w.us!==w.gb)?'<small>'+esc(state.locale==='gb'?'EE. UU. · '+w.us:'Reino Unido · '+w.gb)+'</small>':'')+'<b>'+esc(w.es)+'</b><p lang="en">'+esc(w.example)+'</p><div class="actions">'+audioButton(wordFor(w))+'<button class="text-btn" data-card="'+esc(l.id)+'/'+i+'">'+(state.review[l.id+'@'+i]?'En tu repaso':'Añadir al repaso')+'</button></div></article>').join('')||'<p>No se han encontrado expresiones.</p>';};show();document.querySelector('#search').oninput=show;document.querySelector('#entries').onclick=e=>{const b=e.target.closest('[data-card]');if(!b)return;const [id,i]=b.dataset.card.split('/');addReview(lessons.find(l=>l.id===id),Number(i));save();b.textContent='En tu repaso';toast('Expresión guardada en tu repaso.');};
-}
+export function dictionary(){unifiedDictionary();}
 export function review(requestedLevel) {
   const level = levels.find(item => item.id === requestedLevel)?.id;
   const label = level ? 'Repaso · ' + level : 'Repaso';

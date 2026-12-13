@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {buildActivityRegistry} from '../dist/learning/activity-registry.mjs';
+import {learningAnalytics,reviewAnalytics} from '../dist/learning/learning-analytics.mjs';
+import {recordActivityEvidence} from '../dist/learning/learning-records.mjs';
+const root=new URL('../dist/curriculum/expansion/batch-01/',import.meta.url),read=p=>JSON.parse(readFileSync(new URL(p,root),'utf8')),r=await buildActivityRegistry(read);
+const a=r.entries.find(e=>e.source==='legacy'),b=r.entries.find(e=>e.source==='bank'&&e.assessmentMode==='automatic'),c=r.entries.find(e=>e.source==='bank'&&e.assessmentMode==='self-rubric');
+const state={level:'A1',review:{[a.moduleId+'@0']:{due:0,box:0},unknown:{due:0}},attempts:{[a.moduleId]:{right:50,total:100}},learning:{curriculumBank:{tasks:{[b.id]:{attempts:4,correct:3,last:true,mode:'auto',at:10},[c.id]:{attempts:2,correct:1,last:false,mode:'self',at:10},unknown:{attempts:100,correct:100,last:true,mode:'auto',at:10}},sessions:{overlap:{runs:100}}},curriculumBatch01:{words:{[read('vocabulary.json')[0].id]:{due:0}}}}};
+recordActivityEvidence(state,a.id,'legacy',false,20);recordActivityEvidence(state,a.id,'legacy',true,21);
+const m=learningAnalytics(r,state,100),g=m.overall;assert.equal(g.activities,2400);assert.equal(g.practiced,3);assert.equal(g.completed,3);assert.equal(g.attempts,8);assert.equal(g.automaticAttempts,6);assert.equal(g.automaticCorrect,4);assert.equal(g.precision,4/6);assert.equal(g.selfAttempts,2);assert.equal(g.selfMetRate,.5);assert.equal(g.insufficient,2397);assert.equal(m.certification,false);
+for(const key of ['bySource','bySkill'])assert.equal(Object.values(m[key]).reduce((n,v)=>n+v.attempts,0),8);
+assert.equal(learningAnalytics(r,{},100).overall.precision,null);assert.equal(learningAnalytics(r,{},100).overall.selfMetRate,null);
+const review=reviewAnalytics(state,read('vocabulary.json'),100);assert.equal(review.pendingCards,2);assert.equal(review.byStore.legacy,1);assert.equal(review.byStore.batch01,1);
+console.log('PASS R2 analytics: unique item counts, weighted automatic precision, separate self-rubric rates, excluded aggregate/session/unknown records, canonical due cards');

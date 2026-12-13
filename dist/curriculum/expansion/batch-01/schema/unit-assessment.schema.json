@@ -1,0 +1,372 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "schemaVersion",
+    "level",
+    "unitId",
+    "title",
+    "prerequisites",
+    "durationMinutes",
+    "tasks",
+    "pass",
+    "review"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "level": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unitId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "durationMinutes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "prompt",
+          "answers",
+          "hint",
+          "why",
+          "feedback",
+          "grading",
+          "skill",
+          "scoringPolicy"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "choice",
+              "listen",
+              "write",
+              "order",
+              "match",
+              "reading",
+              "writing",
+              "speaking",
+              "npc_dialogue"
+            ]
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "answers": {
+            "type": "array",
+            "minItems": 1
+          },
+          "hint": {
+            "type": "string",
+            "minLength": 1
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1
+          },
+          "feedback": {
+            "type": "string",
+            "minLength": 1
+          },
+          "grading": {
+            "enum": [
+              "exact_option",
+              "normalized_exact",
+              "token_sequence",
+              "all_pairs",
+              "human_or_self_rubric"
+            ]
+          },
+          "skill": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scoringPolicy": {
+            "type": "string",
+            "minLength": 1
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "audio": {
+            "type": "string",
+            "minLength": 1
+          },
+          "audioFiles": {
+            "type": "object",
+            "required": [
+              "normal",
+              "slow"
+            ],
+            "properties": {
+              "normal": {
+                "type": "string",
+                "minLength": 1
+              },
+              "slow": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "tokens": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "leftItems": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "rightOptions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "passage": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rubric": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "criterion",
+                "points"
+              ],
+              "properties": {
+                "criterion": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "points": {
+                  "const": 1
+                }
+              }
+            }
+          },
+          "passPoints": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "acceptedAlternatives": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "autoGrade": {
+            "type": "boolean"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "choice",
+                    "listen",
+                    "reading"
+                  ]
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "options"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "listen"
+                  ]
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "audio",
+                "audioFiles",
+                "transcriptPolicy"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "reading"
+                  ]
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "passage"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "order"
+                  ]
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "tokens"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "match"
+                  ]
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "leftItems",
+                "rightOptions"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "writing",
+                    "speaking",
+                    "npc_dialogue"
+                  ]
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "rubric",
+                "passPoints",
+                "acceptedAlternatives",
+                "autoGrade"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "pass": {
+      "type": "object",
+      "required": [
+        "autoCorrectMin",
+        "autoTotal",
+        "manualRequired",
+        "manualPolicy"
+      ],
+      "properties": {
+        "autoCorrectMin": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "autoTotal": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "manualRequired": {
+          "type": "boolean"
+        },
+        "manualPolicy": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "review": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

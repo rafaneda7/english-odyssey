@@ -1,0 +1,581 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "eo-pre-a1-u01-l03",
+  "level": "Pre-A1",
+  "unitId": "eo-pre-a1-u01",
+  "position": 3,
+  "title": "Deletrear nombres",
+  "goal": "Pedir que deletreen un nombre, comprender una secuencia y registrar nombres con precisión.",
+  "objectives": [
+    "Usar How do you spell…? como fórmula fija.",
+    "Comprender y escribir nombres de 3–5 letras dictados despacio.",
+    "Pedir repetición y confirmar un dato antes de registrarlo."
+  ],
+  "prerequisites": [
+    "first-hello",
+    "eo-pre-a1-u01-l02"
+  ],
+  "durationMinutes": 40,
+  "cefr": {
+    "level": "Pre-A1",
+    "alignment": "Objetivos operativos propios, inspirados en las escalas del MCER; no equivalencia certificadora.",
+    "competencies": [
+      "Interacción oral: intercambiar datos personales muy sencillos con ayuda.",
+      "Comprensión oral: reconocer una secuencia lenta de letras.",
+      "Producción escrita: consignar un nombre breve."
+    ]
+  },
+  "tip": "Spell significa deletrear: decir las letras una por una. Para Milo, el deletreo es M–I–L–O, aunque el nombre se pronuncia como palabra. En un registro, el deletreo permite distinguir nombres parecidos. Primero escucha todas las letras y después reconstruye el nombre.",
+  "theory": [
+    {
+      "title": "Deletrear no es pronunciar",
+      "explanationEs": "Spell significa deletrear: decir las letras una por una. Para Milo, el deletreo es M–I–L–O, aunque el nombre se pronuncia como palabra. En un registro, el deletreo permite distinguir nombres parecidos. Primero escucha todas las letras y después reconstruye el nombre."
+    },
+    {
+      "title": "Preguntar con una fórmula fija",
+      "explanationEs": "How do you spell your name? significa «¿Cómo se deletrea tu nombre?». How do you spell Lina? significa «¿Cómo se deletrea Lina?». Apréndelas como expresiones completas; todavía no necesitamos estudiar do ni el presente simple. Responde con las letras, no repitiendo el nombre como una palabra."
+    },
+    {
+      "title": "Pedir ayuda y confirmar",
+      "explanationEs": "Again, please. (Otra vez, por favor.) y Slowly, please. (Despacio, por favor.) ayudan si no has entendido. Para comprobar un dato, puedes repetir las letras con entonación de pregunta: L–I–N–A? La otra persona responde Yes o No. Si no coincide, pide que repita la letra o la secuencia completa."
+    },
+    {
+      "title": "Mayúsculas y separadores",
+      "explanationEs": "Cuando escribes un nombre, utiliza una mayúscula inicial y minúsculas después: Lina. Para mostrar un deletreo puedes escribir L-I-N-A, L I N A o L, I, N, A. Las letras son las mismas; los separadores no cambian la información. No añadas letras por cómo te parece que suena el nombre."
+    },
+    {
+      "title": "Errores de escucha frecuentes",
+      "explanationEs": "M y N, E e I, y G y J pueden confundirse. Si oyes M-I-R-A, el resultado es Mira, no Mila. La diferencia de una sola letra importa. Para letras repetidas, puedes decir L–L o double L (dos eles seguidas); double se enseña aquí como expresión útil, no como una regla obligatoria."
+    }
+  ],
+  "words": [
+    {
+      "en": "spell",
+      "es": "deletrear",
+      "pos": "verb",
+      "example": "Spell your name, please.",
+      "exampleEs": "Deletrea tu nombre, por favor.",
+      "id": "eo-pre-a1-u01-l03-v01"
+    },
+    {
+      "en": "How do you spell…?",
+      "es": "¿Cómo se deletrea…?",
+      "pos": "fixed question",
+      "example": "How do you spell Mira?",
+      "exampleEs": "¿Cómo se deletrea Mira?",
+      "id": "eo-pre-a1-u01-l03-v02"
+    },
+    {
+      "en": "again",
+      "es": "otra vez",
+      "pos": "adverb",
+      "example": "Again, please.",
+      "exampleEs": "Otra vez, por favor.",
+      "id": "eo-pre-a1-u01-l03-v03"
+    },
+    {
+      "en": "slowly",
+      "es": "despacio",
+      "pos": "adverb",
+      "example": "Slowly, please.",
+      "exampleEs": "Despacio, por favor.",
+      "id": "eo-pre-a1-u01-l03-v04"
+    },
+    {
+      "en": "yes",
+      "es": "sí",
+      "pos": "interjection",
+      "example": "Yes, M-I-L-O.",
+      "exampleEs": "Sí, M-I-L-O.",
+      "id": "eo-pre-a1-u01-l03-v05"
+    },
+    {
+      "en": "no",
+      "es": "no",
+      "pos": "interjection",
+      "example": "No, M-I-R-A.",
+      "exampleEs": "No, M-I-R-A.",
+      "id": "eo-pre-a1-u01-l03-v06"
+    },
+    {
+      "en": "repeat",
+      "es": "repetir",
+      "pos": "verb",
+      "example": "Repeat, please.",
+      "exampleEs": "Repite, por favor.",
+      "id": "eo-pre-a1-u01-l03-v07"
+    },
+    {
+      "en": "double",
+      "es": "doble",
+      "pos": "adjective",
+      "example": "Double L.",
+      "exampleEs": "Dos eles seguidas.",
+      "id": "eo-pre-a1-u01-l03-v08"
+    },
+    {
+      "en": "correct",
+      "es": "correcto",
+      "pos": "adjective",
+      "example": "Correct!",
+      "exampleEs": "¡Correcto!",
+      "id": "eo-pre-a1-u01-l03-v09"
+    },
+    {
+      "en": "surname",
+      "es": "apellido",
+      "pos": "noun",
+      "example": "Your surname, please.",
+      "exampleEs": "Tu apellido, por favor.",
+      "id": "eo-pre-a1-u01-l03-v10"
+    }
+  ],
+  "examples": [
+    {
+      "en": "How do you spell your name? — M-I-L-O.",
+      "es": "¿Cómo se deletrea tu nombre? — M-I-L-O."
+    },
+    {
+      "en": "L-I-N-A? — Yes!",
+      "es": "¿L-I-N-A? — ¡Sí!"
+    },
+    {
+      "en": "M-I-L-A? — No, M-I-R-A.",
+      "es": "¿M-I-L-A? — No, M-I-R-A."
+    },
+    {
+      "en": "Again, please.",
+      "es": "Otra vez, por favor."
+    },
+    {
+      "en": "E-L-L-A.",
+      "es": "E-L-L-A."
+    },
+    {
+      "en": "E, double L, A.",
+      "es": "E, dos eles, A."
+    }
+  ],
+  "tasks": [
+    {
+      "kind": "choice",
+      "prompt": "Quieres saber las letras del nombre de Lina. ¿Qué dices?",
+      "options": [
+        "What is your name?",
+        "How do you spell your name?",
+        "Good night!"
+      ],
+      "answers": [
+        "How do you spell your name?"
+      ],
+      "hint": "Busca spell.",
+      "why": "La pregunta con spell pide las letras del nombre.",
+      "feedback": "What is your name? pide el nombre, no necesariamente el deletreo.",
+      "grading": "exact_option",
+      "id": "eo-pre-a1-u01-l03-a01",
+      "skill": "language_recognition",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "listen",
+      "audio": "M. I. R. A.",
+      "prompt": "Escucha el deletreo y elige el nombre.",
+      "options": [
+        "Mila",
+        "Mira",
+        "Miro"
+      ],
+      "answers": [
+        "Mira"
+      ],
+      "hint": "Atiende a la tercera y cuarta letras.",
+      "why": "M-I-R-A corresponde a Mira.",
+      "feedback": "Mila contiene L en vez de R; Miro termina en O.",
+      "grading": "exact_option",
+      "transcriptPolicy": "after_attempt",
+      "id": "eo-pre-a1-u01-l03-a02",
+      "skill": "listening",
+      "scoringPolicy": "1 point if correct, 0 otherwise",
+      "audioFiles": {
+        "normal": "audio/eo-pre-a1-u01-l03-a02-normal.mp3",
+        "slow": "audio/eo-pre-a1-u01-l03-a02-slow.mp3"
+      }
+    },
+    {
+      "kind": "order",
+      "prompt": "Ordena las palabras de la pregunta.",
+      "tokens": [
+        "your",
+        "spell",
+        "How",
+        "name?",
+        "do",
+        "you"
+      ],
+      "answers": [
+        [
+          "How",
+          "do",
+          "you",
+          "spell",
+          "your",
+          "name?"
+        ]
+      ],
+      "hint": "Empieza con How do you.",
+      "why": "How do you spell your name? es la fórmula completa.",
+      "feedback": "No cambies la posición de do y you.",
+      "grading": "token_sequence",
+      "id": "eo-pre-a1-u01-l03-a03",
+      "skill": "language_structure",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "write",
+      "prompt": "Deletrea NORA usando letras separadas por guiones.",
+      "answers": [
+        "N-O-R-A",
+        "N O R A",
+        "N,O,R,A",
+        "N, O, R, A",
+        "NORA"
+      ],
+      "hint": "Lee de izquierda a derecha.",
+      "why": "Las letras deben ser N, O, R, A en ese orden.",
+      "feedback": "No sustituyas R por L ni inviertas O y R.",
+      "grading": "normalized_exact",
+      "id": "eo-pre-a1-u01-l03-a04",
+      "skill": "controlled_writing",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "match",
+      "prompt": "Relaciona cada frase con su función.",
+      "rightOptions": [
+        "Indicar desacuerdo",
+        "Pedir menor velocidad",
+        "Confirmar",
+        "Pedir repetición"
+      ],
+      "answers": [
+        {
+          "Again, please.": "Pedir repetición",
+          "Slowly, please.": "Pedir menor velocidad",
+          "Yes.": "Confirmar",
+          "No.": "Indicar desacuerdo"
+        }
+      ],
+      "hint": "Distingue repetir de hablar más despacio.",
+      "why": "Cada expresión permite gestionar el intercambio.",
+      "feedback": "Slowly pide cambiar la velocidad, no necesariamente repetir todo.",
+      "grading": "all_pairs",
+      "id": "eo-pre-a1-u01-l03-a05",
+      "leftItems": [
+        "Again, please.",
+        "Slowly, please.",
+        "Yes.",
+        "No."
+      ],
+      "skill": "lexical_recognition",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "reading",
+      "prompt": "¿Qué nombre debe registrarse al final?",
+      "passage": "Lina: M-I-L-A?\nMira: No, M-I-R-A.\nLina: M-I-R-A?\nMira: Yes.",
+      "options": [
+        "Mila",
+        "Mira",
+        "Lina"
+      ],
+      "answers": [
+        "Mira"
+      ],
+      "hint": "La última confirmación es Yes.",
+      "why": "El nombre corregido y confirmado es Mira.",
+      "feedback": "Mila fue la primera suposición, no el dato definitivo.",
+      "grading": "exact_option",
+      "id": "eo-pre-a1-u01-l03-a06",
+      "skill": "reading",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "listen",
+      "audio": "E. L. L. A.",
+      "prompt": "¿Qué ficha tiene las letras exactas?",
+      "options": [
+        "Ela",
+        "Ella",
+        "Elli"
+      ],
+      "answers": [
+        "Ella"
+      ],
+      "hint": "Escucha cuántas veces aparece L.",
+      "why": "Se pronuncia L dos veces y A al final.",
+      "feedback": "Ela omite una L; Elli termina en I.",
+      "grading": "exact_option",
+      "transcriptPolicy": "after_attempt",
+      "id": "eo-pre-a1-u01-l03-a07",
+      "skill": "listening",
+      "scoringPolicy": "1 point if correct, 0 otherwise",
+      "audioFiles": {
+        "normal": "audio/eo-pre-a1-u01-l03-a07-normal.mp3",
+        "slow": "audio/eo-pre-a1-u01-l03-a07-slow.mp3"
+      }
+    },
+    {
+      "kind": "write",
+      "prompt": "Completa la fórmula para pedir repetición: «___, please». Usa la palabra que significa otra vez.",
+      "answers": [
+        "Again"
+      ],
+      "hint": "Es una palabra que empieza por A.",
+      "why": "Again, please pide repetir.",
+      "feedback": "Slowly pide menor velocidad, pero no es la palabra solicitada.",
+      "grading": "normalized_exact",
+      "id": "eo-pre-a1-u01-l03-a08",
+      "skill": "controlled_writing",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "npc_dialogue",
+      "prompt": "Lina pide tu nombre para una credencial. Di un nombre real o ficticio; ella lo pide deletreado. Si repite una letra equivocada, corrígela.",
+      "answers": [
+        "Lina: What is your name? — Milo.\nLina: How do you spell your name? — M-I-L-O.\nLina: M-E-L-O? — No, M-I-L-O."
+      ],
+      "hint": "Puedes decir Again, please antes de responder.",
+      "why": "Confirmar el dato evita un registro incorrecto.",
+      "feedback": "Si solo repites Milo, todavía no has deletreado el nombre.",
+      "grading": "human_or_self_rubric",
+      "rubric": [
+        {
+          "criterion": "Respondes con un nombre.",
+          "points": 1
+        },
+        {
+          "criterion": "Deletreas todas sus letras en orden.",
+          "points": 1
+        },
+        {
+          "criterion": "Corriges la letra equivocada.",
+          "points": 1
+        }
+      ],
+      "acceptedAlternatives": [
+        "Usar cualquier nombre de 3–5 letras; usar No, I, not E como corrección apoyada."
+      ],
+      "passPoints": 3,
+      "autoGrade": false,
+      "id": "eo-pre-a1-u01-l03-a09",
+      "skill": "interaction",
+      "scoringPolicy": "1 point per criterion; not included in automatic score"
+    },
+    {
+      "kind": "speaking",
+      "prompt": "Pide a alguien que deletree un nombre breve, escribe lo oído y léelo letra a letra para confirmarlo. Si practicas solo, usa una grabación de un nombre que no hayas mirado.",
+      "answers": [
+        "How do you spell your name? — A-D-A. — A-D-A? — Yes."
+      ],
+      "hint": "Pide repetición cuando la necesites.",
+      "why": "La interacción incluye reparar errores, no solo acertar al primer intento.",
+      "feedback": "Si falta una letra, vuelve a escuchar y compara con el nombre final.",
+      "grading": "human_or_self_rubric",
+      "rubric": [
+        {
+          "criterion": "Formulas la petición o reproduces un dictado nuevo.",
+          "points": 1
+        },
+        {
+          "criterion": "Registras las letras en orden.",
+          "points": 1
+        },
+        {
+          "criterion": "Confirmas o corriges el resultado.",
+          "points": 1
+        }
+      ],
+      "acceptedAlternatives": [
+        "Any short name with a matching spelling; cualquier nombre breve con deletreo coherente."
+      ],
+      "passPoints": 3,
+      "autoGrade": false,
+      "id": "eo-pre-a1-u01-l03-a10",
+      "skill": "spoken_production",
+      "scoringPolicy": "1 point per criterion; not included in automatic score"
+    }
+  ],
+  "assessment": {
+    "id": "eo-pre-a1-u01-l03-check",
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "No has entendido una secuencia y quieres que la repitan.",
+        "options": [
+          "Correct!",
+          "Again, please.",
+          "Good morning!"
+        ],
+        "answers": [
+          "Again, please."
+        ],
+        "hint": "Again significa otra vez.",
+        "why": "Es la expresión adecuada para repetir.",
+        "feedback": "Correct confirma un resultado; Good morning es un saludo.",
+        "grading": "exact_option",
+        "id": "eo-pre-a1-u01-l03-e01",
+        "skill": "language_recognition",
+        "scoringPolicy": "1 point if correct, 0 otherwise"
+      },
+      {
+        "kind": "listen",
+        "audio": "N. O. R. A.",
+        "prompt": "Escribe mentalmente el nombre y selecciónalo.",
+        "options": [
+          "Nora",
+          "Nova",
+          "Nara"
+        ],
+        "answers": [
+          "Nora"
+        ],
+        "hint": "Escucha las cuatro letras.",
+        "why": "La secuencia es N-O-R-A.",
+        "feedback": "Nova cambia R por V; Nara cambia O por A.",
+        "grading": "exact_option",
+        "transcriptPolicy": "after_attempt",
+        "id": "eo-pre-a1-u01-l03-e02",
+        "skill": "listening",
+        "scoringPolicy": "1 point if correct, 0 otherwise",
+        "audioFiles": {
+          "normal": "audio/eo-pre-a1-u01-l03-e02-normal.mp3",
+          "slow": "audio/eo-pre-a1-u01-l03-e02-slow.mp3"
+        }
+      },
+      {
+        "kind": "write",
+        "prompt": "Escribe la palabra que falta: «How do you ___ your name?»",
+        "answers": [
+          "spell"
+        ],
+        "hint": "Significa deletrear.",
+        "why": "Spell es el verbo de la fórmula aprendida.",
+        "feedback": "Say significa decir, pero no completa la fórmula objetivo.",
+        "grading": "normalized_exact",
+        "id": "eo-pre-a1-u01-l03-e03",
+        "skill": "controlled_writing",
+        "scoringPolicy": "1 point if correct, 0 otherwise"
+      },
+      {
+        "kind": "reading",
+        "prompt": "¿Qué pide Milo?",
+        "passage": "Lina: P-A-U-L.\nMilo: Slowly, please.",
+        "options": [
+          "Que deletree más despacio",
+          "Que termine la conversación",
+          "Que cambie el nombre"
+        ],
+        "answers": [
+          "Que deletree más despacio"
+        ],
+        "hint": "Localiza Slowly.",
+        "why": "Slowly, please pide menor velocidad.",
+        "feedback": "No está rechazando el nombre ni terminando el diálogo.",
+        "grading": "exact_option",
+        "id": "eo-pre-a1-u01-l03-e04",
+        "skill": "reading",
+        "scoringPolicy": "1 point if correct, 0 otherwise"
+      },
+      {
+        "kind": "speaking",
+        "prompt": "Representa un registro: pregunta por el deletreo de un nombre nuevo y devuelve las letras en orden; pide repetición si hace falta.",
+        "answers": [
+          "How do you spell your name? — I-V-A-N. — I-V-A-N?"
+        ],
+        "hint": "No intentes adivinar las letras.",
+        "why": "Se evalúa el intercambio de información, no memorizar un único nombre.",
+        "feedback": "Si confundes V con B, pregunta antes de confirmar.",
+        "grading": "human_or_self_rubric",
+        "rubric": [
+          {
+            "criterion": "Pregunta comprensible.",
+            "points": 1
+          },
+          {
+            "criterion": "Todas las letras coinciden.",
+            "points": 1
+          },
+          {
+            "criterion": "Confirma el resultado o solicita ayuda.",
+            "points": 1
+          }
+        ],
+        "acceptedAlternatives": [
+          "Otros nombres y la fórmula Spell your name, please."
+        ],
+        "passPoints": 3,
+        "autoGrade": false,
+        "id": "eo-pre-a1-u01-l03-e05",
+        "skill": "spoken_production",
+        "scoringPolicy": "1 point per criterion; not included in automatic score"
+      }
+    ],
+    "pass": {
+      "autoCorrectMin": 3,
+      "autoTotal": 4,
+      "manualRequired": true,
+      "manualPolicy": "Todos los criterios de la tarea de producción; repetir con un ejemplo diferente si no se cumplen."
+    }
+  },
+  "quest": {
+    "npc": "Lina",
+    "region": "The First Village",
+    "title": "El libro de viajeros",
+    "contextEs": "Dos fichas del registro casi iguales se han mezclado. Hay que registrar el nombre correcto para devolver el pase.",
+    "objective": "Pedir deletreo, registrar y confirmar nombres.",
+    "steps": [
+      {
+        "npcEn": "How do you spell your name?",
+        "npcEs": "¿Cómo se deletrea tu nombre?",
+        "playerAction": "Deletrear un alias de 3–5 letras.",
+        "successCondition": "Secuencia coincide con el alias."
+      },
+      {
+        "npcEn": "M-I-R-A.",
+        "npcEs": "M-I-R-A.",
+        "playerAction": "Escribir Mira sin consultar etiquetas.",
+        "successCondition": "Nombre correcto."
+      },
+      {
+        "npcEn": "M-I-L-A?",
+        "npcEs": "¿M-I-L-A?",
+        "playerAction": "Corregir con No, M-I-R-A.",
+        "successCondition": "Corrección de L a R."
+      }
+    ],
+    "reward": {
+      "type": "learning_badge",
+      "id": "eo-pre-a1-u01-l03-reward",
+      "label": "Registro de viajeros",
+      "suggestedXp": 35
+    },
+    "failureRecovery": "Dar opción Again, please y repetir en velocidad lenta; no penalizar la petición de ayuda.",
+    "engineStatus": "design_only"
+  },
+  "review": {
+    "daysAfterCompletion": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ],
+    "taskIds": [
+      "eo-pre-a1-u01-l03-a01",
+      "eo-pre-a1-u01-l03-a03",
+      "eo-pre-a1-u01-l03-a05",
+      "eo-pre-a1-u01-l03-a08"
+    ],
+    "method": "Recuperar sin mirar; reordenar opciones; alternar comprensión y producción. Los fallos regresan al día 1."
+  }
+}

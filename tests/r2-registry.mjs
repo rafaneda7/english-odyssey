@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {buildActivityRegistry,sourceCounts} from '../dist/learning/activity-registry.mjs';
+import {lessons,assessments} from '../dist/curriculum.js';
+import {bankUnits} from '../dist/academy/bank-model.mjs';
+const root=new URL('../dist/curriculum/expansion/batch-01/',import.meta.url);
+const json=p=>JSON.parse(readFileSync(new URL(p,root),'utf8'));
+const registry=await buildActivityRegistry(json);
+assert.equal(registry.size,2400);
+assert.deepEqual(registry.counts,sourceCounts);
+const hash=ids=>createHash('sha256').update(JSON.stringify(ids)).digest('hex');
+assert.equal(hash(registry.entries.map(e=>e.id).sort()),'981e55e41ce8d9cdfcb86dab20b281ddf6c1cf41d10faa53d6309fae550efb48');
+assert.equal(registry.entries.filter(e=>e.assessmentMode==='self-rubric').length,327);
+assert.equal(registry.entries.filter(e=>e.pedagogicalReference).length,66);
+assert.equal(registry.entries.filter(e=>e.level).length,2011);
+assert.equal(registry.entries.filter(e=>!e.level).length,389);
+for(const entry of registry.entries){assert.equal(registry.get(entry.id),entry);assert.ok(entry.reference.path);assert.ok(entry.task.prompt);}
+for(const lesson of lessons)lesson.tasks.forEach((task,i)=>{const entry=registry.fromLegacyKey(lesson.id+'@'+i);assert.equal(entry.task,task);assert.equal(entry.id,'inventory-legacy-'+lesson.id+'-'+i);});
+for(const unit of bankUnits)for(const task of unit.tasks)assert.equal(registry.get(task.id).task,task);
+assert.equal(registry.legacyExams,assessments);assert.equal(Object.values(registry.legacyExams).flat().length,24);
+assert.equal(registry.get('missing'),undefined);
+await assert.rejects(buildActivityRegistry(p=>{const data=json(p);if(p==='catalog.json')data.lessons.pop();return data;}),/Incomplete activity family/);
+await assert.rejects(buildActivityRegistry(p=>{const data=json(p);if(p==='catalog.json')data.lessons.push(data.lessons[0]);return data;}),/duplicate activity ID/);
+console.log('PASS R2 registry: 2400 exact frozen IDs, 8 sources, 66 reviewed references, 327 self-rubric tasks, 24 separate historical exams, live content references');

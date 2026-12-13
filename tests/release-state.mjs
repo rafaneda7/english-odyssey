@@ -390,7 +390,24 @@ async function incompleteAtlasRecord() {
   assert.deepEqual(read(storage).expeditions.A1.seen, ['first']);
 }
 
+async function expansionRoundTrip() {
+  const profile=oldProfile();
+  const {storage,store}=await boot({[primary]:source(profile)});
+  const expansion={tasks:{'eo-pre-a1-u01-l02-a01':{attempts:1,correct:1,last:true,mode:'auto',at:10}},sessions:{'eo-pre-a1-u01-l02-check':{autoCorrect:4,autoTotal:4,manualMet:1,manualTotal:1,passed:true,lastPassed:true,runs:1,at:20}},words:{'eo-pre-a1-u01-l02-v01':{box:2,due:123456}}};
+  store.state.learning.curriculumBatch01=expansion;
+  store.save();
+  const saved=store.exportSave();
+  assert.deepEqual(saved.learning.curriculumBatch01,expansion);
+  const resumed=await reopen('expansion');
+  checkOldFields(resumed,{...profile,learning:{...profile.learning,curriculumBatch01:expansion}});
+  assert.deepEqual(resumed.exportSave(),saved);
+  resumed.importSave({version:1,name:'New profile'});
+  assert.equal(resumed.exportSave().learning.curriculumBatch01,undefined);
+  resumed.importSave(saved);
+  assert.deepEqual(resumed.exportSave(),saved);
+}
 const cases = [
+  ['expansion', 'Progreso del lote 01 y partida v1: guardar, reabrir, exportar e importar', expansionRoundTrip],
   ['legacy', 'Partida v1, IDs desconocidos, copias, exportación e importación aisladas', legacyRoundTrip],
   ['future', 'Versión futura protegida hasta confirmar una importación', () => incompatibleSave('{\n "version": 2, "future": true\n}\n')],
   ['broken', 'JSON local truncado recuperable byte a byte', () => incompatibleSave('{"version":1,"name":')],

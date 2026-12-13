@@ -159,7 +159,7 @@ async function importFile(contents) {
   const w = win();
   const transfer = new w.DataTransfer();
   transfer.items.add(new w.File([contents], 'odyssey-prueba.json', {type:'application/json'}));
-  const field = get('#import-file');
+  const field = await waitFor(() => query('#import-file'), 'el importador tras cargar la biblioteca');
   field.files = transfer.files;
   field.dispatchEvent(new w.Event('change', {bubbles:true}));
 }
@@ -234,6 +234,29 @@ async function run() {
         await navigate('prueba/' + unit, '#answer');
         check(get('.line-info b').textContent.trim() === '1 / 4', 'La prueba de ' + unit + ' no ofrece cuatro preguntas');
       }
+    });
+    await test('Rutas de la academia temática y herramientas nuevas', async () => {
+      for (const [route, selector] of [
+        ['academia/path','.thematic-academy'], ['fundamentos','.lab-grid'], ['gramatica','.lab-grid'],
+        ['tiempos','.lab-grid'], ['tiempo/past-simple','#tense-practice'], ['pilares','#pillar-results'],
+        ['conjugador','#conj-output'], ['tense-labs','.thematic-academy'], ['tense-labs/machine/past-simple','#tense-lab-start'], ['tense-labs/selector','#tense-lab-start'], ['tense-labs/mistakes','#tense-lab-start'], ['irregulares','#verb-results'], ['irregulares/repaso','#verb-answer'],
+        ['expansion/vocabulario','#batch-search'], ['expansion','.lesson-list']
+      ]) await navigate(route,selector);
+    });
+    await test('Tense Identifier: respuesta, resultado y persistencia', async () => {
+      await navigate('tense-labs/identifier/present-simple','#tense-lab-start');
+      const before=state()?.quest??0;
+      click('#tense-lab-start');
+      const option=all('#answer input[type=radio]').find(el=>el.value==='Present Simple');
+      check(option,'Falta la opción de Present Simple');option.checked=true;
+      get('#answer').requestSubmit();
+      check(get('#feedback .good'),'La respuesta correcta fue rechazada');
+      click('#advance');
+      await waitFor(()=>query('.results'),'resultado del laboratorio');
+      check(state()?.learning?.tenseLabs?.['identifier:present-simple']?.last===100,'Resultado no guardado');
+      check(state()?.quest===before,'La práctica alteró las misiones');
+      await reload('tense-labs/identifier/present-simple');
+      check(get('.thematic-academy').textContent.includes('Última: 100 %'),'Resultado no recuperado');
     });
     await test('Perfil nuevo, presentación ante Lina, primera recompensa y recarga', async () => {
       await navigate('aventura', '#field');

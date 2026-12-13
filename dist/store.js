@@ -1,3 +1,5 @@
+import {hasIncompatibleEvidence,hasIncompatibleSessions,hasEvidenceToCheck,hasCanonicalIncompatibleEvidence,legacyActivityId,irregularMapStatus} from './learning/learning-records.mjs';
+import {nextLegacyReview} from './learning/review-scheduler.mjs';
 import { lessons, levels } from './curriculum.js';
 import { toast } from './common.js';
 
@@ -50,7 +52,7 @@ function restoreDuel(value) {
 
 function readScore(value) {
   const total = count(value.total);
-  return {right:Math.min(count(value.right), total), total};
+  return {...value,right:Math.min(count(value.right), total), total};
 }
 
 export function restore(raw) {
@@ -79,7 +81,7 @@ export function restore(raw) {
   }
   for (const [id, value] of Object.entries(raw.review ?? {})) {
     if (reviewIds.has(id) && isRecord(value) && Number.isFinite(value.due)) {
-      s.review[id] = {due:Math.max(0, value.due), box:count(value.box, 6)};
+      s.review[id] = {...value,due:Math.max(0, value.due), box:count(value.box, 6)};
     }
   }
   for (const [id, score] of Object.entries(raw.skills ?? {})) {
@@ -191,7 +193,34 @@ function read() {
 
 export let state = read();
 export const exportSave = () => copy(payload(state));
-export const saveIssue = () => issue;
+// Ephemeral catalog only: no extra storage and no eager bank import.
+const knownEvidence=new Map(lessons.flatMap(l=>l.tasks.map((_,i)=>{const id=legacyActivityId(l.id,i);return [id,{id,source:'legacy',assessmentMode:'automatic'}];})));
+let catalogComplete=false,catalogUnavailable=false,catalogRequest;
+export function registerEvidenceCatalog(entries,complete=false){
+ for(const entry of entries)knownEvidence.set(entry.id,entry);
+ if(complete){catalogComplete=true;catalogUnavailable=false;}
+ showSaveIssue();
+}
+export async function checkCanonicalEvidence(){
+ if(catalogComplete||!hasEvidenceToCheck(state))return;
+ if(!catalogRequest){
+  catalogUnavailable=false;
+  catalogRequest=import('./learning/activity-registry.mjs').then(m=>m.loadActivityRegistry()).then(r=>registerEvidenceCatalog(r.entries,true)).catch(()=>{catalogUnavailable=true;showSaveIssue();}).finally(()=>{catalogRequest=undefined;});
+ }
+ showSaveIssue();return catalogRequest;
+}
+export function saveIssue(){
+ const messages=issue?[issue]:[];
+ if(irregularMapStatus(state)==='incompatible')messages.push('Hay un registro de verbos irregulares incompatible conservado sin modificar. Exporta tu partida o recupera una copia anterior.');
+ if(hasIncompatibleEvidence(state)||hasIncompatibleSessions(state)||hasCanonicalIncompatibleEvidence(state,knownEvidence.values()))messages.push('Hay evidencias o sesiones incompatibles conservadas sin modificar. Exporta tu partida o recupera una copia anterior; las evidencias incompatibles no se incluyen en el cálculo unificado.');
+ if(!catalogComplete&&hasEvidenceToCheck(state))messages.push(catalogUnavailable?'Comprobación canónica de evidencias no disponible. Los datos se conservan; vuelve a abrir la biblioteca o Mi progreso.':'Comprobación canónica de evidencias pendiente hasta cargar el catálogo. Los datos se conservan.');
+ return messages.join(' ');
+}
+export function showSaveIssue(){
+  if(typeof document==='undefined')return;
+  const box=document.querySelector('#save-alert'),label=document.querySelector('#save-alert-text');
+  if(box&&label){const message=saveIssue();label.textContent=message;box.hidden=!message;}
+}
 
 export function backupCopies() {
   let copies = [];
@@ -203,6 +232,7 @@ export function backupCopies() {
 
 function warn(message) {
   issue = message;
+  showSaveIssue();
   if (lastToast !== message && typeof document !== 'undefined' && document.querySelector('#toast')) toast(message);
   lastToast = message;
   return false;
@@ -222,6 +252,7 @@ export function save() {
     if (next !== lastRaw) localStorage.setItem(KEY, next);
     lastRaw = next;
     issue = lastToast = '';
+    showSaveIssue();
     return true;
   } catch {
     return warn('No se ha podido guardar en este navegador. Puedes exportar tu partida desde Mi progreso.');
@@ -238,7 +269,10 @@ export function importSave(data, raw) {
       label:blocked && current === lastRaw ? incompatibleLabel : 'Partida anterior a la importación',
       raw:current
     };
-    archive([pending, previous, {label:'Archivo importado original', raw:source}]);
+    // Preserve unsaved in-memory progress as well as the current persisted copy.
+    const live=JSON.stringify(payload(state));
+    const unsaved=!blocked&&live!==lastRaw&&live!==current?{label:'Avance en memoria anterior a la importación',raw:live}:null;
+    archive([pending, previous, unsaved, {label:'Archivo importado original', raw:source}]);
     localStorage.setItem(KEY, serialized);
   } catch {
     throw Error('No se pudo guardar la copia o completar la importación. Se conserva la partida que tenías abierta.');
@@ -249,7 +283,13 @@ export function importSave(data, raw) {
   pending = null;
   blocked = false;
   issue = lastToast = '';
+  showSaveIssue();
 }
+
+// A storage event from another tab never replaces live progress automatically.
+if(typeof window!=='undefined')window.addEventListener('storage',e=>{
+  if(e.key===KEY&&e.newValue!==lastRaw)warn('La partida local cambió en otra pestaña. Exporta tu avance o recarga para abrir la copia más reciente.');
+});
 
 export function addReview(lesson, index) {
   const key = reviewKey(lesson, index);
@@ -279,8 +319,7 @@ export function dueCards() {
 export function markCard(key, correct) {
   if (!reviewIds.has(key)) return;
   const current = state.review[key] ?? {box:0};
-  const box = correct ? Math.min(6, current.box + 1) : 0;
-  state.review[key] = {box, due:Date.now() + (correct ? [0,1,3,7,14,30,60][box] * 86400000 : 600000)};
+  state.review[key] = {...current,...nextLegacyReview(current,correct)};
   save();
 }
 

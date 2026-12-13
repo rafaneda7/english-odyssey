@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+const old={version:1,name:'Prueba',locale:'gb',level:'A2',quest:3,pos:{x:.625,y:.3},completed:{'first-hello':100},review:{'first-hello@0':{due:0,box:1}},exam:{B1:90},learning:{challenges:{},foreign:{x:1}},duel:{turn:1,energy:1,hintUsed:false,wrong:[]},expeditions:{A1:{seen:['first'],complete:false}},unknown:{v:1}};
+const map=new Map([['englishOdyssey.save.v1',JSON.stringify(old)]]);
+Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,String(v))}});
+const store=await import('../dist/store.js');
+const xp=store.xp(),before=store.exportSave();
+Object.assign(store.state.learning,{tenseCourses:{'past-simple':{best:100,last:100,runs:1}},grammarTopics:{'to-be':{best:75,last:75,runs:1}},curriculumBatch01:{attempts:{example:{attempts:1,correct:1}},sessions:{'village-side-eo-pre-a1-u01-l02':{passed:true,lastPassed:true,runs:1,at:1,autoTotal:2,autoCorrect:2,manualTotal:1,manualMet:1}}},irregularVerbs:{go:{box:1,due:123456}},curriculumBank:{words:{'lex-home-objects-01':{box:1,due:123456}},tasks:{'deep-present-simple-g1':{attempts:1,correct:1,last:true,mode:'auto',at:10}},sessions:{'deep-present-simple:grammar':{autoTotal:5,autoCorrect:4,manualTotal:0,manualMet:0,passed:false,lastPassed:false,runs:1,at:20}}},tenseLabs:{'machine:past-simple':{best:75,last:50,runs:2}},everyday:{sessions:{'cafe:reading':{best:100,last:100,runs:1}},rubrics:{'ev-cafe-speaking-production':{attempts:1,correct:1,last:true,mode:'self',at:10,points:3,max:3}}}});
+assert.equal(store.save(),true);
+const after=store.exportSave();
+for(const k of Object.keys(before))if(k!=='learning')assert.deepEqual(after[k],before[k],k);
+assert.deepEqual(after.learning.foreign,old.learning.foreign);
+assert.equal(store.xp(),xp);
+const reload=await import('../dist/store.js?academy-reload');
+assert.deepEqual(reload.exportSave(),after);
+assert.equal(reload.xp(),xp);
+console.log('PASS old save, new learning namespaces, XP and reload');
+
+/* Audit 04: import must also keep progress that exists only in memory. */
+store.state.learning.curriculumBank.tasks['deep-present-simple-g1'].attempts=7;
+store.state.name='Unsaved learner progress';
+const unsaved=store.exportSave();
+store.importSave({version:1,name:'Replacement'});
+assert.equal(store.state.name,'Replacement');
+const recovered=store.backupCopies().find(x=>x.label==='Avance en memoria anterior a la importación');
+assert.ok(recovered);
+assert.deepEqual(JSON.parse(recovered.raw),unsaved);
+store.importSave(JSON.parse(recovered.raw),recovered.raw);
+assert.deepEqual(store.exportSave(),unsaved);
+assert.equal(store.xp(),xp);
+console.log('PASS unsaved memory backup and recovery through import');

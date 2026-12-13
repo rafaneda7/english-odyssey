@@ -1,0 +1,609 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "eo-pre-a1-u02-l02",
+  "level": "Pre-A1",
+  "unitId": "eo-pre-a1-u02",
+  "position": 2,
+  "title": "Números 6–20",
+  "goal": "Leer, escuchar y expresar cantidades del 6 al 20.",
+  "objectives": [
+    "Reconocer los números del 6 al 20.",
+    "Distinguir las formas especiales eleven, twelve, thirteen y fifteen.",
+    "Contar objetos y confirmar una cantidad sin mirar la tabla."
+  ],
+  "prerequisites": [
+    "colours-and-numbers"
+  ],
+  "durationMinutes": 40,
+  "cefr": {
+    "level": "Pre-A1",
+    "alignment": "Objetivos operativos propios, inspirados en las escalas del MCER; no equivalencia certificadora.",
+    "competencies": [
+      "Comprensión oral: identificar cantidades sencillas pronunciadas con claridad.",
+      "Comprensión escrita: relacionar números escritos con cifras.",
+      "Interacción: responder con cantidades breves en una situación concreta."
+    ]
+  },
+  "tip": "Después de one, two, three, four, five vienen six (6), seven (7), eight (8), nine (9), ten (10), eleven (11) y twelve (12). Eleven y twelve son palabras independientes: no digas ten-one ni ten-two. Lee la palabra, señala la cifra y luego intenta recordarla al revés.",
+  "theory": [
+    {
+      "title": "Del 6 al 12",
+      "explanationEs": "Después de one, two, three, four, five vienen six (6), seven (7), eight (8), nine (9), ten (10), eleven (11) y twelve (12). Eleven y twelve son palabras independientes: no digas ten-one ni ten-two. Lee la palabra, señala la cifra y luego intenta recordarla al revés."
+    },
+    {
+      "title": "Del 13 al 20",
+      "explanationEs": "Thirteen (13), fourteen (14), fifteen (15), sixteen (16), seventeen (17), eighteen (18), nineteen (19) y twenty (20). La terminación -teen ayuda a reconocer 13–19. No se forma siempre añadiendo -teen a la palabra anterior: three → thirteen, five → fifteen, eight → eighteen. Twenty no termina en -teen."
+    },
+    {
+      "title": "Pronunciar y distinguir",
+      "explanationEs": "En formas aisladas como thirteen y fifteen suele destacar la última sílaba; al contar o al hablar dentro de una frase, el acento puede variar. Escucha el número completo, no solo el final. Eight se escribe con gh, que no se pronuncia como consonante; twelve termina en /v/. No confundas thirteen (13) con three (3)."
+    },
+    {
+      "title": "Cantidad + objeto",
+      "explanationEs": "Para responder a How many? (¿cuántos?), puedes decir únicamente Seven o un grupo como seven bags. Con one se usa el singular; con seis o más, los nombres contables de este ejercicio llevan -s: six apples, twelve keys. Todavía no estudiamos todas las reglas de plural; usa estos ejemplos como modelos."
+    },
+    {
+      "title": "Confirmar un pedido",
+      "explanationEs": "En un puesto, el número cambia lo que recibes. Si escuchas Fifteen apples pero no estás seguro, puedes preguntar Fifteen? con entonación ascendente o pedir Again, please. Comprobar la cantidad es mejor que adivinarla."
+    }
+  ],
+  "words": [
+    {
+      "en": "six",
+      "es": "seis",
+      "pos": "cardinal number",
+      "example": "Six apples.",
+      "exampleEs": "Seis manzanas.",
+      "id": "eo-pre-a1-u02-l02-v01"
+    },
+    {
+      "en": "seven",
+      "es": "siete",
+      "pos": "cardinal number",
+      "example": "Seven apples.",
+      "exampleEs": "Siete manzanas.",
+      "id": "eo-pre-a1-u02-l02-v02"
+    },
+    {
+      "en": "eight",
+      "es": "ocho",
+      "pos": "cardinal number",
+      "example": "Eight apples.",
+      "exampleEs": "Ocho manzanas.",
+      "id": "eo-pre-a1-u02-l02-v03"
+    },
+    {
+      "en": "nine",
+      "es": "nueve",
+      "pos": "cardinal number",
+      "example": "Nine apples.",
+      "exampleEs": "Nueve manzanas.",
+      "id": "eo-pre-a1-u02-l02-v04"
+    },
+    {
+      "en": "ten",
+      "es": "diez",
+      "pos": "cardinal number",
+      "example": "Ten apples.",
+      "exampleEs": "Diez manzanas.",
+      "id": "eo-pre-a1-u02-l02-v05"
+    },
+    {
+      "en": "eleven",
+      "es": "once",
+      "pos": "cardinal number",
+      "example": "Eleven apples.",
+      "exampleEs": "Once manzanas.",
+      "id": "eo-pre-a1-u02-l02-v06"
+    },
+    {
+      "en": "twelve",
+      "es": "doce",
+      "pos": "cardinal number",
+      "example": "Twelve apples.",
+      "exampleEs": "Doce manzanas.",
+      "id": "eo-pre-a1-u02-l02-v07"
+    },
+    {
+      "en": "thirteen",
+      "es": "trece",
+      "pos": "cardinal number",
+      "example": "Thirteen apples.",
+      "exampleEs": "Trece manzanas.",
+      "id": "eo-pre-a1-u02-l02-v08"
+    },
+    {
+      "en": "fourteen",
+      "es": "catorce",
+      "pos": "cardinal number",
+      "example": "Fourteen apples.",
+      "exampleEs": "Catorce manzanas.",
+      "id": "eo-pre-a1-u02-l02-v09"
+    },
+    {
+      "en": "fifteen",
+      "es": "quince",
+      "pos": "cardinal number",
+      "example": "Fifteen apples.",
+      "exampleEs": "Quince manzanas.",
+      "id": "eo-pre-a1-u02-l02-v10"
+    },
+    {
+      "en": "sixteen",
+      "es": "dieciséis",
+      "pos": "cardinal number",
+      "example": "Sixteen apples.",
+      "exampleEs": "Dieciséis manzanas.",
+      "id": "eo-pre-a1-u02-l02-v11"
+    },
+    {
+      "en": "seventeen",
+      "es": "diecisiete",
+      "pos": "cardinal number",
+      "example": "Seventeen apples.",
+      "exampleEs": "Diecisiete manzanas.",
+      "id": "eo-pre-a1-u02-l02-v12"
+    },
+    {
+      "en": "eighteen",
+      "es": "dieciocho",
+      "pos": "cardinal number",
+      "example": "Eighteen apples.",
+      "exampleEs": "Dieciocho manzanas.",
+      "id": "eo-pre-a1-u02-l02-v13"
+    },
+    {
+      "en": "nineteen",
+      "es": "diecinueve",
+      "pos": "cardinal number",
+      "example": "Nineteen apples.",
+      "exampleEs": "Diecinueve manzanas.",
+      "id": "eo-pre-a1-u02-l02-v14"
+    },
+    {
+      "en": "twenty",
+      "es": "veinte",
+      "pos": "cardinal number",
+      "example": "Twenty apples.",
+      "exampleEs": "Veinte manzanas.",
+      "id": "eo-pre-a1-u02-l02-v15"
+    }
+  ],
+  "examples": [
+    {
+      "en": "Six bags.",
+      "es": "Seis bolsas."
+    },
+    {
+      "en": "Twelve keys.",
+      "es": "Doce llaves."
+    },
+    {
+      "en": "How many? — Seventeen.",
+      "es": "¿Cuántas? — Diecisiete."
+    },
+    {
+      "en": "Thirteen apples, please.",
+      "es": "Trece manzanas, por favor."
+    },
+    {
+      "en": "Fifteen? — No, fourteen.",
+      "es": "¿Quince? — No, catorce."
+    },
+    {
+      "en": "One bag. / Twenty bags.",
+      "es": "Una bolsa. / Veinte bolsas."
+    }
+  ],
+  "tasks": [
+    {
+      "kind": "choice",
+      "prompt": "¿Cómo se escribe 12 en inglés?",
+      "options": [
+        "twenty",
+        "twelve",
+        "two"
+      ],
+      "answers": [
+        "twelve"
+      ],
+      "hint": "Es una palabra especial.",
+      "why": "Twelve significa doce.",
+      "feedback": "Twenty es veinte; two es dos.",
+      "grading": "exact_option",
+      "id": "eo-pre-a1-u02-l02-a01",
+      "skill": "language_recognition",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "match",
+      "prompt": "Une los números con sus cifras.",
+      "rightOptions": [
+        "19",
+        "8",
+        "15",
+        "11"
+      ],
+      "answers": [
+        {
+          "eight": "8",
+          "eleven": "11",
+          "fifteen": "15",
+          "nineteen": "19"
+        }
+      ],
+      "hint": "Fíjate en las terminaciones.",
+      "why": "Eight=8, eleven=11, fifteen=15, nineteen=19.",
+      "feedback": "Eleven no contiene -teen y fifteen tiene fif-, no five-.",
+      "grading": "all_pairs",
+      "id": "eo-pre-a1-u02-l02-a02",
+      "leftItems": [
+        "eight",
+        "eleven",
+        "fifteen",
+        "nineteen"
+      ],
+      "skill": "lexical_recognition",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "listen",
+      "audio": "Fourteen apples.",
+      "prompt": "¿Cuántas manzanas pide la persona?",
+      "options": [
+        "4",
+        "14",
+        "15"
+      ],
+      "answers": [
+        "14"
+      ],
+      "hint": "Escucha el número completo.",
+      "why": "Fourteen es catorce.",
+      "feedback": "Four es cuatro; fifteen empieza con fif-.",
+      "grading": "exact_option",
+      "transcriptPolicy": "after_attempt",
+      "id": "eo-pre-a1-u02-l02-a03",
+      "skill": "listening",
+      "scoringPolicy": "1 point if correct, 0 otherwise",
+      "audioFiles": {
+        "normal": "audio/eo-pre-a1-u02-l02-a03-normal.mp3",
+        "slow": "audio/eo-pre-a1-u02-l02-a03-slow.mp3"
+      }
+    },
+    {
+      "kind": "write",
+      "prompt": "Escribe 18 en inglés, sin cifra.",
+      "answers": [
+        "eighteen"
+      ],
+      "hint": "Parte de eight; recuerda la ortografía.",
+      "why": "Eighteen se escribe e-i-g-h-t-e-e-n.",
+      "feedback": "Eightteen añade una t de más.",
+      "grading": "normalized_exact",
+      "id": "eo-pre-a1-u02-l02-a04",
+      "skill": "controlled_writing",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "order",
+      "prompt": "Ordena de menor a mayor.",
+      "tokens": [
+        "twenty",
+        "sixteen",
+        "eleven",
+        "nine"
+      ],
+      "answers": [
+        [
+          "nine",
+          "eleven",
+          "sixteen",
+          "twenty"
+        ]
+      ],
+      "hint": "Relaciona cada palabra con su cifra.",
+      "why": "9, 11, 16, 20 es el orden ascendente.",
+      "feedback": "Twenty es 20, no 12.",
+      "grading": "token_sequence",
+      "id": "eo-pre-a1-u02-l02-a05",
+      "skill": "language_structure",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "reading",
+      "prompt": "¿Cuántas llaves hay en la lista?",
+      "passage": "Milo’s list:\nSeven bags\nThirteen keys\nTen apples",
+      "options": [
+        "7",
+        "10",
+        "13"
+      ],
+      "answers": [
+        "13"
+      ],
+      "hint": "Busca keys.",
+      "why": "Thirteen keys indica trece llaves.",
+      "feedback": "Seven se refiere a bolsas; ten a manzanas.",
+      "grading": "exact_option",
+      "id": "eo-pre-a1-u02-l02-a06",
+      "supportEs": "Milo’s list = lista de Milo.",
+      "skill": "reading",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "listen",
+      "audio": "Seventeen keys.",
+      "prompt": "¿Cuántas llaves debes entregar?",
+      "options": [
+        "7",
+        "16",
+        "17"
+      ],
+      "answers": [
+        "17"
+      ],
+      "hint": "Escucha seven- y el final.",
+      "why": "Seventeen significa diecisiete.",
+      "feedback": "Seven no lleva -teen; sixteen empieza con six-.",
+      "grading": "exact_option",
+      "transcriptPolicy": "after_attempt",
+      "id": "eo-pre-a1-u02-l02-a07",
+      "skill": "listening",
+      "scoringPolicy": "1 point if correct, 0 otherwise",
+      "audioFiles": {
+        "normal": "audio/eo-pre-a1-u02-l02-a07-normal.mp3",
+        "slow": "audio/eo-pre-a1-u02-l02-a07-slow.mp3"
+      }
+    },
+    {
+      "kind": "write",
+      "prompt": "Corrige únicamente el número mal escrito de «fiveteen bags».",
+      "answers": [
+        "fifteen"
+      ],
+      "hint": "La forma de 15 cambia five por fif-.",
+      "why": "Fifteen es la forma correcta.",
+      "feedback": "Five es cinco; fiveteen no es la ortografía estándar.",
+      "grading": "normalized_exact",
+      "id": "eo-pre-a1-u02-l02-a08",
+      "skill": "controlled_writing",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "speaking",
+      "prompt": "Mira las cifras 6, 11, 13, 16 y 20. Dilas sin consultar la tabla; después comprueba con el modelo.",
+      "answers": [
+        "Six, eleven, thirteen, sixteen, twenty."
+      ],
+      "hint": "Haz una pausa entre cantidades.",
+      "why": "La práctica oral evita depender de la grafía.",
+      "feedback": "Si dices ten-one para 11, recupera eleven.",
+      "grading": "human_or_self_rubric",
+      "rubric": [
+        {
+          "criterion": "Los cinco números son los correctos.",
+          "points": 1
+        },
+        {
+          "criterion": "Se distinguen thirteen y sixteen.",
+          "points": 1
+        },
+        {
+          "criterion": "Las palabras son inteligibles sin mostrar las cifras.",
+          "points": 1
+        }
+      ],
+      "acceptedAlternatives": [
+        "Pronunciaciones inteligibles de cualquier variedad estándar."
+      ],
+      "passPoints": 3,
+      "autoGrade": false,
+      "id": "eo-pre-a1-u02-l02-a09",
+      "skill": "spoken_production",
+      "scoringPolicy": "1 point per criterion; not included in automatic score"
+    },
+    {
+      "kind": "npc_dialogue",
+      "prompt": "Milo necesita nueve bolsas y dieciocho llaves. Di ambas cantidades en inglés; después confirma la que él te repite como eight keys.",
+      "answers": [
+        "Nine bags. Eighteen keys. No, eighteen keys."
+      ],
+      "hint": "Usa la cantidad y el nombre del objeto.",
+      "why": "La corrección cambia la cantidad real.",
+      "feedback": "Eight significa ocho; eighteen, dieciocho.",
+      "grading": "human_or_self_rubric",
+      "rubric": [
+        {
+          "criterion": "Nombra nueve bolsas.",
+          "points": 1
+        },
+        {
+          "criterion": "Nombra dieciocho llaves.",
+          "points": 1
+        },
+        {
+          "criterion": "Corrige eight a eighteen.",
+          "points": 1
+        }
+      ],
+      "acceptedAlternatives": [
+        "Nine bags, please. Eighteen keys, please. No, eighteen."
+      ],
+      "passPoints": 3,
+      "autoGrade": false,
+      "id": "eo-pre-a1-u02-l02-a10",
+      "skill": "interaction",
+      "scoringPolicy": "1 point per criterion; not included in automatic score"
+    }
+  ],
+  "assessment": {
+    "id": "eo-pre-a1-u02-l02-check",
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "¿Qué cifra representa eleven?",
+        "options": [
+          "11",
+          "12",
+          "20"
+        ],
+        "answers": [
+          "11"
+        ],
+        "hint": "Eleven va antes de twelve.",
+        "why": "Eleven es once.",
+        "feedback": "Twelve es doce; twenty es veinte.",
+        "grading": "exact_option",
+        "id": "eo-pre-a1-u02-l02-e01",
+        "skill": "language_recognition",
+        "scoringPolicy": "1 point if correct, 0 otherwise"
+      },
+      {
+        "kind": "listen",
+        "audio": "Nineteen bags.",
+        "prompt": "Selecciona la cantidad.",
+        "options": [
+          "9",
+          "19",
+          "17"
+        ],
+        "answers": [
+          "19"
+        ],
+        "hint": "Escucha el final -teen.",
+        "why": "Nineteen es diecinueve.",
+        "feedback": "Nine no lleva -teen; seventeen tiene seven-.",
+        "grading": "exact_option",
+        "transcriptPolicy": "after_attempt",
+        "id": "eo-pre-a1-u02-l02-e02",
+        "skill": "listening",
+        "scoringPolicy": "1 point if correct, 0 otherwise",
+        "audioFiles": {
+          "normal": "audio/eo-pre-a1-u02-l02-e02-normal.mp3",
+          "slow": "audio/eo-pre-a1-u02-l02-e02-slow.mp3"
+        }
+      },
+      {
+        "kind": "write",
+        "prompt": "Escribe 14 en inglés.",
+        "answers": [
+          "fourteen"
+        ],
+        "hint": "Four + teen.",
+        "why": "Fourteen significa catorce.",
+        "feedback": "Forty es cuarenta, una palabra para más adelante.",
+        "grading": "normalized_exact",
+        "id": "eo-pre-a1-u02-l02-e03",
+        "skill": "controlled_writing",
+        "scoringPolicy": "1 point if correct, 0 otherwise"
+      },
+      {
+        "kind": "reading",
+        "prompt": "¿Qué cantidad corresponde a apples?",
+        "passage": "Six keys. Twenty apples.",
+        "options": [
+          "6",
+          "12",
+          "20"
+        ],
+        "answers": [
+          "20"
+        ],
+        "hint": "Localiza apples.",
+        "why": "Twenty apples indica veinte manzanas.",
+        "feedback": "Six corresponde a las llaves.",
+        "grading": "exact_option",
+        "id": "eo-pre-a1-u02-l02-e04",
+        "skill": "reading",
+        "scoringPolicy": "1 point if correct, 0 otherwise"
+      },
+      {
+        "kind": "speaking",
+        "prompt": "Di 8, 12, 15 y 18 en inglés sin mirar y confirma cada cifra con el modelo.",
+        "answers": [
+          "Eight, twelve, fifteen, eighteen."
+        ],
+        "hint": "Escucha y repite después de intentar.",
+        "why": "Las formas especiales se recuperan como palabras completas.",
+        "feedback": "Fifteen, no fiveteen.",
+        "grading": "human_or_self_rubric",
+        "rubric": [
+          {
+            "criterion": "Las cuatro cantidades coinciden.",
+            "points": 1
+          },
+          {
+            "criterion": "Eight y eighteen se distinguen.",
+            "points": 1
+          }
+        ],
+        "acceptedAlternatives": [
+          "Pronunciaciones inteligibles británicas o estadounidenses."
+        ],
+        "passPoints": 2,
+        "autoGrade": false,
+        "id": "eo-pre-a1-u02-l02-e05",
+        "skill": "spoken_production",
+        "scoringPolicy": "1 point per criterion; not included in automatic score"
+      }
+    ],
+    "pass": {
+      "autoCorrectMin": 3,
+      "autoTotal": 4,
+      "manualRequired": true,
+      "manualPolicy": "Todos los criterios de la tarea de producción; repetir con un ejemplo diferente si no se cumplen."
+    }
+  },
+  "quest": {
+    "npc": "Milo",
+    "region": "The First Village",
+    "title": "Inventario de la caravana",
+    "contextEs": "El puesto recibe suministros. Milo dicta tres cantidades y el jugador prepara las cajas.",
+    "objective": "Interpretar y expresar cantidades entre 6 y 20.",
+    "steps": [
+      {
+        "npcEn": "Twelve bags, please.",
+        "npcEs": "Doce bolsas, por favor.",
+        "playerAction": "Seleccionar 12 unidades de bolsa.",
+        "successCondition": "12 bolsas."
+      },
+      {
+        "npcEn": "How many keys?",
+        "npcEs": "¿Cuántas llaves?",
+        "playerAction": "Contar 16 iconos de llave y escribir sixteen.",
+        "successCondition": "16 o sixteen según modalidad."
+      },
+      {
+        "npcEn": "Nine apples?",
+        "npcEs": "¿Nueve manzanas?",
+        "playerAction": "Corregir a nineteen apples según el pedido escrito.",
+        "successCondition": "19 manzanas."
+      }
+    ],
+    "reward": {
+      "type": "learning_badge",
+      "id": "eo-pre-a1-u02-l02-reward",
+      "label": "Contador de suministros",
+      "suggestedXp": 35
+    },
+    "failureRecovery": "Permitir comparar el conteo visual con el audio lento y repetir con cantidades distintas.",
+    "engineStatus": "design_only"
+  },
+  "review": {
+    "daysAfterCompletion": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ],
+    "taskIds": [
+      "eo-pre-a1-u02-l02-a01",
+      "eo-pre-a1-u02-l02-a03",
+      "eo-pre-a1-u02-l02-a05",
+      "eo-pre-a1-u02-l02-a08"
+    ],
+    "method": "Recuperar sin mirar; reordenar opciones; alternar comprensión y producción. Los fallos regresan al día 1."
+  }
+}

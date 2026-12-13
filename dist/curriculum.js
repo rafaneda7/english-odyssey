@@ -216,9 +216,9 @@ export const lessons = [
       word('according to', 'según', 'According to the guard, the bell rang twice.')
     ],
     tasks: [
-      choice('Mira: «I heard a bell, but I saw no rider». Lina: «I saw a rider after the bell rang». ¿En qué coinciden?',
+      choice('Mira: «I heard a bell, but I saw no rider». Lina: «I heard the bell, then I saw a rider». ¿En qué coinciden?',
         ['Ambas oyeron una campana', 'Ambas vieron a un jinete', 'Ambas sitúan al jinete antes de la campana'], 'Ambas oyeron una campana',
-        'Localiza qué hecho está presente en los dos relatos.', 'Las dos describen la campana. Sus observaciones del jinete difieren.'),
+        'Localiza qué hecho está presente en los dos relatos.', 'Ambas dicen explícitamente que oyeron una campana. Mira no vio a ningún jinete; Lina sí.'),
       listen('According to Lina, the bridge was empty. Milo, however, saw a cart on it.', '¿Qué punto está en disputa?',
         ['Si el puente tenía barandilla', 'Si Milo habló con Lina', 'Si había alguien o algo en el puente'], 'Si había alguien o algo en el puente',
         'However anuncia un contraste que afecta a empty.', 'Un carro sobre el puente contradice la descripción de un puente vacío.'),

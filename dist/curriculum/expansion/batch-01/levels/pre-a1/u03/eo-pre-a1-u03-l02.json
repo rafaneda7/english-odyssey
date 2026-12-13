@@ -1,0 +1,574 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "eo-pre-a1-u03-l02",
+  "level": "Pre-A1",
+  "unitId": "eo-pre-a1-u03",
+  "position": 2,
+  "title": "This y that",
+  "goal": "Señalar, identificar y confirmar objetos cercanos o lejanos con this y that.",
+  "objectives": [
+    "Distinguir this y that para referentes singulares según el contexto.",
+    "Responder a What is this/that? con un grupo nominal aprendido.",
+    "Confirmar o negar una identificación con Yes, it is / No, it isn’t."
+  ],
+  "prerequisites": [
+    "eo-pre-a1-u03-l01",
+    "eo-pre-a1-u02-l03"
+  ],
+  "durationMinutes": 45,
+  "cefr": {
+    "level": "Pre-A1",
+    "alignment": "Objetivos operativos propios, inspirados en las escalas del MCER; no equivalencia certificadora.",
+    "competencies": [
+      "Interacción oral: preguntar e identificar objetos concretos con apoyo visual.",
+      "Comprensión oral: reconocer preguntas y respuestas breves.",
+      "Producción: señalar y nombrar objetos usando modelos."
+    ]
+  },
+  "tip": "This se usa normalmente para señalar un objeto singular cercano al hablante: this book (este libro). That suele señalar uno más distante: that book (ese/aquel libro). La distancia depende de la situación, no de un número de metros. Practicamos referentes físicos claros; otros usos llegarán más adelante.",
+  "theory": [
+    {
+      "title": "This cerca, that lejos",
+      "explanationEs": "This se usa normalmente para señalar un objeto singular cercano al hablante: this book (este libro). That suele señalar uno más distante: that book (ese/aquel libro). La distancia depende de la situación, no de un número de metros. Practicamos referentes físicos claros; otros usos llegarán más adelante."
+    },
+    {
+      "title": "Demostrativos con sustantivo o solos",
+      "explanationEs": "Puedes decir this map o that key sin a/an: this a map no es correcto porque this ya determina el nombre. Si this/that aparecen solos como sujeto, usa is para identificar: This is a map. That is a key. Aquí a/an acompaña al sustantivo que identifica, no al demostrativo."
+    },
+    {
+      "title": "Preguntas para identificar",
+      "explanationEs": "What is this? (¿Qué es esto?) y What is that? (¿Qué es eso/aquello?) permiten pedir el nombre. Responde A map, It’s a map o This is a map, según el contexto. It’s es la contracción de it is. Memoriza estas fórmulas; estudiarás el sistema completo de be en Pre-A1 U06 y A1."
+    },
+    {
+      "title": "Confirmar y negar",
+      "explanationEs": "Is this a map? se responde Yes, it is. o No, it isn’t. It isn’t equivale a it is not. Si quieres corregir, añade It’s a ticket. No se dice Yes, it’s como respuesta corta afirmativa: se usa Yes, it is. No es posible responder de forma inequívoca sin saber qué objeto se señala; por eso cada tarea aporta la situación."
+    },
+    {
+      "title": "Pronunciación y límite de la lección",
+      "explanationEs": "This /ðɪs/ y that /ðæt/ empiezan por /ð/: la lengua toca suavemente los dientes y hay voz. No necesitas un acento perfecto; intenta distinguir ambas palabras. Solo trabajamos un objeto. These y those para varios objetos se enseñarán en A1 o como ampliación posterior; no se exigen aquí."
+    }
+  ],
+  "words": [
+    {
+      "en": "this",
+      "es": "este/esta/esto",
+      "pos": "demonstrative",
+      "example": "This is a map.",
+      "exampleEs": "Esto es un mapa.",
+      "id": "eo-pre-a1-u03-l02-v01"
+    },
+    {
+      "en": "that",
+      "es": "ese/esa/eso/aquel",
+      "pos": "demonstrative",
+      "example": "That is a door.",
+      "exampleEs": "Esa es una puerta.",
+      "id": "eo-pre-a1-u03-l02-v02"
+    },
+    {
+      "en": "here",
+      "es": "aquí",
+      "pos": "adverb",
+      "example": "This map here.",
+      "exampleEs": "Este mapa de aquí.",
+      "id": "eo-pre-a1-u03-l02-v03"
+    },
+    {
+      "en": "there",
+      "es": "allí",
+      "pos": "adverb",
+      "example": "That bag there.",
+      "exampleEs": "Esa bolsa de allí.",
+      "id": "eo-pre-a1-u03-l02-v04"
+    },
+    {
+      "en": "map",
+      "es": "mapa",
+      "pos": "countable noun",
+      "example": "This is a map.",
+      "exampleEs": "Esto es un mapa.",
+      "id": "eo-pre-a1-u03-l02-v05"
+    },
+    {
+      "en": "door",
+      "es": "puerta",
+      "pos": "countable noun",
+      "example": "That is a door.",
+      "exampleEs": "Esa es una puerta.",
+      "id": "eo-pre-a1-u03-l02-v06"
+    },
+    {
+      "en": "ticket",
+      "es": "billete/entrada",
+      "pos": "countable noun",
+      "example": "It’s a ticket.",
+      "exampleEs": "Es un billete.",
+      "id": "eo-pre-a1-u03-l02-v07"
+    },
+    {
+      "en": "coin",
+      "es": "moneda",
+      "pos": "countable noun",
+      "example": "This is a coin.",
+      "exampleEs": "Esto es una moneda.",
+      "id": "eo-pre-a1-u03-l02-v08"
+    },
+    {
+      "en": "chair",
+      "es": "silla",
+      "pos": "countable noun",
+      "example": "That is a chair.",
+      "exampleEs": "Esa es una silla.",
+      "id": "eo-pre-a1-u03-l02-v09"
+    },
+    {
+      "en": "It’s…",
+      "es": "Es…",
+      "pos": "fixed expression",
+      "example": "It’s a coin.",
+      "exampleEs": "Es una moneda.",
+      "id": "eo-pre-a1-u03-l02-v10"
+    }
+  ],
+  "examples": [
+    {
+      "en": "This map.",
+      "es": "Este mapa."
+    },
+    {
+      "en": "That door.",
+      "es": "Esa puerta."
+    },
+    {
+      "en": "This is a ticket.",
+      "es": "Esto es un billete."
+    },
+    {
+      "en": "What is that? — It’s a chair.",
+      "es": "¿Qué es eso? — Es una silla."
+    },
+    {
+      "en": "Is this a coin? — Yes, it is.",
+      "es": "¿Es esto una moneda? — Sí."
+    },
+    {
+      "en": "Is that a book? — No, it isn’t. It’s a map.",
+      "es": "¿Es eso un libro? — No. Es un mapa."
+    }
+  ],
+  "tasks": [
+    {
+      "kind": "choice",
+      "prompt": "Tienes una moneda en tu mano y quieres señalarla.",
+      "options": [
+        "That coin across the room.",
+        "This coin.",
+        "This a coin."
+      ],
+      "answers": [
+        "This coin."
+      ],
+      "hint": "Está cerca de quien habla.",
+      "why": "This determina un objeto cercano.",
+      "feedback": "That across the room señala distancia; this a coin mezcla dos determinantes.",
+      "grading": "exact_option",
+      "id": "eo-pre-a1-u03-l02-a01",
+      "supportEs": "Across the room = al otro lado de la sala.",
+      "skill": "language_recognition",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "match",
+      "prompt": "Relaciona las expresiones.",
+      "rightOptions": [
+        "allí",
+        "esto/este",
+        "aquí",
+        "eso/ese"
+      ],
+      "answers": [
+        {
+          "this": "esto/este",
+          "that": "eso/ese",
+          "here": "aquí",
+          "there": "allí"
+        }
+      ],
+      "hint": "Distingue cercanía y distancia.",
+      "why": "This/here suelen marcar proximidad; that/there, distancia.",
+      "feedback": "Here y there indican lugar, no nombran objetos.",
+      "grading": "all_pairs",
+      "id": "eo-pre-a1-u03-l02-a02",
+      "leftItems": [
+        "this",
+        "that",
+        "here",
+        "there"
+      ],
+      "skill": "lexical_recognition",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "listen",
+      "audio": "What is that?",
+      "prompt": "¿Qué pregunta se oye?",
+      "options": [
+        "¿Qué es eso?",
+        "¿Cómo te llamas?",
+        "¿Cuántos hay?"
+      ],
+      "answers": [
+        "¿Qué es eso?"
+      ],
+      "hint": "Escucha what y that.",
+      "why": "What is that? pregunta por la identidad de un objeto señalado.",
+      "feedback": "What is your name? pregunta por el nombre personal.",
+      "grading": "exact_option",
+      "transcriptPolicy": "after_attempt",
+      "id": "eo-pre-a1-u03-l02-a03",
+      "skill": "listening",
+      "scoringPolicy": "1 point if correct, 0 otherwise",
+      "audioFiles": {
+        "normal": "audio/eo-pre-a1-u03-l02-a03-normal.mp3",
+        "slow": "audio/eo-pre-a1-u03-l02-a03-slow.mp3"
+      }
+    },
+    {
+      "kind": "order",
+      "prompt": "Ordena «Esto es un mapa».",
+      "tokens": [
+        "map",
+        "a",
+        "This",
+        "is"
+      ],
+      "answers": [
+        [
+          "This",
+          "is",
+          "a",
+          "map"
+        ]
+      ],
+      "hint": "Empieza por This is.",
+      "why": "This is a map identifica el objeto.",
+      "feedback": "This a map omite is.",
+      "grading": "token_sequence",
+      "id": "eo-pre-a1-u03-l02-a04",
+      "skill": "language_structure",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "write",
+      "prompt": "En tu mano hay un billete. Completa con el demostrativo de cercanía: «___ ticket».",
+      "answers": [
+        "This"
+      ],
+      "hint": "El referente está cerca de ti.",
+      "why": "This ticket señala el billete cercano.",
+      "feedback": "That ticket sería natural si estuviera más lejos.",
+      "grading": "normalized_exact",
+      "id": "eo-pre-a1-u03-l02-a05",
+      "skill": "controlled_writing",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "reading",
+      "prompt": "¿Qué objeto hay junto a Lina?",
+      "passage": "Lina: This is a coin. That is a map across the room.",
+      "options": [
+        "Una moneda",
+        "Un mapa",
+        "Una silla"
+      ],
+      "answers": [
+        "Una moneda"
+      ],
+      "hint": "This marca el objeto cercano a Lina.",
+      "why": "Lina identifica una moneda cercana y un mapa lejano.",
+      "feedback": "El mapa se encuentra al otro lado de la sala.",
+      "grading": "exact_option",
+      "id": "eo-pre-a1-u03-l02-a06",
+      "supportEs": "Across the room = al otro lado de la sala.",
+      "skill": "reading",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "listen",
+      "audio": "Is that a chair?",
+      "prompt": "El objeto distante es una puerta, no una silla. ¿Qué respuesta es coherente?",
+      "options": [
+        "Yes, it is.",
+        "No, it isn’t. It’s a door.",
+        "My name is Lina."
+      ],
+      "answers": [
+        "No, it isn’t. It’s a door."
+      ],
+      "hint": "La pregunta propone chair, pero el referente es door.",
+      "why": "La respuesta niega y corrige la identificación.",
+      "feedback": "Yes confirmaría un dato falso; My name is no responde.",
+      "grading": "exact_option",
+      "transcriptPolicy": "after_attempt",
+      "id": "eo-pre-a1-u03-l02-a07",
+      "skill": "listening",
+      "scoringPolicy": "1 point if correct, 0 otherwise",
+      "audioFiles": {
+        "normal": "audio/eo-pre-a1-u03-l02-a07-normal.mp3",
+        "slow": "audio/eo-pre-a1-u03-l02-a07-slow.mp3"
+      }
+    },
+    {
+      "kind": "write",
+      "prompt": "Completa con una palabra: «Is this a map? — Yes, it ___».",
+      "answers": [
+        "is"
+      ],
+      "hint": "Usa la forma completa, no una contracción.",
+      "why": "Yes, it is es la respuesta corta afirmativa.",
+      "feedback": "Yes, it’s no se usa como respuesta corta sin complemento.",
+      "grading": "normalized_exact",
+      "id": "eo-pre-a1-u03-l02-a08",
+      "skill": "controlled_writing",
+      "scoringPolicy": "1 point if correct, 0 otherwise"
+    },
+    {
+      "kind": "npc_dialogue",
+      "prompt": "Tienes un mapa en la mano. Una puerta está al otro lado de la plaza. Lina pregunta por ambos y luego confunde el mapa con un billete. Identifícalos y corrige el error.",
+      "answers": [
+        "What is this? — This is a map.\nWhat is that? — That is a door.\nIs this a ticket? — No, it isn’t. It’s a map."
+      ],
+      "hint": "Puedes responder It’s a… si el objeto ya está señalado; añade this/that al menos una vez para practicar.",
+      "why": "El diálogo evalúa la referencia y la corrección, no repetir palabras aisladas.",
+      "feedback": "Si dices This a map, añade is.",
+      "grading": "human_or_self_rubric",
+      "rubric": [
+        {
+          "criterion": "Identifica map cerca y door lejos.",
+          "points": 1
+        },
+        {
+          "criterion": "Usa this/that de acuerdo con la escena al menos una vez cada uno.",
+          "points": 1
+        },
+        {
+          "criterion": "Niega ticket y corrige con map.",
+          "points": 1
+        }
+      ],
+      "acceptedAlternatives": [
+        "This map. That door. No, it is not. It’s a map."
+      ],
+      "passPoints": 3,
+      "autoGrade": false,
+      "id": "eo-pre-a1-u03-l02-a09",
+      "skill": "interaction",
+      "scoringPolicy": "1 point per criterion; not included in automatic score"
+    },
+    {
+      "kind": "speaking",
+      "prompt": "Coloca un objeto cerca y otro lejos. Señálalos y descríbelos con this/that is y a/an. Puedes usar una taza y un sobre.",
+      "answers": [
+        "This is a cup. That is an envelope."
+      ],
+      "hint": "Si no tienes objetos, imagina una taza en la mano y un sobre en otra mesa.",
+      "why": "El referente debe ser claro para quien escucha.",
+      "feedback": "An cup no es correcto; an envelope sí.",
+      "grading": "human_or_self_rubric",
+      "rubric": [
+        {
+          "criterion": "Identifica los dos objetos.",
+          "points": 1
+        },
+        {
+          "criterion": "Usa this para el cercano y that para el lejano.",
+          "points": 1
+        },
+        {
+          "criterion": "Usa is y el artículo correcto.",
+          "points": 1
+        }
+      ],
+      "acceptedAlternatives": [
+        "Cualquier par de objetos singulares conocidos con distancia explícita."
+      ],
+      "passPoints": 3,
+      "autoGrade": false,
+      "id": "eo-pre-a1-u03-l02-a10",
+      "skill": "spoken_production",
+      "scoringPolicy": "1 point per criterion; not included in automatic score"
+    }
+  ],
+  "assessment": {
+    "id": "eo-pre-a1-u03-l02-check",
+    "tasks": [
+      {
+        "kind": "choice",
+        "prompt": "La silla está al otro lado de la sala. ¿Cómo la señalas?",
+        "options": [
+          "This chair.",
+          "That chair.",
+          "That a chair."
+        ],
+        "answers": [
+          "That chair."
+        ],
+        "hint": "El referente está lejos.",
+        "why": "That chair señala el objeto distante.",
+        "feedback": "This sugiere proximidad; that a chair no es una combinación válida.",
+        "grading": "exact_option",
+        "id": "eo-pre-a1-u03-l02-e01",
+        "skill": "language_recognition",
+        "scoringPolicy": "1 point if correct, 0 otherwise"
+      },
+      {
+        "kind": "listen",
+        "audio": "What is this?",
+        "prompt": "Tienes un sobre en la mano. ¿Qué respuesta es correcta?",
+        "options": [
+          "It’s an envelope.",
+          "It’s a coin.",
+          "It’s an door."
+        ],
+        "answers": [
+          "It’s an envelope."
+        ],
+        "hint": "El objeto es envelope.",
+        "why": "It’s an envelope identifica el sobre.",
+        "feedback": "Coin es moneda; door es puerta y llevaría a.",
+        "grading": "exact_option",
+        "transcriptPolicy": "after_attempt",
+        "id": "eo-pre-a1-u03-l02-e02",
+        "skill": "listening",
+        "scoringPolicy": "1 point if correct, 0 otherwise",
+        "audioFiles": {
+          "normal": "audio/eo-pre-a1-u03-l02-e02-normal.mp3",
+          "slow": "audio/eo-pre-a1-u03-l02-e02-slow.mp3"
+        }
+      },
+      {
+        "kind": "write",
+        "prompt": "Completa con el demostrativo de distancia: «___ is a door». La puerta está lejos.",
+        "answers": [
+          "That"
+        ],
+        "hint": "Lejos del hablante.",
+        "why": "That is a door identifica la puerta distante.",
+        "feedback": "This se utiliza en el contexto de cercanía.",
+        "grading": "normalized_exact",
+        "id": "eo-pre-a1-u03-l02-e03",
+        "skill": "controlled_writing",
+        "scoringPolicy": "1 point if correct, 0 otherwise"
+      },
+      {
+        "kind": "choice",
+        "prompt": "El objeto señalado es un mapa. Responde: «Is this a ticket?»",
+        "options": [
+          "Yes, it is.",
+          "No, it isn’t. It’s a map.",
+          "No, I am not."
+        ],
+        "answers": [
+          "No, it isn’t. It’s a map."
+        ],
+        "hint": "Ticket es incorrecto.",
+        "why": "Se niega con it y se identifica el objeto verdadero.",
+        "feedback": "I am se refiere a quien habla, no al objeto.",
+        "grading": "exact_option",
+        "id": "eo-pre-a1-u03-l02-e04",
+        "skill": "language_recognition",
+        "scoringPolicy": "1 point if correct, 0 otherwise"
+      },
+      {
+        "kind": "speaking",
+        "prompt": "Con un libro cerca y una lámpara lejos, crea dos frases y responde a Is that a book?",
+        "answers": [
+          "This is a book. That is a lamp. No, it isn’t. It’s a lamp."
+        ],
+        "hint": "Señala cada referente antes de hablar.",
+        "why": "El objetivo es comunicar qué objeto se está señalando.",
+        "feedback": "No confundas la pregunta sobre el objeto lejano con el libro cercano.",
+        "grading": "human_or_self_rubric",
+        "rubric": [
+          {
+            "criterion": "Identifica ambos objetos.",
+            "points": 1
+          },
+          {
+            "criterion": "Usa demostrativos de acuerdo con la distancia.",
+            "points": 1
+          },
+          {
+            "criterion": "Niega y corrige la pregunta final.",
+            "points": 1
+          }
+        ],
+        "acceptedAlternatives": [
+          "This is a book. That’s a lamp. No, it is not. It is a lamp."
+        ],
+        "passPoints": 3,
+        "autoGrade": false,
+        "id": "eo-pre-a1-u03-l02-e05",
+        "skill": "spoken_production",
+        "scoringPolicy": "1 point per criterion; not included in automatic score"
+      }
+    ],
+    "pass": {
+      "autoCorrectMin": 3,
+      "autoTotal": 4,
+      "manualRequired": true,
+      "manualPolicy": "Todos los criterios de la tarea de producción; repetir con un ejemplo diferente si no se cumplen."
+    }
+  },
+  "quest": {
+    "npc": "Lina",
+    "region": "The First Village",
+    "title": "El pase de la plaza",
+    "contextEs": "Lina ha encontrado dos objetos: un billete en tu mano y una moneda sobre una mesa distante. Necesita saber cuál es el pase.",
+    "objective": "Señalar y confirmar objetos sin confundir su identidad.",
+    "steps": [
+      {
+        "npcEn": "What is this?",
+        "npcEs": "¿Qué es esto?",
+        "playerAction": "Señalar el billete cercano y nombrarlo.",
+        "successCondition": "This is a ticket o equivalente."
+      },
+      {
+        "npcEn": "What is that?",
+        "npcEs": "¿Qué es eso?",
+        "playerAction": "Señalar la moneda distante y nombrarla.",
+        "successCondition": "That is a coin o equivalente."
+      },
+      {
+        "npcEn": "Is that a ticket?",
+        "npcEs": "¿Es eso un billete?",
+        "playerAction": "Negar y corregir el referente lejano.",
+        "successCondition": "No + identificación coin."
+      }
+    ],
+    "reward": {
+      "type": "learning_badge",
+      "id": "eo-pre-a1-u03-l02-reward",
+      "label": "Señales de la plaza",
+      "suggestedXp": 40
+    },
+    "failureRecovery": "Resaltar el referente cercano y distante con texto y repetir el diálogo; no depender solo de posición en pantalla.",
+    "engineStatus": "design_only"
+  },
+  "review": {
+    "daysAfterCompletion": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ],
+    "taskIds": [
+      "eo-pre-a1-u03-l02-a01",
+      "eo-pre-a1-u03-l02-a03",
+      "eo-pre-a1-u03-l02-a05",
+      "eo-pre-a1-u03-l02-a08"
+    ],
+    "method": "Recuperar sin mirar; reordenar opciones; alternar comprensión y producción. Los fallos regresan al día 1."
+  }
+}

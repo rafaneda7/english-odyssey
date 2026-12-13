@@ -62,6 +62,24 @@ for (const [path, bytes] of content) {
   );
   content.set(path, Buffer.from(compact));
 }
+// R6.1: compact only the ten batch files on the cold registry path.
+// Source JSON remains readable and committed bytes are already verified above.
+// Preserve every token inside strings and every non-whitespace token.
+const batchPrefix='site/curriculum/expansion/batch-01/';
+const batchCatalog=JSON.parse(content.get(batchPrefix+'catalog.json').toString('utf8'));
+const coldBatch=['catalog.json',...batchCatalog.lessons.map(x=>x.path),...batchCatalog.assessments.map(x=>x.path)];
+assert.equal(coldBatch.length,10);
+assert.equal(new Set(coldBatch).size,10);
+for(const path of coldBatch){
+  assert.match(path,/^(?:catalog\.json|levels\/pre-a1\/u0[1-3]\/(?:assessment|eo-pre-a1-u0[1-3]-l0[1-3])\.json)$/);
+  const key=batchPrefix+path, bytes=content.get(key);
+  assert(bytes,'Missing verified batch input: '+path);
+  const source=bytes.toString('utf8');
+  const compact=source.replace(/"(?:\\.|[^"\\])*"|\s+/g,token=>token[0]==='"'?token:'')+'\n';
+  assert.deepEqual(JSON.parse(compact),JSON.parse(source),path);
+  assert(Buffer.byteLength(compact)<=bytes.length,path);
+  content.set(key,Buffer.from(compact));
+}
 const delivery=buildGuidedDelivery(root,sha,content.get('site/index.html').toString('utf8'),content.get('site/learning/guided-bootstrap.mjs').toString('utf8'));
 content.set('site/index.html',delivery.html);
 content.set('site/learning/guided-bootstrap.mjs',delivery.bootstrap);

@@ -44,7 +44,7 @@ jobs:
     outputs:
       runtime: ${{ steps.tested.outputs.digest }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -112,6 +112,17 @@ jobs:
           EO_DIST: candidate/site
           EO_EVIDENCE: r42-evidence
         run: node tests/r47-integrated.mjs --r50
+      - name: R6.1 exact R6.0 control and delivery laboratory
+        env:
+          EO_DIST: candidate/site
+          EO_EVIDENCE: r42-evidence
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/r60-baseline" a3bdd9e5a6495d72f2f982c4ec0b58a0953e1540
+          env -u GITHUB_SHA -u R41_APPROVED_MANIFEST_SHA256 -u R41_BROWSER_RUNTIME_SHA256 node "$RUNNER_TEMP/r60-baseline/tools/release-candidate.mjs" stage candidate
+          export EO_R60_BASELINE="$RUNNER_TEMP/r60-baseline/candidate/site"
+          node tests/r45-browser.mjs --compare-r60
+          node tests/r46-profile.mjs --r61
+          node tests/r61-https.mjs "$EO_R60_BASELINE" candidate/site r42-evidence/r61-profile.json r42-evidence/r61-https.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         if: always()
         with:

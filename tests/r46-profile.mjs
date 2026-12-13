@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {readFile} from 'node:fs/promises';
+import {join} from 'node:path';
 import {openLab,saveKey} from './r46-harness.mjs';
 
-const lab=await openLab(),R=lab.report;
+const r61=process.argv.includes('--r61');
+const lab=await openLab(r61?{baselinePath:process.env.EO_R60_BASELINE,baselineManifest:'9d3e5b590f6cd00608f2899692e77588f9bffddb8bd785678d796575bb35adea'}:{}),R=lab.report;
 Object.assign(R,{profiles:[],encoded:[],offline:[],memory:[],waitStates:[]});
 const throttle={latency:150,downloadThroughput:200000,uploadThroughput:93750,connectionType:'cellular3g',offline:false};
 const stages={goals:['mi-ruta/objetivos','#guide-goals'],plan:['mi-ruta/plan','.guide-phase'],theme:['mi-ruta/tema/identity','[data-guide-preview]']};
@@ -147,6 +150,37 @@ async function cancellation(){
     }finally{await c.close();}
   }
 }
+if(r61){
+  try{
+    assert.equal(R.baseline,'a3bdd9e5a6495d72f2f982c4ec0b58a0953e1540');
+    const prefix='curriculum/expansion/batch-01/';
+    const catalog=JSON.parse(await readFile(join(lab.roots.baseline,prefix+'catalog.json')));
+    const paths=['catalog.json',...catalog.lessons.map(x=>x.path),...catalog.assessments.map(x=>x.path)];
+    assert.equal(paths.length,10);assert.equal(new Set(paths).size,10);
+    R.compaction=[];
+    for(const path of paths){
+      const before=await readFile(join(lab.roots.baseline,prefix+path),'utf8'),after=await readFile(join(lab.roots.candidate,prefix+path),'utf8');
+      assert.deepEqual(JSON.parse(after),JSON.parse(before));
+      assert.equal(after,before.replace(/"(?:\\.|[^"\\])*"|\s+/g,t=>t[0]==='"'?t:'')+'\n');
+      assert(Buffer.byteLength(after)<Buffer.byteLength(before));
+      R.compaction.push({path,before:Buffer.byteLength(before),after:Buffer.byteLength(after)});
+    }
+    const journeys=JSON.parse(await readFile(join(lab.out,'r61-journeys.json')));
+    assert.equal(journeys.head,R.head);assert.equal(journeys.baseline,R.baseline);
+    const standard=site=>journeys.summary.find(x=>x.site===site&&x.limited&&x.temperature==='cold').direct.ms.median;
+    const baseline=standard('baseline'),candidate=standard('candidate');
+    R.risk001={originalTargetMs:8000,originalTargetMetInSample:candidate<=8000,riskOpen:true,baseline,candidate,regressionPercent:100*(candidate/baseline-1),gapMs:candidate-8000};
+    assert(candidate<=12000&&R.risk001.regressionPercent<=20,'PM cold standard tolerance exceeded');
+    for(let n=1;n<=3;n++)for(const site of n===2?['candidate','baseline']:['baseline','candidate']){
+      for(const [limited,cpu] of [[false,1],[true,1],[true,4]])R.profiles.push(await opening(site,'plain',limited,cpu,n,true));
+      R.encoded.push(await opening(site,'encoded',true,1,n,false));
+      R.memory.push({...await repeatFilters(site),n});
+    }
+    assert.equal(R.profiles.length,18);assert.equal(R.encoded.length,6);assert.equal(R.memory.length,6);
+    R.complete=true;await lab.save('r61-profile.json');
+    console.log('PASS R6.1 profile '+JSON.stringify(R.risk001));
+  }finally{await lab.close();}
+}else{
 try{
   await cancellation();
   for(const site of ['baseline','candidate']){
@@ -162,3 +196,4 @@ try{
 
 // R4.7 integration gate: existing R4.6 measurements above are retained.
 execFileSync(process.execPath,[fileURLToPath(new URL('./r47-integrated.mjs',import.meta.url))],{stdio:'inherit'});
+}

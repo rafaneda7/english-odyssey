@@ -8,6 +8,8 @@ const allowed=new Set(urls);
 const expected=new Map(urls.map((url,i)=>[url,self.EO_OFFLINE_HASHES[i]]));
 const entry=new URL('index.html',scope).href;
 let preparing;
+// This map belongs to exactly one active worker and cacheName/version.
+const repairs=new Map();
 // Cache Storage is writable by other same-origin clients: presence is not proof of integrity.
 // Verify only the requested cached body on fetch, and scan the pack only on explicit status/prepare.
 async function valid(url,response){
@@ -23,6 +25,24 @@ async function download(url){
  if(!await valid(url,response))throw Error('Asset version mismatch: '+url);
  return response;
 }
+// Keep one unconsumed master Response per flight. Every caller gets its own clone.
+async function repairAsset(cache,url){
+ let flight=repairs.get(url);
+ if(!flight){
+  flight=(async()=>{
+   // A concurrent request may have finished repairing while this caller hashed stale bytes.
+   const current=await cache.match(url);
+   if(await valid(url,current))return current;
+   const response=await download(url);
+   await cache.put(url,response.clone());
+   return response;
+  })();
+  repairs.set(url,flight);
+  const clear=()=>{if(repairs.get(url)===flight)repairs.delete(url);};
+  flight.then(clear,clear);
+ }
+ return (await flight).clone();
+}
 async function scan(cache,repair){
  let count=0;
  // Bound simultaneous reads, hashes and downloads; never trust a persisted validation flag.
@@ -30,25 +50,33 @@ async function scan(cache,repair){
   const results=await Promise.allSettled(urls.slice(i,i+12).map(async url=>{
    if(await valid(url,await cache.match(url)))return true;
    if(!repair)return false;
-   await cache.put(url,await download(url));
+   await repairAsset(cache,url);
    return true;
   }));
   count+=results.filter(r=>r.status==='fulfilled'&&r.value).length;
   const failure=results.find(r=>r.status==='rejected');if(failure)throw failure.reason;
  }
- return {ready:count===urls.length,count,total:urls.length,version:self.EO_OFFLINE_VERSION};
+ return count;
+}
+async function inspect(repair){
+ const startedAt=Date.now();
+ let count=await scan(await caches.open(cacheName),repair);
+ // Reopen the named cache: a previous Cache handle may have been detached by eviction.
+ // Confirm a complete first pass, without more downloads or unbounded retry. Other clients
+ // can still mutate earlier entries during/after this pass; this is not an atomic snapshot.
+ if(count===urls.length)count=await scan(await caches.open(cacheName),false);
+ return {ready:count===urls.length,count,total:urls.length,version:self.EO_OFFLINE_VERSION,
+  semantics:'non-atomic-verification',startedAt,checkedAt:Date.now()};
 }
 async function prepare(){
  if(preparing)return preparing;
- preparing=(async()=>scan(await caches.open(cacheName),true))().finally(()=>{preparing=null;});
+ preparing=inspect(true).finally(()=>{preparing=null;});
  return preparing;
 }
-async function status(){
- return scan(await caches.open(cacheName),false);
-}
+async function status(){return inspect(false);}
 self.addEventListener('install',event=>{
  // Do not skipWaiting: an older open app must keep its own complete release.
- event.waitUntil(prepare().catch(async error=>{await caches.delete(cacheName);throw error;}));
+ event.waitUntil(prepare().then(result=>{if(!result.ready)throw Error('Offline installation incomplete after verification');}).catch(async error=>{await caches.delete(cacheName);throw error;}));
 });
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==cacheName)await caches.delete(key);
@@ -85,10 +113,12 @@ self.addEventListener('fetch',event=>{
  const key=r.mode==='navigate'&&(u.href===scope||u.href===entry)?entry:u.href;
  if(!allowed.has(key))return;
  event.respondWith((async()=>{
-  const cache=await caches.open(cacheName),cached=await cache.match(key);
-  if(await valid(key,cached))return rangeResponse(r,cached);
   // Repair only with exact bytes of this release; an older client must never load a newer module.
-  try{const response=await download(key);await cache.put(key,response.clone());return rangeResponse(r,response);}
+  try{
+   const cache=await caches.open(cacheName),cached=await cache.match(key);
+   if(await valid(key,cached))return await rangeResponse(r,cached);
+   return await rangeResponse(r,await repairAsset(cache,key));
+  }
   catch{return new Response('Recurso de esta versión no disponible. Conecta el dispositivo y prepara el paquete actualizado.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});}
  })());
 });

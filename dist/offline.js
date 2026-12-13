@@ -20,26 +20,33 @@ function activated(reg){
  });
 }
 export function offlinePanel(){
- return '<article class="panel"><h3>Estudiar sin conexión</h3><p>Prepara una copia local de la academia, las imágenes y los audios incluidos. La síntesis de voz del dispositivo puede necesitar internet. El navegador puede liberar espacio: exporta tu partida por separado.</p><button id="offline-prepare" type="button" class="btn outline">Preparar o verificar paquete offline</button><p id="offline-status" role="status" aria-live="polite">Comprobando disponibilidad…</p></article>';
+ return '<article class="panel"><h3>Estudiar sin conexión</h3><p>Preparación voluntaria: puedes continuar en la academia sin descargar el paquete. En la prueba de laboratorio con red limitada, la preparación inicial tardó unos 64 s, transfirió unos 9,49 MB y ocupó unos 9,26 MB de caché; el tiempo y tamaño reales pueden variar. La síntesis de voz del dispositivo puede necesitar internet. El navegador puede liberar espacio: exporta tu partida por separado.</p><button id="offline-prepare" type="button" class="btn outline">Preparar o verificar paquete offline</button><p id="offline-status" role="status" aria-live="polite">Comprobando disponibilidad…</p></article>';
 }
 export function mountOffline(){
  const button=document.querySelector('#offline-prepare'),note=document.querySelector('#offline-status');
  if(!button||!note)return;
  if(!supported()){button.disabled=true;note.textContent='Disponible desde HTTPS o localhost con un navegador compatible.';return;}
- const display=data=>{note.textContent=data.ready?'Paquete offline preparado: '+data.count+'/'+data.total+' recursos. No incluye una garantía de voz sintética sin red.':data.error||'Paquete incompleto: '+data.count+'/'+data.total+' recursos. Pulsa Preparar para repararlo.';};
+ // The mount check may finish after a more recent explicit prepare. Only the latest operation may write.
+ let revision=0;
+ const write=(ticket,message)=>{if(ticket===revision&&note.isConnected)note.textContent=message;};
+ const temporal=' Resultado de la última comprobación, no una garantía permanente: la caché puede cambiar. Si falla un recurso, vuelve a verificar o reparar con conexión.';
+ const update='Cierra las pestañas de English Odyssey y vuelve a abrirla. La disponibilidad se verifica de nuevo al entrar.';
+ const display=(ticket,data)=>write(ticket,data.ready?'Paquete offline preparado: '+data.count+'/'+data.total+' recursos verificados.'+temporal+' La voz sintética puede necesitar internet.':data.error||'Paquete incompleto: '+data.count+'/'+data.total+' recursos. Pulsa Preparar para repararlo.');
  async function check(){
-  try{const reg=await registration();if(reg?.waiting){note.textContent='Hay una actualización preparada. Cierra las pestañas de English Odyssey y vuelve a abrirla.';return;}
-   if(reg?.active)display(await ask(reg.active,'EO_STATUS',10000));else note.textContent='Todavía no se ha preparado el paquete offline.';
-  }catch{note.textContent='No se pudo verificar el paquete. Puedes volver a intentarlo.';}
+  const ticket=++revision;
+  try{const reg=await registration();if(reg?.waiting){write(ticket,'Hay una actualización preparada. '+update);return;}
+   if(reg?.active)display(ticket,await ask(reg.active,'EO_STATUS',10000));else write(ticket,'Todavía no se ha preparado el paquete offline.');}
+  catch{write(ticket,'No se pudo verificar el paquete. Puedes volver a intentarlo.');}
  }
  button.onclick=async()=>{
-  button.disabled=true;note.textContent='Preparando recursos. Mantén esta página abierta.';
+  const ticket=++revision;
+  button.disabled=true;write(ticket,'Preparando recursos. Mantén esta página abierta.');
   try{const existing=await registration();const reg=existing||await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
    if(existing&&reg.active&&!reg.waiting&&!reg.installing&&navigator.onLine)await reg.update();
    if(!reg.waiting)await activated(reg);
-   if(reg.waiting||reg.installing?.state==='installed'){note.textContent='Actualización preparada. Cierra las pestañas de English Odyssey y vuelve a abrirla.';return;}
-   const worker=await activated(reg);display(await ask(worker,'EO_PREPARE'));
-  }catch(error){note.textContent=error.message||'No se pudo preparar el paquete offline.';}
+   if(reg.waiting||reg.installing?.state==='installed'){write(ticket,'Actualización preparada. '+update);return;}
+   const worker=await activated(reg);display(ticket,await ask(worker,'EO_PREPARE'));
+  }catch(error){write(ticket,error.message||'No se pudo preparar el paquete offline.');}
   finally{button.disabled=false;}
  };
  check();

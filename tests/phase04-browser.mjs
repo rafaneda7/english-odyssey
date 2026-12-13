@@ -11,7 +11,7 @@ const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=
 const manifest={self:{}};
 runInNewContext(await readFile(resolve(root,'offline-assets.js'),'utf8'),manifest);
 const {EO_OFFLINE_VERSION:version,EO_OFFLINE_ASSETS:assets,EO_OFFLINE_HASHES:hashes}=manifest.self;
-let revision=1,failedPath='',corruptPath='';
+let revision=1,failedPath='',corruptPath='',repairPath='',repairRequests=0;
 const marker='<!-- QA version two -->';
 const html=await readFile(resolve(root,'index.html'),'utf8');
 const updatedHtml=html+marker;
@@ -27,6 +27,7 @@ const server=createServer(async(req,res)=>{
   if(path!==resolve(root)&&!path.startsWith(resolve(root)+sep)){res.writeHead(403);res.end();return;}
   const file=(await stat(path)).isDirectory()?resolve(path,'index.html'):path;
   const relative=file.slice(root.length);
+  if(relative===repairPath){repairRequests++;await new Promise(r=>setTimeout(r,150));}
   if(relative===failedPath){res.writeHead(503);res.end('QA interrupted download');return;}
   let bytes=await readFile(file);
   if(revision===2&&relative==='offline-assets.js')bytes=Buffer.from('self.EO_OFFLINE_VERSION='+JSON.stringify(syntheticVersion)+';self.EO_OFFLINE_ASSETS='+JSON.stringify(assets)+';self.EO_OFFLINE_HASHES='+JSON.stringify(revisedHashes)+';');
@@ -201,6 +202,8 @@ try{
  const keys=p=>p.evaluate(async()=> (await caches.keys()).filter(k=>k.startsWith('english-odyssey-offline:')));
  const oldKeys=await keys(oldPage);assert.equal(oldKeys.length,1);assert.ok(oldKeys[0].endsWith(version));
  const saveBefore=await oldPage.evaluate(key=>localStorage.getItem(key),key);
+ assert.match(await oldPage.locator('#offline-status').innerText(),/última comprobación.*no una garantía permanente/);
+ assert.match(await oldPage.locator('#offline-prepare').locator('..').innerText(),/64 s.*9,49 MB.*9,26 MB/);
  // R1-QA-003: mutate an existing cache entry, not merely a network response.
  const askWorker=(p,type)=>p.evaluate(type=>new Promise((resolve,reject)=>{
   const channel=new MessageChannel(),timer=setTimeout(()=>reject(Error('R1 worker timeout')),60000);
@@ -212,6 +215,8 @@ try{
  },k);
  const getShell=p=>p.evaluate(async()=>{const r=await fetch('./index.html');return {status:r.status,text:await r.text()};});
  await poison(oldPage,oldKeys[0]);
+ await oldPage.evaluate(()=>{location.hash='inicio';});await oldPage.locator('.hero').waitFor();
+ await oldPage.evaluate(()=>{location.hash='progreso';});await oldPage.getByText('Paquete incompleto:',{exact:false}).waitFor();
  const invalid=await askWorker(oldPage,'EO_STATUS');
  assert.equal(invalid.ready,false);assert.equal(invalid.count,assets.length-1);
  await offline.setOffline(true);
@@ -229,6 +234,21 @@ try{
  await poison(oldPage,oldKeys[0]);
  assert.deepEqual(await getShell(oldPage),{status:200,text:html});
  assert.equal((await askWorker(oldPage,'EO_STATUS')).ready,true);
+ // R5.0: eight independent fetch events, including four partial audio reads.
+ const media=assets.find(p=>p.endsWith('.mp3')),mediaBytes=await readFile(resolve(root,media));
+ await oldPage.evaluate(async ({k,media})=>{await (await caches.open(k)).put(new URL(media,location.href),new Response('R5 corrupt audio'));},{k:oldKeys[0],media});
+ repairPath=media;repairRequests=0;
+ const replies=await oldPage.evaluate(async media=>Promise.all(Array.from({length:8},async(_,i)=>{
+  const response=await fetch(new URL(media+'#r50-'+i,location.href),{headers:i%2?{Range:'bytes=0-9'}:{}});
+  const body=await response.arrayBuffer();
+  const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',body)),b=>b.toString(16).padStart(2,'0')).join('');
+  return {status:response.status,sha,range:response.headers.get('Content-Range')};
+ })),media);
+ assert.equal(repairRequests,1,'one repair download for eight mixed requests');repairPath='';
+ for(const [i,reply] of replies.entries())assert.deepEqual(reply,i%2?{status:206,sha:hash(mediaBytes.subarray(0,10)),range:'bytes 0-9/'+mediaBytes.length}:{status:200,sha:hash(mediaBytes),range:null});
+ assert.equal((await askWorker(oldPage,'EO_STATUS')).ready,true);
+ assert.equal(await oldPage.evaluate(key=>localStorage.getItem(key),key),saveBefore);
+ console.log('PASS R5.0 browser: eight mixed full/range fetches, one repair, temporal UI and saved progress');
  // Measure a bounded sequence of hot cache hits; report timings, not a physical-device claim.
  await offline.setOffline(true);
  const hot=await oldPage.evaluate(async()=>{
